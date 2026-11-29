@@ -56,11 +56,14 @@ DEV work happens on a branch. Cavus and Janus must each give a plain PASS on the
 
 See `STATUS.md`. CHG-PW-001 (PR #1) was merged into `main` as `3f3043a` on 17 Nov 2026 11:00 SAST.
 
+
 ## Licence
+
+Copyright (c) 2026 grokforum.site
 
 This is a not-for-profit project.
 
-- **Software** (source, scripts, templates, HTML/CSS/JS and other code) is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE). Required notice: Credit: grokforum.site (https://grokforum.site).
-- **Project editorial material** — only this project's editorial text, methodology, scores and commentary, and the arrangement and presentation of the site — is licensed under [CC BY-NC-SA 4.0](LICENSE-DATA). Attribution: Credit: grokforum.site (https://grokforum.site).
-- Official and third-party source material remains under its own terms and is not relicensed by this repository. Official-source figures, including derived aggregates and extracts, stay under the source's terms. That includes, where present, government datasets and workbooks (including from SAPS, National Treasury and AGSA), Official Gazette instruments, Electoral Commission (IEC) data, eTenders / OCDS releases, municipal award registers, audit publications, news-outlet quotations and extracts, and public-domain basemaps such as Natural Earth.
-- These licences are **not** Open Source Initiative “open source” licences. They allow free non-commercial use with credit. Commercial use needs a written licence, including a revenue share, from the project. See [COMMERCIAL.md](COMMERCIAL.md). Contact: privacy@grokforum.site.
+- **Software** (source, scripts, templates, HTML/CSS/JS and other code) is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE). Required notice: Credit: grokforum.site (https://grokforum.site). Paths are listed under “Scope by path” in `LICENSE`.
+- **Project editorial material** — only this project's editorial text, methodology, scores and commentary, and the arrangement and presentation of the site — is licensed under [CC BY-NC-SA 4.0](LICENSE-DATA). Attribution: Credit: grokforum.site (https://grokforum.site). Paths are listed under “Scope by path” in `LICENSE-DATA`.
+- Official and third-party source material remains under its own terms and is not relicensed by this repository. Official-source figures, including derived aggregates and extracts, stay under the source's terms. That includes, where present, government datasets and workbooks (including from SAPS, National Treasury and AGSA), Official Gazette instruments, Electoral Commission (IEC) data, eTenders / OCDS releases, municipal award registers, audit publications, news-outlet quotations and extracts, and public-domain basemaps such as Natural Earth. SAFLII material is not licensed by this project. SAFLII is a manual-citation source only and must not be fetched automatically. The gazettefinder.co.za mirror of Official Gazette instruments is a third-party copy. Those instruments, and extracts from them, stay under the official source's terms. Link-only source data is excluded, including ElectionSePush as recorded in `config/sources.yaml` (the licence line at `config/sources.yaml:33`: personal or internal use only; no redistribution; no derivative works). This project does not license that source or any copy of it. Official IEC and Gazette source data, including in `data/raw/`, `data/roster/` and `data/sources.json`, stays under the source's terms.
+- These licences are **not** Open Source Initiative “open source” licences. They allow free non-commercial use with credit. Commercial use needs a written licence from the project, which may include a revenue share. See [COMMERCIAL.md](COMMERCIAL.md). Contact: privacy@grokforum.site.

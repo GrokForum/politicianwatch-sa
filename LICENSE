@@ -1,9 +1,44 @@
 # Licence for software in this repository
 
+Copyright (c) 2026 grokforum.site
+
 Software in this repository is licensed under the PolyForm Noncommercial
 License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0).
 
 Required Notice: Credit: grokforum.site (https://grokforum.site)
+
+## Scope by path
+
+The following paths are software under this licence, except for material
+excluded below:
+
+- `pwatch/`
+- `scripts/`
+- `tests/`
+- `schemas/`
+- `.github/`
+- `pyproject.toml`
+- `uv.lock`
+
+## Official and third-party material (not under this licence)
+
+This licence does not cover official or third-party source material.
+Official-source figures, including derived aggregates and extracts,
+stay under the source's terms and are not relicensed by this
+repository. That includes, where present, government datasets and
+workbooks (including from SAPS, National Treasury and AGSA), Official
+Gazette instruments, Electoral Commission (IEC) data, eTenders / OCDS
+releases, municipal award registers, audit publications, news-outlet
+quotations and extracts, and public-domain basemaps such as Natural
+Earth.
+
+
+SAFLII material is not licensed by this project. SAFLII is a manual-citation source only and must not be fetched automatically.
+The gazettefinder.co.za mirror of Official Gazette instruments is a third-party copy. Those instruments, and extracts from them, stay under the official source's terms.
+Link-only source data is excluded, including ElectionSePush as recorded in `config/sources.yaml` (the licence line at `config/sources.yaml:33`: personal or internal use only; no redistribution; no derivative works). This project does not license that source or any copy of it.
+Official IEC and Gazette source data, including in `data/raw/`, `data/roster/` and `data/sources.json`, stays under the source's terms.
+
+See LICENSE-DATA, README.md and COMMERCIAL.md.
 
 The official licence text follows, unchanged.
 
