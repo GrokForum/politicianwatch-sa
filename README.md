@@ -55,3 +55,12 @@ DEV work happens on a branch. Cavus and Janus must each give a plain PASS on the
 ## Status
 
 See `STATUS.md`. CHG-PW-001 (PR #1) was merged into `main` as `3f3043a` on 17 Nov 2026 11:00 SAST.
+
+## Licence
+
+This is a not-for-profit project.
+
+- **Software** (source, scripts, templates, HTML/CSS/JS and other code) is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE). Required notice: Credit: grokforum.site (https://grokforum.site).
+- **Data, text and site content** originated by this project are licensed under [CC BY-NC-SA 4.0](LICENSE-DATA). Attribution: Credit: grokforum.site (https://grokforum.site).
+- Official and third-party source material (for example government datasets, Gazette instruments, news-outlet quotations, and public-domain basemaps) remains under its own terms and is not relicensed by this repository.
+- These licences are **not** Open Source Initiative “open source” licences. They allow free non-commercial use with credit. Commercial use needs a written licence, including a revenue share, from the project. See [COMMERCIAL.md](COMMERCIAL.md). Contact: privacy@grokforum.site.
