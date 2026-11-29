@@ -1,0 +1,73 @@
+{
+  "night_sast": "2026-11-29",
+  "checked_at_sast": "2026-11-29T10:58:10+02:00",
+  "url": "https://politicianwatch.grokforum.site",
+  "result": "red",
+  "pre_publish": false,
+  "build": {
+    "result": "success",
+    "build_id": "B20261129T085544Z",
+    "commit": "1b015315ac318a698364109770aab3231c83c765",
+    "profiles": 269
+  },
+  "dq": {
+    "status": "pass",
+    "failure_count": 0,
+    "warnings": 0
+  },
+  "publish": {
+    "enabled": true,
+    "result": "success"
+  },
+  "live": {
+    "ok": false,
+    "checks": [
+      {
+        "name": "robots.txt is Disallow: /",
+        "ok": true,
+        "detail": "HTTP 200"
+      },
+      {
+        "name": "manifest.json served",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "manifest status is draft",
+        "ok": true,
+        "detail": "draft"
+      },
+      {
+        "name": "live build is fresh (<= 48 h)",
+        "ok": true,
+        "detail": "generated 2026-11-29T10:55:44+02:00"
+      },
+      {
+        "name": "live profile count matches tonight's build",
+        "ok": true,
+        "detail": "live 269, build 269"
+      },
+      {
+        "name": "live build id is tonight's build",
+        "ok": true,
+        "detail": "live B20261129T085544Z, build B20261129T085544Z"
+      },
+      {
+        "name": "live site lists profile pages",
+        "ok": true,
+        "detail": "271 pages"
+      },
+      {
+        "name": "271 live pages pass draft and claim rules",
+        "ok": false,
+        "detail": "/profiles/regina-nomlando-msimango/: HTTP 503"
+      },
+      {
+        "name": "unknown path returns the DRAFT 404 page",
+        "ok": true,
+        "detail": "HTTP 404"
+      }
+    ]
+  },
+  "run_url": "https://github.com/GrokForum/politicianwatch-sa/actions/runs/46244862718"
+}
