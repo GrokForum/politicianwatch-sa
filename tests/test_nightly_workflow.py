@@ -4,9 +4,14 @@ from __future__ import annotations
 
 import json
 import os
+import re
+import shlex
+import shutil
 import subprocess
+import time
 from pathlib import Path
 
+import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -167,3 +172,109 @@ def test_record_script_appends_to_nightly_log_branch(tmp_path: Path) -> None:
     assert branches == ["nightly-log"]
     who = subprocess.run(["git", "--git-dir", str(remote), "log", "--format=%an <%ae>|%cn <%ce>", "nightly-log"], check=True, capture_output=True, text=True).stdout.split("\n")
     assert set(filter(None, who)) == {"PoliticianWatch publisher <noreply@politicianwatch.grokforum.site>|PoliticianWatch publisher <noreply@politicianwatch.grokforum.site>"}
+
+
+# CHG-PW-022: nightly publish must keep licence files already on politicianwatch-site.
+# The 30 Nov 2026 nightly deleted LICENSE, LICENSE-DATA and COMMERCIAL.md because rsync
+# only excluded .git, CNAME and README.md. --delete does not remove excluded names
+# unless --delete-excluded is also set, so that flag must stay absent.
+PRESERVED_SITE_ROOT = ("CNAME", "README.md", "LICENSE", "LICENSE-DATA", "COMMERCIAL.md")
+PRESERVED_RSYNC_EXCLUDES = (".git",) + PRESERVED_SITE_ROOT
+
+
+def publish_rsync_argv() -> list[str]:
+    """The single rsync command in nightly.yml, split the same way the shell would."""
+    lines = [
+        ln.strip()
+        for ln in WF.read_text(encoding="utf-8").splitlines()
+        if re.match(r"rsync\s", ln.strip())
+    ]
+    assert len(lines) == 1, lines
+    return shlex.split(lines[0])
+
+
+def rsync_exclude_patterns(argv: list[str]) -> list[str]:
+    out: list[str] = []
+    i = 0
+    while i < len(argv):
+        if argv[i] == "--exclude" and i + 1 < len(argv):
+            out.append(argv[i + 1])
+            i += 2
+        elif argv[i].startswith("--exclude="):
+            out.append(argv[i].split("=", 1)[1])
+            i += 1
+        else:
+            i += 1
+    return out
+
+
+def test_publish_rsync_excludes_licence_files_cname_readme_and_git() -> None:
+    argv = publish_rsync_argv()
+    assert argv[0] == "rsync"
+    assert "-a" in argv
+    assert "--delete" in argv
+    assert "--delete-excluded" not in argv
+    assert rsync_exclude_patterns(argv) == list(PRESERVED_RSYNC_EXCLUDES)
+    assert argv[-2:] == ["_site/", "site-repo/"]
+    script = "\n".join(s.get("run") or "" for s in wf()["jobs"]["publish"]["steps"])
+    assert "CNAME, README, and licence files kept" in "\n".join(
+        s.get("name") or "" for s in wf()["jobs"]["publish"]["steps"]
+    )
+    assert "--exclude LICENSE-DATA" in script
+    assert "--exclude COMMERCIAL.md" in script
+
+
+def test_publish_rsync_keeps_preserved_files_and_deletes_stale(tmp_path: Path) -> None:
+    if shutil.which("rsync") is None:
+        pytest.skip("rsync is not installed")
+    argv = publish_rsync_argv()
+    src = tmp_path / "site"
+    dest = tmp_path / "site-repo"
+
+    dest.mkdir()
+    (dest / ".git").mkdir()
+    (dest / ".git" / "HEAD").write_text("ref: refs/heads/main\n", encoding="utf-8")
+    tokens = {
+        "CNAME": "politicianwatch.grokforum.site\n",
+        "README.md": "SITE README TOKEN-README\n",
+        "LICENSE": "SITE LICENSE TOKEN-LICENSE\n",
+        "LICENSE-DATA": "SITE LICENSE-DATA TOKEN-DATA\n",
+        "COMMERCIAL.md": "SITE COMMERCIAL TOKEN-COMMERCIAL\n",
+    }
+    for name, body in tokens.items():
+        (dest / name).write_text(body, encoding="utf-8")
+    (dest / "index.html").write_text("OLD HOME\n", encoding="utf-8")
+    (dest / "stale-page.html").write_text("DELETE ME\n", encoding="utf-8")
+    (dest / "old-dir").mkdir()
+    (dest / "old-dir" / "gone.html").write_text("DELETE ME TOO\n", encoding="utf-8")
+
+    preserved = [dest / ".git" / "HEAD", *(dest / n for n in PRESERVED_SITE_ROOT)]
+    past = time.time() - 3600
+    for path in preserved:
+        os.utime(path, (past, past))
+    before = {path: (path.read_bytes(), path.stat().st_mtime_ns) for path in preserved}
+
+    # Write the build after the destination, with different sizes, so rsync's
+    # default size-and-mtime quick check actually transfers the built files.
+    (src / "profiles" / "example").mkdir(parents=True)
+    (src / "index.html").write_text("NEW HOME FROM THIS BUILD\n", encoding="utf-8")
+    (src / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
+    (src / "profiles" / "example" / "index.html").write_text("NEW PROFILE FROM THIS BUILD\n", encoding="utf-8")
+    # A build that also contained licence-named files must not overwrite the site copies.
+    (src / "LICENSE").write_text("FROM THE BUILD — must not land\n", encoding="utf-8")
+    (src / "README.md").write_text("BUILD README — must not land\n", encoding="utf-8")
+
+    cmd = argv[:-2] + [str(src) + "/", str(dest) + "/"]
+    subprocess.run(cmd, check=True, capture_output=True, text=True)
+
+    for path, (data, mtime_ns) in before.items():
+        assert path.read_bytes() == data
+        assert path.stat().st_mtime_ns == mtime_ns
+    assert (dest / "index.html").read_text(encoding="utf-8") == "NEW HOME FROM THIS BUILD\n"
+    assert (dest / "robots.txt").read_text(encoding="utf-8") == "User-agent: *\nDisallow: /\n"
+    assert (dest / "profiles" / "example" / "index.html").read_text(encoding="utf-8") == "NEW PROFILE FROM THIS BUILD\n"
+    assert not (dest / "stale-page.html").exists()
+    assert not (dest / "old-dir").exists()
+    # Source licence-named files were excluded, not copied over the site copies.
+    assert (dest / "LICENSE").read_text(encoding="utf-8") == tokens["LICENSE"]
+    assert (dest / "README.md").read_text(encoding="utf-8") == tokens["README.md"]
