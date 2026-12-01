@@ -103,7 +103,7 @@ def run_checks(
 
         manifest = fetch_live_manifest(client, base)
         checks.append(_check("manifest.json served", manifest is not None))
-        pages = ["index.html", "privacy/index.html"]
+        pages = ["index.html", "privacy/index.html", "method/index.html"]
         have_live_profiles = (manifest or {}).get("profiles")
         pre_publish_live = (not publish_enabled) and have_live_profiles in (0, None)
         if manifest:

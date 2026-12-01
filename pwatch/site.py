@@ -30,7 +30,19 @@ ASSETS_DIR = Path(__file__).resolve().parent / "site_assets"
 
 SITE_NAME = "PoliticianWatch SA"
 SITE_URL = "https://politicianwatch.grokforum.site"
+WATCH_DIRECTORY_URL = "https://watch.grokforum.site/"
+WATCH_BACKLINK = (
+    f'<p><a href="{WATCH_DIRECTORY_URL}">Part of the Watch network — watch.grokforum.site</a></p>'
+)
 PRIVACY_EMAIL = "privacy@grokforum.site"
+METHOD_PATH = "/method/"
+EOE_NOTICE = (
+    f'<p><abbr title="Errors and omissions excepted">E&amp;OE</abbr>. '
+    f"Findings are subject to the source data. "
+    f'Our methodology is published on the <a href="{METHOD_PATH}">method</a> page. '
+    f'Report errors to <a href="mailto:{PRIVACY_EMAIL}">{PRIVACY_EMAIL}</a>; '
+    "confirmed errors will be retracted.</p>"
+)
 RESPONSIBLE_PARTY = "GrokForum"
 INFO_REGULATOR_URL = "https://inforegulator.org.za/"
 
@@ -83,7 +95,10 @@ def page(title: str, body: str, *, canonical_path: str, build_id: str | None = N
             body,
             "</main>",
             f'<footer><p>{SITE_NAME} (draft) · <a href="/">Home</a> · '
-            f'<a href="/privacy/">Privacy and corrections</a>{stamp}</p></footer>',
+            f'<a href="{METHOD_PATH}">Method</a> · '
+            f'<a href="/privacy/">Privacy and corrections</a>{stamp}</p>'
+            f"{EOE_NOTICE}"
+            f"{WATCH_BACKLINK}</footer>",
             "</body>",
             "</html>",
             "",
@@ -160,6 +175,57 @@ def privacy_body() -> str:
 </section>"""
 
 
+def method_body() -> str:
+    mail = f'<a href="mailto:{PRIVACY_EMAIL}">{PRIVACY_EMAIL}</a>'
+    return f"""<h1>Method</h1>
+<p><a href="/">Back to {SITE_NAME}</a></p>
+<p>This page describes how {SITE_NAME} is put together. It covers only what the published site actually does.</p>
+
+<section id="scope">
+<h2>1. Scope</h2>
+<p>The current pilot covers the City of Johannesburg councillors elected on 4 November 2026, as published in the Government Gazette. The site is a draft. It aims to be a neutral, sourced register of elected representatives in their public role. It is not linked to any political party, the Electoral Commission or any council.</p>
+</section>
+
+<section id="sources">
+<h2>2. Sources</h2>
+<p>Primary sources are the Electoral Commission (IEC) and the Government Gazette. The Johannesburg 2026 councillor roster is taken from Government Gazette 55741 (13 November 2026).</p>
+<p>City of Johannesburg official statements and newsroom pages are used for council information. If an official source has not yet published a fact, it is left Unknown. Nothing is guessed.</p>
+<p>Court judgments are taken from official court records. SAFLII is consulted by hand only and is never fetched automatically.</p>
+<p>Established news media can support a Reported fact. A public source list records which domains may be used, and at what tier.</p>
+<p>ElectionSePush may be linked. It is not scraped, and its data is not reused.</p>
+</section>
+
+<section id="profiles">
+<h2>3. How profiles are built</h2>
+<p>Each profile is a CV-style public-role record. It can include the gazetted name and seat, party, council, public offices, career and education, and court matters or reported allegations that concern the person's public life.</p>
+<p>Every item shows one of these evidence labels:</p>
+<ul>
+<li><strong>Confirmed</strong>: shown in an official or primary record.</li>
+<li><strong>Reported</strong>: reported by established news media or stated by a party.</li>
+<li><strong>Alleged</strong>: an allegation or charge that no court has decided. An allegation is not a finding.</li>
+<li><strong>Disputed</strong>: sources conflict, or a finding was challenged or set aside.</li>
+<li><strong>Unknown</strong>: not yet found in an allowed source. Nothing is guessed. Gaps are shown as visible placeholders.</li>
+<li><strong>Withheld (POPIA)</strong>: a source exists but carries personal details, so it is not published here. There is no link and the fact value is not shown.</li>
+</ul>
+<p>Every item except an Unknown or Withheld (POPIA) one also links to its source with a date.</p>
+<p>A news report or a court record is linked to a representative only when at least two details match.</p>
+<p>Each representative concerned will be offered a right of reply. Until a reply is recorded, an adverse item shows "Right of reply: pending".</p>
+</section>
+
+<section id="updates">
+<h2>4. How the site is updated</h2>
+<p>A scheduled nightly run starts at 01:30 UTC (03:30 SAST). It runs the tests, the data-quality gate, a render check, a site build and a site check.</p>
+<p>A publish step copies a successful build to the public site only when the run is on the main branch and the publish flag is on. Otherwise the night records a check of whatever is already live, and publishes nothing.</p>
+</section>
+
+<section id="limits">
+<h2>5. Neutrality, limits and corrections</h2>
+<p>The site uses a factual tone. Profiles cover a representative's public role only. The site never publishes home addresses, identity numbers, personal phone numbers or personal e-mail addresses, family members who are not public figures, or health information.</p>
+<p><abbr title="Errors and omissions excepted">E&amp;OE</abbr>. Findings are subject to the source data. Confirmed errors will be retracted.</p>
+<p>To report an error or ask for a correction, e-mail {mail}. Please give the page link and the item you mean. Do not send identity numbers, phone numbers or home addresses. See also <a href="/privacy/">Privacy and corrections</a>.</p>
+</section>"""
+
+
 def not_found_body() -> str:
     return """<h1>Page not found</h1>
 <p>There is no page at this address.</p>
@@ -209,6 +275,7 @@ def build_site(
     pages: dict[str, tuple[str, str]] = {
         "index.html": ("Home" if profiles else "Coming soon", index_body(profiles)),
         "privacy/index.html": ("Privacy and corrections", privacy_body()),
+        "method/index.html": ("Method", method_body()),
         "404.html": ("Page not found", not_found_body()),
     }
     pages.update(extra_pages(profiles))
@@ -245,6 +312,7 @@ class _PageScan(HTMLParser):
         self.has_script = False
         self.draft_banner = False
         self.privacy_link = False
+        self.method_link = False
         self.in_draft = 0
         self.external_resources: list[str] = []
         self.text: list[str] = []
@@ -265,6 +333,8 @@ class _PageScan(HTMLParser):
             self.hrefs.append(href)
             if href == "/privacy/":
                 self.privacy_link = True
+            if href == METHOD_PATH:
+                self.method_link = True
         if tag in ("link", "img", "iframe", "object", "embed", "source", "video", "audio"):
             src = a.get("src") or (a.get("href") if tag == "link" else "")
             if src and re.match(r"^(https?:)?//", src) and not (tag == "link" and a.get("rel") == "canonical"):
@@ -300,6 +370,8 @@ def check_page(rel: str, html: str) -> list[str]:
         fails.append(f"{rel}: missing the visible DRAFT banner")
     if not s.privacy_link:
         fails.append(f"{rel}: missing the link to /privacy/")
+    if not s.method_link:
+        fails.append(f"{rel}: missing the link to /method/")
     if not re.search(r"<title>DRAFT ", html):
         fails.append(f"{rel}: <title> does not start with DRAFT")
     for src in s.external_resources:
@@ -342,6 +414,11 @@ def check_site(
         fails.append("privacy/index.html is missing")
     elif f"mailto:{PRIVACY_EMAIL}" not in privacy.read_text(encoding="utf-8"):
         fails.append(f"privacy page does not give the role contact {PRIVACY_EMAIL}")
+    method = out / "method" / "index.html"
+    if not method.is_file():
+        fails.append("method/index.html is missing")
+    elif "How profiles are built" not in method.read_text(encoding="utf-8"):
+        fails.append("method/index.html does not describe how profiles are built")
     pages = sorted(out.rglob("*.html"))
     if not pages:
         fails.append("no HTML pages built")

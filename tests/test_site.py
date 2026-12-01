@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urljoin
 
 import pytest
 
@@ -41,16 +42,33 @@ def test_robots_txt_disallows_everything(built: Path) -> None:
 
 def test_every_page_has_noindex_draft_banner_csp_and_privacy_link(built: Path) -> None:
     pages = html_pages(built)
-    assert {str(p.relative_to(built)) for p in pages} >= {"index.html", "privacy/index.html", "404.html"}
+    assert {str(p.relative_to(built)) for p in pages} >= {"index.html", "privacy/index.html", "method/index.html", "404.html"}
     for p in pages:
         html = p.read_text(encoding="utf-8")
         s = scan_html(html)
         assert s.robots == ["noindex, nofollow"], p
         assert s.draft_banner, p
         assert s.privacy_link, p
+        assert s.method_link, p
         assert s.csp and "default-src 'none'" in s.csp[0], p
         assert not s.has_script, p
         assert "<title>DRAFT · " in html, p
+        assert 'href="https://watch.grokforum.site/"' in html, p
+        assert (
+            '<p><a href="https://watch.grokforum.site/">'
+            "Part of the Watch network — watch.grokforum.site</a></p>"
+        ) in html, p
+        assert (
+            '<p><abbr title="Errors and omissions excepted">E&amp;OE</abbr>. '
+            "Findings are subject to the source data. "
+            'Our methodology is published on the <a href="/method/">method</a> page. '
+            f'Report errors to <a href="mailto:{PRIVACY_EMAIL}">{PRIVACY_EMAIL}</a>; '
+            "confirmed errors will be retracted.</p>"
+        ) in html, p
+        assert 'href="/method/"' in html, p
+        # Root-relative /method/ resolves to the method page from any depth.
+        page_url = "https://politicianwatch.grokforum.site/" + str(p.relative_to(built)).replace("index.html", "")
+        assert urljoin(page_url, "/method/").endswith("/method/"), p
 
 
 def test_privacy_page_role_contact_and_popia_wording(built: Path) -> None:
@@ -63,6 +81,31 @@ def test_privacy_page_role_contact_and_popia_wording(built: Path) -> None:
     assert "https://inforegulator.org.za/" in html
     assert "correction" in html
     assert "[legal wording unverified]" in html
+
+
+def test_method_page_exists_with_noindex_and_core_wording(built: Path) -> None:
+    path = built / "method" / "index.html"
+    assert path.is_file()
+    html = path.read_text(encoding="utf-8")
+    s = scan_html(html)
+    assert s.robots == ["noindex, nofollow"]
+    assert s.draft_banner
+    assert s.method_link
+    assert "How profiles are built" in html
+    assert "Government Gazette 55741" in html
+    assert "ElectionSePush may be linked" in html
+    assert "SAFLII is consulted by hand only" in html
+    assert "at least two details match" in html
+    assert "Right of reply: pending" in html
+    assert "01:30 UTC" in html and "03:30 SAST" in html
+    assert f'href="mailto:{PRIVACY_EMAIL}"' in html
+    assert 'href="/method/"' in html
+
+
+def test_check_fails_on_missing_method_page(built: Path) -> None:
+    (built / "method" / "index.html").unlink()
+    fails = check_site(built)
+    assert any("method/index.html" in f for f in fails), fails
 
 
 def test_manifest_and_jekyll_config(built: Path) -> None:
@@ -85,6 +128,7 @@ def test_manifest_and_jekyll_config(built: Path) -> None:
         (lambda h: h.replace("</main>", "<p>Call 082 555 1234</p></main>"), "phone"),
         (lambda h: h.replace("</main>", "<p>8001015009087</p></main>"), "13-digit"),
         (lambda h: h.replace('href="/privacy/"', 'href="/x/"'), "/privacy/"),
+        (lambda h: h.replace('href="/method/"', 'href="/x/"'), "/method/"),
         (lambda h: h.replace("</main>", '<img src="https://tracker.example/p.gif"></main>'), "external resource"),
     ],
 )
