@@ -135,7 +135,7 @@ Do **not** put a pixel or a visible badge on `/privacy/`, `404` pages, profile p
 | `itil/changes/CHG-PW-023-goatcounter-pixel.md` | This RFC. |
 | `STATUS.md` | Implementation row when the code change is made. |
 
-The later publish to GrokForum/politicianwatch-site is PROD and is not done by this RFC. Do not hand-edit the site repo as the lasting change. Parked CHG-PW-019 / 020 / 021 work is out of scope; rebase this branch if those land first, and do not take those ids.
+The later publish to GrokForum/politicianwatch-site is PROD and is not done by this RFC. Do not hand-edit the site repo as the lasting change.
 
 ## What stays
 
@@ -147,7 +147,7 @@ The later publish to GrokForum/politicianwatch-site is PROD and is not done by t
 
 ## Out of scope
 
-Implementation in this draft; review or merge; paying for GoatCounter; the go-live owner GOs in the ordering section above (public-counter setting, `/cavus-test` purge, CAB + PROD GO); DNS; live HTML edits; changing robots or indexing; per-page counters on sub-pages (new RFC later, only if a sub-page is popular); parked CHG-PW-019 / 020 / 021 work.
+Implementation in this draft; review or merge; paying for GoatCounter; the go-live owner GOs in the ordering section above (public-counter setting, `/cavus-test` purge, CAB + PROD GO); DNS; live HTML edits; changing robots or indexing; per-page counters on sub-pages (new RFC later, only if a sub-page is popular).
 
 ## POPIA / privacy
 
