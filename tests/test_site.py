@@ -10,6 +10,11 @@ import pytest
 
 from pwatch.cli import main
 from pwatch.site import (
+    CSP,
+    GC_BADGE_IMG,
+    GC_BADGE_SRC,
+    GC_PIXEL_IMG,
+    GC_PIXEL_SRC,
     PRIVACY_EMAIL,
     ROBOTS_TXT,
     build_site,
@@ -50,8 +55,9 @@ def test_every_page_has_noindex_draft_banner_csp_and_privacy_link(built: Path) -
         assert s.draft_banner, p
         assert s.privacy_link, p
         assert s.method_link, p
-        assert s.csp and "default-src 'none'" in s.csp[0], p
+        assert s.csp == [CSP], p
         assert not s.has_script, p
+        assert "count.js" not in html and "gc.zgo.at" not in html, p
         assert "<title>DRAFT · " in html, p
         assert 'href="https://watch.grokforum.site/"' in html, p
         assert (
@@ -164,3 +170,47 @@ def test_source_wording_excludes_unknown_items_and_reply_is_future(built: Path) 
         html = p.read_text(encoding="utf-8")
         assert "every item except an Unknown or Withheld (POPIA) one links a dated source" in html, p
         assert "Every item shows an evidence label and a dated source" not in html, p
+
+
+def test_home_page_has_goatcounter_pixel_and_badge_only(built: Path) -> None:
+    home = (built / "index.html").read_text(encoding="utf-8")
+    assert GC_PIXEL_IMG in home and home.count(GC_PIXEL_IMG) == 1
+    assert GC_BADGE_IMG in home and home.count(GC_BADGE_IMG) == 1
+    assert 'p=/politicianwatch/' in home
+    assert "/counter//politicianwatch/.svg" in home
+    assert "count.js" not in home and "gc.zgo.at" not in home
+    s = scan_html(home)
+    assert s.csp == [CSP]
+    assert not s.has_script
+    assert set(s.external_resources) == {GC_PIXEL_SRC, GC_BADGE_SRC}
+    for rel in ("privacy/index.html", "method/index.html", "404.html"):
+        html = (built / rel).read_text(encoding="utf-8")
+        assert GC_PIXEL_SRC not in html and GC_BADGE_SRC not in html, rel
+        assert "count.js" not in html and "gc.zgo.at" not in html, rel
+        assert scan_html(html).external_resources == []
+
+
+def test_privacy_page_describes_home_page_goatcounter_badge(built: Path) -> None:
+    html = (built / "privacy" / "index.html").read_text(encoding="utf-8")
+    assert "no analytics" not in html
+    assert "fetched from GoatCounter on each home-page view" in html
+    assert "no cookies" in html and "no forms" in html and "no accounts" in html and "no scripts" in html
+    assert "asks search engines not to index it" in html
+    assert f"mailto:{PRIVACY_EMAIL}" in html
+    assert (built / "robots.txt").read_text(encoding="utf-8") == ROBOTS_TXT
+
+
+def test_check_fails_when_goatcounter_is_on_the_wrong_page(built: Path) -> None:
+    p = built / "privacy" / "index.html"
+    html = p.read_text(encoding="utf-8")
+    p.write_text(html.replace("</footer>", GC_PIXEL_IMG + "</footer>"), encoding="utf-8")
+    fails = check_site(built)
+    assert any("must not have a GoatCounter pixel or badge" in f for f in fails), fails
+
+
+def test_check_fails_when_home_page_is_missing_the_badge(built: Path) -> None:
+    p = built / "index.html"
+    html = p.read_text(encoding="utf-8")
+    p.write_text(html.replace(GC_BADGE_IMG, ""), encoding="utf-8")
+    fails = check_site(built)
+    assert any("official GoatCounter SVG badge" in f for f in fails), fails

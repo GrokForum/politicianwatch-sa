@@ -49,9 +49,14 @@ INFO_REGULATOR_URL = "https://inforegulator.org.za/"
 ROBOTS_TXT = "User-agent: *\nDisallow: /\n"
 ROBOTS_META = '<meta name="robots" content="noindex, nofollow">'
 CSP = (
-    "default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; "
-    "form-action 'none'"
+    "default-src 'none'; style-src 'self'; img-src 'self' https://grokforum.goatcounter.com; "
+    "base-uri 'none'; form-action 'none'"
 )
+GC_PIXEL_SRC = "https://grokforum.goatcounter.com/count?p=/politicianwatch/"
+GC_BADGE_SRC = "https://grokforum.goatcounter.com/counter//politicianwatch/.svg?no_branding=1"
+GC_PIXEL_IMG = f'<img src="{GC_PIXEL_SRC}" alt="">'
+GC_BADGE_IMG = f'<img src="{GC_BADGE_SRC}" alt="Views for this page">'
+GC_HOME_MARKUP = f"<p>{GC_PIXEL_IMG}{GC_BADGE_IMG}</p>"
 CSP_META = f'<meta http-equiv="Content-Security-Policy" content="{CSP}">'
 DRAFT_MARK = "DRAFT."
 DRAFT_BANNER = (
@@ -98,7 +103,8 @@ def page(title: str, body: str, *, canonical_path: str, build_id: str | None = N
             f'<a href="{METHOD_PATH}">Method</a> · '
             f'<a href="/privacy/">Privacy and corrections</a>{stamp}</p>'
             f"{EOE_NOTICE}"
-            f"{WATCH_BACKLINK}</footer>",
+            f"{WATCH_BACKLINK}"
+            f"{GC_HOME_MARKUP if canonical_path == '/' else ''}</footer>",
             "</body>",
             "</html>",
             "",
@@ -148,7 +154,7 @@ def privacy_body() -> str:
 
 <section id="not">
 <h2>6. What the site does not do</h2>
-<p>The site uses no cookies, no analytics and no trackers. It has no forms, no accounts and no scripts. While it is a draft, it asks search engines not to index it.</p>
+<p>The site uses no cookies. It has no forms, no accounts and no scripts. The home page uses a cookie-free, JavaScript-free GoatCounter image pixel and GoatCounter's official "Views for this page" SVG badge. The visible badge is fetched from GoatCounter on each home-page view. GoatCounter stores aggregates only (browser, operating system, country-level location, language, and path counts). It does not store IP addresses in its database. IP address and User-Agent are held in memory for eight hours to count unique visits. Individual pageviews are turned off. The public-counter setting is used to display the badge. GoatCounter is hosted in Finland and Germany, and the operator is in Ireland. While it is a draft, it asks search engines not to index it.</p>
 </section>
 
 <section id="corrections">
@@ -362,10 +368,23 @@ def check_page(rel: str, html: str) -> list[str]:
     fails = []
     if not any("noindex" in r and "nofollow" in r for r in s.robots):
         fails.append(f"{rel}: missing robots noindex, nofollow meta")
-    if not s.csp or "default-src 'none'" not in s.csp[0]:
-        fails.append(f"{rel}: missing the Content-Security-Policy meta (default-src 'none')")
+    if not s.csp or s.csp[0] != CSP:
+        fails.append(f"{rel}: missing the exact Content-Security-Policy meta")
     if s.has_script:
         fails.append(f"{rel}: has a <script> element")
+    if "count.js" in html or "gc.zgo.at" in html:
+        fails.append(f"{rel}: has a GoatCounter script")
+    is_home = rel.strip() in {"index.html", "/", ""}
+    if is_home:
+        if html.count(GC_PIXEL_IMG) != 1:
+            fails.append(f"{rel}: missing the GoatCounter count pixel")
+        if html.count(GC_BADGE_IMG) != 1:
+            fails.append(f"{rel}: missing the official GoatCounter SVG badge")
+        allowed_external = {GC_PIXEL_SRC, GC_BADGE_SRC}
+    else:
+        if GC_PIXEL_SRC in html or GC_BADGE_SRC in html or "/count?p=" in html or "/counter/" in html:
+            fails.append(f"{rel}: must not have a GoatCounter pixel or badge")
+        allowed_external = set()
     if not s.draft_banner:
         fails.append(f"{rel}: missing the visible DRAFT banner")
     if not s.privacy_link:
@@ -375,7 +394,8 @@ def check_page(rel: str, html: str) -> list[str]:
     if not re.search(r"<title>DRAFT ", html):
         fails.append(f"{rel}: <title> does not start with DRAFT")
     for src in s.external_resources:
-        fails.append(f"{rel}: loads an external resource {src}")
+        if src not in allowed_external:
+            fails.append(f"{rel}: loads an external resource {src}")
     text = " ".join(s.text) + " " + " ".join(s.hrefs)
     for m in EMAIL_RE.findall(text):
         if m.lower() != PRIVACY_EMAIL:
@@ -412,8 +432,14 @@ def check_site(
     privacy = out / "privacy" / "index.html"
     if not privacy.is_file():
         fails.append("privacy/index.html is missing")
-    elif f"mailto:{PRIVACY_EMAIL}" not in privacy.read_text(encoding="utf-8"):
-        fails.append(f"privacy page does not give the role contact {PRIVACY_EMAIL}")
+    else:
+        privacy_html = privacy.read_text(encoding="utf-8")
+        if f"mailto:{PRIVACY_EMAIL}" not in privacy_html:
+            fails.append(f"privacy page does not give the role contact {PRIVACY_EMAIL}")
+        if "no analytics" in privacy_html:
+            fails.append("privacy page still claims no analytics")
+        if "fetched from GoatCounter on each home-page view" not in privacy_html:
+            fails.append("privacy page does not say the visible badge is fetched from GoatCounter on each home-page view")
     method = out / "method" / "index.html"
     if not method.is_file():
         fails.append("method/index.html is missing")
