@@ -11,6 +11,9 @@ ROSTER_DIR = DATA_DIR / "roster"
 SCHEMA_PATH = REPO_ROOT / "schemas" / "profile.schema.json"
 DRAFTS_ROR_DIR = REPO_ROOT / "drafts" / "right-of-reply"
 PROFILES_DIR = DATA_DIR / "profiles" / "joburg-2026"
+# CoalitionWatch (CHG-PW-025): metro coalitions and mayoral teams, with their own five-label set.
+COALITIONS_PATH = DATA_DIR / "coalitions" / "coalitions.json"
+COALITIONS_SCHEMA_PATH = REPO_ROOT / "schemas" / "coalitions.schema.json"
 # Profiles on hold (CHG-PW-003 fix 1) live in this subdirectory and/or carry status "on_hold".
 # They are kept for the record but are not part of any batch: dq and render skip them.
 HOLD_DIRNAME = "_hold"

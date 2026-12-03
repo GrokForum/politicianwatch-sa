@@ -1,0 +1,2292 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-03",
+  "term": "2026-2031",
+  "labels": [
+    "Proven",
+    "Established",
+    "Alleged",
+    "Disputed",
+    "Not established"
+  ],
+  "scope": "South Africa's eight metropolitan municipalities after the 4 November 2026 local government elections. Public offices and public roles only.",
+  "metros": [
+    {
+      "id": "JHB",
+      "name": "City of Johannesburg",
+      "province": "Gauteng",
+      "council": {
+        "size": 270,
+        "majority": 136,
+        "seats": [
+          {
+            "party": "DA",
+            "seats": 91
+          },
+          {
+            "party": "ANC",
+            "seats": 64
+          },
+          {
+            "party": "ActionSA",
+            "seats": 42
+          },
+          {
+            "party": "EFF",
+            "seats": 17
+          },
+          {
+            "party": "MK",
+            "seats": 15
+          },
+          {
+            "party": "IFP",
+            "seats": 7
+          },
+          {
+            "party": "PA",
+            "seats": 5
+          },
+          {
+            "party": "Rise Mzansi",
+            "seats": 5
+          },
+          {
+            "party": "FF Plus",
+            "seats": 5
+          }
+        ],
+        "other_seats": 19,
+        "printed_on": "2026-11-24",
+        "pdf_sha256": "602d39d80f394f36879273efbd2a370f734720b75b151483500197bb913e928b",
+        "label": "Proven",
+        "sources": [
+          {
+            "publisher": "Electoral Commission of South Africa (seat calculation detail)",
+            "source_url": "https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/GP/JHB.pdf",
+            "source_date": "2026-11-24",
+            "retrieved_at": "2026-11-29"
+          }
+        ],
+        "note": "Read from the copy of the IEC seat calculation saved on 2026-11-29, identified by the SHA-256 shown. The IEC results address returned an origin-certificate error (HTTP 526) when it was tried again on 2026-12-03, so the link could not be re-checked that day. Only the larger parties and any party named in the governing arrangement are listed; the rest are counted under other parties."
+      },
+      "coalition": {
+        "type": "multi_party",
+        "partners": [
+          "ANC",
+          "ActionSA",
+          "EFF",
+          "MK"
+        ],
+        "summary": "The executive mayor is from ActionSA; the ANC holds the deputy mayor, speaker and chief whip offices. The mayoral committee also includes the IFP.",
+        "label": "Established",
+        "sources": [
+          {
+            "publisher": "BusinessTech",
+            "source_url": "https://businesstech.co.za/news/government/886463/herman-mashaba-nasiphi-moya-and-geordin-hill-lewis-here-are-all-the-mayors-and-parties-in-charge-of-south-africas-cities-after-the-2026-elections/",
+            "source_date": "2026-11-27",
+            "retrieved_at": "2026-12-03T06:32:07+02:00"
+          },
+          {
+            "publisher": "Business Day",
+            "source_url": "https://www.businessday.co.za/politics/2026-11-30-gauteng-coalition-meets-to-divide-up-metro-posts/",
+            "source_date": "2026-11-29",
+            "retrieved_at": "2026-12-03T06:31:36+02:00"
+          },
+          {
+            "publisher": "IOL",
+            "source_url": "https://iol.co.za/sundayindependent/news/2026-11-30-herman-mashaba-names-seven-johannesburg-mmcs-leaves-three-posts-vacant/",
+            "source_date": "2026-11-30",
+            "retrieved_at": "2026-12-03T06:31:24+02:00"
+          }
+        ],
+        "note": "Media give ActionSA 43 seats and the ANC 63; the IEC seat calculation gives 42 and 64. The IEC figures are used."
+      },
+      "office_bearers": [
+        {
+          "office": "executive_mayor",
+          "name": "Herman Mashaba",
+          "party": "ActionSA",
+          "elected_on": "2026-11-27",
+          "label": "Established",
+          "sources": [
+            {
+              "publisher": "IOL",
+              "source_url": "https://iol.co.za/news/politics/2026-11-27-herman-mashaba-returns-as-johannesburg-mayor-after-defeating-helen-zille/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:31:17+02:00"
+            },
+            {
+              "publisher": "EWN",
+              "source_url": "https://www.ewn.co.za/2026/11/28/mashaba-promises-to-prioritise-joburgs-water-crisis-and-electricity-outages",
+              "source_date": "2026-11-28",
+              "retrieved_at": "2026-12-03T06:31:20+02:00"
+            },
+            {
+              "publisher": "BusinessTech",
+              "source_url": "https://businesstech.co.za/news/government/886463/herman-mashaba-nasiphi-moya-and-geordin-hill-lewis-here-are-all-the-mayors-and-parties-in-charge-of-south-africas-cities-after-the-2026-elections/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:32:07+02:00"
+            }
+          ],
+          "votes": {
+            "for": 170,
+            "against": 97
+          },
+          "profile_slug": "herman-samtseu-philip-mashaba",
+          "profile_match": [
+            "surname",
+            "party",
+            "council"
+          ]
+        },
+        {
+          "office": "deputy_mayor",
+          "name": "Thapelo Radebe",
+          "party": "ANC",
+          "elected_on": "2026-11-27",
+          "label": "Established",
+          "sources": [
+            {
+              "publisher": "IOL",
+              "source_url": "https://iol.co.za/news/politics/2026-11-27-ancs-thapelo-radebe-elected-johannesburg-deputy-mayor/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:31:17+02:00"
+            },
+            {
+              "publisher": "EWN",
+              "source_url": "https://www.ewn.co.za/2026/11/28/mashaba-promises-to-prioritise-joburgs-water-crisis-and-electricity-outages",
+              "source_date": "2026-11-28",
+              "retrieved_at": "2026-12-03T06:31:20+02:00"
+            },
+            {
+              "publisher": "Mail & Guardian",
+              "source_url": "https://mg.co.za/politics/2026-11-27-anc-to-get-three-of-the-four-top-jobs-in-johannesburg-council/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:31:18+02:00"
+            }
+          ],
+          "votes": {
+            "for": 170,
+            "against": 95
+          },
+          "profile_slug": "thapelo-thabani-radebe",
+          "profile_match": [
+            "surname",
+            "party",
+            "council"
+          ]
+        },
+        {
+          "office": "speaker",
+          "name": "Adolph Marema",
+          "party": "ANC",
+          "elected_on": "2026-11-27",
+          "label": "Established",
+          "sources": [
+            {
+              "publisher": "IOL",
+              "source_url": "https://iol.co.za/news/politics/2026-11-27-ancs-thapelo-radebe-elected-johannesburg-deputy-mayor/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:31:17+02:00"
+            },
+            {
+              "publisher": "Mail & Guardian",
+              "source_url": "https://mg.co.za/politics/2026-11-27-anc-to-get-three-of-the-four-top-jobs-in-johannesburg-council/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:31:18+02:00"
+            },
+            {
+              "publisher": "EWN",
+              "source_url": "https://www.ewn.co.za/2026/11/28/mashaba-promises-to-prioritise-joburgs-water-crisis-and-electricity-outages",
+              "source_date": "2026-11-28",
+              "retrieved_at": "2026-12-03T06:31:20+02:00"
+            }
+          ],
+          "note": "Some outlets write Vhonani Adolph Marema; the gazetted name is Vhonani Adolphus Marema.",
+          "profile_slug": "vhonani-adolphus-marema",
+          "profile_match": [
+            "surname",
+            "party",
+            "council"
+          ]
+        },
+        {
+          "office": "chief_whip",
+          "name": "Nomoya Mnisi",
+          "party": "ANC",
+          "elected_on": "2026-11-27",
+          "label": "Established",
+          "sources": [
+            {
+              "publisher": "IOL",
+              "source_url": "https://iol.co.za/news/politics/2026-11-27-ancs-thapelo-radebe-elected-johannesburg-deputy-mayor/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:31:17+02:00"
+            },
+            {
+              "publisher": "EWN",
+              "source_url": "https://www.ewn.co.za/2026/11/28/mashaba-promises-to-prioritise-joburgs-water-crisis-and-electricity-outages",
+              "source_date": "2026-11-28",
+              "retrieved_at": "2026-12-03T06:31:20+02:00"
+            },
+            {
+              "publisher": "Mail & Guardian",
+              "source_url": "https://mg.co.za/politics/2026-11-27-anc-to-get-three-of-the-four-top-jobs-in-johannesburg-council/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:31:18+02:00"
+            }
+          ],
+          "profile_slug": "nomoya-daphney-mnisi",
+          "profile_match": [
+            "surname",
+            "party",
+            "council"
+          ]
+        }
+      ],
+      "mayoral_team": {
+        "status": "announced",
+        "summary": "Ten members announced: seven on 30 November 2026 and three ANC portfolios on 1 December 2026 (City of Johannesburg). The ANC holds four, ActionSA three, and the EFF, MK Party and IFP one each.",
+        "announced_on": "2026-12-01",
+        "label": "Proven",
+        "sources": [
+          {
+            "publisher": "City of Johannesburg media statement",
+            "source_url": "https://www.joburg.org.za/wp-content/uploads/2026/12/Press-Statement-by-Mayor-Herman-Mashaba-Executive-Mayor-Announces-Remaining-Members-of-the-Mayoral-Committee.pdf",
+            "source_date": "2026-12-01",
+            "retrieved_at": "2026-12-03T06:33:35+02:00"
+          },
+          {
+            "publisher": "Business Day",
+            "source_url": "https://www.businessday.co.za/news/2026-11-30-joburg-mayor-mashaba-urges-accountability-as-new-committee-named/",
+            "source_date": "2026-11-30",
+            "retrieved_at": "2026-12-03T06:31:24+02:00"
+          },
+          {
+            "publisher": "IOL",
+            "source_url": "https://iol.co.za/sundayindependent/news/2026-12-02-mashaba-appoints-three-anc-councillors-to-johannesburg-mayoral-committee/",
+            "source_date": "2026-12-02",
+            "retrieved_at": "2026-12-03T06:31:27+02:00"
+          }
+        ],
+        "members": [
+          {
+            "role": "deputy_mayor",
+            "portfolio": "Finance",
+            "name": "Thapelo Radebe",
+            "party": "ANC",
+            "announced_on": "2026-11-30",
+            "label": "Established",
+            "sources": [
+              {
+                "publisher": "Business Day",
+                "source_url": "https://www.businessday.co.za/news/2026-11-30-joburg-mayor-mashaba-urges-accountability-as-new-committee-named/",
+                "source_date": "2026-11-30",
+                "retrieved_at": "2026-12-03T06:31:24+02:00"
+              },
+              {
+                "publisher": "IOL",
+                "source_url": "https://iol.co.za/sundayindependent/news/2026-11-30-herman-mashaba-names-seven-johannesburg-mmcs-leaves-three-posts-vacant/",
+                "source_date": "2026-11-30",
+                "retrieved_at": "2026-12-03T06:31:24+02:00"
+              },
+              {
+                "publisher": "eNCA",
+                "source_url": "https://www.enca.com/news-top-stories/new-era-joburg-mashaba-names-mayoral-team-run-city",
+                "source_date": "2026-11-30",
+                "retrieved_at": "2026-12-03T06:31:26+02:00"
+              },
+              {
+                "publisher": "Mail & Guardian",
+                "source_url": "https://mg.co.za/politics/2026-12-01-mashaba-announces-mayoral-committee-calls-for-accountability/",
+                "source_date": "2026-12-01",
+                "retrieved_at": "2026-12-03T06:31:24+02:00"
+              }
+            ],
+            "profile_slug": "thapelo-thabani-radebe",
+            "profile_match": [
+              "surname",
+              "party",
+              "council"
+            ],
+            "education_experience": {
+              "summary": "No education or experience claim was found in the announcement or checked against a primary record for this entry. The linked profile shows what the register records.",
+              "label": "Not established",
+              "sources": []
+            }
+          },
+          {
+            "role": "mmc",
+            "portfolio": "Public Safety",
+            "name": "Marcel Coutriers",
+            "party": "ActionSA",
+            "announced_on": "2026-11-30",
+            "label": "Established",
+            "sources": [
+              {
+                "publisher": "Business Day",
+                "source_url": "https://www.businessday.co.za/news/2026-11-30-joburg-mayor-mashaba-urges-accountability-as-new-committee-named/",
+                "source_date": "2026-11-30",
+                "retrieved_at": "2026-12-03T06:31:24+02:00"
+              },
+              {
+                "publisher": "IOL",
+                "source_url": "https://iol.co.za/sundayindependent/news/2026-11-30-herman-mashaba-names-seven-johannesburg-mmcs-leaves-three-posts-vacant/",
+                "source_date": "2026-11-30",
+                "retrieved_at": "2026-12-03T06:31:24+02:00"
+              },
+              {
+                "publisher": "Mail & Guardian",
+                "source_url": "https://mg.co.za/politics/2026-12-01-mashaba-announces-mayoral-committee-calls-for-accountability/",
+                "source_date": "2026-12-01",
+                "retrieved_at": "2026-12-03T06:31:24+02:00"
+              },
+              {
+                "publisher": "eNCA",
+                "source_url": "https://www.enca.com/news-top-stories/new-era-joburg-mashaba-names-mayoral-team-run-city",
+                "source_date": "2026-11-30",
+                "retrieved_at": "2026-12-03T06:31:26+02:00"
+              }
+            ],
+            "profile_slug": "marcel-jean-coutriers",
+            "profile_match": [
+              "surname",
+              "party",
+              "council"
+            ],
+            "note": "The Citizen calls the portfolio community safety; the other outlets write Public Safety.",
+            "education_experience": {
+              "summary": "No education or experience claim was found in the announcement or checked against a primary record for this entry. The linked profile shows what the register records.",
+              "label": "Not established",
+              "sources": []
+            }
+          },
+          {
+            "role": "mmc",
+            "portfolio": "Group Corporate and Shared Services",
+            "name": "Nandi Ndaba",
+            "party": "ActionSA",
+            "announced_on": "2026-11-30",
+            "label": "Established",
+            "sources": [
+              {
+                "publisher": "Business Day",
+                "source_url": "https://www.businessday.co.za/news/2026-11-30-joburg-mayor-mashaba-urges-accountability-as-new-committee-named/",
+                "source_date": "2026-11-30",
+                "retrieved_at": "2026-12-03T06:31:24+02:00"
+              },
+              {
+                "publisher": "IOL",
+                "source_url": "https://iol.co.za/sundayindependent/news/2026-11-30-herman-mashaba-names-seven-johannesburg-mmcs-leaves-three-posts-vacant/",
+                "source_date": "2026-11-30",
+                "retrieved_at": "2026-12-03T06:31:24+02:00"
+              },
+              {
+                "publisher": "Mail & Guardian",
+                "source_url": "https://mg.co.za/politics/2026-12-01-mashaba-announces-mayoral-committee-calls-for-accountability/",
+                "source_date": "2026-12-01",
+                "retrieved_at": "2026-12-03T06:31:24+02:00"
+              },
+              {
+                "publisher": "The Citizen",
+                "source_url": "https://www.citizen.co.za/news/south-africa/politics/joburg-mayor-mashaba-announces-new-mmcs-to-restore-law-and-order/",
+                "source_date": "2026-11-30",
+                "retrieved_at": "2026-12-03T06:31:26+02:00"
+              }
+            ],
+            "profile_slug": "nandi-ndaba",
+            "profile_match": [
+              "surname",
+              "party",
+              "council"
+            ],
+            "education_experience": {
+              "summary": "Press describes the councillor as having more than a decade of experience in the legal sector (Mail & Guardian) and as a legal practitioner with an LLB from the University of the Witwatersrand (IOL). Not checked against a primary record.",
+              "label": "Alleged",
+              "sources": [
+                {
+                  "publisher": "Mail & Guardian",
+                  "source_url": "https://mg.co.za/politics/2026-12-01-mashaba-announces-mayoral-committee-calls-for-accountability/",
+                  "source_date": "2026-12-01",
+                  "retrieved_at": "2026-12-03T06:31:24+02:00"
+                },
+                {
+                  "publisher": "IOL",
+                  "source_url": "https://iol.co.za/sundayindependent/news/2026-11-30-herman-mashaba-names-seven-johannesburg-mmcs-leaves-three-posts-vacant/",
+                  "source_date": "2026-11-30",
+                  "retrieved_at": "2026-12-03T06:31:24+02:00"
+                }
+              ]
+            }
+          },
+          {
+            "role": "mmc",
+            "portfolio": "Economic Development and Spatial Planning",
+            "name": "Ayanda Allie",
+            "party": "ActionSA",
+            "announced_on": "2026-11-30",
+            "label": "Established",
+            "sources": [
+              {
+                "publisher": "Business Day",
+                "source_url": "https://www.businessday.co.za/news/2026-11-30-joburg-mayor-mashaba-urges-accountability-as-new-committee-named/",
+                "source_date": "2026-11-30",
+                "retrieved_at": "2026-12-03T06:31:24+02:00"
+              },
+              {
+                "publisher": "IOL",
+                "source_url": "https://iol.co.za/sundayindependent/news/2026-11-30-herman-mashaba-names-seven-johannesburg-mmcs-leaves-three-posts-vacant/",
+                "source_date": "2026-11-30",
+                "retrieved_at": "2026-12-03T06:31:24+02:00"
+              },
+              {
+                "publisher": "Mail & Guardian",
+                "source_url": "https://mg.co.za/politics/2026-12-01-mashaba-announces-mayoral-committee-calls-for-accountability/",
+                "source_date": "2026-12-01",
+                "retrieved_at": "2026-12-03T06:31:24+02:00"
+              },
+              {
+                "publisher": "eNCA",
+                "source_url": "https://www.enca.com/news-top-stories/new-era-joburg-mashaba-names-mayoral-team-run-city",
+                "source_date": "2026-11-30",
+                "retrieved_at": "2026-12-03T06:31:26+02:00"
+              }
+            ],
+            "profile_slug": "ayanda-allie-allie-nxumalo",
+            "profile_match": [
+              "surname",
+              "party",
+              "council"
+            ],
+            "note": "The Citizen writes Ayanda Ali and says economic development and special planning.",
+            "education_experience": {
+              "summary": "No education or experience claim was found in the announcement or checked against a primary record for this entry. The linked profile shows what the register records.",
+              "label": "Not established",
+              "sources": []
+            }
+          },
+          {
+            "role": "mmc",
+            "portfolio": "Roads and Transport",
+            "name": "Moshe Koma",
+            "party": "EFF",
+            "announced_on": "2026-11-30",
+            "label": "Established",
+            "sources": [
+              {
+                "publisher": "IOL",
+                "source_url": "https://iol.co.za/sundayindependent/news/2026-11-30-herman-mashaba-names-seven-johannesburg-mmcs-leaves-three-posts-vacant/",
+                "source_date": "2026-11-30",
+                "retrieved_at": "2026-12-03T06:31:24+02:00"
+              },
+              {
+                "publisher": "Mail & Guardian",
+                "source_url": "https://mg.co.za/politics/2026-12-01-mashaba-announces-mayoral-committee-calls-for-accountability/",
+                "source_date": "2026-12-01",
+                "retrieved_at": "2026-12-03T06:31:24+02:00"
+              },
+              {
+                "publisher": "Business Day",
+                "source_url": "https://www.businessday.co.za/news/2026-11-30-joburg-mayor-mashaba-urges-accountability-as-new-committee-named/",
+                "source_date": "2026-11-30",
+                "retrieved_at": "2026-12-03T06:31:24+02:00"
+              },
+              {
+                "publisher": "eNCA",
+                "source_url": "https://www.enca.com/news-top-stories/new-era-joburg-mashaba-names-mayoral-team-run-city",
+                "source_date": "2026-11-30",
+                "retrieved_at": "2026-12-03T06:31:26+02:00"
+              }
+            ],
+            "profile_slug": "moses-segatike-koma",
+            "profile_match": [
+              "surname",
+              "party",
+              "council"
+            ],
+            "note": "Outlets write Moshe Koma (once Kome) and some call the portfolio Transport. The linked profile is gazetted as Moses Segatike Koma; surname, party and council match.",
+            "education_experience": {
+              "summary": "No education or experience claim was found in the announcement or checked against a primary record for this entry. The linked profile shows what the register records.",
+              "label": "Not established",
+              "sources": []
+            }
+          },
+          {
+            "role": "mmc",
+            "portfolio": "Water and Sanitation",
+            "name": "Bongani Baloyi",
+            "party": "MK",
+            "announced_on": "2026-11-30",
+            "label": "Established",
+            "sources": [
+              {
+                "publisher": "Business Day",
+                "source_url": "https://www.businessday.co.za/news/2026-11-30-joburg-mayor-mashaba-urges-accountability-as-new-committee-named/",
+                "source_date": "2026-11-30",
+                "retrieved_at": "2026-12-03T06:31:24+02:00"
+              },
+              {
+                "publisher": "IOL",
+                "source_url": "https://iol.co.za/sundayindependent/news/2026-11-30-herman-mashaba-names-seven-johannesburg-mmcs-leaves-three-posts-vacant/",
+                "source_date": "2026-11-30",
+                "retrieved_at": "2026-12-03T06:31:24+02:00"
+              },
+              {
+                "publisher": "Mail & Guardian",
+                "source_url": "https://mg.co.za/politics/2026-12-01-mashaba-announces-mayoral-committee-calls-for-accountability/",
+                "source_date": "2026-12-01",
+                "retrieved_at": "2026-12-03T06:31:24+02:00"
+              },
+              {
+                "publisher": "eNCA",
+                "source_url": "https://www.enca.com/news-top-stories/new-era-joburg-mashaba-names-mayoral-team-run-city",
+                "source_date": "2026-11-30",
+                "retrieved_at": "2026-12-03T06:31:26+02:00"
+              }
+            ],
+            "profile_slug": "bongani-michael-baloyi",
+            "profile_match": [
+              "surname",
+              "party",
+              "council"
+            ],
+            "note": "The mayor said the relevant processes to formally establish this portfolio were under way when it was announced (IOL, M&G).",
+            "education_experience": {
+              "summary": "Described in press as a former Midvaal mayor (eNCA, 30 Nov; Business Day, 29 Nov).",
+              "label": "Established",
+              "sources": [
+                {
+                  "publisher": "eNCA",
+                  "source_url": "https://www.enca.com/news-top-stories/new-era-joburg-mashaba-names-mayoral-team-run-city",
+                  "source_date": "2026-11-30",
+                  "retrieved_at": "2026-12-03T06:31:26+02:00"
+                },
+                {
+                  "publisher": "Business Day",
+                  "source_url": "https://www.businessday.co.za/politics/2026-11-30-gauteng-coalition-meets-to-divide-up-metro-posts/",
+                  "source_date": "2026-11-29",
+                  "retrieved_at": "2026-12-03T06:31:36+02:00"
+                }
+              ]
+            }
+          },
+          {
+            "role": "mmc",
+            "portfolio": "Community Development",
+            "name": "Mlungisi Mabaso",
+            "party": "IFP",
+            "announced_on": "2026-11-30",
+            "label": "Established",
+            "sources": [
+              {
+                "publisher": "Business Day",
+                "source_url": "https://www.businessday.co.za/news/2026-11-30-joburg-mayor-mashaba-urges-accountability-as-new-committee-named/",
+                "source_date": "2026-11-30",
+                "retrieved_at": "2026-12-03T06:31:24+02:00"
+              },
+              {
+                "publisher": "IOL",
+                "source_url": "https://iol.co.za/sundayindependent/news/2026-11-30-herman-mashaba-names-seven-johannesburg-mmcs-leaves-three-posts-vacant/",
+                "source_date": "2026-11-30",
+                "retrieved_at": "2026-12-03T06:31:24+02:00"
+              },
+              {
+                "publisher": "Mail & Guardian",
+                "source_url": "https://mg.co.za/politics/2026-12-01-mashaba-announces-mayoral-committee-calls-for-accountability/",
+                "source_date": "2026-12-01",
+                "retrieved_at": "2026-12-03T06:31:24+02:00"
+              },
+              {
+                "publisher": "eNCA",
+                "source_url": "https://www.enca.com/news-top-stories/new-era-joburg-mashaba-names-mayoral-team-run-city",
+                "source_date": "2026-11-30",
+                "retrieved_at": "2026-12-03T06:31:26+02:00"
+              }
+            ],
+            "profile_slug": "mlungisi-providence-mabaso",
+            "profile_match": [
+              "surname",
+              "party",
+              "council"
+            ],
+            "education_experience": {
+              "summary": "No education or experience claim was found in the announcement or checked against a primary record for this entry. The linked profile shows what the register records.",
+              "label": "Not established",
+              "sources": []
+            }
+          },
+          {
+            "role": "mmc",
+            "portfolio": "Energy, Environment and Waste Management",
+            "name": "Phumlani Mbuyiseni Mngomezulu",
+            "party": "ANC",
+            "announced_on": "2026-12-01",
+            "label": "Proven",
+            "sources": [
+              {
+                "publisher": "City of Johannesburg media statement",
+                "source_url": "https://www.joburg.org.za/wp-content/uploads/2026/12/Press-Statement-by-Mayor-Herman-Mashaba-Executive-Mayor-Announces-Remaining-Members-of-the-Mayoral-Committee.pdf",
+                "source_date": "2026-12-01",
+                "retrieved_at": "2026-12-03T06:33:35+02:00"
+              },
+              {
+                "publisher": "IOL",
+                "source_url": "https://iol.co.za/sundayindependent/news/2026-12-02-mashaba-appoints-three-anc-councillors-to-johannesburg-mayoral-committee/",
+                "source_date": "2026-12-02",
+                "retrieved_at": "2026-12-03T06:31:27+02:00"
+              }
+            ],
+            "profile_slug": "mbuyiseni-mngomezulu",
+            "profile_match": [
+              "surname",
+              "party",
+              "council"
+            ],
+            "note": "Left unfilled on 30 November while the ANC submitted names (Business Day, IOL). Named in the City's media statement of 1 December.",
+            "education_experience": {
+              "summary": "No education or experience claim was found in the announcement or checked against a primary record for this entry. The linked profile shows what the register records.",
+              "label": "Not established",
+              "sources": []
+            }
+          },
+          {
+            "role": "mmc",
+            "portfolio": "Health and Social Development",
+            "name": "Nontsikelelo Thelma Neti",
+            "party": "ANC",
+            "announced_on": "2026-12-01",
+            "label": "Proven",
+            "sources": [
+              {
+                "publisher": "City of Johannesburg media statement",
+                "source_url": "https://www.joburg.org.za/wp-content/uploads/2026/12/Press-Statement-by-Mayor-Herman-Mashaba-Executive-Mayor-Announces-Remaining-Members-of-the-Mayoral-Committee.pdf",
+                "source_date": "2026-12-01",
+                "retrieved_at": "2026-12-03T06:33:35+02:00"
+              },
+              {
+                "publisher": "IOL",
+                "source_url": "https://iol.co.za/sundayindependent/news/2026-12-02-mashaba-appoints-three-anc-councillors-to-johannesburg-mayoral-committee/",
+                "source_date": "2026-12-02",
+                "retrieved_at": "2026-12-03T06:31:27+02:00"
+              }
+            ],
+            "profile_slug": "nontsikelelo-thelma-neti",
+            "profile_match": [
+              "surname",
+              "party",
+              "council"
+            ],
+            "note": "Left unfilled on 30 November while the ANC submitted names. Named in the City's media statement of 1 December.",
+            "education_experience": {
+              "summary": "No education or experience claim was found in the announcement or checked against a primary record for this entry. The linked profile shows what the register records.",
+              "label": "Not established",
+              "sources": []
+            }
+          },
+          {
+            "role": "mmc",
+            "portfolio": "Human Settlements",
+            "name": "Makhosazana Ndlela",
+            "party": "ANC",
+            "announced_on": "2026-12-01",
+            "label": "Proven",
+            "sources": [
+              {
+                "publisher": "City of Johannesburg media statement",
+                "source_url": "https://www.joburg.org.za/wp-content/uploads/2026/12/Press-Statement-by-Mayor-Herman-Mashaba-Executive-Mayor-Announces-Remaining-Members-of-the-Mayoral-Committee.pdf",
+                "source_date": "2026-12-01",
+                "retrieved_at": "2026-12-03T06:33:35+02:00"
+              },
+              {
+                "publisher": "IOL",
+                "source_url": "https://iol.co.za/sundayindependent/news/2026-12-02-mashaba-appoints-three-anc-councillors-to-johannesburg-mayoral-committee/",
+                "source_date": "2026-12-02",
+                "retrieved_at": "2026-12-03T06:31:27+02:00"
+              }
+            ],
+            "profile_slug": "makhosazana-cynthia-ndlela",
+            "profile_match": [
+              "surname",
+              "party",
+              "council"
+            ],
+            "note": "Left unfilled on 30 November while the ANC submitted names. Named in the City's media statement of 1 December.",
+            "education_experience": {
+              "summary": "No education or experience claim was found in the announcement or checked against a primary record for this entry. The linked profile shows what the register records.",
+              "label": "Not established",
+              "sources": []
+            }
+          },
+          {
+            "role": "chief_of_staff",
+            "portfolio": "Chief of Staff, Office of the Executive Mayor",
+            "name": "Michael Beaumont",
+            "party": "ActionSA",
+            "announced_on": "2026-11-29",
+            "label": "Established",
+            "sources": [
+              {
+                "publisher": "eNCA",
+                "source_url": "https://www.enca.com/news-top-stories/mashaba-confirms-actionsas-michael-beaumont-will-be-his-chief-staff",
+                "source_date": "2026-11-29",
+                "retrieved_at": "2026-12-03T06:31:28+02:00"
+              },
+              {
+                "publisher": "IOL",
+                "source_url": "https://iol.co.za/news/politics/2026-11-29-mashaba-appoints-actionsas-michael-beaumont-as-johannesburg-chief-of-staff/",
+                "source_date": "2026-11-29",
+                "retrieved_at": "2026-12-03T06:31:29+02:00"
+              }
+            ],
+            "note": "Reported as confirmed by the executive mayor; the outlets also describe him as ActionSA's national chairperson.",
+            "education_experience": {
+              "summary": "No education or experience claim was found in the announcement or checked against a primary record for this entry.",
+              "label": "Not established",
+              "sources": []
+            }
+          }
+        ]
+      },
+      "events": [
+        {
+          "id": "jhb-2026-11-27-da-mk-floated",
+          "date": "2026-11-27",
+          "type": "coalition_talks",
+          "summary": "Business Day reported, citing its own understanding, that a DA and MK Party arrangement was floated on 27 November that would have made Helen Zille mayor with Bongani Baloyi as deputy and left ActionSA out. The DA's Helen Zille told Business Day: \"I offered nothing. I merely responded to several offers made by others.\"",
+          "label": "Disputed",
+          "dispute_note": "Business Day's account rests on its own understanding, with no named source; Helen Zille's quoted reply says she offered nothing.",
+          "adverse": false,
+          "right_of_reply": null,
+          "sources": [
+            {
+              "publisher": "Business Day",
+              "source_url": "https://www.businessday.co.za/politics/2026-11-30-gauteng-coalition-meets-to-divide-up-metro-posts/",
+              "source_date": "2026-11-29",
+              "retrieved_at": "2026-12-03T06:31:36+02:00"
+            }
+          ]
+        },
+        {
+          "id": "jhb-2026-11-29-gauteng-talks",
+          "date": "2026-11-29",
+          "type": "coalition_talks",
+          "summary": "Business Day reported that the ANC, ActionSA, EFF and MK Party met on the East Rand on 29 November to divide mayoral committee posts in Johannesburg, Tshwane and Ekurhuleni.",
+          "label": "Alleged",
+          "adverse": false,
+          "right_of_reply": null,
+          "sources": [
+            {
+              "publisher": "Business Day",
+              "source_url": "https://www.businessday.co.za/politics/2026-11-30-gauteng-coalition-meets-to-divide-up-metro-posts/",
+              "source_date": "2026-11-29",
+              "retrieved_at": "2026-12-03T06:31:36+02:00"
+            }
+          ],
+          "note": "The meeting is reported from Business Day's understanding; no named source or party statement was found."
+        },
+        {
+          "id": "jhb-2026-11-30-mayco-seven",
+          "date": "2026-11-30",
+          "type": "mayoral_team",
+          "summary": "The executive mayor announced seven members of the mayoral committee at the council chambers in Braamfontein and said the ANC had not yet submitted names for three portfolios, expecting them within 48 hours.",
+          "label": "Established",
+          "adverse": false,
+          "right_of_reply": null,
+          "sources": [
+            {
+              "publisher": "Business Day",
+              "source_url": "https://www.businessday.co.za/news/2026-11-30-joburg-mayor-mashaba-urges-accountability-as-new-committee-named/",
+              "source_date": "2026-11-30",
+              "retrieved_at": "2026-12-03T06:31:24+02:00"
+            },
+            {
+              "publisher": "IOL",
+              "source_url": "https://iol.co.za/sundayindependent/news/2026-11-30-herman-mashaba-names-seven-johannesburg-mmcs-leaves-three-posts-vacant/",
+              "source_date": "2026-11-30",
+              "retrieved_at": "2026-12-03T06:31:24+02:00"
+            },
+            {
+              "publisher": "Mail & Guardian",
+              "source_url": "https://mg.co.za/politics/2026-12-01-mashaba-announces-mayoral-committee-calls-for-accountability/",
+              "source_date": "2026-12-01",
+              "retrieved_at": "2026-12-03T06:31:24+02:00"
+            },
+            {
+              "publisher": "eNCA",
+              "source_url": "https://www.enca.com/news-top-stories/new-era-joburg-mashaba-names-mayoral-team-run-city",
+              "source_date": "2026-11-30",
+              "retrieved_at": "2026-12-03T06:31:26+02:00"
+            },
+            {
+              "publisher": "The Citizen",
+              "source_url": "https://www.citizen.co.za/news/south-africa/politics/joburg-mayor-mashaba-announces-new-mmcs-to-restore-law-and-order/",
+              "source_date": "2026-11-30",
+              "retrieved_at": "2026-12-03T06:31:26+02:00"
+            }
+          ]
+        },
+        {
+          "id": "jhb-2026-12-01-mayco-complete",
+          "date": "2026-12-01",
+          "type": "mayoral_team",
+          "summary": "The City of Johannesburg issued a media statement naming the remaining three members of the mayoral committee, completing a ten-member committee.",
+          "label": "Proven",
+          "adverse": false,
+          "right_of_reply": null,
+          "sources": [
+            {
+              "publisher": "City of Johannesburg media statement",
+              "source_url": "https://www.joburg.org.za/wp-content/uploads/2026/12/Press-Statement-by-Mayor-Herman-Mashaba-Executive-Mayor-Announces-Remaining-Members-of-the-Mayoral-Committee.pdf",
+              "source_date": "2026-12-01",
+              "retrieved_at": "2026-12-03T06:33:35+02:00"
+            },
+            {
+              "publisher": "IOL",
+              "source_url": "https://iol.co.za/sundayindependent/news/2026-12-02-mashaba-appoints-three-anc-councillors-to-johannesburg-mayoral-committee/",
+              "source_date": "2026-12-02",
+              "retrieved_at": "2026-12-03T06:31:27+02:00"
+            }
+          ]
+        },
+        {
+          "id": "jhb-2026-12-01-anc-mayco-dispute",
+          "date": "2026-12-01",
+          "type": "dispute",
+          "summary": "The ANC's Greater Johannesburg Region said it was dissatisfied with how the mayoral committee was announced and accused the executive mayor of disregarding agreements reached in weekend negotiations, including on restructuring municipal departments through an institutional review. ActionSA's national chairperson said the committee as announced reflects the outcome of coalition negotiations.",
+          "label": "Disputed",
+          "dispute_note": "The ANC says agreements were disregarded; ActionSA says the announced committee reflects what was negotiated. No agreement text was seen.",
+          "adverse": true,
+          "right_of_reply": {
+            "status": "pending",
+            "draft_path": "drafts/right-of-reply/CHG-PW-025/jhb-2026-12-01-anc-mayco-dispute.md",
+            "deadline": null,
+            "deadline_rule": "14 days after the owner sends the draft; the owner sets the date on sending",
+            "sent_at": null,
+            "reply_text": null,
+            "recorded_by": null
+          },
+          "sources": [
+            {
+              "publisher": "Sowetan",
+              "source_url": "https://www.sowetan.co.za/politics/2026-12-01-anc-slams-mashaba-for-undermining-coalition-partners/",
+              "source_date": "2026-12-01",
+              "retrieved_at": "2026-12-03T06:31:31+02:00"
+            },
+            {
+              "publisher": "EWN",
+              "source_url": "https://www.ewn.co.za/2026/12/01/anc-accuses-mashaba-of-sidelining-coalition-partners-in-johannesburg-mayoral-appointments",
+              "source_date": "2026-12-01",
+              "retrieved_at": "2026-12-03T06:31:34+02:00"
+            },
+            {
+              "publisher": "IOL",
+              "source_url": "https://iol.co.za/the-star/city-watch/2026-12-02-divisions-emerge-within-mashabas-coalition-government-just-days-after-taking-office/",
+              "source_date": "2026-12-02",
+              "retrieved_at": "2026-12-03T06:31:34+02:00"
+            }
+          ]
+        },
+        {
+          "id": "jhb-2026-11-13-councillors-gazetted",
+          "date": "2026-11-13",
+          "type": "results",
+          "summary": "The Electoral Commission published the names of elected councillors in the Government Gazette and said first council meetings must be convened within 14 days of the declaration of results (declared on 8 November 2026).",
+          "label": "Proven",
+          "adverse": false,
+          "right_of_reply": null,
+          "sources": [
+            {
+              "publisher": "Electoral Commission of South Africa",
+              "source_url": "https://www.elections.org.za/content/About-Us/News/Beyond-the-Announcement-of-Results--Councillors-Declared-Elected-Following-LGE-2026/",
+              "source_date": "2026-11-13",
+              "retrieved_at": "2026-12-03T06:32:11+02:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TSH",
+      "name": "City of Tshwane",
+      "province": "Gauteng",
+      "council": {
+        "size": 214,
+        "majority": 108,
+        "seats": [
+          {
+            "party": "DA",
+            "seats": 74
+          },
+          {
+            "party": "ActionSA",
+            "seats": 48
+          },
+          {
+            "party": "ANC",
+            "seats": 44
+          },
+          {
+            "party": "FF Plus",
+            "seats": 17
+          },
+          {
+            "party": "EFF",
+            "seats": 13
+          },
+          {
+            "party": "MK",
+            "seats": 4
+          },
+          {
+            "party": "SACP",
+            "seats": 3
+          }
+        ],
+        "other_seats": 11,
+        "printed_on": "2026-11-19",
+        "pdf_sha256": "1b573c4d94999bae50716ca69bfdcfe2f5127f7e5bc65cd77ff8624a8633de8f",
+        "label": "Proven",
+        "sources": [
+          {
+            "publisher": "Electoral Commission of South Africa (seat calculation detail)",
+            "source_url": "https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/GP/TSH.pdf",
+            "source_date": "2026-11-19",
+            "retrieved_at": "2026-11-29"
+          }
+        ],
+        "note": "Read from the copy of the IEC seat calculation saved on 2026-11-29, identified by the SHA-256 shown. The IEC results address returned an origin-certificate error (HTTP 526) when it was tried again on 2026-12-03, so the link could not be re-checked that day. Only the larger parties and any party named in the governing arrangement are listed; the rest are counted under other parties."
+      },
+      "coalition": {
+        "type": "multi_party",
+        "partners": [
+          "ActionSA",
+          "ANC",
+          "EFF"
+        ],
+        "summary": "The executive mayor is from ActionSA and the deputy mayor from the EFF. The MK Party's place in the arrangement is reported differently.",
+        "label": "Disputed",
+        "dispute_note": "EWN lists the ANC, ActionSA, EFF and MK Party as the coalition; BusinessTech and IOL describe the ANC, ActionSA and EFF with smaller parties, and IOL reports MK Party councillors spoiling four ballots in the mayoral vote.",
+        "sources": [
+          {
+            "publisher": "EWN",
+            "source_url": "https://www.ewn.co.za/2026/11/26/nasiphi-moya-reelected-tshwane-mayor",
+            "source_date": "2026-11-26",
+            "retrieved_at": "2026-12-03T06:31:41+02:00"
+          },
+          {
+            "publisher": "BusinessTech",
+            "source_url": "https://businesstech.co.za/news/government/886463/herman-mashaba-nasiphi-moya-and-geordin-hill-lewis-here-are-all-the-mayors-and-parties-in-charge-of-south-africas-cities-after-the-2026-elections/",
+            "source_date": "2026-11-27",
+            "retrieved_at": "2026-12-03T06:32:07+02:00"
+          },
+          {
+            "publisher": "IOL",
+            "source_url": "https://iol.co.za/news/politics/2026-11-27-moya-vows-to-fix-tshwanes-crumbling-infrastructure-as-water-and-power-woes-persist/",
+            "source_date": "2026-11-27",
+            "retrieved_at": "2026-12-03T06:31:44+02:00"
+          }
+        ]
+      },
+      "office_bearers": [
+        {
+          "office": "executive_mayor",
+          "name": "Nasiphi Moya",
+          "party": "ActionSA",
+          "elected_on": "2026-11-26",
+          "label": "Established",
+          "sources": [
+            {
+              "publisher": "IOL",
+              "source_url": "https://iol.co.za/news/politics/2026-11-27-moya-vows-to-fix-tshwanes-crumbling-infrastructure-as-water-and-power-woes-persist/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:31:44+02:00"
+            },
+            {
+              "publisher": "BusinessTech",
+              "source_url": "https://businesstech.co.za/news/government/886243/actionsas-nasiphi-moya-officially-voted-in-as-mayor-of-tshwane/",
+              "source_date": "2026-11-26",
+              "retrieved_at": "2026-12-03T06:31:46+02:00"
+            },
+            {
+              "publisher": "BusinessTech",
+              "source_url": "https://businesstech.co.za/news/government/886463/herman-mashaba-nasiphi-moya-and-geordin-hill-lewis-here-are-all-the-mayors-and-parties-in-charge-of-south-africas-cities-after-the-2026-elections/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:32:07+02:00"
+            }
+          ],
+          "votes": {
+            "for": 115,
+            "against": 87
+          }
+        },
+        {
+          "office": "deputy_mayor",
+          "name": "Omphile Maotwe",
+          "party": "EFF",
+          "elected_on": "2026-11-26",
+          "label": "Established",
+          "sources": [
+            {
+              "publisher": "EWN",
+              "source_url": "https://www.ewn.co.za/2026/11/26/nasiphi-moya-reelected-tshwane-mayor",
+              "source_date": "2026-11-26",
+              "retrieved_at": "2026-12-03T06:31:41+02:00"
+            },
+            {
+              "publisher": "IOL",
+              "source_url": "https://iol.co.za/news/politics/2026-11-27-moya-vows-to-fix-tshwanes-crumbling-infrastructure-as-water-and-power-woes-persist/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:31:44+02:00"
+            },
+            {
+              "publisher": "BusinessTech",
+              "source_url": "https://businesstech.co.za/news/government/886463/herman-mashaba-nasiphi-moya-and-geordin-hill-lewis-here-are-all-the-mayors-and-parties-in-charge-of-south-africas-cities-after-the-2026-elections/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:32:07+02:00"
+            }
+          ],
+          "note": "Elected unopposed."
+        },
+        {
+          "office": "speaker",
+          "name": "Naeem Patel",
+          "party": "ANC",
+          "elected_on": "2026-11-26",
+          "label": "Alleged",
+          "sources": [
+            {
+              "publisher": "BusinessTech",
+              "source_url": "https://businesstech.co.za/news/government/886463/herman-mashaba-nasiphi-moya-and-geordin-hill-lewis-here-are-all-the-mayors-and-parties-in-charge-of-south-africas-cities-after-the-2026-elections/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:32:07+02:00"
+            }
+          ],
+          "note": "One outlet names the speaker; a second was not found."
+        },
+        {
+          "office": "chief_whip",
+          "name": "April Mabona",
+          "party": "ANC",
+          "elected_on": "2026-11-26",
+          "label": "Alleged",
+          "sources": [
+            {
+              "publisher": "IOL",
+              "source_url": "https://iol.co.za/news/politics/2026-11-27-moya-vows-to-fix-tshwanes-crumbling-infrastructure-as-water-and-power-woes-persist/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:31:44+02:00"
+            }
+          ],
+          "note": "One outlet names the chief whip; a second was not found."
+        }
+      ],
+      "mayoral_team": {
+        "status": "not_announced",
+        "summary": "No mayoral committee had been announced by 2 December 2026. The announcement set for 1 December was postponed with no reason given.",
+        "announced_on": null,
+        "label": "Not established",
+        "note": "ActionSA's national chairperson said he suspected the names would be announced on Thursday 3 December 2026 and put the delay down to minor points of disagreement; that is his expectation, not an announcement.",
+        "sources": [
+          {
+            "publisher": "eNCA",
+            "source_url": "https://www.enca.com/news-top-stories/moyas-new-tshwane-mayoral-team-announcement-put-ice",
+            "source_date": "2026-12-01",
+            "retrieved_at": "2026-12-03T06:31:48+02:00"
+          },
+          {
+            "publisher": "Business Day",
+            "source_url": "https://www.businessday.co.za/news/2026-12-02-tshwane-mayoral-committee-appointment-delayed-as-coalition-talks-persist/",
+            "source_date": "2026-12-02",
+            "retrieved_at": "2026-12-03T06:31:50+02:00"
+          }
+        ],
+        "members": []
+      },
+      "events": [
+        {
+          "id": "tsh-2026-12-01-mayco-postponed",
+          "date": "2026-12-01",
+          "type": "postponement",
+          "summary": "The City of Tshwane postponed the announcement of the mayoral committee, set for 17:00, saying a new date and time would be communicated.",
+          "label": "Established",
+          "adverse": false,
+          "right_of_reply": null,
+          "sources": [
+            {
+              "publisher": "eNCA",
+              "source_url": "https://www.enca.com/news-top-stories/moyas-new-tshwane-mayoral-team-announcement-put-ice",
+              "source_date": "2026-12-01",
+              "retrieved_at": "2026-12-03T06:31:48+02:00"
+            },
+            {
+              "publisher": "Business Day",
+              "source_url": "https://www.businessday.co.za/news/2026-12-02-tshwane-mayoral-committee-appointment-delayed-as-coalition-talks-persist/",
+              "source_date": "2026-12-02",
+              "retrieved_at": "2026-12-03T06:31:50+02:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EKU",
+      "name": "City of Ekurhuleni",
+      "province": "Gauteng",
+      "council": {
+        "size": 224,
+        "majority": 113,
+        "seats": [
+          {
+            "party": "DA",
+            "seats": 66
+          },
+          {
+            "party": "ANC",
+            "seats": 59
+          },
+          {
+            "party": "ActionSA",
+            "seats": 40
+          },
+          {
+            "party": "MK",
+            "seats": 15
+          },
+          {
+            "party": "EFF",
+            "seats": 14
+          },
+          {
+            "party": "FF Plus",
+            "seats": 11
+          },
+          {
+            "party": "IFP",
+            "seats": 3
+          },
+          {
+            "party": "PA",
+            "seats": 3
+          }
+        ],
+        "other_seats": 13,
+        "printed_on": "2026-11-20",
+        "pdf_sha256": "5af0646ace670407f0878f951edcfaa4361c1738dbaf29a09c6ebf1f29cdf3f7",
+        "label": "Proven",
+        "sources": [
+          {
+            "publisher": "Electoral Commission of South Africa (seat calculation detail)",
+            "source_url": "https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/GP/EKU.pdf",
+            "source_date": "2026-11-20",
+            "retrieved_at": "2026-11-29"
+          }
+        ],
+        "note": "Read from the copy of the IEC seat calculation saved on 2026-11-29, identified by the SHA-256 shown. The IEC results address returned an origin-certificate error (HTTP 526) when it was tried again on 2026-12-03, so the link could not be re-checked that day. Only the larger parties and any party named in the governing arrangement are listed; the rest are counted under other parties."
+      },
+      "coalition": {
+        "type": "multi_party",
+        "partners": [
+          "ANC",
+          "ActionSA",
+          "EFF",
+          "MK"
+        ],
+        "summary": "The executive mayor is from the ANC and the speaker from the EFF.",
+        "label": "Established",
+        "sources": [
+          {
+            "publisher": "IOL",
+            "source_url": "https://iol.co.za/news/politics/2026-11-27-breaking-ancs-mziyanda-mketsu-elected-new-ekurhuleni-mayor/",
+            "source_date": "2026-11-27",
+            "retrieved_at": "2026-12-03T06:31:51+02:00"
+          },
+          {
+            "publisher": "BusinessTech",
+            "source_url": "https://businesstech.co.za/news/government/886463/herman-mashaba-nasiphi-moya-and-geordin-hill-lewis-here-are-all-the-mayors-and-parties-in-charge-of-south-africas-cities-after-the-2026-elections/",
+            "source_date": "2026-11-27",
+            "retrieved_at": "2026-12-03T06:32:07+02:00"
+          }
+        ]
+      },
+      "office_bearers": [
+        {
+          "office": "executive_mayor",
+          "name": "Mziyanda Mketsu",
+          "party": "ANC",
+          "elected_on": "2026-11-27",
+          "label": "Established",
+          "sources": [
+            {
+              "publisher": "IOL",
+              "source_url": "https://iol.co.za/news/politics/2026-11-27-breaking-ancs-mziyanda-mketsu-elected-new-ekurhuleni-mayor/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:31:51+02:00"
+            },
+            {
+              "publisher": "The Citizen",
+              "source_url": "https://www.citizen.co.za/alberton-record/news-headlines/local-municipal-news/2026/12/02/ekurhuleni-elects-its-top-3-political-leaders/",
+              "source_date": "2026-12-02",
+              "retrieved_at": "2026-12-03T06:31:54+02:00"
+            },
+            {
+              "publisher": "BusinessTech",
+              "source_url": "https://businesstech.co.za/news/government/886463/herman-mashaba-nasiphi-moya-and-geordin-hill-lewis-here-are-all-the-mayors-and-parties-in-charge-of-south-africas-cities-after-the-2026-elections/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:32:07+02:00"
+            }
+          ],
+          "votes": {
+            "for": 141,
+            "against": 80
+          }
+        },
+        {
+          "office": "deputy_mayor",
+          "name": null,
+          "party": null,
+          "elected_on": null,
+          "label": "Not established",
+          "note": "The post did not exist at the time of the election. The executive mayor tabled a motion to create it, which most parties backed; it still needs approval from the Gauteng provincial government (IOL, 28 Nov). BusinessTech lists the post as not yet existing.",
+          "sources": [
+            {
+              "publisher": "IOL",
+              "source_url": "https://iol.co.za/news/politics/2026-11-28-ekurhuleni-council-supports-motion-to-establish-deputy-mayor-position/",
+              "source_date": "2026-11-28",
+              "retrieved_at": "2026-12-03T06:31:54+02:00"
+            },
+            {
+              "publisher": "BusinessTech",
+              "source_url": "https://businesstech.co.za/news/government/886463/herman-mashaba-nasiphi-moya-and-geordin-hill-lewis-here-are-all-the-mayors-and-parties-in-charge-of-south-africas-cities-after-the-2026-elections/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:32:07+02:00"
+            }
+          ]
+        },
+        {
+          "office": "speaker",
+          "name": "Nthabiseng Tshivhenga",
+          "party": "EFF",
+          "elected_on": "2026-11-27",
+          "label": "Established",
+          "sources": [
+            {
+              "publisher": "IOL",
+              "source_url": "https://iol.co.za/news/politics/2026-11-27-breaking-ancs-mziyanda-mketsu-elected-new-ekurhuleni-mayor/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:31:51+02:00"
+            },
+            {
+              "publisher": "The Citizen",
+              "source_url": "https://www.citizen.co.za/alberton-record/news-headlines/local-municipal-news/2026/12/02/ekurhuleni-elects-its-top-3-political-leaders/",
+              "source_date": "2026-12-02",
+              "retrieved_at": "2026-12-03T06:31:54+02:00"
+            },
+            {
+              "publisher": "BusinessTech",
+              "source_url": "https://businesstech.co.za/news/government/886463/herman-mashaba-nasiphi-moya-and-geordin-hill-lewis-here-are-all-the-mayors-and-parties-in-charge-of-south-africas-cities-after-the-2026-elections/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:32:07+02:00"
+            }
+          ]
+        },
+        {
+          "office": "chief_whip",
+          "name": "Philiswa Madlebe",
+          "party": "ANC",
+          "elected_on": "2026-11-27",
+          "label": "Established",
+          "sources": [
+            {
+              "publisher": "IOL",
+              "source_url": "https://iol.co.za/news/politics/2026-11-27-breaking-ancs-mziyanda-mketsu-elected-new-ekurhuleni-mayor/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:31:51+02:00"
+            },
+            {
+              "publisher": "The Citizen",
+              "source_url": "https://www.citizen.co.za/alberton-record/news-headlines/local-municipal-news/2026/12/02/ekurhuleni-elects-its-top-3-political-leaders/",
+              "source_date": "2026-12-02",
+              "retrieved_at": "2026-12-03T06:31:54+02:00"
+            }
+          ]
+        }
+      ],
+      "mayoral_team": {
+        "status": "not_announced",
+        "summary": "No mayoral committee had been announced by 2 December 2026 (The Citizen, 2 Dec).",
+        "announced_on": null,
+        "label": "Not established",
+        "sources": [
+          {
+            "publisher": "The Citizen",
+            "source_url": "https://www.citizen.co.za/alberton-record/news-headlines/local-municipal-news/2026/12/02/ekurhuleni-elects-its-top-3-political-leaders/",
+            "source_date": "2026-12-02",
+            "retrieved_at": "2026-12-03T06:31:54+02:00"
+          }
+        ],
+        "members": []
+      },
+      "events": [
+        {
+          "id": "eku-2026-11-28-deputy-mayor-motion",
+          "date": "2026-11-27",
+          "type": "statement",
+          "summary": "The executive mayor tabled a motion to establish a deputy mayor post. Almost all parties backed it; the FF Plus did not. The post needs approval from the Gauteng provincial government.",
+          "label": "Alleged",
+          "adverse": false,
+          "right_of_reply": null,
+          "sources": [
+            {
+              "publisher": "IOL",
+              "source_url": "https://iol.co.za/news/politics/2026-11-28-ekurhuleni-council-supports-motion-to-establish-deputy-mayor-position/",
+              "source_date": "2026-11-28",
+              "retrieved_at": "2026-12-03T06:31:54+02:00"
+            }
+          ],
+          "note": "One outlet reports the motion and the backing; a second was not found."
+        }
+      ]
+    },
+    {
+      "id": "CPT",
+      "name": "City of Cape Town",
+      "province": "Western Cape",
+      "council": {
+        "size": 235,
+        "majority": 118,
+        "seats": [
+          {
+            "party": "DA",
+            "seats": 133
+          },
+          {
+            "party": "ANC",
+            "seats": 33
+          },
+          {
+            "party": "EFF",
+            "seats": 9
+          },
+          {
+            "party": "PA",
+            "seats": 9
+          },
+          {
+            "party": "FF Plus",
+            "seats": 8
+          },
+          {
+            "party": "ActionSA",
+            "seats": 7
+          },
+          {
+            "party": "Al Jama-ah",
+            "seats": 6
+          },
+          {
+            "party": "GOOD",
+            "seats": 6
+          }
+        ],
+        "other_seats": 24,
+        "printed_on": "2026-11-07",
+        "pdf_sha256": "a57c299e7a2cb8db8e83001241dc4e939be142fee92a7f71fa18c78413fa2637",
+        "label": "Proven",
+        "sources": [
+          {
+            "publisher": "Electoral Commission of South Africa (seat calculation detail)",
+            "source_url": "https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/WP/CPT.pdf",
+            "source_date": "2026-11-07",
+            "retrieved_at": "2026-11-29"
+          }
+        ],
+        "note": "Read from the copy of the IEC seat calculation saved on 2026-11-29, identified by the SHA-256 shown. The IEC results address returned an origin-certificate error (HTTP 526) when it was tried again on 2026-12-03, so the link could not be re-checked that day. Only the larger parties and any party named in the governing arrangement are listed; the rest are counted under other parties."
+      },
+      "coalition": {
+        "type": "single_party_majority",
+        "partners": [
+          "DA"
+        ],
+        "summary": "The DA holds 133 of 235 seats, above the 118 needed for a majority, so no coalition was needed.",
+        "label": "Proven",
+        "sources": [
+          {
+            "publisher": "Electoral Commission of South Africa (seat calculation detail)",
+            "source_url": "https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/WP/CPT.pdf",
+            "source_date": "2026-11-07",
+            "retrieved_at": "2026-11-29"
+          }
+        ]
+      },
+      "office_bearers": [
+        {
+          "office": "executive_mayor",
+          "name": "Geordin Hill-Lewis",
+          "party": "DA",
+          "elected_on": "2026-11-19",
+          "label": "Established",
+          "sources": [
+            {
+              "publisher": "Cape Argus",
+              "source_url": "https://capeargus.co.za/news/2026-11-19-hill-lewis-re-elected-as-cape-town-mayor/",
+              "source_date": "2026-11-19",
+              "retrieved_at": "2026-12-03T06:31:55+02:00"
+            },
+            {
+              "publisher": "EWN",
+              "source_url": "https://www.ewn.co.za/2026/11/19/hill-lewis-takes-up-mayoral-chains-for-second-stint",
+              "source_date": "2026-11-19",
+              "retrieved_at": "2026-12-03T06:31:57+02:00"
+            },
+            {
+              "publisher": "Daily Maverick",
+              "source_url": "https://www.dailymaverick.co.za/article/2026-11-19-hill-lewis-re-elected-cape-town-mayor-after-pouring-cold-water-on-zille-swap-idea/",
+              "source_date": "2026-11-19",
+              "retrieved_at": "2026-12-03T06:31:57+02:00"
+            }
+          ],
+          "note": "131 votes in the mayoral election (Cape Argus, EWN)."
+        },
+        {
+          "office": "deputy_mayor",
+          "name": "Xanthea Limberg",
+          "party": "DA",
+          "elected_on": "2026-11-19",
+          "label": "Established",
+          "sources": [
+            {
+              "publisher": "Cape Argus",
+              "source_url": "https://capeargus.co.za/news/2026-11-19-hill-lewis-re-elected-as-cape-town-mayor/",
+              "source_date": "2026-11-19",
+              "retrieved_at": "2026-12-03T06:31:55+02:00"
+            },
+            {
+              "publisher": "EWN",
+              "source_url": "https://www.ewn.co.za/2026/11/19/hill-lewis-takes-up-mayoral-chains-for-second-stint",
+              "source_date": "2026-11-19",
+              "retrieved_at": "2026-12-03T06:31:57+02:00"
+            },
+            {
+              "publisher": "Daily Maverick",
+              "source_url": "https://www.dailymaverick.co.za/article/2026-11-19-hill-lewis-re-elected-cape-town-mayor-after-pouring-cold-water-on-zille-swap-idea/",
+              "source_date": "2026-11-19",
+              "retrieved_at": "2026-12-03T06:31:57+02:00"
+            }
+          ],
+          "note": "Outlets report different vote counts for the deputy mayor election, so none is given here."
+        },
+        {
+          "office": "speaker",
+          "name": "Felicity Purchase",
+          "party": "DA",
+          "elected_on": "2026-11-19",
+          "label": "Established",
+          "sources": [
+            {
+              "publisher": "Cape Argus",
+              "source_url": "https://capeargus.co.za/news/2026-11-19-hill-lewis-re-elected-as-cape-town-mayor/",
+              "source_date": "2026-11-19",
+              "retrieved_at": "2026-12-03T06:31:55+02:00"
+            },
+            {
+              "publisher": "EWN",
+              "source_url": "https://www.ewn.co.za/2026/11/19/hill-lewis-takes-up-mayoral-chains-for-second-stint",
+              "source_date": "2026-11-19",
+              "retrieved_at": "2026-12-03T06:31:57+02:00"
+            },
+            {
+              "publisher": "Daily Maverick",
+              "source_url": "https://www.dailymaverick.co.za/article/2026-11-19-hill-lewis-re-elected-cape-town-mayor-after-pouring-cold-water-on-zille-swap-idea/",
+              "source_date": "2026-11-19",
+              "retrieved_at": "2026-12-03T06:31:57+02:00"
+            }
+          ]
+        },
+        {
+          "office": "chief_whip",
+          "name": null,
+          "party": null,
+          "elected_on": null,
+          "label": "Not established",
+          "note": "No report of the chief whip election was found in the sources used.",
+          "sources": []
+        }
+      ],
+      "mayoral_team": {
+        "status": "not_recorded",
+        "summary": "The mayoral committee of the City of Cape Town has not been recorded here.",
+        "announced_on": null,
+        "label": "Not established",
+        "sources": [],
+        "members": []
+      },
+      "events": []
+    },
+    {
+      "id": "ETH",
+      "name": "eThekwini Municipality",
+      "province": "KwaZulu-Natal",
+      "council": {
+        "size": 223,
+        "majority": 112,
+        "seats": [
+          {
+            "party": "MK",
+            "seats": 86
+          },
+          {
+            "party": "DA",
+            "seats": 57
+          },
+          {
+            "party": "ANC",
+            "seats": 37
+          },
+          {
+            "party": "IFP",
+            "seats": 15
+          },
+          {
+            "party": "ActionSA",
+            "seats": 7
+          },
+          {
+            "party": "EFF",
+            "seats": 4
+          }
+        ],
+        "other_seats": 17,
+        "printed_on": "2026-11-19",
+        "pdf_sha256": "1087e8f07b5fe3012968a0d2c90d025e33a9eb903fc74d786f7e06a7031cbfa2",
+        "label": "Proven",
+        "sources": [
+          {
+            "publisher": "Electoral Commission of South Africa (seat calculation detail)",
+            "source_url": "https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/KN/ETH.pdf",
+            "source_date": "2026-11-19",
+            "retrieved_at": "2026-11-29"
+          }
+        ],
+        "note": "Read from the copy of the IEC seat calculation saved on 2026-11-29, identified by the SHA-256 shown. The IEC results address returned an origin-certificate error (HTTP 526) when it was tried again on 2026-12-03, so the link could not be re-checked that day. Only the larger parties and any party named in the governing arrangement are listed; the rest are counted under other parties."
+      },
+      "coalition": {
+        "type": "multi_party",
+        "partners": [
+          "MK",
+          "ANC"
+        ],
+        "summary": "The MK Party holds the mayor and deputy mayor offices and the ANC the speaker and chief whip offices. ActionSA's place in the arrangement is reported differently.",
+        "label": "Established",
+        "sources": [
+          {
+            "publisher": "BusinessTech",
+            "source_url": "https://businesstech.co.za/news/government/886463/herman-mashaba-nasiphi-moya-and-geordin-hill-lewis-here-are-all-the-mayors-and-parties-in-charge-of-south-africas-cities-after-the-2026-elections/",
+            "source_date": "2026-11-27",
+            "retrieved_at": "2026-12-03T06:32:07+02:00"
+          },
+          {
+            "publisher": "Daily Maverick",
+            "source_url": "https://www.dailymaverick.co.za/article/2026-11-27-anc-deal-gets-mk-mayor-elected-in-ethekwini-realigning-kzn-politics/",
+            "source_date": "2026-11-27",
+            "retrieved_at": "2026-12-03T06:32:00+02:00"
+          },
+          {
+            "publisher": "TimesLIVE",
+            "source_url": "https://www.timeslive.co.za/politics/elections-2026/2026-11-27-ancs-nyawose-elected-ethekwini-speaker-as-mkp-anc-actionsa-deal-is-cemented/",
+            "source_date": "2026-11-27",
+            "retrieved_at": "2026-12-03T06:32:02+02:00"
+          }
+        ]
+      },
+      "office_bearers": [
+        {
+          "office": "executive_mayor",
+          "name": "Mxolisi Phakathi",
+          "party": "MK",
+          "elected_on": "2026-11-27",
+          "label": "Established",
+          "sources": [
+            {
+              "publisher": "eNCA",
+              "source_url": "https://www.enca.com/news-top-stories/mkps-mxolisi-phakathi-elected-ethekwini-mayor",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:31:59+02:00"
+            },
+            {
+              "publisher": "Daily Maverick",
+              "source_url": "https://www.dailymaverick.co.za/article/2026-11-27-anc-deal-gets-mk-mayor-elected-in-ethekwini-realigning-kzn-politics/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:32:00+02:00"
+            },
+            {
+              "publisher": "BusinessTech",
+              "source_url": "https://businesstech.co.za/news/government/886463/herman-mashaba-nasiphi-moya-and-geordin-hill-lewis-here-are-all-the-mayors-and-parties-in-charge-of-south-africas-cities-after-the-2026-elections/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:32:07+02:00"
+            }
+          ],
+          "note": "Outlets report different opposition vote counts (139 votes for the winner; the DA candidate 75 or 79), so no tally is given here."
+        },
+        {
+          "office": "deputy_mayor",
+          "name": "Thabani Luthuli",
+          "party": "MK",
+          "elected_on": "2026-11-27",
+          "label": "Established",
+          "sources": [
+            {
+              "publisher": "IOL",
+              "source_url": "https://iol.co.za/news/south-africa/kwazulu-natal/2026-11-27-breaking-mk-partys-thabani-luthuli-elected-ethekwini-deputy-mayor/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:31:58+02:00"
+            },
+            {
+              "publisher": "Daily Maverick",
+              "source_url": "https://www.dailymaverick.co.za/article/2026-11-27-anc-deal-gets-mk-mayor-elected-in-ethekwini-realigning-kzn-politics/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:32:00+02:00"
+            },
+            {
+              "publisher": "BusinessTech",
+              "source_url": "https://businesstech.co.za/news/government/886463/herman-mashaba-nasiphi-moya-and-geordin-hill-lewis-here-are-all-the-mayors-and-parties-in-charge-of-south-africas-cities-after-the-2026-elections/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:32:07+02:00"
+            }
+          ]
+        },
+        {
+          "office": "speaker",
+          "name": "Thabani Nyawose",
+          "party": "ANC",
+          "elected_on": "2026-11-27",
+          "label": "Established",
+          "sources": [
+            {
+              "publisher": "TimesLIVE",
+              "source_url": "https://www.timeslive.co.za/politics/elections-2026/2026-11-27-ancs-nyawose-elected-ethekwini-speaker-as-mkp-anc-actionsa-deal-is-cemented/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:32:02+02:00"
+            },
+            {
+              "publisher": "Daily Maverick",
+              "source_url": "https://www.dailymaverick.co.za/article/2026-11-27-anc-deal-gets-mk-mayor-elected-in-ethekwini-realigning-kzn-politics/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:32:00+02:00"
+            },
+            {
+              "publisher": "BusinessTech",
+              "source_url": "https://businesstech.co.za/news/government/886463/herman-mashaba-nasiphi-moya-and-geordin-hill-lewis-here-are-all-the-mayors-and-parties-in-charge-of-south-africas-cities-after-the-2026-elections/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:32:07+02:00"
+            }
+          ]
+        },
+        {
+          "office": "chief_whip",
+          "name": "Lesoma",
+          "party": "ANC",
+          "elected_on": "2026-11-27",
+          "label": "Established",
+          "sources": [
+            {
+              "publisher": "IOL",
+              "source_url": "https://iol.co.za/news/south-africa/kwazulu-natal/2026-11-27-breaking-mk-partys-thabani-luthuli-elected-ethekwini-deputy-mayor/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:31:58+02:00"
+            },
+            {
+              "publisher": "Daily Maverick",
+              "source_url": "https://www.dailymaverick.co.za/article/2026-11-27-anc-deal-gets-mk-mayor-elected-in-ethekwini-realigning-kzn-politics/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:32:00+02:00"
+            }
+          ],
+          "note": "First name given only by surname: IOL writes Regina and Daily Maverick writes Mina."
+        }
+      ],
+      "mayoral_team": {
+        "status": "not_recorded",
+        "summary": "The ten-member executive committee is recorded under events; no mayoral team beyond it has been recorded here.",
+        "announced_on": null,
+        "label": "Not established",
+        "sources": [],
+        "members": []
+      },
+      "events": [
+        {
+          "id": "eth-2026-11-27-exco",
+          "date": "2026-11-27",
+          "type": "executive_committee",
+          "summary": "The ten-member executive committee was elected at the first sitting: four MK Party, three DA, two ANC and one IFP councillor. IOL's list names no ActionSA member. TimesLIVE reported the same day that, under the deal, ActionSA would be accommodated in key executive committee portfolios.",
+          "label": "Disputed",
+          "dispute_note": "IOL's list of the elected executive committee has no ActionSA member; TimesLIVE's report of the deal says ActionSA would hold key portfolios.",
+          "adverse": false,
+          "right_of_reply": null,
+          "sources": [
+            {
+              "publisher": "IOL",
+              "source_url": "https://iol.co.za/news/south-africa/2026-11-27-mkp-dominates-new-ethekwini-exco-line-up/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:32:03+02:00"
+            },
+            {
+              "publisher": "TimesLIVE",
+              "source_url": "https://www.timeslive.co.za/politics/elections-2026/2026-11-27-ancs-nyawose-elected-ethekwini-speaker-as-mkp-anc-actionsa-deal-is-cemented/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:32:02+02:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "NMB",
+      "name": "Nelson Mandela Bay Metropolitan Municipality",
+      "province": "Eastern Cape",
+      "council": {
+        "size": 120,
+        "majority": 61,
+        "seats": [
+          {
+            "party": "DA",
+            "seats": 53
+          },
+          {
+            "party": "ANC",
+            "seats": 32
+          },
+          {
+            "party": "EFF",
+            "seats": 7
+          },
+          {
+            "party": "PA",
+            "seats": 4
+          },
+          {
+            "party": "SACP",
+            "seats": 4
+          },
+          {
+            "party": "UDM",
+            "seats": 3
+          },
+          {
+            "party": "FF Plus",
+            "seats": 3
+          },
+          {
+            "party": "ActionSA",
+            "seats": 2
+          },
+          {
+            "party": "MK",
+            "seats": 2
+          },
+          {
+            "party": "ACDP",
+            "seats": 1
+          },
+          {
+            "party": "PAC",
+            "seats": 1
+          }
+        ],
+        "other_seats": 8,
+        "printed_on": "2026-11-07",
+        "pdf_sha256": "b97bb2268a1fa744160ef991e68f096d153f73a5e156ad6429830c4692136fa4",
+        "label": "Proven",
+        "sources": [
+          {
+            "publisher": "Electoral Commission of South Africa (seat calculation detail)",
+            "source_url": "https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/EC/NMA.pdf",
+            "source_date": "2026-11-07",
+            "retrieved_at": "2026-11-29"
+          }
+        ],
+        "note": "Read from the copy of the IEC seat calculation saved on 2026-11-29, identified by the SHA-256 shown. The IEC results address returned an origin-certificate error (HTTP 526) when it was tried again on 2026-12-03, so the link could not be re-checked that day. Only the larger parties and any party named in the governing arrangement are listed; the rest are counted under other parties."
+      },
+      "coalition": {
+        "type": "multi_party",
+        "partners": [
+          "DA",
+          "FF Plus",
+          "UDM",
+          "ActionSA",
+          "ACDP",
+          "PAC"
+        ],
+        "summary": "A six-party coalition led by the DA. The partners' seats add up to 63 in the IEC seat calculation, above the 61 needed for a majority.",
+        "label": "Established",
+        "sources": [
+          {
+            "publisher": "Daily Maverick",
+            "source_url": "https://www.dailymaverick.co.za/article/2026-11-27-das-retief-odendaal-seizes-mayoral-crown-in-multiparty-coalition-deal",
+            "source_date": "2026-11-27",
+            "retrieved_at": "2026-12-03T06:32:03+02:00"
+          },
+          {
+            "publisher": "IOL",
+            "source_url": "https://iol.co.za/news/south-africa/eastern-cape/2026-11-27-das-retief-odendaal-returns-as-nelson-mandela-bay-mayor/",
+            "source_date": "2026-11-27",
+            "retrieved_at": "2026-12-03T06:32:03+02:00"
+          },
+          {
+            "publisher": "BusinessTech",
+            "source_url": "https://businesstech.co.za/news/government/886463/herman-mashaba-nasiphi-moya-and-geordin-hill-lewis-here-are-all-the-mayors-and-parties-in-charge-of-south-africas-cities-after-the-2026-elections/",
+            "source_date": "2026-11-27",
+            "retrieved_at": "2026-12-03T06:32:07+02:00"
+          }
+        ]
+      },
+      "office_bearers": [
+        {
+          "office": "executive_mayor",
+          "name": "Retief Odendaal",
+          "party": "DA",
+          "elected_on": "2026-11-27",
+          "label": "Established",
+          "sources": [
+            {
+              "publisher": "Daily Maverick",
+              "source_url": "https://www.dailymaverick.co.za/article/2026-11-27-das-retief-odendaal-seizes-mayoral-crown-in-multiparty-coalition-deal",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:32:03+02:00"
+            },
+            {
+              "publisher": "IOL",
+              "source_url": "https://iol.co.za/news/south-africa/eastern-cape/2026-11-27-das-retief-odendaal-returns-as-nelson-mandela-bay-mayor/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:32:03+02:00"
+            },
+            {
+              "publisher": "BusinessTech",
+              "source_url": "https://businesstech.co.za/news/government/886463/herman-mashaba-nasiphi-moya-and-geordin-hill-lewis-here-are-all-the-mayors-and-parties-in-charge-of-south-africas-cities-after-the-2026-elections/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:32:07+02:00"
+            }
+          ],
+          "votes": {
+            "for": 63,
+            "against": 55
+          }
+        },
+        {
+          "office": "deputy_mayor",
+          "name": "Lance Grootboom",
+          "party": "ACDP",
+          "elected_on": "2026-11-27",
+          "label": "Established",
+          "sources": [
+            {
+              "publisher": "Daily Maverick",
+              "source_url": "https://www.dailymaverick.co.za/article/2026-11-27-das-retief-odendaal-seizes-mayoral-crown-in-multiparty-coalition-deal",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:32:03+02:00"
+            },
+            {
+              "publisher": "BusinessTech",
+              "source_url": "https://businesstech.co.za/news/government/886463/herman-mashaba-nasiphi-moya-and-geordin-hill-lewis-here-are-all-the-mayors-and-parties-in-charge-of-south-africas-cities-after-the-2026-elections/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:32:07+02:00"
+            }
+          ]
+        },
+        {
+          "office": "speaker",
+          "name": "Marshall von Buchenroder",
+          "party": "DA",
+          "elected_on": "2026-11-27",
+          "label": "Established",
+          "sources": [
+            {
+              "publisher": "Daily Maverick",
+              "source_url": "https://www.dailymaverick.co.za/article/2026-11-27-das-retief-odendaal-seizes-mayoral-crown-in-multiparty-coalition-deal",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:32:03+02:00"
+            },
+            {
+              "publisher": "IOL",
+              "source_url": "https://iol.co.za/news/south-africa/eastern-cape/2026-11-27-das-retief-odendaal-returns-as-nelson-mandela-bay-mayor/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:32:03+02:00"
+            },
+            {
+              "publisher": "BusinessTech",
+              "source_url": "https://businesstech.co.za/news/government/886463/herman-mashaba-nasiphi-moya-and-geordin-hill-lewis-here-are-all-the-mayors-and-parties-in-charge-of-south-africas-cities-after-the-2026-elections/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:32:07+02:00"
+            }
+          ]
+        },
+        {
+          "office": "chief_whip",
+          "name": "Rano Kayser",
+          "party": "DA",
+          "elected_on": "2026-11-27",
+          "label": "Established",
+          "sources": [
+            {
+              "publisher": "Daily Maverick",
+              "source_url": "https://www.dailymaverick.co.za/article/2026-11-27-das-retief-odendaal-seizes-mayoral-crown-in-multiparty-coalition-deal",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:32:03+02:00"
+            },
+            {
+              "publisher": "The Citizen",
+              "source_url": "https://www.citizen.co.za/news/south-africa/politics/da-nelson-mandela-bay-anc-buffalo-city-mayor/",
+              "source_date": "2026-11-24",
+              "retrieved_at": "2026-12-03T06:32:07+02:00"
+            }
+          ],
+          "note": "The Citizen (24 Nov) reported the allocation before the sitting; Daily Maverick reported the election."
+        }
+      ],
+      "mayoral_team": {
+        "status": "partly_announced",
+        "summary": "Daily Maverick reported that on 27 November the executive mayor named some mayoral committee members, only for portfolios led by coalition partners, and that the rest were still to be announced. The names are not recorded here.",
+        "announced_on": null,
+        "label": "Alleged",
+        "note": "One outlet reports this; a second was not found.",
+        "sources": [
+          {
+            "publisher": "Daily Maverick",
+            "source_url": "https://www.dailymaverick.co.za/article/2026-11-27-das-retief-odendaal-seizes-mayoral-crown-in-multiparty-coalition-deal",
+            "source_date": "2026-11-27",
+            "retrieved_at": "2026-12-03T06:32:03+02:00"
+          }
+        ],
+        "members": []
+      },
+      "events": []
+    },
+    {
+      "id": "BUF",
+      "name": "Buffalo City Metropolitan Municipality",
+      "province": "Eastern Cape",
+      "council": {
+        "size": 100,
+        "majority": 51,
+        "seats": [
+          {
+            "party": "ANC",
+            "seats": 42
+          },
+          {
+            "party": "UDM",
+            "seats": 19
+          },
+          {
+            "party": "DA",
+            "seats": 17
+          },
+          {
+            "party": "EFF",
+            "seats": 7
+          },
+          {
+            "party": "SACP",
+            "seats": 5
+          },
+          {
+            "party": "ActionSA",
+            "seats": 2
+          },
+          {
+            "party": "PA",
+            "seats": 2
+          },
+          {
+            "party": "PAC",
+            "seats": 1
+          },
+          {
+            "party": "AIC",
+            "seats": 1
+          }
+        ],
+        "other_seats": 4,
+        "printed_on": "2026-11-07",
+        "pdf_sha256": "1b061a16a6ab5958add24728a36d6abad17d5b3e5a43c96fc1c66d1826dbe850",
+        "label": "Proven",
+        "sources": [
+          {
+            "publisher": "Electoral Commission of South Africa (seat calculation detail)",
+            "source_url": "https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/EC/BUF.pdf",
+            "source_date": "2026-11-07",
+            "retrieved_at": "2026-11-29"
+          }
+        ],
+        "note": "Read from the copy of the IEC seat calculation saved on 2026-11-29, identified by the SHA-256 shown. The IEC results address returned an origin-certificate error (HTTP 526) when it was tried again on 2026-12-03, so the link could not be re-checked that day. Only the larger parties and any party named in the governing arrangement are listed; the rest are counted under other parties."
+      },
+      "coalition": {
+        "type": "multi_party",
+        "partners": [
+          "ANC",
+          "EFF",
+          "PA",
+          "PAC",
+          "AIC"
+        ],
+        "summary": "The ANC lost its outright majority (42 of 100 seats). The five parties hold 53 seats in the IEC seat calculation, above the 51 needed.",
+        "label": "Established",
+        "sources": [
+          {
+            "publisher": "eNCA",
+            "source_url": "https://www.enca.com/news-top-stories/faku-re-elected-buffalo-city-mayor",
+            "source_date": "2026-11-24",
+            "retrieved_at": "2026-12-03T06:32:05+02:00"
+          },
+          {
+            "publisher": "BusinessTech",
+            "source_url": "https://businesstech.co.za/news/government/886463/herman-mashaba-nasiphi-moya-and-geordin-hill-lewis-here-are-all-the-mayors-and-parties-in-charge-of-south-africas-cities-after-the-2026-elections/",
+            "source_date": "2026-11-27",
+            "retrieved_at": "2026-12-03T06:32:07+02:00"
+          }
+        ]
+      },
+      "office_bearers": [
+        {
+          "office": "executive_mayor",
+          "name": "Princess Faku",
+          "party": "ANC",
+          "elected_on": "2026-11-24",
+          "label": "Established",
+          "sources": [
+            {
+              "publisher": "eNCA",
+              "source_url": "https://www.enca.com/news-top-stories/faku-re-elected-buffalo-city-mayor",
+              "source_date": "2026-11-24",
+              "retrieved_at": "2026-12-03T06:32:05+02:00"
+            },
+            {
+              "publisher": "The Citizen",
+              "source_url": "https://www.citizen.co.za/news/south-africa/politics/da-nelson-mandela-bay-anc-buffalo-city-mayor/",
+              "source_date": "2026-11-24",
+              "retrieved_at": "2026-12-03T06:32:07+02:00"
+            },
+            {
+              "publisher": "BusinessTech",
+              "source_url": "https://businesstech.co.za/news/government/886463/herman-mashaba-nasiphi-moya-and-geordin-hill-lewis-here-are-all-the-mayors-and-parties-in-charge-of-south-africas-cities-after-the-2026-elections/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:32:07+02:00"
+            }
+          ],
+          "votes": {
+            "for": 52,
+            "against": 47
+          }
+        },
+        {
+          "office": "deputy_mayor",
+          "name": "Yomelela Tyali",
+          "party": "ANC",
+          "elected_on": "2026-11-24",
+          "label": "Alleged",
+          "sources": [
+            {
+              "publisher": "BusinessTech",
+              "source_url": "https://businesstech.co.za/news/government/886463/herman-mashaba-nasiphi-moya-and-geordin-hill-lewis-here-are-all-the-mayors-and-parties-in-charge-of-south-africas-cities-after-the-2026-elections/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:32:07+02:00"
+            }
+          ],
+          "note": "One outlet names the deputy mayor; a second was not found."
+        },
+        {
+          "office": "speaker",
+          "name": "Bongiwe Sauli",
+          "party": "ANC",
+          "elected_on": "2026-11-24",
+          "label": "Established",
+          "sources": [
+            {
+              "publisher": "eNCA",
+              "source_url": "https://www.enca.com/news-top-stories/faku-re-elected-buffalo-city-mayor",
+              "source_date": "2026-11-24",
+              "retrieved_at": "2026-12-03T06:32:05+02:00"
+            },
+            {
+              "publisher": "The Citizen",
+              "source_url": "https://www.citizen.co.za/news/south-africa/politics/da-nelson-mandela-bay-anc-buffalo-city-mayor/",
+              "source_date": "2026-11-24",
+              "retrieved_at": "2026-12-03T06:32:07+02:00"
+            },
+            {
+              "publisher": "Daily Dispatch",
+              "source_url": "https://dailydispatch.co.za/politics/2026-11-24-faku-reelected/",
+              "source_date": "2026-11-24",
+              "retrieved_at": "2026-12-03T06:32:06+02:00"
+            }
+          ],
+          "note": "BusinessTech writes Saulie."
+        },
+        {
+          "office": "chief_whip",
+          "name": null,
+          "party": null,
+          "elected_on": null,
+          "label": "Not established",
+          "note": "No report of the chief whip election was found in the sources used.",
+          "sources": []
+        }
+      ],
+      "mayoral_team": {
+        "status": "not_recorded",
+        "summary": "The mayoral committee has not been recorded here.",
+        "announced_on": null,
+        "label": "Not established",
+        "sources": [],
+        "members": []
+      },
+      "events": []
+    },
+    {
+      "id": "MAN",
+      "name": "Mangaung Metropolitan Municipality",
+      "province": "Free State",
+      "council": {
+        "size": 101,
+        "majority": 51,
+        "seats": [
+          {
+            "party": "ANC",
+            "seats": 35
+          },
+          {
+            "party": "DA",
+            "seats": 34
+          },
+          {
+            "party": "EFF",
+            "seats": 9
+          },
+          {
+            "party": "FF Plus",
+            "seats": 6
+          },
+          {
+            "party": "PA",
+            "seats": 4
+          },
+          {
+            "party": "ActionSA",
+            "seats": 3
+          }
+        ],
+        "other_seats": 10,
+        "printed_on": "2026-11-18",
+        "pdf_sha256": "77a12f5f53a2e7ced42c9443851dede3a3695daaa75c467ab3fce560c71d619d",
+        "label": "Proven",
+        "sources": [
+          {
+            "publisher": "Electoral Commission of South Africa (seat calculation detail)",
+            "source_url": "https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/FS/MAN.pdf",
+            "source_date": "2026-11-18",
+            "retrieved_at": "2026-11-29"
+          }
+        ],
+        "note": "Read from the copy of the IEC seat calculation saved on 2026-11-29, identified by the SHA-256 shown. The IEC results address returned an origin-certificate error (HTTP 526) when it was tried again on 2026-12-03, so the link could not be re-checked that day. Only the larger parties and any party named in the governing arrangement are listed; the rest are counted under other parties."
+      },
+      "coalition": {
+        "type": "multi_party",
+        "partners": [
+          "ANC",
+          "EFF",
+          "MK"
+        ],
+        "summary": "BusinessTech lists the ANC, EFF and MK Party with smaller parties. Netwerk24's headline refers to a nine-party arrangement; the party list was not seen.",
+        "label": "Alleged",
+        "sources": [
+          {
+            "publisher": "BusinessTech",
+            "source_url": "https://businesstech.co.za/news/government/886463/herman-mashaba-nasiphi-moya-and-geordin-hill-lewis-here-are-all-the-mayors-and-parties-in-charge-of-south-africas-cities-after-the-2026-elections/",
+            "source_date": "2026-11-27",
+            "retrieved_at": "2026-12-03T06:32:07+02:00"
+          },
+          {
+            "publisher": "Netwerk24",
+            "source_url": "https://www.netwerk24.com/nuus/munisipaliteite/mangaung-anc-kies-koalisie-van-chaos-met-9-partye-bo-stabiele-regering-da-20261127-1191",
+            "source_date": "2026-11-27",
+            "retrieved_at": "2026-12-03T06:32:08+02:00"
+          }
+        ],
+        "note": "The partner list rests on one outlet's table."
+      },
+      "office_bearers": [
+        {
+          "office": "executive_mayor",
+          "name": "Vumile Nikelo",
+          "party": "ANC",
+          "elected_on": "2026-11-27",
+          "label": "Established",
+          "sources": [
+            {
+              "publisher": "BusinessTech",
+              "source_url": "https://businesstech.co.za/news/government/886463/herman-mashaba-nasiphi-moya-and-geordin-hill-lewis-here-are-all-the-mayors-and-parties-in-charge-of-south-africas-cities-after-the-2026-elections/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:32:07+02:00"
+            },
+            {
+              "publisher": "Netwerk24",
+              "source_url": "https://www.netwerk24.com/nuus/munisipaliteite/mangaung-anc-kies-koalisie-van-chaos-met-9-partye-bo-stabiele-regering-da-20261127-1191",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:32:08+02:00"
+            }
+          ]
+        },
+        {
+          "office": "deputy_mayor",
+          "name": "Sam Matiase",
+          "party": "EFF",
+          "elected_on": "2026-11-27",
+          "label": "Alleged",
+          "sources": [
+            {
+              "publisher": "BusinessTech",
+              "source_url": "https://businesstech.co.za/news/government/886463/herman-mashaba-nasiphi-moya-and-geordin-hill-lewis-here-are-all-the-mayors-and-parties-in-charge-of-south-africas-cities-after-the-2026-elections/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:32:07+02:00"
+            }
+          ],
+          "note": "One outlet names the deputy mayor; a second was not found."
+        },
+        {
+          "office": "speaker",
+          "name": "Choeu",
+          "party": "ANC",
+          "elected_on": "2026-11-27",
+          "label": "Alleged",
+          "sources": [
+            {
+              "publisher": "BusinessTech",
+              "source_url": "https://businesstech.co.za/news/government/886463/herman-mashaba-nasiphi-moya-and-geordin-hill-lewis-here-are-all-the-mayors-and-parties-in-charge-of-south-africas-cities-after-the-2026-elections/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:32:07+02:00"
+            }
+          ],
+          "note": "Given by surname only: the first name differs between reports. One outlet in the sources used names the speaker."
+        },
+        {
+          "office": "chief_whip",
+          "name": null,
+          "party": null,
+          "elected_on": null,
+          "label": "Not established",
+          "note": "Reported as deferred at the first sitting; no election was found in the sources used.",
+          "sources": []
+        }
+      ],
+      "mayoral_team": {
+        "status": "not_recorded",
+        "summary": "The mayoral committee has not been recorded here.",
+        "announced_on": null,
+        "label": "Not established",
+        "sources": [],
+        "members": []
+      },
+      "events": []
+    }
+  ]
+}

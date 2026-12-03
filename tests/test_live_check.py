@@ -60,11 +60,11 @@ def test_good_live_site_is_all_green(site) -> None:
     assert checks and all(c["ok"] for c in checks), [c for c in checks if not c["ok"]]
     pages = next(c for c in checks if "live pages pass" in c["name"])
     assert "live pages pass" in pages["name"]
-    # home + privacy + method + every active profile page
+    # home + privacy + method + coalitions + every active profile page
     from pwatch.profiles import load_profile_dir
     from pwatch.settings import PROFILES_DIR
 
-    n = 3 + len(load_profile_dir(PROFILES_DIR))
+    n = 4 + len(load_profile_dir(PROFILES_DIR))
     assert pages["name"].startswith(f"{n} live pages"), pages["name"]
 
 
@@ -133,6 +133,16 @@ def test_profile_page_without_noindex_or_source_is_red(site) -> None:
     checks = check(root, m, override={f"/profiles/{slug}/": (200, bad)})
     detail = next(c for c in checks if "live pages pass" in c["name"])
     assert not detail["ok"] and "noindex" in detail["detail"] and "source link" in detail["detail"]
+
+
+def test_live_coalitions_page_with_bad_label_or_missing_source_is_red(site) -> None:
+    """CHG-PW-025: the live /coalitions/ page is held to the five-label claim rules."""
+    root, m = site
+    html = (root / "coalitions" / "index.html").read_text(encoding="utf-8")
+    bad = html.replace('data-cw-label="Proven"', 'data-cw-label="Confirmed"', 1).replace('class="src-link"', 'class="x"')
+    checks = check(root, m, override={"/coalitions/": (200, bad)})
+    detail = next(c for c in checks if "live pages pass" in c["name"])
+    assert not detail["ok"] and "is not one of" in detail["detail"] and "source link" in detail["detail"]
 
 
 def test_stale_or_wrong_build_is_red(site) -> None:

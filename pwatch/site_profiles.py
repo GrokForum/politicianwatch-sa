@@ -205,6 +205,7 @@ def index_body(profiles: list[tuple[Path, dict[str, Any]]], site_name: str) -> s
             f"{GAZETTE_NUMBER} ({GAZETTE_DATE}). Council offices for the 2026–2031 term are shown as Unknown until "
             "they are published. Each profile item shows an evidence label (Confirmed, Reported, Alleged, Disputed or "
             "Unknown or Withheld (POPIA)); every item except an Unknown or Withheld (POPIA) one links to its source with a date.</p>",
+            '<p><a href="/coalitions/">Coalitions and mayoral teams</a> (draft): who holds the council offices in the eight metros.</p>',
             '<table><thead><tr><th scope="col">Name as gazetted</th><th scope="col">Party</th>'
             '<th scope="col">Seat</th><th scope="col">Seat source</th></tr></thead><tbody>',
             *rows,

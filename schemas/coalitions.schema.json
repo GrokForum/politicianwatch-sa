@@ -1,0 +1,618 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://politicianwatch.grokforum.site/schemas/coalitions.schema.json",
+  "title": "PoliticianWatch SA CoalitionWatch data",
+  "description": "Council offices, governing arrangements and mayoral teams for South Africa's eight metropolitan municipalities. Public offices and public roles only: no ID numbers, home addresses, personal phones or emails, private family or health information. Every claim carries one of five CoalitionWatch labels (Proven, Established, Alleged, Disputed, Not established), which are separate from the six profile labels. Only Not established claims may have no source. Every adverse event requires a right_of_reply object that stays pending until the owner records otherwise. The JSON Schema states the shape; pwatch dq (pwatch/coalitions.py) enforces the evidence rules.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "as_of",
+    "term",
+    "labels",
+    "scope",
+    "metros"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "as_of": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "term": {
+      "type": "string"
+    },
+    "labels": {
+      "type": "array",
+      "const": [
+        "Proven",
+        "Established",
+        "Alleged",
+        "Disputed",
+        "Not established"
+      ]
+    },
+    "scope": {
+      "type": "string"
+    },
+    "metros": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {
+        "$ref": "#/$defs/metro"
+      }
+    }
+  },
+  "$defs": {
+    "label": {
+      "enum": [
+        "Proven",
+        "Established",
+        "Alleged",
+        "Disputed",
+        "Not established"
+      ],
+      "description": "Proven: primary evidence checked. Established: two independent mainstream outlets agree. Alleged: single, unnamed or party source. Disputed: credible sources conflict. Not established: not enough evidence or not yet announced."
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publisher",
+        "source_url",
+        "source_date",
+        "retrieved_at"
+      ],
+      "properties": {
+        "publisher": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_url": {
+          "type": "string",
+          "pattern": "^https?://"
+        },
+        "source_date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "retrieved_at": {
+          "type": "string",
+          "description": "From pwatch fetch-source (date and time with offset). A date-only value means the time was not logged."
+        }
+      }
+    },
+    "metro": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "province",
+        "council",
+        "coalition",
+        "office_bearers",
+        "mayoral_team",
+        "events"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "JHB",
+            "TSH",
+            "EKU",
+            "CPT",
+            "ETH",
+            "NMB",
+            "BUF",
+            "MAN"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "province": {
+          "type": "string"
+        },
+        "council": {
+          "$ref": "#/$defs/council"
+        },
+        "coalition": {
+          "$ref": "#/$defs/coalition"
+        },
+        "office_bearers": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/office_bearer"
+          }
+        },
+        "mayoral_team": {
+          "$ref": "#/$defs/mayoral_team"
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/event"
+          }
+        }
+      }
+    },
+    "council": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "size",
+        "majority",
+        "seats",
+        "other_seats",
+        "printed_on",
+        "pdf_sha256",
+        "label",
+        "sources"
+      ],
+      "properties": {
+        "size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "majority": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "seats": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "party",
+              "seats"
+            ],
+            "properties": {
+              "party": {
+                "type": "string"
+              },
+              "seats": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "other_seats": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "printed_on": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "pdf_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "label": {
+          "$ref": "#/$defs/label"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "note": {
+          "type": "string"
+        },
+        "dispute_note": {
+          "type": "string"
+        }
+      }
+    },
+    "coalition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "partners",
+        "summary",
+        "label",
+        "sources"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "single_party_majority",
+            "multi_party"
+          ]
+        },
+        "partners": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "summary": {
+          "type": "string"
+        },
+        "label": {
+          "$ref": "#/$defs/label"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "note": {
+          "type": "string"
+        },
+        "dispute_note": {
+          "type": "string"
+        }
+      }
+    },
+    "office_bearer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "office",
+        "name",
+        "party",
+        "elected_on",
+        "label",
+        "sources"
+      ],
+      "properties": {
+        "office": {
+          "enum": [
+            "executive_mayor",
+            "deputy_mayor",
+            "speaker",
+            "chief_whip"
+          ]
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "party": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "elected_on": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "votes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "for",
+            "against"
+          ],
+          "properties": {
+            "for": {
+              "type": "integer"
+            },
+            "against": {
+              "type": "integer"
+            }
+          }
+        },
+        "profile_slug": {
+          "type": "string"
+        },
+        "profile_match": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "surname",
+              "party",
+              "council"
+            ]
+          },
+          "minItems": 2,
+          "uniqueItems": true
+        },
+        "label": {
+          "$ref": "#/$defs/label"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "note": {
+          "type": "string"
+        },
+        "dispute_note": {
+          "type": "string"
+        }
+      }
+    },
+    "mayoral_team": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "summary",
+        "announced_on",
+        "label",
+        "sources",
+        "members"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "announced",
+            "partly_announced",
+            "not_announced",
+            "not_recorded"
+          ]
+        },
+        "summary": {
+          "type": "string"
+        },
+        "announced_on": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/member"
+          }
+        },
+        "label": {
+          "$ref": "#/$defs/label"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "note": {
+          "type": "string"
+        },
+        "dispute_note": {
+          "type": "string"
+        }
+      }
+    },
+    "member": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "portfolio",
+        "name",
+        "party",
+        "announced_on",
+        "label",
+        "sources",
+        "education_experience"
+      ],
+      "properties": {
+        "role": {
+          "enum": [
+            "deputy_mayor",
+            "mmc",
+            "chief_of_staff"
+          ]
+        },
+        "portfolio": {
+          "type": "string"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "party": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "announced_on": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "profile_slug": {
+          "type": "string"
+        },
+        "profile_match": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "surname",
+              "party",
+              "council"
+            ]
+          },
+          "minItems": 2,
+          "uniqueItems": true
+        },
+        "education_experience": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "summary",
+            "label",
+            "sources"
+          ],
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "label": {
+              "$ref": "#/$defs/label"
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/source"
+              }
+            }
+          }
+        },
+        "label": {
+          "$ref": "#/$defs/label"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "note": {
+          "type": "string"
+        },
+        "dispute_note": {
+          "type": "string"
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "date",
+        "type",
+        "summary",
+        "label",
+        "sources",
+        "adverse",
+        "right_of_reply"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "type": {
+          "enum": [
+            "results",
+            "office_election",
+            "coalition_agreement",
+            "coalition_talks",
+            "executive_committee",
+            "mayoral_team",
+            "postponement",
+            "dispute",
+            "statement",
+            "court",
+            "correction"
+          ]
+        },
+        "summary": {
+          "type": "string"
+        },
+        "adverse": {
+          "type": "boolean"
+        },
+        "right_of_reply": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/right_of_reply"
+            }
+          ]
+        },
+        "label": {
+          "$ref": "#/$defs/label"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "note": {
+          "type": "string"
+        },
+        "dispute_note": {
+          "type": "string"
+        }
+      }
+    },
+    "right_of_reply": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "draft_path",
+        "deadline",
+        "sent_at",
+        "reply_text",
+        "recorded_by"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "sent",
+            "replied",
+            "no_response"
+          ]
+        },
+        "draft_path": {
+          "type": "string"
+        },
+        "deadline": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "deadline_rule": {
+          "type": "string"
+        },
+        "sent_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reply_text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "recorded_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "description": "Adverse events only. pending until the owner records a send or a reply. The bot never sends."
+    }
+  }
+}

@@ -45,14 +45,26 @@ def cmd_dq(args: argparse.Namespace) -> int:
             roster=roster_index(profiles),
             locator_prefix="cv_profile",
         )
+        from pwatch.coalitions import check_coalitions, coalition_warnings, load_coalitions, summary
+
+        coal_doc = load_coalitions(Path(args.coalitions) if args.coalitions else None)
+        coal_fails = check_coalitions(
+            coal_doc,
+            as_of=as_of,
+            profiles={d["slug"]: d for _, d in docs},
+            drafts_root=drafts_root,
+        )
+        coal = summary(coal_doc)
         result = {
-            "status": "pass" if result["status"] == "pass" and cv_result["status"] == "pass" else "fail",
+            "status": "pass" if result["status"] == "pass" and cv_result["status"] == "pass" and not coal_fails else "fail",
             "profiles": result["profiles"],
             "cv_profiles": cv_result["profiles"],
             "cv_profiles_on_hold": len(load_held_profiles(cv_dir)),
-            "failures": result["failures"] + cv_result["failures"],
-            "failure_count": result["failure_count"] + cv_result["failure_count"],
-            "warnings": result.get("warnings", []) + cv_result.get("warnings", []),
+            "coalition_metros": coal["metros"],
+            "coalition_claims": coal["claims"],
+            "failures": result["failures"] + cv_result["failures"] + coal_fails,
+            "failure_count": result["failure_count"] + cv_result["failure_count"] + len(coal_fails),
+            "warnings": result.get("warnings", []) + cv_result.get("warnings", []) + coalition_warnings(coal_doc),
             "as_of": result["as_of"],
         }
     print(json.dumps(result, indent=2))
@@ -97,7 +109,10 @@ def cmd_site_build(args: argparse.Namespace) -> int:
 
     out = Path(args.out)
     profiles = _site_profiles(args)
-    manifest = build_site(out, profiles=profiles, commit=args.commit)
+    from pwatch.coalitions import load_coalitions
+
+    coalitions = load_coalitions(Path(args.coalitions) if args.coalitions else None)
+    manifest = build_site(out, profiles=profiles, commit=args.commit, coalitions=coalitions)
     from pwatch.withheld import check_tree_for_withheld_urls, check_withheld_register_for_profiles
 
     leak_fails = check_withheld_register_for_profiles(profiles)
@@ -122,8 +137,15 @@ def cmd_site_check(args: argparse.Namespace) -> int:
     if args.no_data:
         fails = check_site(Path(args.dir))
     else:
+        from pwatch.coalitions import load_coalitions
+
         cv_dir = Path(args.profiles_dir) if args.profiles_dir else PROFILES_DIR
-        fails = check_site(Path(args.dir), profiles=load_profile_dir(cv_dir), held=load_held_profiles(cv_dir))
+        fails = check_site(
+            Path(args.dir),
+            profiles=load_profile_dir(cv_dir),
+            held=load_held_profiles(cv_dir),
+            coalitions=load_coalitions(Path(args.coalitions) if args.coalitions else None),
+        )
     print(json.dumps({"status": "fail" if fails else "pass", "failures": fails}, indent=2))
     return 2 if fails else 0
 
@@ -169,6 +191,7 @@ def build_parser() -> argparse.ArgumentParser:
     dq.add_argument("--drafts-root", help="repo root used to resolve right-of-reply draft paths")
     dq.add_argument("--as-of", help="YYYY-MM-DD, for no_response deadline checks (default: today)")
     dq.add_argument("--profiles-dir", help="CV profile JSON directory (default: data/profiles/joburg-2026)")
+    dq.add_argument("--coalitions", help="CoalitionWatch JSON (default: data/coalitions/coalitions.json)")
     dq.set_defaults(func=cmd_dq)
     rd = sub.add_parser("render", help="write markdown renderings next to CV profile JSON files")
     rd.add_argument("--profiles-dir", help="CV profile JSON directory (default: data/profiles/joburg-2026)")
@@ -183,10 +206,12 @@ def build_parser() -> argparse.ArgumentParser:
     sb.add_argument("--out", required=True, help="output directory, e.g. _site")
     sb.add_argument("--commit", help="source commit SHA to record in manifest.json")
     sb.add_argument("--profiles-dir", help="CV profile JSON directory (default: data/profiles/joburg-2026)")
+    sb.add_argument("--coalitions", help="CoalitionWatch JSON (default: data/coalitions/coalitions.json)")
     sb.set_defaults(func=cmd_site_build)
     sc = st_sub.add_parser("check", help="exit 2 if a built site breaks a draft-site rule")
     sc.add_argument("dir", help="built site directory")
     sc.add_argument("--profiles-dir", help="CV profile JSON directory to check coverage against (default: data/profiles/joburg-2026)")
+    sc.add_argument("--coalitions", help="CoalitionWatch JSON to check coverage against (default: data/coalitions/coalitions.json)")
     sc.add_argument("--no-data", action="store_true", help="skip the coverage check (page and claim rules only)")
     sc.set_defaults(func=cmd_site_check)
     lc = sub.add_parser("live-check", help="check the deployed draft site and write one nightly record (exit 2 = red)")

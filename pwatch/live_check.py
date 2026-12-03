@@ -6,6 +6,8 @@ manifest pass the draft-page rules (noindex meta, DRAFT banner, privacy link, CS
 scan) and the claim rules (label, http(s) source link, date, "Right of reply" line); the privacy page
 gives the role contact; an unknown path returns 404 with the DRAFT banner; the live manifest is a
 draft, is fresh (48 h), and matches tonight's build (profile count, and build id after a publish).
+CHG-PW-025: every listed page also passes the CoalitionWatch claim rules (one of five labels, source link and date,
+"Right of reply: pending" on adverse items); the live `/coalitions/` page appears once the build that adds it is published.
 
 The result is one JSON record per night (`record`), written to a file and appended to a JSONL log,
 so a reviewer can read the streak. Green only if the build passed, the publish did not fail and
@@ -24,6 +26,7 @@ import httpx
 
 from pwatch.settings import USER_AGENT
 from pwatch.site import PRIVACY_EMAIL, ROBOTS_TXT, SAST, check_page
+from pwatch.site_coalitions import check_coalition_claims
 from pwatch.site_profiles import check_claims
 
 FRESHNESS_HOURS = 48
@@ -103,7 +106,7 @@ def run_checks(
 
         manifest = fetch_live_manifest(client, base)
         checks.append(_check("manifest.json served", manifest is not None))
-        pages = ["index.html", "privacy/index.html", "method/index.html"]
+        pages = ["index.html", "privacy/index.html", "method/index.html", "coalitions/index.html"]
         have_live_profiles = (manifest or {}).get("profiles")
         pre_publish_live = (not publish_enabled) and have_live_profiles in (0, None)
         if manifest:
@@ -160,7 +163,7 @@ def run_checks(
             if r.status_code != 200:
                 page_fails.append(f"{path}: HTTP {r.status_code}")
                 continue
-            page_fails += check_page(path, r.text) + check_claims(path, r.text)
+            page_fails += check_page(path, r.text) + check_claims(path, r.text) + check_coalition_claims(path, r.text)
             if rel == "privacy/index.html" and f"mailto:{PRIVACY_EMAIL}" not in r.text:
                 page_fails.append(f"{path}: role contact {PRIVACY_EMAIL} missing")
         checks.append(_check(f"{fetched} live pages pass draft and claim rules", not page_fails and fetched == len(pages), "; ".join(page_fails[:20])))

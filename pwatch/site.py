@@ -36,6 +36,7 @@ WATCH_BACKLINK = (
 )
 PRIVACY_EMAIL = "privacy@grokforum.site"
 METHOD_PATH = "/method/"
+COALITIONS_PATH = "/coalitions/"
 EOE_NOTICE = (
     f'<p><abbr title="Errors and omissions excepted">E&amp;OE</abbr>. '
     f"Findings are subject to the source data. "
@@ -100,6 +101,7 @@ def page(title: str, body: str, *, canonical_path: str, build_id: str | None = N
             body,
             "</main>",
             f'<footer><p>{SITE_NAME} (draft) · <a href="/">Home</a> · '
+            f'<a href="{COALITIONS_PATH}">Coalitions</a> · '
             f'<a href="{METHOD_PATH}">Method</a> · '
             f'<a href="/privacy/">Privacy and corrections</a>{stamp}</p>'
             f"{EOE_NOTICE}"
@@ -134,6 +136,7 @@ def privacy_body() -> str:
 <li><strong>Unknown</strong>: not yet found in an allowed source. Nothing is guessed.</li>
 <li><strong>Withheld (POPIA)</strong>: a source exists but carries personal details, so it is not published here. There is no link and the fact value is not shown.</li>
 </ul>
+<p>The Coalitions page lists the public offices that councillors hold in the eight metropolitan municipalities and the parties that govern together. It uses its own five labels (Proven, Established, Alleged, Disputed and Not established), described on the <a href="/method/#coalitions">method</a> page. It carries the same limits: public role only, with a dated source on every item except a Not established one.</p>
 </section>
 
 <section id="never">
@@ -229,6 +232,21 @@ def method_body() -> str:
 <p>The site uses a factual tone. Profiles cover a representative's public role only. The site never publishes home addresses, identity numbers, personal phone numbers or personal e-mail addresses, family members who are not public figures, or health information.</p>
 <p><abbr title="Errors and omissions excepted">E&amp;OE</abbr>. Findings are subject to the source data. Confirmed errors will be retracted.</p>
 <p>To report an error or ask for a correction, e-mail {mail}. Please give the page link and the item you mean. Do not send identity numbers, phone numbers or home addresses. See also <a href="/privacy/">Privacy and corrections</a>.</p>
+</section>
+
+<section id="coalitions">
+<h2>6. Coalitions and mayoral teams</h2>
+<p>The <a href="{COALITIONS_PATH}">Coalitions</a> page records, for South Africa's eight metropolitan municipalities, who holds the executive mayor, deputy mayor, speaker and chief whip offices, which parties govern together, and the mayoral team where one has been announced. It covers public offices and public roles only.</p>
+<p>Seats come from the Electoral Commission's seat calculation for each council. Office-bearers and arrangements come from official municipal statements where they exist and from established news media otherwise. A public claim about someone's education or experience is shown only as the claim that was made, with its source, and is not treated as checked unless a primary record was seen.</p>
+<p>Every item on that page shows one of five labels. These five labels belong to the Coalitions page. Profile pages use their own six labels, and the two sets are not converted into each other.</p>
+<ul>
+<li><strong>Proven</strong>: direct primary evidence was checked, such as an official record (an IEC seat calculation or a City statement).</li>
+<li><strong>Established</strong>: at least two independent mainstream outlets agree and no primary record was seen.</li>
+<li><strong>Alleged</strong>: asserted by one source, by unnamed sources or by a party, and not independently confirmed.</li>
+<li><strong>Disputed</strong>: credible sources conflict. The conflict is written next to the item.</li>
+<li><strong>Not established</strong>: not enough evidence, not yet announced or not yet found. Nothing is guessed.</li>
+</ul>
+<p>A label may be lower than the evidence supports; it is never higher. Every item except a Not established one links a dated source. An item that attributes a negative claim to a named person shows "Right of reply: pending" until a reply is recorded. The page is rebuilt from a data file in the repository and changes only when a reviewed change is merged, so it can lag the news.</p>
 </section>"""
 
 
@@ -237,6 +255,7 @@ def not_found_body() -> str:
 <p>There is no page at this address.</p>
 <ul>
 <li><a href="/">Go to the home page</a></li>
+<li><a href="/coalitions/">Coalitions and mayoral teams</a></li>
 <li><a href="/privacy/">Privacy and corrections</a></li>
 </ul>"""
 
@@ -244,7 +263,8 @@ def not_found_body() -> str:
 def placeholder_index_body() -> str:
     return f"""<h1>{SITE_NAME}</h1>
 <p>Neutral, sourced public profiles of South Africa's elected representatives, starting with the City of Johannesburg councillors elected on 4 November 2026.</p>
-<p><strong>Coming soon.</strong> Draft profiles are being reviewed before they appear here.</p>"""
+<p><strong>Coming soon.</strong> Draft profiles are being reviewed before they appear here.</p>
+<p><a href="/coalitions/">Coalitions and mayoral teams</a> (draft): who holds the council offices in the eight metros.</p>"""
 
 
 def index_body(profiles: list[tuple[Path, dict[str, Any]]] | None) -> str:
@@ -273,8 +293,16 @@ def build_site(
     profiles: list[tuple[Path, dict[str, Any]]] | None = None,
     commit: str | None = None,
     now: datetime | None = None,
+    coalitions: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Write the static site into `out` (created; existing generated files overwritten)."""
+    """Write the static site into `out` (created; existing generated files overwritten).
+
+    `coalitions` is the CoalitionWatch document (CHG-PW-025). When omitted it is read from data/coalitions/.
+    """
+    from pwatch.coalitions import load_coalitions, summary as coalition_summary
+    from pwatch.site_coalitions import COALITIONS_REL, coalitions_body
+
+    coalitions = coalitions if coalitions is not None else load_coalitions()
     now = (now or datetime.now(timezone.utc)).astimezone(SAST)
     build_id = "B" + now.astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     out.mkdir(parents=True, exist_ok=True)
@@ -282,6 +310,7 @@ def build_site(
         "index.html": ("Home" if profiles else "Coming soon", index_body(profiles)),
         "privacy/index.html": ("Privacy and corrections", privacy_body()),
         "method/index.html": ("Method", method_body()),
+        COALITIONS_REL: ("Coalitions and mayoral teams", coalitions_body(coalitions)),
         "404.html": ("Page not found", not_found_body()),
     }
     pages.update(extra_pages(profiles))
@@ -303,6 +332,7 @@ def build_site(
         "generated_at_sast": now.isoformat(timespec="seconds"),
         "commit": commit,
         "profiles": len(profiles or []),
+        "coalitions": coalition_summary(coalitions),
         "pages": sorted(pages),
         "files": {str(p.relative_to(out)): _sha256(p) for p in files},
     }
@@ -319,6 +349,7 @@ class _PageScan(HTMLParser):
         self.draft_banner = False
         self.privacy_link = False
         self.method_link = False
+        self.coalitions_link = False
         self.in_draft = 0
         self.external_resources: list[str] = []
         self.text: list[str] = []
@@ -341,6 +372,8 @@ class _PageScan(HTMLParser):
                 self.privacy_link = True
             if href == METHOD_PATH:
                 self.method_link = True
+            if href == COALITIONS_PATH:
+                self.coalitions_link = True
         if tag in ("link", "img", "iframe", "object", "embed", "source", "video", "audio"):
             src = a.get("src") or (a.get("href") if tag == "link" else "")
             if src and re.match(r"^(https?:)?//", src) and not (tag == "link" and a.get("rel") == "canonical"):
@@ -391,6 +424,8 @@ def check_page(rel: str, html: str) -> list[str]:
         fails.append(f"{rel}: missing the link to /privacy/")
     if not s.method_link:
         fails.append(f"{rel}: missing the link to /method/")
+    if not s.coalitions_link:
+        fails.append(f"{rel}: missing the link to /coalitions/")
     if not re.search(r"<title>DRAFT ", html):
         fails.append(f"{rel}: <title> does not start with DRAFT")
     for src in s.external_resources:
@@ -412,8 +447,12 @@ def check_site(
     *,
     profiles: list[tuple[Path, dict[str, Any]]] | None = None,
     held: list[tuple[Path, dict[str, Any]]] | None = None,
+    coalitions: dict[str, Any] | None = None,
 ) -> list[str]:
     """Fail-closed checks on a built site directory.
+
+    CoalitionWatch (CHG-PW-025): every page's `cw-claim` elements must show one of the five labels and link a dated
+    source; `coalitions/index.html` must exist, and with `coalitions` the page must render every metro and claim.
 
     Every page: draft-site rules (`check_page`) and claim rules (`check_claims`: label shown, http(s)
     source link and source date on every non-Unknown, non-withheld claim, RoR line on adverse items). Fails if a withheld-source URL or title appears in the built output. With
@@ -421,6 +460,8 @@ def check_site(
     and every Withheld (POPIA) fact has a matching private-register entry. The missing-register
     guard keys off those fact labels, not the wording on the privacy page.
     """
+    from pwatch.coalitions import LABELS as COALITION_LABELS
+    from pwatch.site_coalitions import COALITIONS_REL, check_coalition_claims, check_coalition_coverage
     from pwatch.site_profiles import check_claims, check_coverage
 
     fails: list[str] = []
@@ -443,8 +484,12 @@ def check_site(
     method = out / "method" / "index.html"
     if not method.is_file():
         fails.append("method/index.html is missing")
-    elif "How profiles are built" not in method.read_text(encoding="utf-8"):
-        fails.append("method/index.html does not describe how profiles are built")
+    else:
+        method_html = method.read_text(encoding="utf-8")
+        if "How profiles are built" not in method_html:
+            fails.append("method/index.html does not describe how profiles are built")
+        if "Coalitions and mayoral teams" not in method_html or not all(f"<strong>{label}</strong>" in method_html for label in COALITION_LABELS):
+            fails.append("method/index.html does not describe the Coalitions page and its five labels")
     pages = sorted(out.rglob("*.html"))
     if not pages:
         fails.append("no HTML pages built")
@@ -452,6 +497,11 @@ def check_site(
         html = p.read_text(encoding="utf-8")
         fails += check_page(str(p.relative_to(out)), html)
         fails += check_claims(str(p.relative_to(out)), html)
+        fails += check_coalition_claims(str(p.relative_to(out)), html)
+    if coalitions is not None:
+        fails += check_coalition_coverage(out, coalitions)
+    elif not (out / COALITIONS_REL).is_file():
+        fails.append(f"{COALITIONS_REL} is missing")
     if profiles is not None:
         fails += check_coverage(out, profiles, held or [])
     from pwatch.withheld import check_tree_for_withheld_urls, check_withheld_register_for_profiles
