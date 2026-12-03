@@ -30,3 +30,7 @@ Role tiers and gazetted remuneration packages ([CHG-PW-015](../itil/changes/CHG-
 ## 6. National watch-list intake (plan only)
 
 A documented batch intake path for national and provincial public-office holders, party-only posts and non-office-holder public figures, ahead of the 2029 module ([CHG-PW-017](../itil/changes/CHG-PW-017-national-watchlist-rfc.md), RFC only, Design B). Batch 1: national executive: 1. Batch 2: cited entries, described in the RFC by aggregate counts and coarse role buckets only; named entries and specific sources stay in a private, non-committed file. Teammate-bot briefings are unverified intake. Each item must be re-checked against a primary source or reputable reporting and labelled before use; no intake entry is published on a profile until that check is done and a right-of-reply draft exists. A later BEE elites page stays off until those gates are met. Implementation needs its own named change and the owner's GO.
+
+## 7. Data-source expansion (plan only)
+
+A complete register of the public sources, and a phased plan for the other seven metros and national Parliament, using the five approved official sources ([CHG-PW-024](../itil/changes/CHG-PW-024-source-expansion-rfc.md), RFC only; register in [source-register.md](source-register.md)). Each phase is a separate named change with the owner's GO. No collector exists and no source is ingested.

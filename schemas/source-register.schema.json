@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://politicianwatch.grokforum.site/schemas/source-register.schema.json",
+  "title": "PoliticianWatch SA source register",
+  "description": "A complete, dated register of the public sources the project uses or plans to use, with access method, terms, update cadence, verification tier and POPIA notes. It is documentation of policy, not a collector configuration: no entry authorises a fetch. The domain-to-tier registry that the DQ gate reads stays in data/sources.json and changes only on the owner's confirmation. Public institutions and public-role facts only; no private individuals are named.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["register_version", "as_of", "change", "scope", "metros", "sources"],
+  "properties": {
+    "register_version": {"type": "integer", "minimum": 1},
+    "as_of": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "change": {"type": "string", "pattern": "^CHG-PW-\\d{3}$"},
+    "registry_note": {"type": "string", "minLength": 1},
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pilot", "targets", "fact_labels", "ror_default"],
+      "properties": {
+        "pilot": {"type": "string", "minLength": 1},
+        "targets": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "fact_labels": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "enum": ["Confirmed", "Reported", "Alleged", "Disputed", "Unknown", "Withheld (POPIA)"]}
+        },
+        "ror_default": {"type": "string", "const": "pending"}
+      }
+    },
+    "metros": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "name", "province", "phase"],
+        "properties": {
+          "code": {"type": "string", "enum": ["JHB", "TSH", "EKU", "ETH", "CPT", "NMA", "BUF", "MAN"]},
+          "name": {"type": "string", "minLength": 1},
+          "province": {"type": "string", "minLength": 1},
+          "phase": {"type": "string", "enum": ["pilot_live", "planned"]}
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/source"}
+    }
+  },
+  "$defs": {
+    "url_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "url", "kind", "verified"],
+      "properties": {
+        "label": {"type": "string", "minLength": 1},
+        "url": {"type": "string", "pattern": "^https?://"},
+        "kind": {"type": "string", "enum": ["landing", "api", "dataset", "documentation", "terms", "listing"]},
+        "verified": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+        "note": {"type": "string"}
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "name", "authority", "group", "status", "coverage", "urls", "formats", "update_cadence",
+        "verification_tier", "max_fact_label", "access_method", "automated_fetch", "terms_and_robots",
+        "rate_limit_etiquette", "cache_policy", "popia_notes", "ror_applies", "in_domain_registry",
+        "owner_go_required_before_use"
+      ],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "name": {"type": "string", "minLength": 1},
+        "authority": {"type": "string", "minLength": 1},
+        "group": {"type": "string", "enum": ["existing_primary", "approved_expansion", "restricted", "future_track"]},
+        "status": {
+          "type": "string",
+          "enum": ["active", "approved_not_ingested", "link_only_no_scrape", "manual_lookup_only", "deferred_private_intake"]
+        },
+        "coverage": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "enum": ["metro", "parliament_na", "parliament_ncop", "national_executive", "courts", "elections", "none"]}
+        },
+        "urls": {"type": "array", "items": {"$ref": "#/$defs/url_entry"}},
+        "endpoints": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "formats": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "update_cadence": {"type": "string", "minLength": 1},
+        "verification_tier": {"type": "string", "enum": ["1", "link_only", "not_applicable"]},
+        "max_fact_label": {"type": "string", "enum": ["Confirmed", "Reported", "none"]},
+        "access_method": {"type": "string", "enum": ["documented_api", "polite_http_get", "manual_by_hand", "link_only", "none"]},
+        "automated_fetch": {"type": "string", "enum": ["allowed_with_limits", "forbidden", "not_applicable"]},
+        "terms_and_robots": {"type": "string", "minLength": 1},
+        "rate_limit_etiquette": {"type": "string", "minLength": 1},
+        "cache_policy": {"type": "string", "minLength": 1},
+        "popia_notes": {"type": "string", "minLength": 1},
+        "ror_applies": {"type": "boolean"},
+        "in_domain_registry": {"type": "array", "items": {"type": "string"}},
+        "proposed_registry_additions": {"type": "array", "items": {"type": "string"}},
+        "owner_go_required_before_use": {"type": "boolean"},
+        "notes": {"type": "string"},
+        "private_names_included": {"type": "boolean", "const": false},
+        "public_site_enabled": {"type": "boolean", "const": false},
+        "separate_popia_review_required": {"type": "boolean", "const": true},
+        "named_owner_go_required": {"type": "boolean", "const": true}
+      }
+    }
+  }
+}

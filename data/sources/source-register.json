@@ -1,0 +1,757 @@
+{
+  "register_version": 1,
+  "as_of": "2026-12-03",
+  "change": "CHG-PW-024",
+  "registry_note": "This register describes sources and their rules. It does not change data/sources.json, the domain-to-tier registry read by `pwatch dq`; domains marked as proposed additions need the owner's confirmation first.",
+  "scope": {
+    "pilot": "City of Johannesburg LGE 2026: 269 active CV profiles (1 on hold) of 270 gazetted seats",
+    "targets": [
+      "Eight metropolitan municipalities: JHB, TSH, EKU, ETH, CPT, NMA, BUF, MAN",
+      "National Parliament: National Assembly and NCOP, with the national executive"
+    ],
+    "fact_labels": [
+      "Confirmed",
+      "Reported",
+      "Alleged",
+      "Disputed",
+      "Unknown",
+      "Withheld (POPIA)"
+    ],
+    "ror_default": "pending"
+  },
+  "metros": [
+    {
+      "code": "JHB",
+      "name": "City of Johannesburg",
+      "province": "Gauteng",
+      "phase": "pilot_live"
+    },
+    {
+      "code": "TSH",
+      "name": "City of Tshwane",
+      "province": "Gauteng",
+      "phase": "planned"
+    },
+    {
+      "code": "EKU",
+      "name": "City of Ekurhuleni",
+      "province": "Gauteng",
+      "phase": "planned"
+    },
+    {
+      "code": "ETH",
+      "name": "eThekwini",
+      "province": "KwaZulu-Natal",
+      "phase": "planned"
+    },
+    {
+      "code": "CPT",
+      "name": "City of Cape Town",
+      "province": "Western Cape",
+      "phase": "planned"
+    },
+    {
+      "code": "NMA",
+      "name": "Nelson Mandela Bay",
+      "province": "Eastern Cape",
+      "phase": "planned"
+    },
+    {
+      "code": "BUF",
+      "name": "Buffalo City",
+      "province": "Eastern Cape",
+      "phase": "planned"
+    },
+    {
+      "code": "MAN",
+      "name": "Mangaung",
+      "province": "Free State",
+      "phase": "planned"
+    }
+  ],
+  "sources": [
+    {
+      "id": "iec",
+      "name": "Electoral Commission of South Africa (IEC): results and seat calculations",
+      "authority": "Electoral Commission of South Africa",
+      "group": "existing_primary",
+      "status": "active",
+      "coverage": [
+        "metro",
+        "elections"
+      ],
+      "urls": [
+        {
+          "label": "IEC site",
+          "url": "https://www.elections.org.za/pw/",
+          "kind": "landing",
+          "verified": "2026-12-03"
+        },
+        {
+          "label": "IEC results portal",
+          "url": "https://results.elections.org.za/home/",
+          "kind": "landing",
+          "verified": "2026-12-03"
+        },
+        {
+          "label": "Pilot seat calculation, Johannesburg (event 1887)",
+          "url": "https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/GP/JHB.pdf",
+          "kind": "dataset",
+          "verified": null,
+          "note": "Pinned in config/sources.yaml with a sha256. On 3 Dec 2026 the results host answered HTTP 526 for this PDF, so the equivalent documents for the other seven metros were not located; each must be found, hashed and recorded by the metro change that needs it."
+        }
+      ],
+      "endpoints": [
+        "LGEPublicReports/<event id>/Seat Calculation Detail/<province>/<metro>.pdf (pattern observed for the Johannesburg pilot only; unverified for other metros)"
+      ],
+      "formats": [
+        "PDF",
+        "HTML"
+      ],
+      "update_cadence": "Event-driven: after each election and by-election; the seat calculation is fixed once certified.",
+      "verification_tier": "1",
+      "max_fact_label": "Confirmed",
+      "access_method": "polite_http_get",
+      "automated_fetch": "allowed_with_limits",
+      "terms_and_robots": "Official public records. Reuse terms not yet confirmed by the IEC (RSK-008); an enquiry is drafted only after an owner GO. Pinned documents are fetched once and checked by sha256.",
+      "rate_limit_etiquette": "One request at a time, identify the project in the User-Agent, back off on any 429 or 5xx, and never run a fetch loop against a live host.",
+      "cache_policy": "Fetch through `pwatch fetch-source` so the raw page and its real fetch time land in the raw layer and `data/raw/manifest.jsonl`; reuse the stored copy for the run; refetch only when the cadence says the source changed.",
+      "popia_notes": "Party seat totals and elected-office facts only. No candidate ID numbers, addresses or personal contacts.",
+      "ror_applies": false,
+      "in_domain_registry": [
+        "elections.org.za",
+        "results.elections.org.za"
+      ],
+      "owner_go_required_before_use": false,
+      "notes": "Primary record of who was elected, with the Government Gazette. Active in the Johannesburg pilot."
+    },
+    {
+      "id": "government_gazette",
+      "name": "Government Gazette (Government Printing Works), including the list of elected councillors",
+      "authority": "Government Printing Works / Electoral Commission of South Africa",
+      "group": "existing_primary",
+      "status": "active",
+      "coverage": [
+        "metro",
+        "national_executive",
+        "elections"
+      ],
+      "urls": [
+        {
+          "label": "Government Printing Works",
+          "url": "https://www.gpwonline.co.za/",
+          "kind": "landing",
+          "verified": "2026-12-03"
+        },
+        {
+          "label": "Gazette Finder copy: Gazette 55741 index",
+          "url": "https://www.gazettefinder.co.za/gazettes/government-gazette/2026/55741/",
+          "kind": "listing",
+          "verified": "2026-12-03",
+          "note": "Pinned by sha256 in config/sources.yaml (`iec_gazette`)."
+        }
+      ],
+      "endpoints": [
+        "Gazette 55741, notice 8183 (13 Nov 2026): list of elected councillors, Johannesburg pilot"
+      ],
+      "formats": [
+        "PDF"
+      ],
+      "update_cadence": "Per issue. Elected-councillor lists and remuneration notices appear after each election; by-election and vacancy notices as gazetted.",
+      "verification_tier": "1",
+      "max_fact_label": "Confirmed",
+      "access_method": "polite_http_get",
+      "automated_fetch": "allowed_with_limits",
+      "terms_and_robots": "Official gazetted notices. Fetch the specific issue by URL and check its sha256; no crawling of the Gazette listings.",
+      "rate_limit_etiquette": "One request at a time, identify the project in the User-Agent, back off on any 429 or 5xx, and never run a fetch loop against a live host.",
+      "cache_policy": "Fetch through `pwatch fetch-source` so the raw page and its real fetch time land in the raw layer and `data/raw/manifest.jsonl`; reuse the stored copy for the run; refetch only when the cadence says the source changed.",
+      "popia_notes": "Names, party, seat type and ward or PR rank as gazetted. Nothing beyond the gazetted public-role fields.",
+      "ror_applies": false,
+      "in_domain_registry": [
+        "gazettefinder.co.za",
+        "gpwonline.co.za"
+      ],
+      "owner_go_required_before_use": false,
+      "notes": "Each metro needs its own gazetted list located, hashed and recorded before a roster is committed. The metro-by-metro issue numbers are not asserted here."
+    },
+    {
+      "id": "city_of_johannesburg",
+      "name": "City of Johannesburg official notices, statements and minutes",
+      "authority": "City of Johannesburg Metropolitan Municipality",
+      "group": "existing_primary",
+      "status": "active",
+      "coverage": [
+        "metro"
+      ],
+      "urls": [
+        {
+          "label": "City of Johannesburg site",
+          "url": "https://www.joburg.org.za/",
+          "kind": "landing",
+          "verified": "2026-12-03"
+        }
+      ],
+      "formats": [
+        "HTML",
+        "PDF"
+      ],
+      "update_cadence": "Irregular; council and mayoral-committee notices follow council sittings.",
+      "verification_tier": "1",
+      "max_fact_label": "Confirmed",
+      "access_method": "polite_http_get",
+      "automated_fetch": "allowed_with_limits",
+      "terms_and_robots": "Official municipal publications. City directory pages returned HTTP 404 at the 20 Nov 2026 check, so council offices stay Unknown until a stable official page exists.",
+      "rate_limit_etiquette": "One request at a time, identify the project in the User-Agent, back off on any 429 or 5xx, and never run a fetch loop against a live host.",
+      "cache_policy": "Fetch through `pwatch fetch-source` so the raw page and its real fetch time land in the raw layer and `data/raw/manifest.jsonl`; reuse the stored copy for the run; refetch only when the cadence says the source changed.",
+      "popia_notes": "Official office contacts only; no personal phones or emails.",
+      "ror_applies": false,
+      "in_domain_registry": [
+        "joburg.org.za"
+      ],
+      "owner_go_required_before_use": false,
+      "notes": "Other metros: each metro's own official site is a candidate source of the same kind and needs the owner's confirmation before it is added to the domain registry."
+    },
+    {
+      "id": "pmg",
+      "name": "Parliamentary Monitoring Group (PMG)",
+      "authority": "Parliamentary Monitoring Group",
+      "group": "approved_expansion",
+      "status": "approved_not_ingested",
+      "coverage": [
+        "parliament_na",
+        "parliament_ncop",
+        "national_executive"
+      ],
+      "urls": [
+        {
+          "label": "PMG website",
+          "url": "https://pmg.org.za/",
+          "kind": "landing",
+          "verified": "2026-12-03"
+        },
+        {
+          "label": "PMG members list",
+          "url": "https://pmg.org.za/members/",
+          "kind": "listing",
+          "verified": "2026-12-03"
+        },
+        {
+          "label": "PMG committee meetings",
+          "url": "https://pmg.org.za/committee-meetings/",
+          "kind": "listing",
+          "verified": "2026-12-03"
+        },
+        {
+          "label": "PMG API root",
+          "url": "https://api.pmg.org.za/",
+          "kind": "api",
+          "verified": "2026-12-03"
+        },
+        {
+          "label": "PMG API documentation",
+          "url": "https://github.com/OpenUpSA/pmg-cms-2/blob/master/API.md",
+          "kind": "documentation",
+          "verified": "2026-12-03"
+        },
+        {
+          "label": "PMG API: members",
+          "url": "https://api.pmg.org.za/member/",
+          "kind": "api",
+          "verified": "2026-12-03"
+        },
+        {
+          "label": "PMG API: committee meetings",
+          "url": "https://api.pmg.org.za/committee-meeting/",
+          "kind": "api",
+          "verified": "2026-12-03"
+        },
+        {
+          "label": "PMG API: questions and replies",
+          "url": "https://api.pmg.org.za/question_reply/",
+          "kind": "api",
+          "verified": "2026-12-03"
+        }
+      ],
+      "endpoints": [
+        "/member/",
+        "/minister/",
+        "/committee/",
+        "/committee-meeting/",
+        "/committee-meeting-attendance/",
+        "/committee-question/",
+        "/question_reply/",
+        "/bill/",
+        "/hansard/",
+        "/tabled-committee-report/",
+        "/gazette/",
+        "/briefing/"
+      ],
+      "formats": [
+        "JSON (read-only API, 50 results per page, filter[field]=value)",
+        "HTML"
+      ],
+      "update_cadence": "Continuous while Parliament sits; committee reports and replies appear after meetings and tablings.",
+      "verification_tier": "1",
+      "max_fact_label": "Confirmed",
+      "access_method": "documented_api",
+      "automated_fetch": "allowed_with_limits",
+      "terms_and_robots": "The API is documented as freely available and read-only. The site robots.txt allows crawling in general but carries content signals (search yes, AI training no) and blocks named training crawlers; this project reads records for a public register and never trains a model on them. Site pages state 'Content available under a Creative Commons Attribution 3.0 South Africa license' and ask readers not to scrape and to use the API: attribute PMG on every use. A PMG republication of a party statement stays a party statement. Use only documented endpoints; no undocumented /v2/ path.",
+      "rate_limit_etiquette": "One request at a time, identify the project in the User-Agent, back off on any 429 or 5xx, and never run a fetch loop against a live host. Page through `next` links slowly.",
+      "cache_policy": "Fetch through `pwatch fetch-source` so the raw page and its real fetch time land in the raw layer and `data/raw/manifest.jsonl`; reuse the stored copy for the run; refetch only when the cadence says the source changed.",
+      "popia_notes": "Public role only: membership, committee seats, attendance, questions asked and replies. No personal phones, emails or addresses; omit anything that is not the office-bearer's own public record.",
+      "ror_applies": true,
+      "in_domain_registry": [
+        "pmg.org.za",
+        "static.pmg.org.za"
+      ],
+      "owner_go_required_before_use": true,
+      "notes": "Registered tier 1 by owner decision of 20 Nov 2026. Not ingested. A collector needs a named change and a quoted owner GO."
+    },
+    {
+      "id": "treasury_municipal_data",
+      "name": "National Treasury municipal data (Municipal Money API, MFMA)",
+      "authority": "National Treasury",
+      "group": "approved_expansion",
+      "status": "approved_not_ingested",
+      "coverage": [
+        "metro"
+      ],
+      "urls": [
+        {
+          "label": "Municipal data API root",
+          "url": "https://municipaldata.treasury.gov.za/api/",
+          "kind": "api",
+          "verified": "2026-12-03"
+        },
+        {
+          "label": "Municipal data API documentation",
+          "url": "https://municipaldata.treasury.gov.za/docs",
+          "kind": "documentation",
+          "verified": "2026-12-03"
+        },
+        {
+          "label": "Municipal data Terms of Use",
+          "url": "https://municipaldata.treasury.gov.za/terms",
+          "kind": "terms",
+          "verified": "2026-12-03"
+        },
+        {
+          "label": "Municipal data API: cubes",
+          "url": "https://municipaldata.treasury.gov.za/api/cubes",
+          "kind": "api",
+          "verified": "2026-12-03"
+        },
+        {
+          "label": "Municipal data API: officials cube",
+          "url": "https://municipaldata.treasury.gov.za/api/cubes/officials",
+          "kind": "api",
+          "verified": "2026-12-03"
+        },
+        {
+          "label": "Municipal data API: municipalities cube",
+          "url": "https://municipaldata.treasury.gov.za/api/cubes/municipalities",
+          "kind": "api",
+          "verified": "2026-12-03"
+        },
+        {
+          "label": "Municipal Money public site",
+          "url": "https://municipalmoney.gov.za/",
+          "kind": "landing",
+          "verified": "2026-12-03"
+        },
+        {
+          "label": "MFMA information site",
+          "url": "https://mfma.treasury.gov.za/",
+          "kind": "landing",
+          "verified": "2026-12-03"
+        },
+        {
+          "label": "National Treasury",
+          "url": "https://www.treasury.gov.za/",
+          "kind": "landing",
+          "verified": "2026-12-03"
+        }
+      ],
+      "endpoints": [
+        "/api/cubes/municipalities/facts (metro codes JHB, TSH, EKU, ETH, CPT, NMA, BUF, MAN)",
+        "/api/cubes/officials/facts",
+        "/api/cubes/incexp_v2, /api/cubes/audit_opinions, /api/cubes/uifwexp (finance context, later phase)"
+      ],
+      "formats": [
+        "JSON (Babbage-style cubes: facts, members, aggregate)",
+        "HTML",
+        "PDF (MFMA circulars)"
+      ],
+      "update_cadence": "Section 71 submissions are periodic; the officials cube lags elections until Treasury refreshes. Audited figures arrive after the audit cycle.",
+      "verification_tier": "1",
+      "max_fact_label": "Confirmed",
+      "access_method": "documented_api",
+      "automated_fetch": "allowed_with_limits",
+      "terms_and_robots": "Terms of Use at https://municipaldata.treasury.gov.za/terms allow free reuse, commercial or not, on conditions: acknowledge National Treasury as the source with the date of publication, do not mislead or distort, do not reduce the protection of personal information, and do not claim or imply Treasury endorsement. robots.txt on the data host allows crawling with Crawl-Delay 120. Treat 120 seconds between requests to the data host as the minimum gap and use the API, not HTML pages. Figures are as submitted by each municipality and can be amended later.",
+      "rate_limit_etiquette": "Honour Crawl-Delay 120 on the data host: at most one request every 120 seconds, a small number of pages per run, and prefer the API to HTML. Back off on any 429 or 5xx.",
+      "cache_policy": "Fetch through `pwatch fetch-source` so the raw page and its real fetch time land in the raw layer and `data/raw/manifest.jsonl`; reuse the stored copy for the run; refetch only when the cadence says the source changed.",
+      "popia_notes": "The officials cube carries names with personal email and phone fields and staff roles. Publish only elected office-bearers' official council channels; drop secretary and staff rows and every contact field not on the official council list. Finance cubes are municipal, not personal.",
+      "ror_applies": true,
+      "in_domain_registry": [
+        "municipaldata.treasury.gov.za"
+      ],
+      "proposed_registry_additions": [
+        "municipalmoney.gov.za",
+        "mfma.treasury.gov.za",
+        "treasury.gov.za"
+      ],
+      "owner_go_required_before_use": true,
+      "notes": "Only municipaldata.treasury.gov.za is in the domain registry (owner, 20 Nov 2026). The public Municipal Money site, the MFMA site and treasury.gov.za are proposed additions that need the owner's confirmation. On 3 Dec 2026 the MFMA circulars pages returned a server error, so no circular URL is recorded."
+    },
+    {
+      "id": "parliament",
+      "name": "Parliament of the Republic of South Africa",
+      "authority": "Parliament of the Republic of South Africa",
+      "group": "approved_expansion",
+      "status": "approved_not_ingested",
+      "coverage": [
+        "parliament_na",
+        "parliament_ncop",
+        "national_executive"
+      ],
+      "urls": [
+        {
+          "label": "Parliament site",
+          "url": "https://www.parliament.gov.za/",
+          "kind": "landing",
+          "verified": "2026-12-03"
+        },
+        {
+          "label": "Register of Members' Interests",
+          "url": "https://www.parliament.gov.za/register-members-interests",
+          "kind": "listing",
+          "verified": "2026-12-03"
+        },
+        {
+          "label": "Parliamentary groups (party and chamber lists)",
+          "url": "https://www.parliament.gov.za/group-details",
+          "kind": "listing",
+          "verified": "2026-12-03"
+        },
+        {
+          "label": "Committees",
+          "url": "https://www.parliament.gov.za/committees",
+          "kind": "listing",
+          "verified": "2026-12-03"
+        },
+        {
+          "label": "Committee meetings",
+          "url": "https://www.parliament.gov.za/committee-meetings",
+          "kind": "listing",
+          "verified": "2026-12-03"
+        },
+        {
+          "label": "Questions and replies",
+          "url": "https://www.parliament.gov.za/questions-and-replies",
+          "kind": "listing",
+          "verified": "2026-12-03"
+        },
+        {
+          "label": "Hansard",
+          "url": "https://www.parliament.gov.za/hansard",
+          "kind": "listing",
+          "verified": "2026-12-03"
+        },
+        {
+          "label": "Minutes of proceedings",
+          "url": "https://www.parliament.gov.za/minutes-proceedings",
+          "kind": "listing",
+          "verified": "2026-12-03"
+        },
+        {
+          "label": "Order papers",
+          "url": "https://www.parliament.gov.za/order-papers",
+          "kind": "listing",
+          "verified": "2026-12-03"
+        },
+        {
+          "label": "Parliamentary news",
+          "url": "https://www.parliament.gov.za/news",
+          "kind": "listing",
+          "verified": "2026-12-03"
+        },
+        {
+          "label": "Disclaimer and copyright",
+          "url": "https://www.parliament.gov.za/disclaimer",
+          "kind": "terms",
+          "verified": "2026-12-03"
+        }
+      ],
+      "endpoints": [
+        "/register-members-interests (June 2026 v2 PDF checked 20 Nov 2026)",
+        "/group-details?chamber=2 and ?chamber=3",
+        "/hansard, /minutes-proceedings, /order-papers, /questions-and-replies, /committee-meetings"
+      ],
+      "formats": [
+        "HTML",
+        "PDF"
+      ],
+      "update_cadence": "Per sitting and per committee meeting; the Register of Members' Interests is published periodically (an annual edition with updates).",
+      "verification_tier": "1",
+      "max_fact_label": "Confirmed",
+      "access_method": "polite_http_get",
+      "automated_fetch": "allowed_with_limits",
+      "terms_and_robots": "robots.txt disallows only /searchresults. The disclaimer reserves intellectual property rights in site content, so quote briefly with attribution and link; do not mirror whole publications. No documented API: fetch named pages and PDFs only, never crawl.",
+      "rate_limit_etiquette": "One request at a time, identify the project in the User-Agent, back off on any 429 or 5xx, and never run a fetch loop against a live host. Fetch a named page or PDF, not a site crawl.",
+      "cache_policy": "Fetch through `pwatch fetch-source` so the raw page and its real fetch time land in the raw layer and `data/raw/manifest.jsonl`; reuse the stored copy for the run; refetch only when the cadence says the source changed.",
+      "popia_notes": "Publish only the office-bearer's own public section of the Register. Omit family and dependent details, private addresses and personal contacts. Statements of party leaders are party statements, labelled Reported.",
+      "ror_applies": true,
+      "in_domain_registry": [
+        "parliament.gov.za"
+      ],
+      "owner_go_required_before_use": true,
+      "notes": "Registered tier 1 by owner decision of 20 Nov 2026. The national 2029 module plan stays as written in docs/national-2029-module.md; this register adds no earlier start date."
+    },
+    {
+      "id": "justice",
+      "name": "Department of Justice and Constitutional Development, and court records",
+      "authority": "Department of Justice and Constitutional Development",
+      "group": "approved_expansion",
+      "status": "approved_not_ingested",
+      "coverage": [
+        "courts",
+        "national_executive"
+      ],
+      "urls": [
+        {
+          "label": "Department of Justice site",
+          "url": "https://www.justice.gov.za/",
+          "kind": "landing",
+          "verified": "2026-12-03"
+        },
+        {
+          "label": "South African courts",
+          "url": "https://www.justice.gov.za/about/sa-courts.html",
+          "kind": "listing",
+          "verified": "2026-12-03"
+        },
+        {
+          "label": "Website terms and conditions",
+          "url": "https://www.justice.gov.za/about_web/terms_conditions.htm",
+          "kind": "terms",
+          "verified": "2026-12-03"
+        },
+        {
+          "label": "Judiciary of South Africa",
+          "url": "https://www.judiciary.org.za/",
+          "kind": "landing",
+          "verified": "2026-12-03",
+          "note": "Linked from the Department's site. Court rolls and judgments sit with the courts and the judiciary, not on justice.gov.za. Not in the domain registry."
+        }
+      ],
+      "endpoints": [
+        "Court and tribunal records cited by URL, one item at a time"
+      ],
+      "formats": [
+        "HTML",
+        "PDF"
+      ],
+      "update_cadence": "Irregular; per judgment, order or published roll.",
+      "verification_tier": "1",
+      "max_fact_label": "Confirmed",
+      "access_method": "manual_by_hand",
+      "automated_fetch": "forbidden",
+      "terms_and_robots": "robots.txt disallows /admin/, /login/, /cart/, /checkout/, /search/ and /cgi-bin/. Several court-related paths answered HTTP 403 or 404 for automated requests on 3 Dec 2026, and no court-roll endpoint was found on justice.gov.za. Court matters are therefore looked up by hand, and the project does not build a court-roll scraper. SAFLII stays hand-lookup only (see `saflii`).",
+      "rate_limit_etiquette": "No automated access. By-hand citation of a specific judgment or order, with its date and URL.",
+      "cache_policy": "Record the citation, date and URL in the profile; keep no copy of a judgment in the repository.",
+      "popia_notes": "Court matters attach only to a public figure through the two-detail identity rule and carry right of reply `pending`. Private litigants, witnesses, minors and victims are never named; use roles. Withheld (POPIA) applies where a source carries personal details that are not published here.",
+      "ror_applies": true,
+      "in_domain_registry": [
+        "justice.gov.za",
+        "supremecourtofappeal.org.za",
+        "lawlibrary.org.za"
+      ],
+      "proposed_registry_additions": [
+        "judiciary.org.za"
+      ],
+      "owner_go_required_before_use": true,
+      "notes": "Registered tier 1 by owner decision of 20 Nov 2026 (including the Special Tribunal). The judiciary domain is a proposed addition that needs the owner's confirmation."
+    },
+    {
+      "id": "presidency",
+      "name": "The Presidency",
+      "authority": "The Presidency of the Republic of South Africa",
+      "group": "approved_expansion",
+      "status": "approved_not_ingested",
+      "coverage": [
+        "national_executive"
+      ],
+      "urls": [
+        {
+          "label": "The Presidency (presidency.gov.za)",
+          "url": "https://www.presidency.gov.za/",
+          "kind": "landing",
+          "verified": "2026-12-03"
+        },
+        {
+          "label": "The Presidency (thepresidency.gov.za, same site)",
+          "url": "https://www.thepresidency.gov.za/",
+          "kind": "landing",
+          "verified": "2026-12-03"
+        },
+        {
+          "label": "Speeches, statements and advisories",
+          "url": "https://www.presidency.gov.za/speeches-statements-advisories",
+          "kind": "listing",
+          "verified": "2026-12-03"
+        },
+        {
+          "label": "Cabinet statements",
+          "url": "https://www.presidency.gov.za/cabinet-statement",
+          "kind": "listing",
+          "verified": "2026-12-03"
+        },
+        {
+          "label": "Publications",
+          "url": "https://www.presidency.gov.za/publications",
+          "kind": "listing",
+          "verified": "2026-12-03"
+        },
+        {
+          "label": "Events calendar",
+          "url": "https://www.presidency.gov.za/events-calendar",
+          "kind": "listing",
+          "verified": "2026-12-03"
+        }
+      ],
+      "endpoints": [
+        "/speeches-statements-advisories",
+        "/cabinet-statement",
+        "/publications",
+        "/node/<id> (individual transcripts and statements)"
+      ],
+      "formats": [
+        "HTML",
+        "PDF"
+      ],
+      "update_cadence": "Per announcement, statement or Cabinet meeting.",
+      "verification_tier": "1",
+      "max_fact_label": "Confirmed",
+      "access_method": "polite_http_get",
+      "automated_fetch": "allowed_with_limits",
+      "terms_and_robots": "Both hostnames served the same site on 3 Dec 2026. The robots.txt on the presidency.gov.za host is the standard Drupal file and does not bar the pages above. No published API or terms of reuse were found; treat content as official public record, quote briefly and link.",
+      "rate_limit_etiquette": "One request at a time, identify the project in the User-Agent, back off on any 429 or 5xx, and never run a fetch loop against a live host.",
+      "cache_policy": "Fetch through `pwatch fetch-source` so the raw page and its real fetch time land in the raw layer and `data/raw/manifest.jsonl`; reuse the stored copy for the run; refetch only when the cadence says the source changed.",
+      "popia_notes": "Appointments, proclamations, speeches and transcripts of public office-bearers only. A transcript is the office-bearer's own words, not proof of what they say is true: label the content as stated, and the claim Reported or Alleged unless a second primary record confirms it.",
+      "ror_applies": true,
+      "in_domain_registry": [
+        "thepresidency.gov.za"
+      ],
+      "proposed_registry_additions": [
+        "presidency.gov.za"
+      ],
+      "owner_go_required_before_use": true,
+      "notes": "Registered tier 1 by owner decision of 20 Nov 2026 under thepresidency.gov.za, including SIU reports. presidency.gov.za is a proposed addition because transcripts are now linked on that hostname."
+    },
+    {
+      "id": "electionsepush",
+      "name": "ElectionSePush",
+      "authority": "ElectionSePush (third party)",
+      "group": "restricted",
+      "status": "link_only_no_scrape",
+      "coverage": [
+        "none"
+      ],
+      "urls": [
+        {
+          "label": "ElectionSePush elections page (link target only)",
+          "url": "https://esp.info/elections",
+          "kind": "landing",
+          "verified": null,
+          "note": "Not checked by this change."
+        }
+      ],
+      "formats": [
+        "not applicable"
+      ],
+      "update_cadence": "not applicable",
+      "verification_tier": "link_only",
+      "max_fact_label": "none",
+      "access_method": "link_only",
+      "automated_fetch": "forbidden",
+      "terms_and_robots": "Personal or internal use only; no redistribution; no derivative works. Never fetched, scraped, copied or reused. A link to the public page is allowed and nothing more.",
+      "rate_limit_etiquette": "No requests of any kind.",
+      "cache_policy": "Nothing is stored.",
+      "popia_notes": "No data is taken, so no personal data is processed from this source.",
+      "ror_applies": false,
+      "in_domain_registry": [
+        "esp.info"
+      ],
+      "owner_go_required_before_use": true,
+      "notes": "Registry tier `link_only`; `pwatch dq` fails any fact that cites it."
+    },
+    {
+      "id": "saflii",
+      "name": "SAFLII (Southern African Legal Information Institute)",
+      "authority": "SAFLII",
+      "group": "restricted",
+      "status": "manual_lookup_only",
+      "coverage": [
+        "courts"
+      ],
+      "urls": [
+        {
+          "label": "SAFLII home (hand lookup only)",
+          "url": "https://www.saflii.org/",
+          "kind": "landing",
+          "verified": null,
+          "note": "Not requested by this change."
+        }
+      ],
+      "formats": [
+        "HTML"
+      ],
+      "update_cadence": "Per published judgment.",
+      "verification_tier": "1",
+      "max_fact_label": "Confirmed",
+      "access_method": "manual_by_hand",
+      "automated_fetch": "forbidden",
+      "terms_and_robots": "Consulted by hand only and never fetched automatically. A judgment found by hand is cited by its neutral citation, date and URL; the cited court's own copy is preferred where one exists.",
+      "rate_limit_etiquette": "No automated access of any kind.",
+      "cache_policy": "Record the citation only; keep no copy of a judgment.",
+      "popia_notes": "Judgments can name private litigants and witnesses. Publish only what attaches to the public figure, and use roles for everyone else.",
+      "ror_applies": true,
+      "in_domain_registry": [
+        "saflii.org"
+      ],
+      "owner_go_required_before_use": true,
+      "notes": "Rule from AGENTS.md: do not fetch SAFLII automatically."
+    },
+    {
+      "id": "beewatch_beneficiaries_research",
+      "name": "Prof Gumede / BEEWatch beneficiaries research track",
+      "authority": "Research track (no published dataset)",
+      "group": "future_track",
+      "status": "deferred_private_intake",
+      "coverage": [
+        "none"
+      ],
+      "urls": [],
+      "formats": [
+        "not applicable"
+      ],
+      "update_cadence": "not applicable",
+      "verification_tier": "not_applicable",
+      "max_fact_label": "none",
+      "access_method": "none",
+      "automated_fetch": "not_applicable",
+      "terms_and_robots": "Deferred. Nothing is collected, linked or published from this track. It may only become a source after a separate POPIA review and a named owner GO.",
+      "rate_limit_etiquette": "No requests of any kind.",
+      "cache_policy": "Nothing is stored in this repository.",
+      "popia_notes": "OFF on the public site. No private individual is named in this register or anywhere in the public tree. The BEE elites page stays disabled (CHG-PW-017 decision 2). Any later use needs a separate POPIA review, the two-detail match and right of reply `pending` per item.",
+      "ror_applies": true,
+      "in_domain_registry": [],
+      "owner_go_required_before_use": true,
+      "private_names_included": false,
+      "public_site_enabled": false,
+      "separate_popia_review_required": true,
+      "named_owner_go_required": true,
+      "notes": "Linked future source, private intake only. Working material, if any, stays outside this repository."
+    }
+  ]
+}
