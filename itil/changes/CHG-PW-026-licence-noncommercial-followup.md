@@ -1,5 +1,6 @@
 # CHG-PW-026 — Non-commercial licence: confirm the live set, add an earlier-versions clause, close scope gaps (RFC-only)
 
+**Superseded:** by CHG-PW-028 (5 Dec 2026). The owner chose AGPL-3.0 and CC BY-SA 4.0 instead of the PolyForm Noncommercial / CC BY-NC-SA set this draft describes. Kept as history; do not implement.
 **Status:** DRAFT — RFC text only. No licence file is changed, nothing is implemented, reviewed, merged or deployed.
 **Environment:** DEV — branch `rfc/non-commercial-licence-update` in GrokForum/politicianwatch-sa, cut from `origin/main` `4c179460508c69d8b4e2828f9a843927f7d450ac`. Does not point at a production host, database, mailbox or DNS. This RFC changes no `LICENSE`, `LICENSE-DATA` or `COMMERCIAL.md`; the proposed texts are quoted below for the owner to approve or change. Any implementation, merge or publish needs a separate pull request and a quoted owner GO on the exact head. This RFC does not authorise a push, pull request, merge or deploy.
 **Pre-change SHA (rollback base):** `4c179460508c69d8b4e2828f9a843927f7d450ac` (`origin/main` when this RFC started, 3 Dec 2026, Africa/Johannesburg).
