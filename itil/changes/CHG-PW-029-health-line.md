@@ -15,7 +15,7 @@ Add one site-wide health line, on every generated HTML page, that shows the real
 
 ## Cadence checked
 
-The documented nightly run starts at 01:30 UTC (03:30 SAST). The health line uses the recorded data-refresh time in `data/refresh.json` (the last data publish's `generated_at_sast`, `2026-12-05T11:19:42+02:00`), not `datetime.now()` of a chrome rebuild and not the site-repository commit time. A scheduled nightly build may set `PW_DATA_REFRESHED` to that run's SAST time so a successful refresh moves the stamp. The line is stale 24 hours plus six hours' grace after the stamp (30 hours).
+The documented nightly run starts at 01:30 UTC (03:30 SAST). The health line uses the recorded data-refresh time in `data/refresh.json` (the last data publish's `generated_at_sast`, `2026-12-05T11:19:42+02:00`), not `datetime.now()` of a chrome rebuild and not the site-repository commit time. A nightly site build must not set `PW_DATA_REFRESHED` to the build clock; the stamp stays in `data/refresh.json` until a data refresh actually succeeds. `PW_DATA_REFRESHED` remains available for that case only. The line is stale 24 hours plus six hours' grace after the stamp (30 hours).
 
 ## Exact files
 
@@ -23,7 +23,7 @@ The documented nightly run starts at 01:30 UTC (03:30 SAST). The health line use
 - `pwatch/health_line.py` — load the stamp (env override or the file), format SAST, emit markup. Fail closed on a missing or unusable record.
 - `pwatch/site.py` — health line under the DRAFT banner; `script-src 'self'`; copy `/assets/health-line.js`; record `data_refreshed_sast` in the manifest; site check requires the line and allows only that script; Jekyll `_config.yml` excludes `changes/`; `.js` is an allowed site file type; privacy page describes the script.
 - `pwatch/site_assets/health-line.js` and `pwatch/site_assets/site.css`.
-- `.github/workflows/nightly.yml` — set `PW_DATA_REFRESHED` on the nightly site build; rsync `--exclude changes/` in addition to the existing licence, `CNAME`, `README.md` and `.git` excludes; do not add `--delete-excluded`.
+- `.github/workflows/nightly.yml` — do not set `PW_DATA_REFRESHED` to the build clock (the health line reads `data/refresh.json`); rsync `--exclude changes/` in addition to the existing licence, `CNAME`, `README.md` and `.git` excludes; do not add `--delete-excluded`.
 - Tests, this RFC, `STATUS.md`, `itil/registers/change-log.md`.
 
 ## What stays
@@ -38,7 +38,7 @@ The nightly publish uses `rsync -a --delete`. It must exclude `changes/` so RFC 
 
 ## Success
 
-- Every built HTML page shows "Data last refreshed" with the recorded SAST time, which stays put when the site is rebuilt with a different `now`.
+- Every built HTML page shows "Data last refreshed" with the recorded SAST time from `data/refresh.json`, which stays put when the site is rebuilt with a different `now` or on a chrome-only nightly.
 - The default test build's `generated_at_sast` and `data_refreshed_sast` differ.
 - `pytest -q` passes in a clean environment, including the live rsync test that `changes/` survives `--delete`.
 - Indexing remains off.

@@ -282,3 +282,12 @@ def test_publish_rsync_keeps_preserved_files_and_deletes_stale(tmp_path: Path) -
     assert (dest / "LICENSE").read_text(encoding="utf-8") == tokens["LICENSE"]
     assert (dest / "README.md").read_text(encoding="utf-8") == tokens["README.md"]
     assert (dest / "changes" / "RFC-KEEP.md").read_text(encoding="utf-8") == "SITE CHANGES TOKEN-CHANGES\n"
+
+
+def test_nightly_site_build_does_not_set_data_refresh_to_build_time() -> None:
+    """The health line follows data/refresh.json; a nightly must not stamp the build clock."""
+    build = next(s for s in wf()["jobs"]["build"]["steps"] if (s.get("name") or "") == "Build site")
+    script = build.get("run") or ""
+    assert "PW_DATA_REFRESHED" not in script
+    assert "datetime.now" not in script
+
