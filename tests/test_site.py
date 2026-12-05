@@ -56,7 +56,8 @@ def test_every_page_has_noindex_draft_banner_csp_and_privacy_link(built: Path) -
         assert s.privacy_link, p
         assert s.method_link, p
         assert s.csp == [CSP], p
-        assert not s.has_script, p
+        assert s.script_srcs == ["/assets/health-line.js"], p
+        assert 'class="health-line"' in html, p
         assert "count.js" not in html and "gc.zgo.at" not in html, p
         assert "<title>DRAFT · " in html, p
         assert 'href="https://watch.grokforum.site/"' in html, p
@@ -120,8 +121,13 @@ def test_manifest_and_jekyll_config(built: Path) -> None:
     m = json.loads((built / "manifest.json").read_text(encoding="utf-8"))
     assert m["status"] == "draft" and m["build_id"] == "B20261119T013000Z"
     assert m["generated_at_sast"] == "2026-11-19T03:30:00+02:00"
+    assert m["data_refreshed_sast"] == "2026-12-05T11:19:42+02:00"
+    assert m["data_cadence"] == "nightly"
+    assert m["data_refreshed_sast"] != m["generated_at_sast"]
     assert "index.html" in m["files"] and "robots.txt" in m["files"]
-    assert "README.md" in (built / "_config.yml").read_text(encoding="utf-8")
+    assert "assets/health-line.js" in m["files"]
+    cfg = (built / "_config.yml").read_text(encoding="utf-8")
+    assert "README.md" in cfg and "changes/" in cfg
 
 
 @pytest.mark.parametrize(
@@ -129,7 +135,7 @@ def test_manifest_and_jekyll_config(built: Path) -> None:
     [
         (lambda h: h.replace('<meta name="robots" content="noindex, nofollow">', ""), "noindex"),
         (lambda h: h.replace("<strong>DRAFT.</strong>", "<strong>Note.</strong>"), "DRAFT banner"),
-        (lambda h: h.replace("</main>", "<script>alert(1)</script></main>"), "<script>"),
+        (lambda h: h.replace("</main>", "<script>alert(1)</script></main>"), "unexpected <script>"),
         (lambda h: h.replace("</main>", "<p>someone@example.com</p></main>"), "e-mail address"),
         (lambda h: h.replace("</main>", "<p>Call 082 555 1234</p></main>"), "phone"),
         (lambda h: h.replace("</main>", "<p>8001015009087</p></main>"), "13-digit"),
@@ -181,7 +187,7 @@ def test_home_page_has_goatcounter_pixel_and_badge_only(built: Path) -> None:
     assert "count.js" not in home and "gc.zgo.at" not in home
     s = scan_html(home)
     assert s.csp == [CSP]
-    assert not s.has_script
+    assert s.script_srcs == ["/assets/health-line.js"]
     assert set(s.external_resources) == {GC_PIXEL_SRC, GC_BADGE_SRC}
     for rel in ("privacy/index.html", "method/index.html", "404.html"):
         html = (built / rel).read_text(encoding="utf-8")
@@ -194,7 +200,9 @@ def test_privacy_page_describes_home_page_goatcounter_badge(built: Path) -> None
     html = (built / "privacy" / "index.html").read_text(encoding="utf-8")
     assert "no analytics" not in html
     assert "fetched from GoatCounter on each home-page view" in html
-    assert "no cookies" in html and "no forms" in html and "no accounts" in html and "no scripts" in html
+    assert "no cookies" in html and "no forms" in html and "no accounts" in html
+    assert "same-origin script" in html and "no network calls" in html
+    assert "no scripts" not in html
     assert "asks search engines not to index it" in html
     assert f"mailto:{PRIVACY_EMAIL}" in html
     assert (built / "robots.txt").read_text(encoding="utf-8") == ROBOTS_TXT

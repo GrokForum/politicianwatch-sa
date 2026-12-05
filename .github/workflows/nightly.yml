@@ -61,6 +61,7 @@ jobs:
       - name: Build site
         id: site
         run: |
+          export PW_DATA_REFRESHED="$(python -c 'from datetime import datetime, timezone, timedelta; print(datetime.now(timezone(timedelta(hours=2))).isoformat(timespec="seconds"))')"
           uv run pwatch site build --out _site --commit "$GITHUB_SHA" > evidence/site-build.json
           echo "build_id=$(python -c 'import json;print(json.load(open("_site/manifest.json"))["build_id"])')" >> "$GITHUB_OUTPUT"
       - name: Site check (noindex, DRAFT, privacy, every claim labelled with a dated source link)
@@ -102,12 +103,12 @@ jobs:
           ref: main
           ssh-key: ${{ secrets.PW_SITE_DEPLOY_KEY }}
           path: site-repo
-      - name: Copy the build over the site repo (CNAME, README, and licence files kept) and push
+      - name: Copy the build over the site repo (CNAME, README, licence files, and changes/ kept) and push
         env:
           BUILD_ID: ${{ needs.build.outputs.build_id }}
         run: |
           set -eu
-          rsync -a --delete --exclude .git --exclude CNAME --exclude README.md --exclude LICENSE --exclude LICENSE-DATA --exclude COMMERCIAL.md _site/ site-repo/
+          rsync -a --delete --exclude .git --exclude CNAME --exclude README.md --exclude LICENSE --exclude LICENSE-DATA --exclude COMMERCIAL.md --exclude changes/ _site/ site-repo/
           cd site-repo
           git config user.name "PoliticianWatch publisher"
           git config user.email "noreply@politicianwatch.grokforum.site"

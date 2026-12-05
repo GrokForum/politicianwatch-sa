@@ -179,7 +179,7 @@ def test_record_script_appends_to_nightly_log_branch(tmp_path: Path) -> None:
 # only excluded .git, CNAME and README.md. --delete does not remove excluded names
 # unless --delete-excluded is also set, so that flag must stay absent.
 PRESERVED_SITE_ROOT = ("CNAME", "README.md", "LICENSE", "LICENSE-DATA", "COMMERCIAL.md")
-PRESERVED_RSYNC_EXCLUDES = (".git",) + PRESERVED_SITE_ROOT
+PRESERVED_RSYNC_EXCLUDES = (".git",) + PRESERVED_SITE_ROOT + ("changes/",)
 
 
 def publish_rsync_argv() -> list[str]:
@@ -217,7 +217,7 @@ def test_publish_rsync_excludes_licence_files_cname_readme_and_git() -> None:
     assert rsync_exclude_patterns(argv) == list(PRESERVED_RSYNC_EXCLUDES)
     assert argv[-2:] == ["_site/", "site-repo/"]
     script = "\n".join(s.get("run") or "" for s in wf()["jobs"]["publish"]["steps"])
-    assert "CNAME, README, and licence files kept" in "\n".join(
+    assert "CNAME, README, licence files, and changes/ kept" in "\n".join(
         s.get("name") or "" for s in wf()["jobs"]["publish"]["steps"]
     )
     assert "--exclude LICENSE-DATA" in script
@@ -243,12 +243,15 @@ def test_publish_rsync_keeps_preserved_files_and_deletes_stale(tmp_path: Path) -
     }
     for name, body in tokens.items():
         (dest / name).write_text(body, encoding="utf-8")
+    (dest / "changes").mkdir()
+    keep = dest / "changes" / "RFC-KEEP.md"
+    keep.write_text("SITE CHANGES TOKEN-CHANGES\n", encoding="utf-8")
     (dest / "index.html").write_text("OLD HOME\n", encoding="utf-8")
     (dest / "stale-page.html").write_text("DELETE ME\n", encoding="utf-8")
     (dest / "old-dir").mkdir()
     (dest / "old-dir" / "gone.html").write_text("DELETE ME TOO\n", encoding="utf-8")
 
-    preserved = [dest / ".git" / "HEAD", *(dest / n for n in PRESERVED_SITE_ROOT)]
+    preserved = [dest / ".git" / "HEAD", *(dest / n for n in PRESERVED_SITE_ROOT), dest / "changes" / "RFC-KEEP.md"]
     past = time.time() - 3600
     for path in preserved:
         os.utime(path, (past, past))
@@ -278,3 +281,4 @@ def test_publish_rsync_keeps_preserved_files_and_deletes_stale(tmp_path: Path) -
     # Source licence-named files were excluded, not copied over the site copies.
     assert (dest / "LICENSE").read_text(encoding="utf-8") == tokens["LICENSE"]
     assert (dest / "README.md").read_text(encoding="utf-8") == tokens["README.md"]
+    assert (dest / "changes" / "RFC-KEEP.md").read_text(encoding="utf-8") == "SITE CHANGES TOKEN-CHANGES\n"
