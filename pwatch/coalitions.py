@@ -90,6 +90,9 @@ def _is_obj(x: Any) -> bool:
 
 def iter_claims(doc: dict[str, Any]) -> Iterator[tuple[str, dict[str, Any]]]:
     """Every labelled claim in the document, with the stable fact id the site renders it under."""
+    for ev in doc.get("national_events") or []:
+        if _is_obj(ev):
+            yield f"national:event:{ev.get('id')}", ev
     for m in doc.get("metros") or []:
         mid = m.get("id")
         council = m.get("council")
@@ -311,6 +314,84 @@ def _check_dates(obj: dict[str, Any], keys: tuple[str, ...], loc: str, as_of: da
     return fails
 
 
+def _check_events(
+    events: list[Any],
+    loc: str,
+    *,
+    registry: dict[str, str],
+    as_of: date,
+    drafts_root: Path | None,
+) -> tuple[list[str], int]:
+    """Event rules shared by the per-metro events and the national events. Returns (failures, adverse count)."""
+    fails: list[str] = []
+    adverse_seen = 0
+    seen_ids: set[str] = set()
+    for ev in events:
+        if not _is_obj(ev):
+            fails.append(f"{loc}: every event must be an object")
+            continue
+        el = f"{loc}.events[{ev.get('id')}]"
+        if not ev.get("id") or ev["id"] in seen_ids:
+            fails.append(f"{el}: id is required and must be unique")
+        seen_ids.add(str(ev.get("id")))
+        if ev.get("type") not in EVENT_TYPES:
+            fails.append(f"{el}: type must be one of {EVENT_TYPES}")
+        if not DATE_RE.match(str(ev.get("date") or "")):
+            fails.append(f"{el}: date must be YYYY-MM-DD")
+        else:
+            fails += _check_dates(ev, ("date",), el, as_of)
+        if not str(ev.get("summary") or "").strip():
+            fails.append(f"{el}: summary is required")
+        if not isinstance(ev.get("adverse"), bool):
+            fails.append(f"{el}: adverse must be true or false")
+        elif ev["adverse"]:
+            adverse_seen += 1
+            urls = [str(s.get("source_url")) for s in _sources(ev)]
+            tiers = {tier_of(u, registry) for u in urls}
+            if not tiers & {"1", "2"}:
+                fails.append(f"{el}: an adverse event cannot rest on tier-3, party or unregistered sources alone")
+            fails += check_right_of_reply(ev.get("right_of_reply"), drafts_root=drafts_root, as_of=as_of, locator=f"{el}.right_of_reply")
+        elif ev.get("right_of_reply") is not None:
+            fails.append(f"{el}: right_of_reply is only for adverse events")
+    return fails, adverse_seen
+
+
+def _check_last_changed(
+    lc: Any,
+    events: list[Any],
+    offices: Any,
+    team: Any,
+    loc: str,
+    as_of: date,
+) -> list[str]:
+    """last_changed names the date and the event of the latest change to offices, arrangement, seats or team (CHG-PW-033)."""
+    ll = f"{loc}.last_changed"
+    if not _is_obj(lc):
+        return [f"{ll}: is required (date, event_id, summary)"]
+    fails: list[str] = []
+    if not str(lc.get("summary") or "").strip():
+        fails.append(f"{ll}: summary is required")
+    raw = str(lc.get("date") or "")
+    if not DATE_RE.match(raw):
+        return fails + [f"{ll}: date must be YYYY-MM-DD"]
+    fails += _check_dates(lc, ("date",), ll, as_of)
+    ev = next((e for e in events if _is_obj(e) and e.get("id") == lc.get("event_id")), None)
+    if ev is None:
+        fails.append(f"{ll}: event_id {lc.get('event_id')!r} is not one of this metro's events")
+    elif ev.get("date") != raw:
+        fails.append(f"{ll}: date {raw} does not match the date of event {lc.get('event_id')} ({ev.get('date')})")
+    dated: list[str] = []
+    if isinstance(offices, list):
+        dated += [str(o.get("elected_on")) for o in offices if _is_obj(o) and o.get("elected_on")]
+    if _is_obj(team):
+        dated += [str(team.get("announced_on"))] if team.get("announced_on") else []
+        dated += [str(x.get("announced_on")) for x in team.get("members") or [] if _is_obj(x) and x.get("announced_on")]
+    later = sorted(x for x in dated if DATE_RE.match(x) and x > raw)
+    if later:
+        fails.append(f"{ll}: date {raw} is earlier than a recorded office or team date ({later[-1]})")
+    return fails
+
+
 def check_coalitions(
     doc: Any,
     *,
@@ -425,34 +506,17 @@ def check_coalitions(
         if not isinstance(events, list):
             fails.append(f"{loc}: events must be a list")
             events = []
-        seen_ids: set[str] = set()
-        for ev in events:
-            if not _is_obj(ev):
-                fails.append(f"{loc}: every event must be an object")
-                continue
-            el = f"{loc}.events[{ev.get('id')}]"
-            if not ev.get("id") or ev["id"] in seen_ids:
-                fails.append(f"{el}: id is required and must be unique")
-            seen_ids.add(str(ev.get("id")))
-            if ev.get("type") not in EVENT_TYPES:
-                fails.append(f"{el}: type must be one of {EVENT_TYPES}")
-            if not DATE_RE.match(str(ev.get("date") or "")):
-                fails.append(f"{el}: date must be YYYY-MM-DD")
-            else:
-                fails += _check_dates(ev, ("date",), el, as_of)
-            if not str(ev.get("summary") or "").strip():
-                fails.append(f"{el}: summary is required")
-            if not isinstance(ev.get("adverse"), bool):
-                fails.append(f"{el}: adverse must be true or false")
-            elif ev["adverse"]:
-                adverse_seen += 1
-                urls = [str(s.get("source_url")) for s in _sources(ev)]
-                tiers = {tier_of(u, registry) for u in urls}
-                if not tiers & {"1", "2"}:
-                    fails.append(f"{el}: an adverse event cannot rest on tier-3, party or unregistered sources alone")
-                fails += check_right_of_reply(ev.get("right_of_reply"), drafts_root=drafts_root, as_of=as_of, locator=f"{el}.right_of_reply")
-            elif ev.get("right_of_reply") is not None:
-                fails.append(f"{el}: right_of_reply is only for adverse events")
+        ev_fails, ev_adverse = _check_events(events, loc, registry=registry, as_of=as_of, drafts_root=drafts_root)
+        fails += ev_fails
+        adverse_seen += ev_adverse
+        fails += _check_last_changed(m.get("last_changed"), events, offices, team, loc, as_of)
+    national = doc.get("national_events", [])
+    if not isinstance(national, list):
+        fails.append("coalitions.national_events: must be a list")
+    else:
+        ev_fails, ev_adverse = _check_events(national, "coalitions.national", registry=registry, as_of=as_of, drafts_root=drafts_root)
+        fails += ev_fails
+        adverse_seen += ev_adverse
     for fid, obj in iter_claims(doc):
         fails += check_claim(obj, f"coalitions.{fid}", registry=registry, now=now, as_of=as_of)
     return fails

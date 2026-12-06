@@ -1,0 +1,58 @@
+# CHG-PW-033 — CoalitionWatch catch-up to 6 December 2026 (data, `last_changed`, national events)
+
+| Field | Value |
+|---|---|
+| Requested by / date (SAST) | Owner GO, 6 December 2026: "Start CoalitionWatch now", relayed by the orchestrator as Unit 1, a catch-up of the eight metros from 3 December to 6 December 2026. The GO covers this branch and one draft pull request only. |
+| Type | Standard-low (data refresh on an existing page; two small optional-to-required data fields; no new page, workflow, setting or source-registry change) |
+| Environment | DEV. Draft pull request only. No merge or deploy without the owner's named GO on the exact head. A later merge GO is in effect a publish GO because the scheduled publish is on. |
+| Branch | `dev/chg-pw-033-coalitions-catchup` from `origin/main` `d1d66e16dcfd67bca8279c80e0e540a264a251a7` |
+| Pre-change commit (rollback SHA) | `d1d66e16dcfd67bca8279c80e0e540a264a251a7` |
+| Numbering | `CHG-PW-033` is the next free id: 025 to 026 and 028 to 032 are on `origin/main` or open branches, and 027 is used on a local FundingWatch branch. |
+| Builds on | CHG-PW-025 (CoalitionWatch). Nothing there is redesigned. |
+
+## Why
+
+`data/coalitions/coalitions.json` was dated 3 December 2026. Since then Tshwane announced its mayoral committee and the EFF left its coalition (4 December), Johannesburg partners aired complaints about the committee (4 December), Ekurhuleni set a date for its committee (4 December, announced for 6 December), and several committees that were missing or partly recorded (Cape Town, Nelson Mandela Bay, Buffalo City) can now be recorded. The page also had no per-metro "last changed" date and no place for the ANC's national decision on how its councils choose coalition partners.
+
+## What changes
+
+1. **Data.** `data/coalitions/coalitions.json`, `as_of` 6 December 2026:
+   - Tshwane: nine-member mayoral committee (partly announced), EFF exit, ANC reaction, Freedom Front Plus declining to join, and an updated governing arrangement (still Disputed).
+   - Johannesburg: one new Alleged event (Mail & Guardian, 4 December).
+   - Ekurhuleni: mayor's vote (141 to 80), the 6 December committee date, committee still Not established.
+   - Cape Town: committee (Established) and chief whip (Alleged).
+   - eThekwini: first executive committee meeting, 3 December.
+   - Nelson Mandela Bay: committee completed on 1 December (Alleged; names not recorded because the outlets that list them are not on the allowed-source list).
+   - Buffalo City: committee announced on 24 November (Alleged, one outlet).
+   - Mangaung: speaker's name corrected to the full name; committee still Not established.
+   - Every metro has `last_changed` (date, the event that records it, a one-line summary).
+   - One national event: the ANC NEC meeting of 23 November and what followed, labelled Disputed.
+2. **Schema and gate.** `schemas/coalitions.schema.json` and `pwatch/coalitions.py`: `last_changed` is required per metro and must name one of the metro's own events with the same date and not be older than a recorded office or team date. `national_events` is an optional top-level list that follows the same event rules. The per-metro event loop became one shared helper; behaviour for metro events is unchanged.
+3. **Site.** `pwatch/site_coalitions.py` shows "Last changed" in the table and in each metro section, and a "National decisions that affect the metros" section. Coverage checks include the national event.
+4. **Right of reply.** Two new adverse items (Johannesburg 4 December, Tshwane 4 December) are `pending`, each with an unsent draft in `drafts/right-of-reply/CHG-PW-033/`. The owner sends personally.
+5. **Provenance.** Each cited page that could be fetched was fetched with `pwatch fetch-source`; the 20 manifest rows are committed. One cited page (the Executive Mayor's Tshwane statement as carried by Politicsweb) returned HTTP 403 to the fetcher; it was read through the search tool's extract and keeps that read time in `retrieved_at`.
+6. **Tests and records.** New and updated tests for `last_changed`, national events, the Tshwane committee and the rendered page; `docs/coalitionwatch.md`, the change-log row and a STATUS entry.
+
+## What stays
+
+No change to the source registry (`data/sources.json`), the workflows, robots, the profile data, the publish gate or the method page. No automated request to saflii.org or esp.info. Mayors, speakers and councillors are named; no private person is. E&OE notice, methodology link and privacy@grokforum.site are unchanged. The `changes/` history is append-only: only this new file is added.
+
+## Open gaps and owner decisions
+
+- The Cape Town, Nelson Mandela Bay, Mangaung and Buffalo City official or local outlets that carry the primary detail (the City of Cape Town's mayoral committee page, Algoa FM, PE Express, SABC News on YouTube, Polity) are not in `data/sources.json`. They are read but not cited. Adding them is an owner decision under `docs/allowed-sources.md`.
+- Ekurhuleni's committee announcement was due at 11:00 on 6 December; no names were found when this was recorded.
+- Cape Town's committee members are listed as text because the sources do not state their parties; the chief whip's party (DA) is an inference from the council majority and is disclosed in the note.
+- The ANC national row: no official announcement of a devolved decision was found; accounts conflict (see the row's `dispute_note`).
+- The IEC seat-calculation addresses were not re-checked in this change; seat counts are unchanged from 29 November.
+
+## Rollback
+
+Git: leave the pull request unmerged, or revert the merge commit, or check out `d1d66e16dcfd67bca8279c80e0e540a264a251a7`. Nothing live changes until a merge and the next publish.
+
+## Success
+
+`uv run pytest -q`, `pwatch dq` (no failures, no warnings), `pwatch render --check`, site build and site check all pass; the review kit is CLEAN.
+
+## Sign-off
+
+Merge and deploy each need a named owner GO on a reviewed head.

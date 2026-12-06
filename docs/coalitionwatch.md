@@ -10,7 +10,7 @@ CoalitionWatch is the `/coalitions/` page of the draft site. For South Africa's 
 | `schemas/coalitions.schema.json` | The JSON Schema for that file (shape, enums, required keys, no extra keys). |
 | `pwatch/coalitions.py` | The gate (`check_coalitions`). `pwatch dq` runs it and exits 2 on any failure. |
 | `pwatch/site_coalitions.py` | Renders the page and re-checks the built HTML (`check_coalition_claims`, `check_coalition_coverage`). |
-| `drafts/right-of-reply/CHG-PW-025/` | Unsent right-of-reply drafts for adverse events. |
+| `drafts/right-of-reply/CHG-PW-025/`, `drafts/right-of-reply/CHG-PW-033/` | Unsent right-of-reply drafts for adverse events. |
 
 ## The five labels
 
@@ -48,6 +48,12 @@ The gate rejects: private-detail field names (home address, phone, email, ID num
 ## Right of reply
 
 An adverse event is one that attributes a negative claim to a named person. It needs `adverse: true` and a `right_of_reply` object. It stays `pending`, with a blank reply field, until the owner records a send or a reply. The bot never sends. The draft opens with the marker `DRAFT: NOT SENT. The owner sends personally. The bot never sends.` The page shows "Right of reply: pending" on the item.
+
+## Last changed and national events (CHG-PW-033)
+
+Every metro carries `last_changed`: the date of the latest recorded change to its offices, governing arrangement, seats or mayoral team, the `event_id` of the metro event that records it, and a one-line summary. `pwatch dq` fails if the event does not exist, has a different date, or the date is older than a recorded office or team date. The page shows it in the table and in each metro section.
+
+`national_events` is an optional top-level list for events that affect more than one metro, such as a national party decision on coalition partners. It uses the same shape, labels, sources and right-of-reply rules as a metro event, and the page shows it in its own section.
 
 ## Updating
 

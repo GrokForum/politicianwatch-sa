@@ -153,6 +153,12 @@ def metro_section(m: dict[str, Any]) -> str:
     mid = str(m["id"])
     anchor = mid.lower()
     out = [f'<section id="{escape(anchor)}">', f"<h2>{escape(str(m['name']))} ({escape(str(m['province']))})</h2>"]
+    lc = m.get("last_changed")
+    if isinstance(lc, dict):
+        out.append(
+            f'<p class="note" data-cw-last-changed="{escape(str(lc.get("date")))}"><strong>Last changed: '
+            f'<time datetime="{escape(str(lc.get("date")))}">{escape(str(lc.get("date")))}</time>.</strong> {escape(str(lc.get("summary") or ""))}</p>'
+        )
     out += ["<h3>Council seats</h3>", '<ul class="claims">', cw_claim(f"{mid}:seats", m["council"], _seats_body(m["council"])), "</ul>"]
     out += ["<h3>Governing arrangement</h3>", '<ul class="claims">', cw_claim(f"{mid}:coalition", m["coalition"], _coalition_body(m["coalition"])), "</ul>"]
     out += ["<h3>Council offices</h3>", '<ul class="claims">']
@@ -178,8 +184,22 @@ def metro_section(m: dict[str, Any]) -> str:
     if not events:
         out.append('<li class="note">None recorded. (Absence here is not a finding.)</li>')
     for ev in events:
-        body = f"<strong><time datetime=\"{escape(str(ev['date']))}\">{escape(str(ev['date']))}</time>:</strong> {escape(str(ev['summary']))}"
-        out.append(cw_claim(f"{mid}:event:{ev['id']}", ev, body, adverse=bool(ev.get("adverse")), extra=_ror_extra(ev) if ev.get("adverse") else ""))
+        out.append(_event_li(f"{mid}:event:{ev['id']}", ev))
+    out += ["</ul>", "</section>"]
+    return "\n".join(out)
+
+
+def _event_li(fid: str, ev: dict[str, Any]) -> str:
+    body = f"<strong><time datetime=\"{escape(str(ev['date']))}\">{escape(str(ev['date']))}</time>:</strong> {escape(str(ev['summary']))}"
+    return cw_claim(fid, ev, body, adverse=bool(ev.get("adverse")), extra=_ror_extra(ev) if ev.get("adverse") else "")
+
+
+def national_section(doc: dict[str, Any]) -> str:
+    events = sorted(doc.get("national_events") or [], key=lambda e: (str(e.get("date")), str(e.get("id"))), reverse=True)
+    if not events:
+        return ""
+    out = ['<section id="national">', "<h2>National decisions that affect the metros</h2>", '<ul class="claims">']
+    out += [_event_li(f"national:event:{ev['id']}", ev) for ev in events]
     out += ["</ul>", "</section>"]
     return "\n".join(out)
 
@@ -191,7 +211,7 @@ def _glance_row(m: dict[str, Any]) -> str:
     team = TEAM_STATUS_TEXT.get(str(m["mayoral_team"].get("status")), "")
     return (
         f'<tr><td><a href="#{escape(str(m["id"]).lower())}">{escape(str(m["name"]))}</a></td>'
-        f"<td>{who}</td><td>{escape(kind)}</td><td>{escape(team)}</td></tr>"
+        f"<td>{who}</td><td>{escape(kind)}</td><td>{escape(team)}</td><td>{escape(str((m.get('last_changed') or {}).get('date') or ''))}</td></tr>"
     )
 
 
@@ -215,10 +235,11 @@ def coalitions_body(doc: dict[str, Any]) -> str:
             '<section id="glance">',
             "<h2>The eight metros</h2>",
             '<table><thead><tr><th scope="col">Metro</th><th scope="col">Executive mayor</th><th scope="col">Arrangement</th>'
-            '<th scope="col">Mayoral team</th></tr></thead><tbody>',
+            '<th scope="col">Mayoral team</th><th scope="col">Last changed</th></tr></thead><tbody>',
             *[_glance_row(m) for m in metros],
             "</tbody></table>",
             "</section>",
+            national_section(doc),
             *[metro_section(m) for m in metros],
         ]
     )
