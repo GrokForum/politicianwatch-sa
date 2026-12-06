@@ -920,7 +920,7 @@
             "reply_text": null,
             "recorded_by": null
           },
-          "note": "One outlet; the claims rest on a list of agreed names that the paper says it is aware of, and on unnamed coalition sources. The paper says the ANC was due five seats; the City's final ten-member list gives the ANC four. ActionSA's reply on this report was not found.",
+          "note": "One outlet; the claims rest on a list of agreed names that the paper says it is aware of, and on unnamed coalition sources. The paper says the ANC was due five seats; the City's final ten-member list gives the ANC four. The same article quotes ActionSA spokesperson Matthew George as saying he could not respond to claims from unnamed individuals accusing them of acting in bad faith when all engagements he had been briefed on have been constructive and respectful of all parties, and: \"A great deal of work has gone into clearing up any misunderstandings and we believe all parties are now focused on getting on with the work of delivering for the residents of Joburg which must be our priority.\"",
           "sources": [
             {
               "publisher": "Mail & Guardian",
@@ -1102,13 +1102,19 @@
               "retrieved_at": "2026-12-06T12:31:54+02:00"
             },
             {
+              "publisher": "Business Day",
+              "source_url": "https://www.businessday.co.za/news/2026-12-04-tshwane-mayor-nasiphi-moya-unveils-her-mayoral-committee/",
+              "source_date": "2026-12-04",
+              "retrieved_at": "2026-12-06T12:32:00+02:00"
+            },
+            {
               "publisher": "The Citizen",
               "source_url": "https://www.citizen.co.za/news/south-africa/elections/anc-hopeful-eff-will-come-back-to-their-senses-warns-deputy-mayor-may-be-at-risk/",
               "source_date": "2026-12-05",
               "retrieved_at": "2026-12-06T12:32:00+02:00"
             }
           ],
-          "note": "Elected unopposed on 26 November. On 5 December the ANC's Tshwane regional secretary said she cannot stay on as deputy executive mayor outside the mayoral committee while her party is out of the coalition (The Citizen); the EFF said it has full confidence in her."
+          "note": "Elected unopposed on 26 November. On 5 December The Citizen reported that ANC Tshwane regional secretary George Matjila said it would be \"confusing\" if she stayed on in her position when her party was not part of the ruling coalition, and: \"For her to continue being deputy mayor, she must be an MMC. There is no independent deputy executive mayor outside of the mayoral committee.\" Business Day reported the EFF's statement: \"The EFF has full confidence in our deputy mayor and the work she has already successfully begun in the City of Tshwane.\""
         },
         {
           "office": "speaker",
@@ -1535,7 +1541,7 @@
           "id": "tsh-2026-12-04-eff-exit",
           "date": "2026-12-04",
           "type": "dispute",
-          "summary": "The EFF said it was no longer part of the Tshwane coalition. It said it took no part in finalising the mayoral committee because the ANC \"sought to impose conditions that would effectively allow it to control the municipality\", and that it would take part in council and vote issue by issue. The Citizen reported the dispute was over the finance portfolio, which the EFF reportedly believed its deputy mayoralty entitled it to. On 5 December the ANC's regional secretary said he hoped the EFF would \"come back to its senses\" and questioned the deputy mayor's position.",
+          "summary": "The EFF said it was no longer part of the Tshwane coalition. It said it took no part in finalising the mayoral committee because the ANC \"sought to impose conditions that would effectively allow it to control the municipality\", and that it would take part in council and vote issue by issue. The Citizen reported the dispute was over the finance portfolio, which the EFF reportedly believed its deputy mayoralty entitled it to. On 5 December the ANC's regional secretary said he hoped the EFF would \"come back to its senses\" and questioned the deputy mayor's position. Jacaranda FM reported on 5 December that Executive Mayor Nasiphi Moya defended her decision to work closely with Deputy Executive Mayor Omphile Maotwe, quoting her as saying they were \"two people that are going to work together for five years, who need to build trust between themselves.\" The same report said it remained unclear whether Maotwe would retain the deputy mayoralty.",
           "label": "Disputed",
           "adverse": true,
           "right_of_reply": {
@@ -1547,7 +1553,7 @@
             "reply_text": null,
             "recorded_by": null
           },
-          "dispute_note": "The EFF says the ANC tried to impose conditions to control the city; the ANC says it still has the confidence of most parties in the coalition and hopes the EFF returns. The coalition agreement text was not seen, and the reported finance-portfolio reason comes from The Citizen's understanding, not from either party's statement.",
+          "dispute_note": "The EFF says the ANC tried to impose conditions to control the city; the ANC says it still has the confidence of most parties in the coalition and hopes the EFF returns. Jacaranda FM reported that the executive mayor defended her decision to work closely with the deputy mayor and quoted her as saying they were \"two people that are going to work together for five years\"; the same report said it remained unclear whether the deputy mayor would retain the post. The coalition agreement text was not seen, and the reported finance-portfolio reason comes from The Citizen's understanding, not from either party's statement.",
           "sources": [
             {
               "publisher": "Business Day",
@@ -3024,7 +3030,7 @@
       "label": "Disputed",
       "adverse": false,
       "right_of_reply": null,
-      "dispute_note": "The Common Sense (unnamed sources, 24 November) says the NEC gave regional structures latitude to choose their own arrangements. The ANC's own 8 November circular, reported by Sunday World, says final arrangements need the secretary-general's written authorisation, and Mbalula's 27 November briefing, reported by The Citizen, describes agreements negotiated by the national team. The Witness reported on 23 November that the ANC's national spokesperson said the NEC would make the final decision. No ANC statement announcing a devolved decision was found.",
+      "dispute_note": "The Common Sense (unnamed sources, 24 November) says the NEC gave regional structures latitude to choose their own arrangements. The ANC's own 8 November circular, reported by Sunday World, says final arrangements need the secretary-general's written authorisation, and Mbalula's 27 November briefing, reported by The Citizen, describes agreements negotiated by the national team. The Witness reported on 24 November that the ANC's national spokesperson said on 23 November that the NEC would make the final decision. No ANC statement announcing a devolved decision was found.",
       "note": "No official announcement of a decision letting municipalities or branches choose their own partners was found. Date given is the NEC meeting; the account of its outcome appeared on 24 November, and Mbalula's public briefing was on 27 November. One further outlet (Explain, 26 November) reports the same devolution; it is not on the allowed-source list, so it is not cited.",
       "sources": [
         {

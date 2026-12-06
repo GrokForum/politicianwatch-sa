@@ -53,6 +53,18 @@ Git: leave the pull request unmerged, or revert the merge commit, or check out `
 
 `uv run pytest -q`, `pwatch dq` (no failures, no warnings), `pwatch render --check`, site build and site check all pass; the review kit is CLEAN.
 
+
+## Review follow-up
+
+After the draft pull request, the recorded wording of four items was brought into line with the cited articles (data and the matching unsent right-of-reply drafts only; no new outlets added to the source registry). `jacarandafm.com` was already on the allowed-source list and was already cited on the Tshwane EFF-exit event.
+
+1. Johannesburg partner-complaints note: dropped the claim that ActionSA's reply was not found, and recorded the reply as quoted by the Mail & Guardian (ActionSA spokesperson Matthew George).
+2. Tshwane EFF-exit summary, dispute note and right-of-reply draft: added the executive mayor's response as reported by Jacaranda FM on 5 December (she defended her decision to work closely with the deputy mayor; the same report said it remained unclear whether the deputy mayor would retain the post).
+3. Tshwane deputy-mayor office note: replaced the paraphrases "cannot stay" and "full confidence" with the wording as published by The Citizen and Business Day, quoted and attributed. Business Day, already used on the EFF-exit event, was added as a source on that office row.
+4. National NEC-latitude dispute note: The Witness article ran on 24 November; the spokesperson's statement, as reported there, was on 23 November.
+
+Rollback is unchanged.
+
 ## Sign-off
 
 Merge and deploy each need a named owner GO on a reviewed head.
