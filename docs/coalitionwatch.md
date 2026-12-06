@@ -18,7 +18,7 @@ Every claim carries one of five labels. A label may be lower than the evidence s
 
 | Label | Meaning | Gate rule |
 |---|---|---|
-| Proven | Direct primary evidence was checked, such as an IEC seat calculation or a City of Johannesburg statement. | At least one tier-1 source. |
+| Proven | Direct primary evidence was checked, such as an IEC seat calculation or a City of Johannesburg or City of Cape Town statement. | At least one tier-1 source. |
 | Established | At least two independent mainstream outlets agree and no primary record was seen. | At least two different tier-1 or tier-2 publishers. One outlet cannot count twice. |
 | Alleged | Asserted by one source, by unnamed sources or by a party, and not independently confirmed. | At least one dated source. |
 | Disputed | Credible sources conflict. | A `dispute_note` that states the conflict, and a dated source. |

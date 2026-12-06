@@ -32,6 +32,13 @@
       "verified": "2026-11-17"
     },
     {
+      "domain": "capetown.gov.za",
+      "outlet": "City of Cape Town official statements, newsroom and mayoral committee pages",
+      "tier": "1",
+      "verified": "2026-12-06",
+      "note": "Owner approved 6 Dec 2026 (CHG-PW-033). Official office-bearers and portfolios only. Membership lists and councillor-hub profiles can carry office or personal phone numbers and emails; do not record those, and do not link a profile page that carries private contact details as the sole source of a fact (rule 6)."
+    },
+    {
       "domain": "supremecourtofappeal.org.za",
       "outlet": "Supreme Court of Appeal",
       "tier": "1",
@@ -150,6 +157,20 @@
       "outlet": "SABC News (incl. elections.sabcnews.com)",
       "tier": "2",
       "verified": "2026-11-17"
+    },
+    {
+      "domain": "youtube.com",
+      "outlet": "SABC News official YouTube channel only (not other YouTube channels or personal accounts)",
+      "tier": "2",
+      "verified": "2026-12-06",
+      "note": "Owner approved 6 Dec 2026 (CHG-PW-033) for the official SABC News YouTube channel. The registry is domain-based, so this entry also matches other youtube.com URLs; only the official SABC News channel may be cited. Personal or third-party channels remain not allowed."
+    },
+    {
+      "domain": "youtu.be",
+      "outlet": "YouTube short links (same rule as youtube.com: official SABC News channel only)",
+      "tier": "2",
+      "verified": "2026-12-06",
+      "note": "Owner approved 6 Dec 2026 (CHG-PW-033). Redirects to youtube.com."
     },
     {
       "domain": "enca.com",
@@ -332,10 +353,31 @@
       "verified": "2026-11-17"
     },
     {
+      "domain": "novanews.co.za",
+      "outlet": "PE Express and other Nova News local titles (PE Express is at novanews.co.za/peexpress/)",
+      "tier": "2",
+      "verified": "2026-12-06",
+      "note": "Owner approved 6 Dec 2026 (CHG-PW-033). Community/local news hosted by Nova News."
+    },
+    {
+      "domain": "peexpress.co.za",
+      "outlet": "PE Express (old domain; redirects to novanews.co.za/peexpress/)",
+      "tier": "2",
+      "verified": "2026-12-06",
+      "note": "Owner approved 6 Dec 2026 (CHG-PW-033)."
+    },
+    {
       "domain": "jacarandafm.com",
       "outlet": "Jacaranda FM news",
       "tier": "2",
       "verified": "2026-11-17"
+    },
+    {
+      "domain": "algoafm.co.za",
+      "outlet": "Algoa FM news",
+      "tier": "2",
+      "verified": "2026-12-06",
+      "note": "Owner approved 6 Dec 2026 (CHG-PW-033)."
     },
     {
       "domain": "702.co.za",
@@ -360,6 +402,13 @@
       "outlet": "Politicsweb (also republishes party statements: label those as party statements, Reported)",
       "tier": "2",
       "verified": "2026-11-17"
+    },
+    {
+      "domain": "polity.org.za",
+      "outlet": "Polity (Creamer Media)",
+      "tier": "2",
+      "verified": "2026-12-06",
+      "note": "Owner approved 6 Dec 2026 (CHG-PW-033). It also republishes party statements: label those as party statements (Reported), not as Polity reporting."
     },
     {
       "domain": "britannica.com",

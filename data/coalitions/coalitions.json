@@ -1817,7 +1817,7 @@
       ],
       "mayoral_team": {
         "status": "not_announced",
-        "summary": "No mayoral committee names had been published in the sources found by the late morning of 6 December 2026. The executive mayor said on 4 December that he would announce the committee on Sunday 6 December at 11:00; EWN and eNCA on the morning of 6 December still described the announcement as expected.",
+        "summary": "No mayoral committee names had been published in the allowed sources found when this was re-checked on the afternoon of 6 December 2026 (Africa/Johannesburg). The executive mayor said on 4 December that he would announce the committee on Sunday 6 December at 11:00; EWN and eNCA, re-fetched that afternoon, still described the announcement as expected and did not list names.",
         "announced_on": null,
         "label": "Not established",
         "sources": [
@@ -1831,17 +1831,17 @@
             "publisher": "EWN",
             "source_url": "https://ewn.co.za/2026/12/06/ekurhuleni-mayor-mziyanda-mketsu-to-unveil-coalition-mayoral-committee",
             "source_date": "2026-12-06",
-            "retrieved_at": "2026-12-06T12:31:52+02:00"
+            "retrieved_at": "2026-12-06T13:23:57+02:00"
           },
           {
             "publisher": "eNCA",
             "source_url": "https://www.enca.com/news/ekurhuleni-mayor-mziyanda-mketsu-unveil-new-mayoral-team",
             "source_date": "2026-12-06",
-            "retrieved_at": "2026-12-06T12:32:02+02:00"
+            "retrieved_at": "2026-12-06T13:23:57+02:00"
           }
         ],
         "members": [],
-        "note": "The result of the 11:00 announcement had not appeared in the sources found when this was recorded. Nothing is guessed."
+        "note": "Re-checked on 6 December 2026 after 13:00 SAST. No allowed source found had published the names. Nothing is guessed."
       },
       "events": [
         {
@@ -1898,13 +1898,13 @@
               "publisher": "EWN",
               "source_url": "https://ewn.co.za/2026/12/06/ekurhuleni-mayor-mziyanda-mketsu-to-unveil-coalition-mayoral-committee",
               "source_date": "2026-12-06",
-              "retrieved_at": "2026-12-06T12:31:52+02:00"
+              "retrieved_at": "2026-12-06T13:23:57+02:00"
             },
             {
               "publisher": "eNCA",
               "source_url": "https://www.enca.com/news/ekurhuleni-mayor-mziyanda-mketsu-unveil-new-mayoral-team",
               "source_date": "2026-12-06",
-              "retrieved_at": "2026-12-06T12:32:02+02:00"
+              "retrieved_at": "2026-12-06T13:23:57+02:00"
             }
           ]
         }
@@ -2075,24 +2075,61 @@
           "name": "Eddie Andrews",
           "party": "DA",
           "elected_on": null,
-          "label": "Alleged",
-          "note": "Business Day says Eddie Andrews remains chief whip; the City's own list says the same (not cited, domain not on the allowed list). The sources do not state his party; the DA holds the mayoral chain and 133 of 235 seats. The date of his appointment was not found. IOL says he was replaced as deputy mayor by Xanthea Limberg.",
+          "label": "Disputed",
+          "note": "The sources that name him do not state his party; the DA holds the mayoral chain and 133 of 235 seats. The date of his appointment was not found. IOL says he was replaced as deputy mayor by Xanthea Limberg.",
           "sources": [
             {
               "publisher": "Business Day",
               "source_url": "https://www.businessday.co.za/news/2026-11-27-hill-lewis-says-new-mayoral-committee-governs-for-all-capetonians/",
               "source_date": "2026-11-27",
               "retrieved_at": "2026-12-06T12:31:59+02:00"
+            },
+            {
+              "publisher": "City of Cape Town",
+              "source_url": "https://www.capetown.gov.za/family-and-home/meet-the-city/mayor/mayoral-committee/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-06T13:23:49+02:00"
+            },
+            {
+              "publisher": "City of Cape Town",
+              "source_url": "https://www.capetown.gov.za/media-and-news/mayor-hill-lewis-announces-mayco-tasked-with-building-sa-s-city-of-hope/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-06T13:23:50+02:00"
+            },
+            {
+              "publisher": "City of Cape Town",
+              "source_url": "https://www.capetown.gov.za/media/3vgd1lbt/membership-list-mayoral-committee.pdf",
+              "source_date": "2026-12-01",
+              "retrieved_at": "2026-12-06T13:23:52+02:00"
             }
-          ]
+          ],
+          "dispute_note": "The City's 27 November announcement and the current mayoral committee page list Eddie Andrews as chief whip; Business Day reported the same on 27 November. The City's membership list dated 1 December 2026 records the chief whip as vacant."
         }
       ],
       "mayoral_team": {
         "status": "announced",
-        "summary": "On 27 November 2026 the executive mayor announced his mayoral committee: Xanthea Limberg (deputy mayor, Energy), Angus McKenzie (Water and Sanitation), Carl Pophaim (Human Settlements), Francine Higham (Community Services and Health), Grant Twigg (Urban Waste), James Vos (Economic Growth), JP Smith (Safety and Security), Kabelo Kgobisa (Corporate Services), Mikhail Manuel (Spatial Planning and Environment), Rob Quintas (Urban Mobility) and Theresa Uys (Finance). The mayor holds Future Planning and Resilience. Kgobisa, McKenzie and Manuel are new; seven kept their portfolios.",
+        "summary": "On 27 November 2026 the executive mayor announced an eleven-member mayoral committee: Xanthea Limberg (deputy mayor, Energy), Angus McKenzie (Water and Sanitation), Carl Pophaim (Human Settlements), Francine Higham (Community Services and Health), Grant Twigg (Urban Waste), James Vos (Economic Growth), JP Smith (Safety and Security), Kabelo Kgobisa (Corporate Services), Mikhail Manuel (Spatial Planning and Environment), Roberto Quintas (Urban Mobility) and Theresa Uys (Finance). The mayor holds Future Planning and Resilience. Kgobisa, McKenzie and Manuel are new; seven kept their portfolios. Parties are not stated on the City pages, so members are not entered as structured records.",
         "announced_on": "2026-11-27",
-        "label": "Established",
+        "label": "Proven",
         "sources": [
+          {
+            "publisher": "City of Cape Town",
+            "source_url": "https://www.capetown.gov.za/family-and-home/meet-the-city/mayor/mayoral-committee/",
+            "source_date": "2026-11-27",
+            "retrieved_at": "2026-12-06T13:23:49+02:00"
+          },
+          {
+            "publisher": "City of Cape Town",
+            "source_url": "https://www.capetown.gov.za/media-and-news/mayor-hill-lewis-announces-mayco-tasked-with-building-sa-s-city-of-hope/",
+            "source_date": "2026-11-27",
+            "retrieved_at": "2026-12-06T13:23:50+02:00"
+          },
+          {
+            "publisher": "City of Cape Town",
+            "source_url": "https://www.capetown.gov.za/media/3vgd1lbt/membership-list-mayoral-committee.pdf",
+            "source_date": "2026-12-01",
+            "retrieved_at": "2026-12-06T13:23:52+02:00"
+          },
           {
             "publisher": "Business Day",
             "source_url": "https://www.businessday.co.za/news/2026-11-27-hill-lewis-says-new-mayoral-committee-governs-for-all-capetonians/",
@@ -2106,7 +2143,7 @@
             "retrieved_at": "2026-12-06T12:31:52+02:00"
           }
         ],
-        "note": "Parties are not stated in the sources, so members are listed here as text, not as structured members. The City's own page and its membership list of 1 December 2026 give the same names but the City's domain is not on the allowed-source list, so they are not cited. First names vary: IOL writes Gabriel Twigg and Roberto Quintas.",
+        "note": "The City's mayoral committee page, its 27 November announcement and its membership list of 1 December 2026 name the members and portfolios but do not state their parties, so they are listed in the summary rather than as structured members (a named member needs a sourced party). Councillor-hub profile pages that state a party also carry contact details and are not cited. Name forms vary: the 1 December list writes Kabelo Kgobisa-Ngcaba, Jean-Pierre Smith, Roberto Quintas and Urban Waste Management; the committee page writes Kabelo Kgobisa, JP Smith, Roberto Quintas and Urban Waste; the 27 November announcement writes Rob Quintas and Angus Mckenzie; IOL writes Gabriel Twigg and Roberto Quintas. The 1 December list records the chief whip as vacant; the announcement and the committee page list Eddie Andrews.",
         "members": []
       },
       "events": [
@@ -2115,10 +2152,22 @@
           "date": "2026-11-27",
           "type": "mayoral_team",
           "summary": "The executive mayor announced an eleven-member mayoral committee at the council chambers, with Eddie Andrews as chief whip.",
-          "label": "Established",
+          "label": "Proven",
           "adverse": false,
           "right_of_reply": null,
           "sources": [
+            {
+              "publisher": "City of Cape Town",
+              "source_url": "https://www.capetown.gov.za/media-and-news/mayor-hill-lewis-announces-mayco-tasked-with-building-sa-s-city-of-hope/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-06T13:23:50+02:00"
+            },
+            {
+              "publisher": "City of Cape Town",
+              "source_url": "https://www.capetown.gov.za/family-and-home/meet-the-city/mayor/mayoral-committee/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-06T13:23:49+02:00"
+            },
             {
               "publisher": "Business Day",
               "source_url": "https://www.businessday.co.za/news/2026-11-27-hill-lewis-says-new-mayoral-committee-governs-for-all-capetonians/",
@@ -2591,11 +2640,29 @@
       ],
       "mayoral_team": {
         "status": "announced",
-        "summary": "The Herald reported that on Tuesday 1 December 2026 the executive mayor announced the final five appointments, completing his mayoral committee after the first members were named at the 27 November council sitting. The names and portfolios are not recorded here: the outlets found that list them are not on the allowed-source list.",
+        "summary": "The executive mayor completed his mayoral committee on 1 December 2026, having named five coalition-partner members at the 27 November sitting. He said he would oversee Budget and Treasury himself. The ten members are: Andries van der Westhuizen (Infrastructure and Engineering), Georgina Faldtman (Electricity and Energy), Jason Grobbelaar (Safety and Security), Ondela Kepe (Human Settlements) and Werner Senekal (Corporate Services), announced on 1 December; and Xoliswa Bobani (Constituency Services, UDM), Bill Harrington (Roads, Transport and Stormwater, FF Plus), Bassie Kamana (Economic Development, Tourism and Agriculture, PAC), Sipho Chris Fayindlala (Public Health, UDM) and Nonkqubela Jonas (Sport, Recreation, Arts and Culture, ActionSA), announced on 27 November. Algoa FM reported that the DA holds six portfolios and the five coalition partners the rest; parties for the five members announced on 1 December were not stated by name, so those five are recorded in this summary only.",
         "announced_on": "2026-12-01",
-        "label": "Alleged",
-        "note": "One allowed outlet reports the completion (The Herald; only the opening paragraph was readable without a subscription). This replaces the 27 November entry that said the team was partly announced. Algoa FM and PE Express (1 and 2 December) list eleven names including the mayor, who said he would oversee Budget and Treasury himself; they are not cited.",
+        "label": "Established",
+        "note": "Structured members are only those whose party was stated (Daily Maverick, 27 November). Algoa FM (1 December) and PE Express (2 December) confirm all ten names and portfolios; The Herald reported the completion. Daily Maverick wrote Harrington's portfolio as Roads and Stormwater; the later reports include Transport. The mayor is not entered as a committee member.",
         "sources": [
+          {
+            "publisher": "Algoa FM",
+            "source_url": "https://www.algoafm.co.za/politics/odendaal-names-new-mayoral-committee-to-tackle-metro-s-challenges",
+            "source_date": "2026-12-01",
+            "retrieved_at": "2026-12-06T13:23:53+02:00"
+          },
+          {
+            "publisher": "PE Express",
+            "source_url": "https://novanews.co.za/peexpress/odendaal-completes-nelson-mandela-bay-mayoral-committee-appointments/",
+            "source_date": "2026-12-02",
+            "retrieved_at": "2026-12-06T13:23:53+02:00"
+          },
+          {
+            "publisher": "Daily Maverick",
+            "source_url": "https://www.dailymaverick.co.za/article/2026-11-27-das-retief-odendaal-seizes-mayoral-crown-in-multiparty-coalition-deal/",
+            "source_date": "2026-11-27",
+            "retrieved_at": "2026-12-06T13:23:54+02:00"
+          },
           {
             "publisher": "The Herald",
             "source_url": "https://theherald.co.za/politics/2026-12-01-new-mayor-completes-his-team-to-dial-up-delivery/",
@@ -2603,24 +2670,203 @@
             "retrieved_at": "2026-12-06T12:31:57+02:00"
           }
         ],
-        "members": []
+        "members": [
+          {
+            "role": "mmc",
+            "portfolio": "Constituency Services",
+            "name": "Xoliswa Bobani",
+            "party": "UDM",
+            "announced_on": "2026-11-27",
+            "label": "Established",
+            "sources": [
+              {
+                "publisher": "Daily Maverick",
+                "source_url": "https://www.dailymaverick.co.za/article/2026-11-27-das-retief-odendaal-seizes-mayoral-crown-in-multiparty-coalition-deal/",
+                "source_date": "2026-11-27",
+                "retrieved_at": "2026-12-06T13:23:54+02:00"
+              },
+              {
+                "publisher": "Algoa FM",
+                "source_url": "https://www.algoafm.co.za/politics/odendaal-names-new-mayoral-committee-to-tackle-metro-s-challenges",
+                "source_date": "2026-12-01",
+                "retrieved_at": "2026-12-06T13:23:53+02:00"
+              },
+              {
+                "publisher": "PE Express",
+                "source_url": "https://novanews.co.za/peexpress/odendaal-completes-nelson-mandela-bay-mayoral-committee-appointments/",
+                "source_date": "2026-12-02",
+                "retrieved_at": "2026-12-06T13:23:53+02:00"
+              }
+            ],
+            "education_experience": {
+              "summary": "No education or experience claim was found in the announcement or checked against a primary record for this entry.",
+              "label": "Not established",
+              "sources": []
+            }
+          },
+          {
+            "role": "mmc",
+            "portfolio": "Roads, Transport and Stormwater",
+            "name": "Bill Harrington",
+            "party": "FF Plus",
+            "announced_on": "2026-11-27",
+            "label": "Established",
+            "sources": [
+              {
+                "publisher": "Daily Maverick",
+                "source_url": "https://www.dailymaverick.co.za/article/2026-11-27-das-retief-odendaal-seizes-mayoral-crown-in-multiparty-coalition-deal/",
+                "source_date": "2026-11-27",
+                "retrieved_at": "2026-12-06T13:23:54+02:00"
+              },
+              {
+                "publisher": "Algoa FM",
+                "source_url": "https://www.algoafm.co.za/politics/odendaal-names-new-mayoral-committee-to-tackle-metro-s-challenges",
+                "source_date": "2026-12-01",
+                "retrieved_at": "2026-12-06T13:23:53+02:00"
+              },
+              {
+                "publisher": "PE Express",
+                "source_url": "https://novanews.co.za/peexpress/odendaal-completes-nelson-mandela-bay-mayoral-committee-appointments/",
+                "source_date": "2026-12-02",
+                "retrieved_at": "2026-12-06T13:23:53+02:00"
+              }
+            ],
+            "education_experience": {
+              "summary": "No education or experience claim was found in the announcement or checked against a primary record for this entry.",
+              "label": "Not established",
+              "sources": []
+            },
+            "note": "Daily Maverick wrote the portfolio as Roads and Stormwater; Algoa FM and PE Express include Transport."
+          },
+          {
+            "role": "mmc",
+            "portfolio": "Economic Development, Tourism and Agriculture",
+            "name": "Bassie Kamana",
+            "party": "PAC",
+            "announced_on": "2026-11-27",
+            "label": "Established",
+            "sources": [
+              {
+                "publisher": "Daily Maverick",
+                "source_url": "https://www.dailymaverick.co.za/article/2026-11-27-das-retief-odendaal-seizes-mayoral-crown-in-multiparty-coalition-deal/",
+                "source_date": "2026-11-27",
+                "retrieved_at": "2026-12-06T13:23:54+02:00"
+              },
+              {
+                "publisher": "Algoa FM",
+                "source_url": "https://www.algoafm.co.za/politics/odendaal-names-new-mayoral-committee-to-tackle-metro-s-challenges",
+                "source_date": "2026-12-01",
+                "retrieved_at": "2026-12-06T13:23:53+02:00"
+              },
+              {
+                "publisher": "PE Express",
+                "source_url": "https://novanews.co.za/peexpress/odendaal-completes-nelson-mandela-bay-mayoral-committee-appointments/",
+                "source_date": "2026-12-02",
+                "retrieved_at": "2026-12-06T13:23:53+02:00"
+              }
+            ],
+            "education_experience": {
+              "summary": "No education or experience claim was found in the announcement or checked against a primary record for this entry.",
+              "label": "Not established",
+              "sources": []
+            }
+          },
+          {
+            "role": "mmc",
+            "portfolio": "Public Health",
+            "name": "Sipho Chris Fayindlala",
+            "party": "UDM",
+            "announced_on": "2026-11-27",
+            "label": "Established",
+            "sources": [
+              {
+                "publisher": "Daily Maverick",
+                "source_url": "https://www.dailymaverick.co.za/article/2026-11-27-das-retief-odendaal-seizes-mayoral-crown-in-multiparty-coalition-deal/",
+                "source_date": "2026-11-27",
+                "retrieved_at": "2026-12-06T13:23:54+02:00"
+              },
+              {
+                "publisher": "Algoa FM",
+                "source_url": "https://www.algoafm.co.za/politics/odendaal-names-new-mayoral-committee-to-tackle-metro-s-challenges",
+                "source_date": "2026-12-01",
+                "retrieved_at": "2026-12-06T13:23:53+02:00"
+              },
+              {
+                "publisher": "PE Express",
+                "source_url": "https://novanews.co.za/peexpress/odendaal-completes-nelson-mandela-bay-mayoral-committee-appointments/",
+                "source_date": "2026-12-02",
+                "retrieved_at": "2026-12-06T13:23:53+02:00"
+              }
+            ],
+            "education_experience": {
+              "summary": "No education or experience claim was found in the announcement or checked against a primary record for this entry.",
+              "label": "Not established",
+              "sources": []
+            }
+          },
+          {
+            "role": "mmc",
+            "portfolio": "Sport, Recreation, Arts and Culture",
+            "name": "Nonkqubela Jonas",
+            "party": "ActionSA",
+            "announced_on": "2026-11-27",
+            "label": "Established",
+            "sources": [
+              {
+                "publisher": "Daily Maverick",
+                "source_url": "https://www.dailymaverick.co.za/article/2026-11-27-das-retief-odendaal-seizes-mayoral-crown-in-multiparty-coalition-deal/",
+                "source_date": "2026-11-27",
+                "retrieved_at": "2026-12-06T13:23:54+02:00"
+              },
+              {
+                "publisher": "Algoa FM",
+                "source_url": "https://www.algoafm.co.za/politics/odendaal-names-new-mayoral-committee-to-tackle-metro-s-challenges",
+                "source_date": "2026-12-01",
+                "retrieved_at": "2026-12-06T13:23:53+02:00"
+              },
+              {
+                "publisher": "PE Express",
+                "source_url": "https://novanews.co.za/peexpress/odendaal-completes-nelson-mandela-bay-mayoral-committee-appointments/",
+                "source_date": "2026-12-02",
+                "retrieved_at": "2026-12-06T13:23:53+02:00"
+              }
+            ],
+            "education_experience": {
+              "summary": "No education or experience claim was found in the announcement or checked against a primary record for this entry.",
+              "label": "Not established",
+              "sources": []
+            }
+          }
+        ]
       },
       "events": [
         {
           "id": "nmb-2026-12-01-mayco-completed",
           "date": "2026-12-01",
           "type": "mayoral_team",
-          "summary": "The executive mayor announced the remaining five members of his mayoral committee, completing it.",
-          "label": "Alleged",
+          "summary": "The executive mayor announced the remaining five members of his mayoral committee on 1 December 2026, completing it: Andries van der Westhuizen (Infrastructure and Engineering), Georgina Faldtman (Electricity and Energy), Jason Grobbelaar (Safety and Security), Ondela Kepe (Human Settlements) and Werner Senekal (Corporate Services). He said he would oversee Budget and Treasury himself.",
+          "label": "Established",
           "adverse": false,
           "right_of_reply": null,
-          "note": "One allowed outlet reports this; a second was not found.",
+          "note": "Algoa FM, PE Express and The Herald report the completion. Daily Maverick had earlier named the five coalition-partner members announced on 27 November.",
           "sources": [
             {
               "publisher": "The Herald",
               "source_url": "https://theherald.co.za/politics/2026-12-01-new-mayor-completes-his-team-to-dial-up-delivery/",
               "source_date": "2026-12-01",
               "retrieved_at": "2026-12-06T12:31:57+02:00"
+            },
+            {
+              "publisher": "Algoa FM",
+              "source_url": "https://www.algoafm.co.za/politics/odendaal-names-new-mayoral-committee-to-tackle-metro-s-challenges",
+              "source_date": "2026-12-01",
+              "retrieved_at": "2026-12-06T13:23:53+02:00"
+            },
+            {
+              "publisher": "PE Express",
+              "source_url": "https://novanews.co.za/peexpress/odendaal-completes-nelson-mandela-bay-mayoral-committee-appointments/",
+              "source_date": "2026-12-02",
+              "retrieved_at": "2026-12-06T13:23:53+02:00"
             }
           ]
         }
@@ -2982,12 +3228,19 @@
       ],
       "mayoral_team": {
         "status": "not_announced",
-        "summary": "No mayoral committee names were found by 6 December 2026. The DA's Mangaung caucus leader said in a statement on 4 December that, nearly a week after the 27 November sitting, residents were still waiting to hear who would hold the water, sanitation and roads portfolios.",
+        "summary": "No mayoral committee names were found by 6 December 2026. Polity carried a Democratic Alliance statement of 4 December in which the party's Mangaung caucus leader said that, nearly a week after the 27 November sitting, residents were still waiting to hear who would hold the water, sanitation and roads portfolios.",
         "announced_on": null,
         "label": "Not established",
-        "sources": [],
+        "sources": [
+          {
+            "publisher": "Polity (DA statement)",
+            "source_url": "https://www.polity.org.za/article/da-demands-answers-on-mangaungs-mayoral-committee-2026-12-04",
+            "source_date": "2026-12-04",
+            "retrieved_at": "2026-12-06T13:23:55+02:00"
+          }
+        ],
         "members": [],
-        "note": "The only report found is that party statement, which is not on the allowed-source list and is not cited. Nothing is guessed."
+        "note": "The Polity item is a party statement, not Polity's own reporting, and it does not name committee members. SABC News videos found from 27–28 November cover the election of the executive mayor, not a committee. Nothing is guessed."
       },
       "events": [
         {

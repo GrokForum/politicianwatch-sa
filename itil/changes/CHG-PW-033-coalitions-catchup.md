@@ -35,11 +35,11 @@
 
 ## What stays
 
-No change to the source registry (`data/sources.json`), the workflows, robots, the profile data, the publish gate or the method page. No automated request to saflii.org or esp.info. Mayors, speakers and councillors are named; no private person is. E&OE notice, methodology link and privacy@grokforum.site are unchanged. The `changes/` history is append-only: only this new file is added.
+No change to the workflows, robots, the profile data, the publish gate or the method page. The source registry (`data/sources.json`) was unchanged in the first commits of this change; the five outlets the owner approved on 6 December 2026 were added in a later follow-up on this branch (see below). No automated request to saflii.org or esp.info. Mayors, speakers and councillors are named; no private person is. E&OE notice, methodology link and privacy@grokforum.site are unchanged. The `changes/` history is append-only: only this new file is added.
 
 ## Open gaps and owner decisions
 
-- The Cape Town, Nelson Mandela Bay, Mangaung and Buffalo City official or local outlets that carry the primary detail (the City of Cape Town's mayoral committee page, Algoa FM, PE Express, SABC News on YouTube, Polity) are not in `data/sources.json`. They are read but not cited. Adding them is an owner decision under `docs/allowed-sources.md`.
+- Cape Town committee parties are not stated on the City's committee page, announcement or 1 December membership list, so those members are not structured. Nelson Mandela Bay members announced on 1 December are named in the summary only, because no allowed source stated their parties by name. Mangaung and Ekurhuleni committees remain Not established. Buffalo City members remain text-only (one allowed outlet). The youtube.com entry is domain-wide; only the official SABC News channel may be cited.
 - Ekurhuleni's committee announcement was due at 11:00 on 6 December; no names were found when this was recorded.
 - Cape Town's committee members are listed as text because the sources do not state their parties; the chief whip's party (DA) is an inference from the council majority and is disclosed in the note.
 - The ANC national row: no official announcement of a devolved decision was found; accounts conflict (see the row's `dispute_note`).
@@ -64,6 +64,20 @@ After the draft pull request, the recorded wording of four items was brought int
 4. National NEC-latitude dispute note: The Witness article ran on 24 November; the spokesperson's statement, as reported there, was on 23 November.
 
 Rollback is unchanged.
+
+
+## Review follow-up (sources)
+
+The owner approved, on 6 December 2026, adding five outlets to the source registry: the City of Cape Town (`capetown.gov.za`, tier 1), Algoa FM (`algoafm.co.za`, tier 2), PE Express (`novanews.co.za` and the redirect `peexpress.co.za`, tier 2), the official SABC News YouTube channel (`youtube.com` and `youtu.be`, tier 2, official SABC News channel only) and Polity (`polity.org.za`, tier 2). They are recorded in `data/sources.json` and `docs/allowed-sources.md`. No other registry change was made.
+
+Using those outlets, this follow-up:
+
+- Cites the City of Cape Town's committee page, 27 November announcement and 1 December membership list for the Cape Town committee names, and raises that team (and the announcement event) to Proven. Parties are not stated on those pages, so members are not entered as structured records. Councillor-hub profiles that state a party also carry contact details and were not cited. The chief whip is now Disputed: the announcement and committee page list Eddie Andrews; the 1 December list records the post as vacant.
+- Cites Algoa FM, PE Express and (already allowed) Daily Maverick and The Herald for the Nelson Mandela Bay committee. Five coalition-partner members have sourced parties and are structured as Established. The five members announced on 1 December are named in the summary only, because no allowed source stated their parties by name. The team and completion event are Established.
+- Re-checked Mangaung: Polity carried a 4 December DA statement that the committee names had still not been published. No committee names were found. The team stays Not established. SABC News videos found from 27–28 November cover the election of the mayor, not a committee, and were not used as a committee source.
+- Re-checked Ekurhuleni on the afternoon of 6 December 2026 (Africa/Johannesburg): EWN and eNCA, re-fetched then, still described the 11:00 announcement as expected and did not list names. The team stays Not established.
+
+Right-of-reply drafts were not sent. Rollback is unchanged.
 
 ## Sign-off
 
