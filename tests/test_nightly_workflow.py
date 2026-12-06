@@ -27,7 +27,7 @@ def wf() -> dict:
 def test_triggers_are_nightly_cron_and_manual_only() -> None:
     on = wf()["on"]
     assert set(on) == {"schedule", "workflow_dispatch"}
-    assert on["schedule"] == [{"cron": "30 1 * * *"}]
+    assert on["schedule"] == [{"cron": "0 9 * * 1"}]
     assert on["workflow_dispatch"] in (None, {})  # no inputs that could force a publish
 
 
@@ -108,7 +108,7 @@ def test_publish_commits_use_the_publisher_identity() -> None:
     steps = wf()["jobs"]["publish"]["steps"]
     script = "\n".join(s.get("run", "") for s in steps)
     assert 'git config user.name "PoliticianWatch publisher"' in script
-    assert 'git config user.email "noreply@politicianwatch.grokforum.site"' in script
+    assert 'git config user.email "319833888+GrokForum@users.noreply.github.com"' in script
     assert script.count("git config user.name") == 1
     assert script.count("git config user.email") == 1
     assert "github-actions[bot]" not in script
@@ -171,7 +171,7 @@ def test_record_script_appends_to_nightly_log_branch(tmp_path: Path) -> None:
     branches = subprocess.run(["git", "--git-dir", str(remote), "branch", "--list"], check=True, capture_output=True, text=True).stdout.split()
     assert branches == ["nightly-log"]
     who = subprocess.run(["git", "--git-dir", str(remote), "log", "--format=%an <%ae>|%cn <%ce>", "nightly-log"], check=True, capture_output=True, text=True).stdout.split("\n")
-    assert set(filter(None, who)) == {"PoliticianWatch publisher <noreply@politicianwatch.grokforum.site>|PoliticianWatch publisher <noreply@politicianwatch.grokforum.site>"}
+    assert set(filter(None, who)) == {"PoliticianWatch publisher <319833888+GrokForum@users.noreply.github.com>|PoliticianWatch publisher <319833888+GrokForum@users.noreply.github.com>"}
 
 
 # CHG-PW-022: nightly publish must keep licence files already on politicianwatch-site.
