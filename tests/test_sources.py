@@ -153,6 +153,21 @@ def test_novanews_path_prefix_allows_pe_express_only():
     assert tier_of("https://novanews.co.za/PEExpress/foo") == "2"
     # The whole peexpress.co.za domain is the PE Express redirect; no path limit.
     assert tier_of("https://peexpress.co.za/anything") == "2"
+    # Dot-segments and their percent-encoded forms must not satisfy the /peexpress/ prefix.
+    for url in (
+        "https://novanews.co.za/peexpress/../bloemnewsexpress/x",
+        "https://novanews.co.za/peexpress/%2e%2e/bloemnewsexpress/x",
+        "https://novanews.co.za/peexpress/%2E%2E/bloemnewsexpress/x",
+        "https://novanews.co.za/peexpress/%2e%2E/bloemnewsexpress/x",
+        "https://novanews.co.za/peexpress/%2e%2e%2fbloemnewsexpress/x",
+        "https://novanews.co.za/peexpress/%2E%2e%2Fbloemnewsexpress/x",
+    ):
+        assert source_scope_error(url), url
+        assert tier_of(url) is None, url
+        assert "outside the allowed path" in source_scope_error(url)
+    # A normal PE Express article still passes.
+    assert source_scope_error(PE_EXPRESS) is None
+    assert tier_of(PE_EXPRESS) == "2"
     # Other Nova News titles on the same host, and lookalike paths, are out of scope.
     for url in (
         BLOEM_EXPRESS,

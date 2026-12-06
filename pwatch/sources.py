@@ -3,7 +3,7 @@
 The registry is data/sources.json (domain -> tier); the human-readable list is docs/allowed-sources.md.
 A domain matches itself and its subdomains ("www." is ignored).
 
-Some entries also restrict the URL path or, for YouTube, the channel or video. A URL on a
+Some entries also restrict the URL path or, for YouTube, the channel or video. A path-limited entry also rejects a URL whose decoded path contains '.' or '..' segments (including percent-encoded forms such as %2e%2e, mixed case, and encoded slashes). A URL on a
 registered domain that fails those limits is out of scope: `tier_of` returns None and the
 DQ gate fails the source (it is not merely a warning). Path and channel checks use the URL
 alone; they do not fetch the remote page.
@@ -73,13 +73,28 @@ def _matching_entry(url: str, entries: tuple[dict[str, Any], ...] | None = None)
     return best
 
 
+def _decode_path(path: str) -> str:
+    """Percent-decode a URL path, including repeated encoding, then collapse slashes."""
+    current = path or "/"
+    for _ in range(8):
+        nxt = unquote(current)
+        if nxt == current:
+            break
+        current = nxt
+    if not current.startswith("/"):
+        current = "/" + current
+    while "//" in current:
+        current = current.replace("//", "/")
+    return current
+
+
 def _normalised_path(url: str) -> str:
-    path = unquote(urlparse(str(url)).path or "/")
-    if not path.startswith("/"):
-        path = "/" + path
-    while "//" in path:
-        path = path.replace("//", "/")
-    return path
+    return _decode_path(urlparse(str(url)).path or "/")
+
+
+def _path_has_dot_segments(path: str) -> bool:
+    """True if any path segment is '.' or '..' after decoding (including %2e%2e and mixed case)."""
+    return any(seg in (".", "..") for seg in path.split("/"))
 
 
 def _path_allowed(path: str, prefixes: list[str]) -> bool:
@@ -152,7 +167,8 @@ def source_scope_error(url: str, entries: tuple[dict[str, Any], ...] | None = No
     if prefixes:
         if isinstance(prefixes, str):
             prefixes = [prefixes]
-        if not _path_allowed(_normalised_path(url), list(prefixes)):
+        path = _normalised_path(url)
+        if _path_has_dot_segments(path) or not _path_allowed(path, list(prefixes)):
             shown = ", ".join(prefixes)
             return f"source {url} is on {entry['domain']} but outside the allowed path {shown}"
     if entry.get("allowed_handles") or entry.get("allowed_channel_ids") or entry.get("allowed_video_ids"):

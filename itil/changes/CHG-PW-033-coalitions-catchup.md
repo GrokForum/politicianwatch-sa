@@ -91,6 +91,14 @@ Two limits in the 6 December registry addition were recorded in notes but were n
 
 Right-of-reply drafts were not sent. Rollback is unchanged.
 
+## Review follow-up (name forms and path segments)
+
+The Mangaung speaker election itself is not disputed: two independent tier-2 sources record that an ANC councillor was elected speaker on 27 November 2026. The name forms differ. SABC News (official YouTube channel) writes Paseka Choue; the BusinessTech article (the 3 December 2026 fetch already in the source manifest) writes Maseka Choeu, so the first name differs as well as the surname. The row is now Established, with no `dispute_note`. A name-form note, in the same style as the Cape Town committee note, records both forms and follows the SABC News form.
+
+The PE Express path gate now rejects a URL whose decoded path contains `.` or `..` segments, including percent-encoded forms (`%2e%2e`, mixed case, and encoded slashes). A path such as `/peexpress/../bloemnewsexpress/x` therefore fails, as does the encoded variant. A normal `/peexpress/...` URL still passes.
+
+Right-of-reply drafts were not sent. Rollback is unchanged.
+
 ## Sign-off
 
 Merge and deploy each need a named owner GO on a reviewed head.
