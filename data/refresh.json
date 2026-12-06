@@ -1,0 +1,6 @@
+{
+  "refreshed_sast": "2026-12-05T11:19:42+02:00",
+  "cadence": "weekly",
+  "grace_hours": 24,
+  "note": "Last data publish of the public site, taken from that build's generated_at_sast. Update this when a data refresh succeeds, not when site chrome is rebuilt. Cadence is weekly (Monday ~11:00 SAST) with one day's grace, so the line goes amber after 8 days. Set PW_DATA_REFRESHED only when a data refresh actually succeeds; a scheduled site build must not set it to the build clock."
+}
