@@ -1,4 +1,4 @@
-# CHG-PW-031 — Next data sources for PoliticianWatch SA: MP interests with declared values, party funding, Public Protector findings and the membership roll
+# CHG-PW-032 — Next data sources for PoliticianWatch SA: MP interests with declared values, party funding, Public Protector findings and the membership roll
 
 **Status:** DRAFT (RFC only). Branch `rfc/CHG-PW-029-next-sources`. Draft pull request open for review. Not merged. Merge needs two plain PASS verdicts on the same head and the owner's GO. Where a source can expose a private person, the POPIA reviewer must also pass it.
 **Environment:** DEV. Documentation only: this RFC file and one STATUS row. It adds no host, dataset, pin, collector or code, and it changes no built page, workflow, robots file, CNAME or setting. It does not point at a production host, database, mailbox or DNS.
@@ -6,7 +6,7 @@
 **Date:** 5 Dec 2026 (Africa/Johannesburg)
 **Repo:** https://github.com/GrokForum/politicianwatch-sa (PUBLIC).
 **Owner ask:** owner GO `t1077u`, 5 Dec 2026, relayed by the orchestrator: draft the next data-source RFC for this portal. Standing mandate (2 Dec 2026): the portals keep growing, with new public sources and a complete record, until they cannot grow further. Owner decisions `t1119u`, 6 Dec 2026 (03:51, Africa/Johannesburg), applied in this revision: use the best source order; flag and mask UNODC data if its terms require permission; mark on the site why a source is not bot-available; show refusals; this is not a manual-intervention exercise.
-**Numbering:** `CHG-PW-031` is the next free id on `origin/main` (029 and 030 are taken by merged changes). This draft was first opened as `CHG-PW-029`; it is renumbered here and the branch name keeps the old number. It is provisional if another open pull request takes `CHG-PW-031` first.
+**Numbering:** `CHG-PW-032` is the next free id on `origin/main` (029 and 030 are taken by merged changes; an open pull request already uses `CHG-PW-031`). This draft was first opened as `CHG-PW-029`, then as `CHG-PW-031`; it is renumbered here and the branch name keeps the first number. It is provisional if another open pull request takes `CHG-PW-032` first.
 **Builds on:** CHG-PW-024 (`itil/changes/CHG-PW-024-source-expansion-rfc.md`, `docs/source-register.md` and `data/sources/source-register.json`), which registers IEC results, the Gazette, the City of Johannesburg and the five approved official sources, and holds ElectionSePush and SAFLII to link-only or manual use. This RFC adds new sources and does not change those rows or the register schema. It keeps the repository's six fact labels (`AGENTS.md`). The RFC lives in `itil/changes/` because that is this repository's change-record folder.
 
 Rollback is git: close the pull request, or check out the pre-change SHA. Nothing live changes.
@@ -41,7 +41,7 @@ Each source gets a `bot_access` record in the portal's source register, rewritte
 
 ## What changes, what stays
 
-- **Changes:** `itil/changes/CHG-PW-031-next-sources-rfc.md` (this file) and one row in `STATUS.md`.
+- **Changes:** `itil/changes/CHG-PW-032-next-sources-rfc.md` (this file) and one row in `STATUS.md`.
 - **Stays:** every build input, host list, pin, schema, workflow, licence file, `robots.txt` (Disallow all), `noindex`, DRAFT markers and the live site. No source below is wired by this RFC.
 - **Gates unchanged:** a new host, dataset or pin each needs a dedicated reviewed change and a named owner GO (it-project: no change without a name).
 
