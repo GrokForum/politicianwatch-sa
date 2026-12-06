@@ -202,6 +202,7 @@ def test_privacy_page_describes_home_page_goatcounter_badge(built: Path) -> None
     assert "fetched from GoatCounter on each home-page view" in html
     assert "no cookies" in html and "no forms" in html and "no accounts" in html
     assert "one self-hosted script that only shows how fresh the page is; it makes no network calls and sets no cookies or storage; the date shows without it." in html
+    assert "without it.." not in html
     assert "no scripts" not in html
     assert "asks search engines not to index it" in html
     assert f"mailto:{PRIVACY_EMAIL}" in html
