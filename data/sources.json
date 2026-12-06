@@ -163,14 +163,32 @@
       "outlet": "SABC News official YouTube channel only (not other YouTube channels or personal accounts)",
       "tier": "2",
       "verified": "2026-12-06",
-      "note": "Owner approved 6 Dec 2026 (CHG-PW-033) for the official SABC News YouTube channel. The registry is domain-based, so this entry also matches other youtube.com URLs; only the official SABC News channel may be cited. Personal or third-party channels remain not allowed."
+      "note": "The owner approved the official SABC News YouTube channel on 6 Dec 2026 (CHG-PW-033), not YouTube as a whole. The official channel is @sabcdigitalnews (channel id UC8yH-uI81UUtEMDsowQyx1g; display name SABC News). The data-quality gate allows /@sabcdigitalnews, /channel/UC8yH-uI81UUtEMDsowQyx1g, and video ids listed in allowed_video_ids after a fetch confirmed that channel. The check uses the URL only; it does not fetch YouTube at data-quality time. Other channels fail. Video RBB4Q9XOcA4 was confirmed on 6 Dec 2026 via YouTube oEmbed (author_name SABC News, author_url https://www.youtube.com/@sabcdigitalnews) and the watch page (canonical channel UC8yH-uI81UUtEMDsowQyx1g).",
+      "allowed_handles": [
+        "sabcdigitalnews"
+      ],
+      "allowed_channel_ids": [
+        "UC8yH-uI81UUtEMDsowQyx1g"
+      ],
+      "allowed_video_ids": [
+        "RBB4Q9XOcA4"
+      ]
     },
     {
       "domain": "youtu.be",
       "outlet": "YouTube short links (same rule as youtube.com: official SABC News channel only)",
       "tier": "2",
       "verified": "2026-12-06",
-      "note": "Owner approved 6 Dec 2026 (CHG-PW-033). Redirects to youtube.com."
+      "note": "Owner approved 6 Dec 2026 (CHG-PW-033) as the short-link domain for the official SABC News YouTube channel. Redirects to youtube.com. The same handle, channel id and verified video-id allow-list as youtube.com apply; other channels fail. The check uses the URL only; it does not fetch YouTube at data-quality time.",
+      "allowed_handles": [
+        "sabcdigitalnews"
+      ],
+      "allowed_channel_ids": [
+        "UC8yH-uI81UUtEMDsowQyx1g"
+      ],
+      "allowed_video_ids": [
+        "RBB4Q9XOcA4"
+      ]
     },
     {
       "domain": "enca.com",
@@ -354,17 +372,18 @@
     },
     {
       "domain": "novanews.co.za",
-      "outlet": "PE Express and other Nova News local titles (PE Express is at novanews.co.za/peexpress/)",
+      "outlet": "PE Express only (path /peexpress/ on novanews.co.za)",
       "tier": "2",
       "verified": "2026-12-06",
-      "note": "Owner approved 6 Dec 2026 (CHG-PW-033). Community/local news hosted by Nova News."
+      "note": "The owner approved PE Express on 6 Dec 2026 (CHG-PW-033), not the wider Nova News site. Only URLs under novanews.co.za/peexpress/ are allowed. Other Nova News local titles on this domain (for example BloemNews Express at /bloemnewsexpress/) are not allowed; the data-quality gate fails those URLs.",
+      "path_prefix": "/peexpress/"
     },
     {
       "domain": "peexpress.co.za",
       "outlet": "PE Express (old domain; redirects to novanews.co.za/peexpress/)",
       "tier": "2",
       "verified": "2026-12-06",
-      "note": "Owner approved 6 Dec 2026 (CHG-PW-033)."
+      "note": "Owner approved 6 Dec 2026 (CHG-PW-033) as the redirect for PE Express. The live PE Express path is novanews.co.za/peexpress/."
     },
     {
       "domain": "jacarandafm.com",

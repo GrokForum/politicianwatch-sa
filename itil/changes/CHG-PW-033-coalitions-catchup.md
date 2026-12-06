@@ -39,7 +39,7 @@ No change to the workflows, robots, the profile data, the publish gate or the me
 
 ## Open gaps and owner decisions
 
-- Cape Town committee parties are not stated on the City's committee page, announcement or 1 December membership list, so those members are not structured. Nelson Mandela Bay members announced on 1 December are named in the summary only, because no allowed source stated their parties by name. Mangaung and Ekurhuleni committees remain Not established. Buffalo City members remain text-only (one allowed outlet). The youtube.com entry is domain-wide; only the official SABC News channel may be cited.
+- Cape Town committee parties are not stated on the City's committee page, announcement or 1 December membership list, so those members are not structured. Nelson Mandela Bay members announced on 1 December are named in the summary only, because no allowed source stated their parties by name. Mangaung and Ekurhuleni committees remain Not established. Buffalo City members remain text-only (one allowed outlet). YouTube URLs are allowed only for the official SABC News channel (handle, channel id, or a verified video id in the registry).
 - Ekurhuleni's committee announcement was due at 11:00 on 6 December; no names were found when this was recorded.
 - Cape Town's committee members are listed as text because the sources do not state their parties; the chief whip's party (DA) is an inference from the council majority and is disclosed in the note.
 - The ANC national row: no official announcement of a devolved decision was found; accounts conflict (see the row's `dispute_note`).
@@ -68,7 +68,7 @@ Rollback is unchanged.
 
 ## Review follow-up (sources)
 
-The owner approved, on 6 December 2026, adding five outlets to the source registry: the City of Cape Town (`capetown.gov.za`, tier 1), Algoa FM (`algoafm.co.za`, tier 2), PE Express (`novanews.co.za` and the redirect `peexpress.co.za`, tier 2), the official SABC News YouTube channel (`youtube.com` and `youtu.be`, tier 2, official SABC News channel only) and Polity (`polity.org.za`, tier 2). They are recorded in `data/sources.json` and `docs/allowed-sources.md`. No other registry change was made.
+The owner approved, on 6 December 2026, adding five outlets to the source registry: the City of Cape Town (`capetown.gov.za`, tier 1), Algoa FM (`algoafm.co.za`, tier 2), PE Express (the path `novanews.co.za/peexpress/` and the redirect `peexpress.co.za`, tier 2; not the wider Nova News site), the official SABC News YouTube channel (`youtube.com` and `youtu.be`, tier 2, official SABC News channel only) and Polity (`polity.org.za`, tier 2). They are recorded in `data/sources.json` and `docs/allowed-sources.md`. A later follow-up on this branch narrowed and enforced those limits (see below).
 
 Using those outlets, this follow-up:
 
@@ -76,6 +76,18 @@ Using those outlets, this follow-up:
 - Cites Algoa FM, PE Express and (already allowed) Daily Maverick and The Herald for the Nelson Mandela Bay committee. Five coalition-partner members have sourced parties and are structured as Established. The five members announced on 1 December are named in the summary only, because no allowed source stated their parties by name. The team and completion event are Established.
 - Re-checked Mangaung: Polity carried a 4 December DA statement that the committee names had still not been published. No committee names were found. The team stays Not established. SABC News videos found from 27–28 November cover the election of the mayor, not a committee, and were not used as a committee source.
 - Re-checked Ekurhuleni on the afternoon of 6 December 2026 (Africa/Johannesburg): EWN and eNCA, re-fetched then, still described the 11:00 announcement as expected and did not list names. The team stays Not established.
+
+Right-of-reply drafts were not sent. Rollback is unchanged.
+
+## Review follow-up (source scope)
+
+Two limits in the 6 December registry addition were recorded in notes but were not enforced, and one note on the Mangaung speaker was then stale.
+
+1. The owner approved PE Express only, not the wider Nova News site. The `novanews.co.za` entry is now limited to the path `/peexpress/`. The data-quality gate and `tier_of` fail other paths on that domain (for example `/bloemnewsexpress/`). Wording that said other Nova News local titles were covered, or that the owner had approved the wider domain, was removed from `data/sources.json` and `docs/allowed-sources.md`. `peexpress.co.za` remains listed as the PE Express redirect, without a path limit.
+
+2. A typical YouTube watch or short URL does not carry the channel, so a domain-only rule would have allowed any channel, and a channel rule cannot be applied to those URLs without fetching YouTube at data-quality time (which this gate does not do). The official SABC News channel is `@sabcdigitalnews` (channel id `UC8yH-uI81UUtEMDsowQyx1g`; the handle `@SABCNews` does not resolve). The gate therefore allows that handle, that channel id, and a small allow-list of video ids recorded in `data/sources.json` after a fetch confirmed the official channel. Other youtube.com and youtu.be URLs fail. Video `RBB4Q9XOcA4` was confirmed on 6 December 2026 via YouTube oEmbed (author_name SABC News, author_url `https://www.youtube.com/@sabcdigitalnews`) and a reader fetch of the watch page (canonical channel `UC8yH-uI81UUtEMDsowQyx1g`). `pwatch fetch-source` received HTTP 429 from YouTube, so there is no fetcher manifest row; `retrieved_at` is the reader-fetch time (6 December 2026, 13:33 SAST, Africa/Johannesburg).
+
+3. The Mangaung speaker row (`MAN`, office speaker) had said the SABC News video was not allowed because YouTube was not on the allowed-source list. That note is now stale. The official-channel video at `https://www.youtube.com/watch?v=RBB4Q9XOcA4` is cited. Its title supports the election of ANC councillor Paseka Choue as speaker on 27 November 2026. BusinessTech spelled the surname Choeu. The election itself is not in dispute; the spelling of the surname is, so the label is Disputed and the conflict is in `dispute_note`.
 
 Right-of-reply drafts were not sent. Rollback is unchanged.
 

@@ -1,6 +1,6 @@
 # Allowed sources
 
-Status as of 6 December 2026 (SAST). The machine-readable registry was extended on 20 November 2026 after the owner's decision: "Yes, add the five official sources," again on 25 November 2026 after the owner's decision: "Yes, dpsa.gov.za is tier 1," and again on 6 December 2026 when the owner approved five further outlets (City of Cape Town, Algoa FM, PE Express, SABC News on YouTube, and Polity). Changes to this list need the owner's confirmation. The machine-readable registry is `data/sources.json` (domain → tier). `pwatch dq` fails a source on a link-only or not-allowed domain, fails an adverse item or identity link that rests only on tier-3 sources, and warns about domains that are not in the registry.
+Status as of 6 December 2026 (SAST). The machine-readable registry was extended on 20 November 2026 after the owner's decision: "Yes, add the five official sources," again on 25 November 2026 after the owner's decision: "Yes, dpsa.gov.za is tier 1," and again on 6 December 2026 when the owner approved five further outlets (City of Cape Town, Algoa FM, PE Express, SABC News on YouTube, and Polity). Changes to this list need the owner's confirmation. The machine-readable registry is `data/sources.json` (domain → tier). `pwatch dq` fails a source on a link-only or not-allowed domain, fails a source on a registered domain that is outside that entry's path or channel limit, fails an adverse item or identity link that rests only on tier-3 sources, and warns about domains that are not in the registry.
 
 Every domain below was checked on 17 Nov 2026: it was reached, or, where our fetcher was refused, confirmed through a search result or a reader fetch. Each was confirmed to be the named outlet. Anything that could not be verified is listed at the end and is **not** on the list.
 
@@ -64,7 +64,7 @@ Outlets aimed at a wide audience, with an editor and a public complaints route. 
 | Radio 702 and 94.7 (Primedia) | 702.co.za and 947.co.za, both now redirect to primediaplus.com |
 | Jacaranda FM news | jacarandafm.com |
 | Algoa FM news (owner, 6 Dec 2026) | algoafm.co.za |
-| SABC News official YouTube channel only (owner, 6 Dec 2026) | youtube.com, youtu.be. The registry is domain-based, so these entries also match other YouTube URLs; only the official SABC News channel may be cited. Personal or third-party channels remain not allowed. |
+| SABC News official YouTube channel only (owner, 6 Dec 2026) | youtube.com, youtu.be. Allowed only for the official SABC News channel: handle @sabcdigitalnews, channel id UC8yH-uI81UUtEMDsowQyx1g, or a video id recorded in `data/sources.json` after a fetch confirmed that channel. The data-quality gate uses the URL only; it does not fetch YouTube at check time. Other channels fail. The owner approved the official SABC News channel, not YouTube as a whole. |
 
 **IOL (Independent Media) and its titles**
 | Outlet | Domain |
@@ -90,7 +90,7 @@ Outlets aimed at a wide audience, with an editor and a public complaints route. 
 | The Witness (Pietermaritzburg) | witness.co.za |
 | Daily Dispatch (East London) | dailydispatch.co.za (dispatchlive.co.za redirects there) |
 | The Herald (Gqeberha) | theherald.co.za (heraldlive.co.za redirects there) |
-| PE Express (Gqeberha; owner, 6 Dec 2026) | novanews.co.za (PE Express is at novanews.co.za/peexpress/; peexpress.co.za redirects there). Other Nova News local titles on the same domain are covered. |
+| PE Express (Gqeberha; owner, 6 Dec 2026) | novanews.co.za/peexpress/ only (path prefix `/peexpress/`). peexpress.co.za redirects there and remains listed as a redirect. Other Nova News local titles on the same domain (for example BloemNews Express at `/bloemnewsexpress/`) are not allowed; the data-quality gate fails those URLs. The owner approved PE Express, not the wider Nova News site. |
 
 **Community: Caxton local newspapers (hosted on citizen.co.za)**
 Southern Courier (owner, 17 Nov 2026), Sandton Chronicle, Randburg Sun, Northcliff Melville Times, Rosebank Killarney Gazette, Roodepoort Record, Fourways Review, Alberton Record, Lowvelder, all at `citizen.co.za/<title>/`. Other Caxton local titles at citizen.co.za are tier 2 as well. Their pages often print personal details (ages, suburbs, phone numbers); record only public-role facts from them.
@@ -175,6 +175,10 @@ The owner decided, on 25 November 2026 at 16:37 SAST: "Yes, dpsa.gov.za is tier 
 
 The owner approved, on 6 December 2026, the addition of five outlets: the City of Cape Town's official pages, Algoa FM, PE Express, the official SABC News YouTube channel, and Polity. They are in `data/sources.json`, verified 2026-12-06. Tiers follow the existing pattern: the City of Cape Town is tier 1 (an official municipal record, like the City of Johannesburg); Algoa FM, PE Express, Polity and the SABC News YouTube channel are tier 2. Redirect domains (`peexpress.co.za`, `youtu.be`) are listed the same way as other redirect entries. No collector was added. Pages used in CHG-PW-033 were fetched with `pwatch fetch-source` on 6 December 2026 (SAST).
 
+The owner approved PE Express only, not the wider Nova News site, so `novanews.co.za` is limited to the path `/peexpress/`. The data-quality gate fails other paths on that domain (for example `/bloemnewsexpress/`). `peexpress.co.za` remains the PE Express redirect.
+
+The owner approved the official SABC News YouTube channel, not YouTube as a whole. Because a typical `watch?v=` or `youtu.be` URL does not carry the channel, a domain-only rule would have allowed any channel. The gate therefore allows the official handle `@sabcdigitalnews`, the official channel id `UC8yH-uI81UUtEMDsowQyx1g`, and a small allow-list of video ids recorded in `data/sources.json` after a fetch confirmed that channel. It does not fetch YouTube at data-quality time. Other channels fail.
+
 | Source | URL checked | HTTP | Tier | Notes |
 |---|---|---|---|---|
 | City of Cape Town mayoral committee page | https://www.capetown.gov.za/family-and-home/meet-the-city/mayor/mayoral-committee/ | 200 | 1 | Names and portfolios; parties not stated. |
@@ -183,4 +187,5 @@ The owner approved, on 6 December 2026, the addition of five outlets: the City o
 | Algoa FM, Nelson Mandela Bay committee | https://www.algoafm.co.za/politics/odendaal-names-new-mayoral-committee-to-tackle-metro-s-challenges | 200 | 2 | Names and portfolios, 1 December 2026. |
 | PE Express, Nelson Mandela Bay committee | https://novanews.co.za/peexpress/odendaal-completes-nelson-mandela-bay-mayoral-committee-appointments/ | 200 | 2 | Names and portfolios, 2 December 2026. peexpress.co.za redirects here. |
 | Polity (DA statement on Mangaung committee) | https://www.polity.org.za/article/da-demands-answers-on-mangaungs-mayoral-committee-2026-12-04 | 200 | 2 | Party statement, 4 December 2026; does not name committee members. |
+| SABC News (YouTube), Mangaung speaker election | https://www.youtube.com/watch?v=RBB4Q9XOcA4 | 200 (oEmbed and a reader fetch of the watch page); `pwatch fetch-source` received HTTP 429 | 2 | Official SABC News channel (@sabcdigitalnews / UC8yH-uI81UUtEMDsowQyx1g). Title: "ANC councillor Paseka Choue is elected Speaker of the Mangaung Metro municipality." Published 27 November 2026. Video id recorded in the registry after this confirmation. retrieved_at 6 December 2026, 13:33 SAST (Africa/Johannesburg). |
 

@@ -3,21 +3,28 @@
 The registry is data/sources.json (domain -> tier); the human-readable list is docs/allowed-sources.md.
 A domain matches itself and its subdomains ("www." is ignored).
 
+Some entries also restrict the URL path or, for YouTube, the channel or video. A URL on a
+registered domain that fails those limits is out of scope: `tier_of` returns None and the
+DQ gate fails the source (it is not merely a warning). Path and channel checks use the URL
+alone; they do not fetch the remote page.
+
 DQ rules built on it (see pwatch.dq):
 - an adverse item that cites a tier-3 URL and no tier-1 or tier-2 URL fails, whatever party, unregistered or
   other URLs sit alongside it (CHG-PW-005);
 - the same for a profile's identity link (CHG-PW-005);
 - a source on a not_allowed or link_only domain fails;
+- a source on a registered domain but outside that entry's path or channel limit fails;
 - a domain not in the registry is a warning, not a failure.
 """
 
 from __future__ import annotations
 
 import json
+import re
 from functools import lru_cache
-from pathlib import Path
 from typing import Any
-from urllib.parse import urlparse
+from pathlib import Path
+from urllib.parse import parse_qs, unquote, urlparse
 
 from pwatch.settings import DATA_DIR
 
@@ -25,17 +32,28 @@ REGISTRY_PATH = DATA_DIR / "sources.json"
 TIERS = ("1", "2", "3", "party", "link_only", "not_allowed")
 FAIL_TIERS = ("link_only", "not_allowed")
 
+_VIDEO_ID_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")
+_YT_VIDEO_PATHS = ("/watch", "/shorts/", "/embed/", "/live/", "/v/")
+
 
 @lru_cache(maxsize=4)
-def load_registry(path: Path = REGISTRY_PATH) -> dict[str, str]:
+def load_entries(path: Path = REGISTRY_PATH) -> tuple[dict[str, Any], ...]:
     data = json.loads(Path(path).read_text(encoding="utf-8"))
-    out: dict[str, str] = {}
+    out: list[dict[str, Any]] = []
     for entry in data["sources"]:
         tier = str(entry["tier"])
         if tier not in TIERS:
             raise ValueError(f"{path}: unknown tier {tier!r} for {entry.get('domain')}")
-        out[entry["domain"].lower().removeprefix("www.")] = tier
-    return out
+        item = dict(entry)
+        item["domain"] = str(entry["domain"]).lower().removeprefix("www.")
+        item["tier"] = tier
+        out.append(item)
+    return tuple(out)
+
+
+@lru_cache(maxsize=4)
+def load_registry(path: Path = REGISTRY_PATH) -> dict[str, str]:
+    return {entry["domain"]: entry["tier"] for entry in load_entries(path)}
 
 
 def host_of(url: str) -> str:
@@ -43,8 +61,117 @@ def host_of(url: str) -> str:
     return host.removeprefix("www.")
 
 
+def _matching_entry(url: str, entries: tuple[dict[str, Any], ...] | None = None) -> dict[str, Any] | None:
+    items = load_entries() if entries is None else entries
+    host = host_of(url)
+    best: dict[str, Any] | None = None
+    for entry in items:
+        domain = entry["domain"]
+        if host == domain or host.endswith("." + domain):
+            if best is None or len(domain) > len(best["domain"]):
+                best = entry
+    return best
+
+
+def _normalised_path(url: str) -> str:
+    path = unquote(urlparse(str(url)).path or "/")
+    if not path.startswith("/"):
+        path = "/" + path
+    while "//" in path:
+        path = path.replace("//", "/")
+    return path
+
+
+def _path_allowed(path: str, prefixes: list[str]) -> bool:
+    path_l = path.lower()
+    for raw in prefixes:
+        prefix = raw if str(raw).startswith("/") else "/" + str(raw)
+        prefix = prefix.lower()
+        if prefix.endswith("/"):
+            if path_l.startswith(prefix) or path_l.rstrip("/") + "/" == prefix:
+                return True
+        elif path_l == prefix or path_l.startswith(prefix + "/"):
+            return True
+    return False
+
+
+def _youtube_video_id(url: str) -> str | None:
+    parsed = urlparse(str(url))
+    host = (parsed.hostname or "").lower().removeprefix("www.")
+    path = _normalised_path(url)
+    if host == "youtu.be":
+        candidate = path.strip("/").split("/", 1)[0]
+        return candidate if _VIDEO_ID_RE.match(candidate) else None
+    if "v" in parse_qs(parsed.query):
+        candidate = parse_qs(parsed.query)["v"][0]
+        return candidate if _VIDEO_ID_RE.match(candidate) else None
+    for prefix in ("/shorts/", "/embed/", "/live/", "/v/"):
+        if path.lower().startswith(prefix):
+            candidate = path[len(prefix) :].split("/", 1)[0]
+            return candidate if _VIDEO_ID_RE.match(candidate) else None
+    return None
+
+
+def _youtube_handle(url: str) -> str | None:
+    path = _normalised_path(url)
+    if path.startswith("/@"):
+        return path[2:].split("/", 1)[0]
+    return None
+
+
+def _youtube_channel_id(url: str) -> str | None:
+    path = _normalised_path(url)
+    low = path.lower()
+    if low.startswith("/channel/"):
+        return path[len("/channel/") :].split("/", 1)[0]
+    return None
+
+
+def _youtube_allowed(url: str, entry: dict[str, Any]) -> bool:
+    handles = {str(h).removeprefix("@").lower() for h in (entry.get("allowed_handles") or [])}
+    channel_ids = {str(c) for c in (entry.get("allowed_channel_ids") or [])}
+    video_ids = {str(v) for v in (entry.get("allowed_video_ids") or [])}
+    handle = _youtube_handle(url)
+    if handle and handle.lower() in handles:
+        return True
+    channel_id = _youtube_channel_id(url)
+    if channel_id and channel_id in channel_ids:
+        return True
+    video_id = _youtube_video_id(url)
+    if video_id and video_id in video_ids:
+        return True
+    return False
+
+
+def source_scope_error(url: str, entries: tuple[dict[str, Any], ...] | None = None) -> str | None:
+    """Return a failure message if the URL is on a registered domain but outside that entry's limits."""
+    entry = _matching_entry(url, entries)
+    if entry is None:
+        return None
+    prefixes = entry.get("path_prefixes", entry.get("path_prefix"))
+    if prefixes:
+        if isinstance(prefixes, str):
+            prefixes = [prefixes]
+        if not _path_allowed(_normalised_path(url), list(prefixes)):
+            shown = ", ".join(prefixes)
+            return f"source {url} is on {entry['domain']} but outside the allowed path {shown}"
+    if entry.get("allowed_handles") or entry.get("allowed_channel_ids") or entry.get("allowed_video_ids"):
+        if not _youtube_allowed(url, entry):
+            return (
+                f"source {url} is on {entry['domain']} but is not from an allowed channel "
+                "or a verified video id on that channel"
+            )
+    return None
+
+
 def tier_of(url: str, registry: dict[str, str] | None = None) -> str | None:
-    """Tier for a URL, or None if its domain is not in the registry. The longest matching domain wins."""
+    """Tier for a URL, or None if its domain is not in the registry or the URL is out of scope.
+
+    The longest matching domain wins. A registered domain with a path or channel limit
+    yields no tier when the URL falls outside that limit.
+    """
+    if source_scope_error(url) is not None:
+        return None
     reg = load_registry() if registry is None else registry
     host = host_of(url)
     best: tuple[int, str] | None = None

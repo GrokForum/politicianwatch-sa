@@ -3205,16 +3205,22 @@
           "name": "Paseka Choue",
           "party": "ANC",
           "elected_on": "2026-11-27",
-          "label": "Alleged",
+          "label": "Disputed",
           "sources": [
             {
               "publisher": "BusinessTech",
               "source_url": "https://businesstech.co.za/news/government/886463/herman-mashaba-nasiphi-moya-and-geordin-hill-lewis-here-are-all-the-mayors-and-parties-in-charge-of-south-africas-cities-after-the-2026-elections/",
               "source_date": "2026-11-27",
               "retrieved_at": "2026-12-03T06:32:07+02:00"
+            },
+            {
+              "publisher": "SABC News (YouTube)",
+              "source_url": "https://www.youtube.com/watch?v=RBB4Q9XOcA4",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-06T13:33:52+02:00"
             }
           ],
-          "note": "SABC News's video of the sitting is titled \"ANC councillor Paseka Choue is elected Speaker\"; BusinessTech gave the surname as Choeu. The SABC video is on YouTube, which is not on the allowed-source list, so it is not cited and the label stays Alleged."
+          "dispute_note": "SABC News (official YouTube channel @sabcdigitalnews) titled the video \"ANC councillor Paseka Choue is elected Speaker of the Mangaung Metro municipality.\" BusinessTech writes the surname Choeu. The SABC News spelling is followed. The election of an ANC councillor as speaker on 27 November 2026 is not itself in dispute."
         },
         {
           "office": "chief_whip",

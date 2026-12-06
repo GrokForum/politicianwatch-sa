@@ -28,7 +28,7 @@ from urllib.parse import urlparse
 from pwatch.ror import check_right_of_reply
 from pwatch.schema import _source_format_failures, retrieved_at_is_future
 from pwatch.settings import COALITIONS_PATH
-from pwatch.sources import FAIL_TIERS, load_registry, tier_of
+from pwatch.sources import FAIL_TIERS, load_registry, source_scope_error, tier_of
 
 LABELS = ("Proven", "Established", "Alleged", "Disputed", "Not established")
 NOT_ESTABLISHED = "Not established"
@@ -165,7 +165,11 @@ def check_claim(
         ra = s.get("retrieved_at")
         if isinstance(ra, str) and retrieved_at_is_future(ra, now):
             fails.append(f"{sl}: retrieved_at {ra} is later than the run time")
-        tier = tier_of(str(s.get("source_url")), registry)
+        url = str(s.get("source_url") or "")
+        scope = source_scope_error(url) if url else None
+        if scope:
+            fails.append(f"{sl}: {scope}")
+        tier = tier_of(url, registry) if url else None
         if tier in FAIL_TIERS:
             fails.append(f"{sl}: source {s.get('source_url')} is on a {tier} domain")
     tiers = [tier_of(str(s.get("source_url")), registry) for s in sources]
@@ -528,7 +532,12 @@ def coalition_warnings(doc: dict[str, Any], registry: dict[str, str] | None = No
     out = []
     for fid, obj in iter_claims(doc):
         for s in _sources(obj):
-            if tier_of(str(s.get("source_url")), registry) is None:
+            url = str(s.get("source_url") or "")
+            if not url:
+                continue
+            if source_scope_error(url) is not None:
+                continue
+            if tier_of(url, registry) is None:
                 out.append(f"coalitions.{fid}: source domain not in data/sources.json: {s.get('source_url')}")
     return sorted(set(out))
 
