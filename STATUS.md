@@ -104,3 +104,4 @@
 | 6 Dec 2026 | CHG-PW-029 | DEV (branch `rfc/CHG-PW-029-health-line`; merge and deploy gated) | PENDING REVIEW (owner ruling on limited JS: privacy page wording and tests require one self-hosted script, no network/cookies/storage, date visible with JS off; no deploy) | `3e25a0c5cd3e568810f0beba527091e2df276317` (`origin/main` before this change) |
 | 6 Dec 2026 | CHG-PW-029 | DEV (branch `rfc/CHG-PW-029-health-line`; merge and deploy gated) | PENDING REVIEW (drop the extra period in the privacy wording; tests fail if the typo returns). |
 | 6 Dec 2026 | CHG-PW-029 | DEV (branch `rfc/CHG-PW-029-health-line`; merge and deploy gated) | PENDING REVIEW (tests pin the sha256 of health-line.js). |
+| 6 Dec 2026 | CHG-PW-030 | DEV (branch `rfc/CHG-PW-030-weekly-cadence`; merge and deploy gated) | PENDING REVIEW (weekly health-line cadence, Monday ~11:00 SAST, amber after 8 days; scheduled workflow cron set to `0 9 * * 1`; publisher email set to the noreply identity). |

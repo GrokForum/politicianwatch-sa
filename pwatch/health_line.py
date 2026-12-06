@@ -13,9 +13,9 @@ REFRESH_PATH = ROOT / "data" / "refresh.json"
 ENV_VAR = "PW_DATA_REFRESHED"
 SCRIPT_SRC = "/assets/health-line.js"
 STALE_NOTE = "This is past the expected refresh."
-DEFAULT_CADENCE = "nightly"
-DEFAULT_GRACE = 6
-EXPECTED_TEXT = "Expected every night."
+DEFAULT_CADENCE = "weekly"
+DEFAULT_GRACE = 24
+EXPECTED_TEXT = "Expected every Monday."
 
 
 class HealthLineError(ValueError):
@@ -47,7 +47,7 @@ def load_refresh(path: Path | None = None) -> tuple[datetime, str, int]:
     if not isinstance(doc, dict) or not doc.get("refreshed_sast"):
         raise HealthLineError("refresh record is missing refreshed_sast")
     cadence = doc.get("cadence") or DEFAULT_CADENCE
-    if cadence != "nightly":
+    if cadence != "weekly":
         raise HealthLineError(f"unsupported cadence: {cadence!r}")
     grace = doc.get("grace_hours", DEFAULT_GRACE)
     if not isinstance(grace, int) or grace < 0 or grace > 48:

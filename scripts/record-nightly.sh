@@ -20,7 +20,7 @@ python3 -c 'import json,sys;print(json.dumps(json.load(open(sys.argv[1])),separa
 cp "$rec" "$dir/nightly/${night}-${GITHUB_RUN_ID}.json"
 cd "$dir"
 git config user.name "PoliticianWatch publisher"
-git config user.email "noreply@politicianwatch.grokforum.site"
+git config user.email "319833888+GrokForum@users.noreply.github.com"
 git add -A
 git commit --quiet -m "Nightly record ${night} (run ${GITHUB_RUN_ID})"
 git push --quiet origin HEAD:nightly-log

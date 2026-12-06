@@ -1,4 +1,5 @@
-# CHG-PW-008: nightly build, gated publish and live check for politicianwatch.grokforum.site.
+# CHG-PW-008: scheduled build, gated publish and live check for politicianwatch.grokforum.site.
+# CHG-PW-030: weekly, Monday 09:00 UTC (11:00 SAST).
 #
 # PUBLISH GATE (owner's GO required): the publish job runs only when ALL of these hold:
 #   1. the run is on main (this file only takes effect once merged with the owner's GO);
@@ -18,7 +19,7 @@ name: nightly
 
 on:
   schedule:
-    - cron: "30 1 * * *"   # 03:30 SAST (UTC+2)
+    - cron: "0 9 * * 1"    # Monday 11:00 SAST (09:00 UTC)
   workflow_dispatch:
 
 permissions:
@@ -113,7 +114,7 @@ jobs:
           rsync -a --delete --exclude .git --exclude CNAME --exclude README.md --exclude LICENSE --exclude LICENSE-DATA --exclude COMMERCIAL.md --exclude changes/ _site/ site-repo/
           cd site-repo
           git config user.name "PoliticianWatch publisher"
-          git config user.email "noreply@politicianwatch.grokforum.site"
+          git config user.email "319833888+GrokForum@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "Nightly publish ${BUILD_ID} from politicianwatch-sa@${GITHUB_SHA}"

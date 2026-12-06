@@ -104,7 +104,7 @@ def test_method_page_exists_with_noindex_and_core_wording(built: Path) -> None:
     assert "SAFLII is consulted by hand only" in html
     assert "at least two details match" in html
     assert "Right of reply: pending" in html
-    assert "01:30 UTC" in html and "03:30 SAST" in html
+    assert "09:00 UTC" in html and "11:00 SAST" in html and "Monday" in html
     assert f'href="mailto:{PRIVACY_EMAIL}"' in html
     assert 'href="/method/"' in html
 
@@ -122,7 +122,7 @@ def test_manifest_and_jekyll_config(built: Path) -> None:
     assert m["status"] == "draft" and m["build_id"] == "B20261119T013000Z"
     assert m["generated_at_sast"] == "2026-11-19T03:30:00+02:00"
     assert m["data_refreshed_sast"] == "2026-12-05T11:19:42+02:00"
-    assert m["data_cadence"] == "nightly"
+    assert m["data_cadence"] == "weekly"
     assert m["data_refreshed_sast"] != m["generated_at_sast"]
     assert "index.html" in m["files"] and "robots.txt" in m["files"]
     assert "assets/health-line.js" in m["files"]

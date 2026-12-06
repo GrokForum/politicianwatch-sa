@@ -6,6 +6,8 @@ import hashlib
 from datetime import datetime, timezone
 from pathlib import Path
 
+import subprocess
+
 import pytest
 
 from pwatch import health_line as H
@@ -45,7 +47,7 @@ def test_load_refresh_fails_closed_on_bad_input(tmp_path: Path, monkeypatch: pyt
         H.load_refresh(bad)
 
 
-HEALTH_LINE_JS_SHA256 = "13b0de885e0c6d225c07789da19987e960b9334fb62203344ffebf167d85c7e4"
+HEALTH_LINE_JS_SHA256 = "b6f3f7f30ad5c41b2cbf55419af9a39d817b943b4c1fd55ea717907629a00b94"
 
 LIMITED_JS_BAN = (
     "fetch(",
@@ -101,3 +103,49 @@ def test_health_line_js_is_limited(tmp_path: Path) -> None:
     css = (out / "assets" / "site.css").read_text(encoding="utf-8")
     import re
     assert re.search(r"\.health-line\s*\{[^}]*display\s*:\s*none", css) is None
+
+def test_refresh_record_is_weekly_with_eight_day_grace() -> None:
+    refreshed, cadence, grace = H.load_refresh()
+    assert cadence == "weekly"
+    assert grace == 24
+    html = H.markup(refreshed, cadence=cadence, grace_hours=grace)
+    assert 'data-cadence="weekly"' in html
+    assert 'data-grace-hours="24"' in html
+    assert "Expected every Monday." in html
+
+
+def test_weekly_cadence_goes_amber_after_eight_days(tmp_path: Path) -> None:
+    """A weekly stamp stays green for 8 days (7 days plus one day of grace) and is stale after that."""
+    js = Path(__file__).resolve().parents[1] / "pwatch" / "site_assets" / "health-line.js"
+    runner = tmp_path / "run.js"
+    runner.write_text(
+        """
+const fs = require("fs");
+const vm = require("vm");
+const context = { window: {}, document: undefined, globalThis: undefined };
+context.window = context;
+vm.createContext(context);
+vm.runInContext(fs.readFileSync(process.argv[2], "utf8"), context);
+const H = context.WatchHealthLine;
+const stamp = new Date("2026-12-07T11:00:00+02:00");
+const cases = [
+  ["same Monday 11:00", new Date("2026-12-07T11:00:00+02:00"), false],
+  ["next Monday 11:00", new Date("2026-12-14T11:00:00+02:00"), false],
+  ["Tuesday 10:59:59, day 8", new Date("2026-12-15T10:59:59+02:00"), false],
+  ["Tuesday 11:00, after 8 days", new Date("2026-12-15T11:00:00+02:00"), true],
+];
+for (const [name, now, want] of cases) {
+  const got = H.isStale(stamp, "weekly", 11, 24, now);
+  if (got !== want) {
+    console.error(name, "got", got, "want", want);
+    process.exit(1);
+  }
+}
+console.log("ok");
+""",
+        encoding="utf-8",
+    )
+    import subprocess
+    result = subprocess.run(["node", str(runner), str(js)], check=False, capture_output=True, text=True, timeout=15)
+    assert result.returncode == 0, result.stderr or result.stdout
+    assert "ok" in result.stdout

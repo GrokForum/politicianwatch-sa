@@ -232,7 +232,7 @@ def method_body() -> str:
 
 <section id="updates">
 <h2>4. How the site is updated</h2>
-<p>A scheduled nightly run starts at 01:30 UTC (03:30 SAST). It runs the tests, the data-quality gate, a render check, a site build and a site check.</p>
+<p>A scheduled weekly run starts at 09:00 UTC (11:00 SAST) on Monday. It runs the tests, the data-quality gate, a render check, a site build and a site check.</p>
 <p>A publish step copies a successful build to the public site only when the run is on the main branch and the publish flag is on. Otherwise the night records a check of whatever is already live, and publishes nothing.</p>
 </section>
 
