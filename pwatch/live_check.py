@@ -2,7 +2,7 @@
 
 Fetches the live site and checks that it responds and shows the expected draft content and labels:
 robots.txt is exactly Disallow-all; the home, privacy and every page listed in the live
-manifest pass the draft-page rules (noindex meta, DRAFT banner, privacy link, CSP, no scripts, PII
+manifest pass the draft-page rules (noindex meta, DRAFT banner, privacy link, CSP, one self-hosted health-line script, PII
 scan) and the claim rules (label, http(s) source link, date, "Right of reply" line); the privacy page
 gives the role contact; an unknown path returns 404 with the DRAFT banner; the live manifest is a
 draft, is fresh (48 h), and matches tonight's build (profile count, and build id after a publish).

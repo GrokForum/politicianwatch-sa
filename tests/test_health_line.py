@@ -41,3 +41,57 @@ def test_load_refresh_fails_closed_on_bad_input(tmp_path: Path, monkeypatch: pyt
     bad.write_text('{"refreshed_sast": "2026-12-05T11:19:42"}\\n', encoding="utf-8")
     with pytest.raises(H.HealthLineError):
         H.load_refresh(bad)
+
+
+LIMITED_JS_BAN = (
+    "fetch(",
+    "XMLHttpRequest",
+    "WebSocket",
+    "sendBeacon",
+    "localStorage",
+    "sessionStorage",
+    "indexedDB",
+    "document.cookie",
+    "cookieStore",
+    "import(",
+)
+
+
+def _visible(html: str) -> str:
+    import re
+    from html import unescape
+    html = re.sub(r"<script\b[^>]*>.*?</script>", " ", html, flags=re.I | re.S)
+    html = re.sub(r"<style\b[^>]*>.*?</style>", " ", html, flags=re.I | re.S)
+    html = re.sub(r"<[^>]+>", " ", html)
+    return unescape(re.sub(r"\s+", " ", html)).strip()
+
+
+def test_health_line_js_is_limited(tmp_path: Path) -> None:
+    """Exactly one self-hosted JS file; no network, cookies or storage; date visible with JS off."""
+    out = tmp_path / "_site"
+    build_site(out, commit="0" * 40, now=NOW)
+    js_files = sorted(p.relative_to(out).as_posix() for p in out.rglob("*.js") if p.is_file())
+    assert js_files == ["assets/health-line.js"]
+    js = (out / "assets" / "health-line.js").read_text(encoding="utf-8")
+    for token in LIMITED_JS_BAN:
+        assert token not in js, token
+    assert "https://" not in js
+    html_pages = sorted(p for p in out.rglob("*.html") if p.is_file())
+    assert html_pages
+    for path in html_pages:
+        html = path.read_text(encoding="utf-8")
+        assert html.lower().count("<script") == 1, path
+        assert 'src="/assets/health-line.js"' in html
+        vis = _visible(html)
+        assert "Data last refreshed" in vis, path
+        import re
+        from html import unescape
+        times = re.findall(r"<time\b[^>]*>(.*?)</time>", html, flags=re.I | re.S)
+        assert times, path
+        for stamp in times:
+            stamp = unescape(re.sub(r"<[^>]+>", "", stamp)).strip()
+            if "SAST" in stamp:
+                assert stamp in vis, (path, stamp)
+    css = (out / "assets" / "site.css").read_text(encoding="utf-8")
+    import re
+    assert re.search(r"\.health-line\s*\{[^}]*display\s*:\s*none", css) is None

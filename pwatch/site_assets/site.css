@@ -1,4 +1,4 @@
-/* PoliticianWatch SA draft site. No external fonts, no scripts. */
+/* PoliticianWatch SA draft site. No external fonts. One self-hosted health-line script. */
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;color:#14202b;background:#f6f8fa}
 a{color:#0b4f8a}a:focus-visible{outline:3px solid #1b5fd1;outline-offset:2px}
 .skip{position:absolute;left:-999px;top:0;background:#fff;padding:.5rem 1rem;z-index:10}.skip:focus{left:.5rem}
