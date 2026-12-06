@@ -58,6 +58,9 @@ jobs:
           uv run pwatch dq > evidence/dq.json
       - name: Renders current
         run: uv run pwatch render --check
+      # The health line reads data/refresh.json. Do not set PW_DATA_REFRESHED to
+      # the build clock here: that would treat a chrome-only nightly as a data refresh.
+      # Set PW_DATA_REFRESHED only when a data refresh actually succeeds.
       - name: Build site
         id: site
         run: |
@@ -102,12 +105,12 @@ jobs:
           ref: main
           ssh-key: ${{ secrets.PW_SITE_DEPLOY_KEY }}
           path: site-repo
-      - name: Copy the build over the site repo (CNAME, README, and licence files kept) and push
+      - name: Copy the build over the site repo (CNAME, README, licence files, and changes/ kept) and push
         env:
           BUILD_ID: ${{ needs.build.outputs.build_id }}
         run: |
           set -eu
-          rsync -a --delete --exclude .git --exclude CNAME --exclude README.md --exclude LICENSE --exclude LICENSE-DATA --exclude COMMERCIAL.md _site/ site-repo/
+          rsync -a --delete --exclude .git --exclude CNAME --exclude README.md --exclude LICENSE --exclude LICENSE-DATA --exclude COMMERCIAL.md --exclude changes/ _site/ site-repo/
           cd site-repo
           git config user.name "PoliticianWatch publisher"
           git config user.email "noreply@politicianwatch.grokforum.site"

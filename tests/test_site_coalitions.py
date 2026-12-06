@@ -54,7 +54,8 @@ def test_page_keeps_draft_site_rules(built: Path) -> None:
     html = page(built)
     assert '<meta name="robots" content="noindex, nofollow">' in html
     assert "DRAFT" in html and COALITIONS_HEADING in html
-    assert "<script" not in html.lower()
+    assert html.lower().count("<script") == 1
+    assert '<script src="/assets/health-line.js" defer></script>' in html
     assert 'href="https://watch.grokforum.site/"' in html
     assert "E&amp;OE" in html and 'href="/method/"' in html
     assert (built / "robots.txt").read_text() == ROBOTS_TXT == "User-agent: *\nDisallow: /\n"
