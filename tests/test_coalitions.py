@@ -29,7 +29,7 @@ from pwatch.coalitions import (
 from pwatch.profiles import load_profile_dir
 from pwatch.settings import COALITIONS_SCHEMA_PATH, PROFILES_DIR, REPO_ROOT
 
-AS_OF = date(2026, 12, 3)
+AS_OF = date(2026, 12, 6)
 PROFILE_LABELS = ("Confirmed", "Reported", "Unknown", "Withheld (POPIA)")
 
 
@@ -87,7 +87,9 @@ def test_johannesburg_team_is_ten_members_and_unfilled_portfolios_are_not_establ
     assert team["status"] == "announced"
     mmcs = [m for m in team["members"] if m["role"] in ("deputy_mayor", "mmc")]
     assert len(mmcs) == 10
-    assert metro(doc, "TSH")["mayoral_team"]["label"] == "Not established"
+    assert metro(doc, "TSH")["mayoral_team"]["status"] == "partly_announced"
+    assert metro(doc, "EKU")["mayoral_team"]["label"] == "Not established"
+    assert metro(doc, "MAN")["mayoral_team"]["label"] == "Not established"
     assert office(doc, "EKU", "deputy_mayor")["label"] == "Not established"
     assert office(doc, "EKU", "deputy_mayor")["name"] is None
 
@@ -107,7 +109,9 @@ def test_no_machine_paths_or_agent_paths_in_committed_coalition_files() -> None:
     bad = re.compile(r"(/work[s]pace|/ho[m]e/box|/cursor/stores|agent-d[a]ta)")
     files = [COALITIONS_PATH, COALITIONS_SCHEMA_PATH, REPO_ROOT / "docs" / "coalitionwatch.md"]
     files += list((REPO_ROOT / "drafts" / "right-of-reply" / "CHG-PW-025").glob("*.md"))
+    files += list((REPO_ROOT / "drafts" / "right-of-reply" / "CHG-PW-033").glob("*.md"))
     files += list((REPO_ROOT / "itil" / "changes").glob("CHG-PW-025-*.md"))
+    files += list((REPO_ROOT / "itil" / "changes").glob("CHG-PW-033-*.md"))
     assert files
     for f in files:
         assert not bad.search(f.read_text(encoding="utf-8")), f.name
@@ -140,7 +144,7 @@ def test_claim_without_source_fails_unless_not_established(doc) -> None:
     office(d, "CPT", "speaker")["sources"] = []
     assert failures_with(gate(d), "needs at least one dated source")
     d = deepcopy(doc)
-    office(d, "CPT", "chief_whip")["sources"] = []
+    office(d, "MAN", "chief_whip")["sources"] = []
     assert gate(d) == []
 
 
@@ -280,13 +284,18 @@ def adverse_events(d: dict[str, Any]) -> list[dict[str, Any]]:
 
 def test_the_adverse_item_is_disputed_with_pending_reply_and_a_draft(doc) -> None:
     ev = adverse_events(doc)
-    assert [e["id"] for e in ev] == ["jhb-2026-12-01-anc-mayco-dispute"]
-    ror = ev[0]["right_of_reply"]
+    assert [e["id"] for e in ev] == [
+        "jhb-2026-12-01-anc-mayco-dispute",
+        "jhb-2026-12-04-mg-partner-complaints",
+        "tsh-2026-12-04-eff-exit",
+    ]
     assert ev[0]["label"] == "Disputed"
-    assert ror["status"] == "pending" and ror["reply_text"] is None and ror["sent_at"] is None
-    draft = REPO_ROOT / ror["draft_path"]
-    first = next(line for line in draft.read_text(encoding="utf-8").splitlines() if line.strip())
-    assert first.startswith("DRAFT: NOT SENT.")
+    for e in ev:
+        ror = e["right_of_reply"]
+        assert ror["status"] == "pending" and ror["reply_text"] is None and ror["sent_at"] is None
+        draft = REPO_ROOT / ror["draft_path"]
+        first = next(line for line in draft.read_text(encoding="utf-8").splitlines() if line.strip())
+        assert first.startswith("DRAFT: NOT SENT.")
 
 
 def test_adverse_event_without_right_of_reply_fails(doc) -> None:
@@ -443,3 +452,63 @@ def test_dq_passes_on_the_shipped_file(capsys) -> None:
     assert main(["dq"]) == 0
     out = json.loads(capsys.readouterr().out)
     assert out["coalition_metros"] == 8 and out["coalition_claims"] == summary(load_coalitions())["claims"]
+
+
+# --- CHG-PW-033: catch-up to 6 December 2026, last_changed and national events ---------------------------------
+
+
+def test_catch_up_is_dated_6_december_and_every_metro_has_last_changed(doc) -> None:
+    assert doc["as_of"] == "2026-12-06"
+    for m in doc["metros"]:
+        lc = m["last_changed"]
+        ev = next(e for e in m["events"] if e["id"] == lc["event_id"])
+        assert ev["date"] == lc["date"] <= doc["as_of"]
+        assert lc["summary"].strip()
+    assert metro(doc, "TSH")["last_changed"]["date"] == "2026-12-04"
+
+
+def test_last_changed_is_required_and_must_match_its_event(doc) -> None:
+    d = deepcopy(doc)
+    del metro(d, "CPT")["last_changed"]
+    assert failures_with(gate(d), "last_changed: is required")
+    d = deepcopy(doc)
+    metro(d, "CPT")["last_changed"]["event_id"] = "nope"
+    assert failures_with(gate(d), "is not one of this metro's events")
+    d = deepcopy(doc)
+    metro(d, "CPT")["last_changed"]["date"] = "2026-11-28"
+    assert failures_with(gate(d), "does not match the date of event")
+
+
+def test_last_changed_cannot_be_older_than_a_recorded_office_or_team_date(doc) -> None:
+    d = deepcopy(doc)
+    m = metro(d, "TSH")
+    m["events"].append({**deepcopy(m["events"][0]), "id": "tsh-2026-11-30-old", "date": "2026-11-30"})
+    m["last_changed"] = {"date": "2026-11-30", "event_id": "tsh-2026-11-30-old", "summary": "x"}
+    assert failures_with(gate(d), "is earlier than a recorded office or team date")
+
+
+def test_anc_national_decision_row_is_disputed_dated_and_sourced(doc) -> None:
+    (ev,) = doc["national_events"]
+    assert ev["date"] == "2026-11-23" and ev["label"] == "Disputed" and ev["dispute_note"]
+    assert ev["adverse"] is False and ev["sources"]
+    assert "national:event:" + ev["id"] in {fid for fid, _ in iter_claims(doc)}
+
+
+def test_national_events_follow_the_event_rules(doc) -> None:
+    d = deepcopy(doc)
+    d["national_events"][0]["label"] = "Proven"
+    assert gate(d)
+    d = deepcopy(doc)
+    d["national_events"][0]["date"] = "2026-12-07"
+    assert failures_with(gate(d), "is after the document date")
+    d = deepcopy(doc)
+    d["national_events"].append(deepcopy(d["national_events"][0]))
+    assert failures_with(gate(d), "id is required and must be unique")
+
+
+def test_new_team_members_are_the_tshwane_announcement_with_the_name_variance_recorded(doc) -> None:
+    team = metro(doc, "TSH")["mayoral_team"]
+    assert team["announced_on"] == "2026-12-04" and len(team["members"]) == 9
+    fin = next(x for x in team["members"] if x["portfolio"] == "Finance")
+    assert fin["label"] == "Disputed" and "Mahlangu" in fin["dispute_note"]
+    assert metro(doc, "TSH")["coalition"]["label"] == "Disputed"

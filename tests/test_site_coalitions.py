@@ -99,8 +99,12 @@ def test_claims_use_their_own_markup_not_profile_claims(built: Path) -> None:
 
 def test_adverse_item_shows_pending_right_of_reply_and_a_blank_reply(built: Path) -> None:
     claims = [c for c in scan_coalition_claims(page(built)) if c["adverse"]]
-    assert [c["fact"] for c in claims] == ["JHB:event:jhb-2026-12-01-anc-mayco-dispute"]
-    assert claims[0]["ror"] == ["pending"]
+    assert sorted(c["fact"] for c in claims) == [
+        "JHB:event:jhb-2026-12-01-anc-mayco-dispute",
+        "JHB:event:jhb-2026-12-04-mg-partner-complaints",
+        "TSH:event:tsh-2026-12-04-eff-exit",
+    ]
+    assert all(c["ror"] == ["pending"] for c in claims)
     assert "Right of reply: pending" in text_of(page(built))
     assert "(blank — no reply recorded)" in page(built)
 
@@ -123,7 +127,7 @@ def test_page_has_no_private_details(built: Path) -> None:
 def test_manifest_lists_the_page_and_counts(tmp_path: Path, doc) -> None:
     m = build_site(tmp_path / "s", commit="0" * 40, now=NOW, coalitions=doc)
     assert "coalitions/index.html" in m["pages"]
-    assert m["coalitions"]["metros"] == 8 and m["coalitions"]["adverse"] == 1
+    assert m["coalitions"]["metros"] == 8 and m["coalitions"]["adverse"] == 3
 
 
 def test_method_page_describes_the_coalitions_page_and_five_labels(built: Path) -> None:
@@ -214,3 +218,12 @@ def test_cli_build_and_check_with_a_custom_file(tmp_path: Path, doc, capsys) -> 
     assert "A custom note for this test." in page(out)
     assert main(["site", "check", str(out), "--coalitions", str(f)]) == 0
     assert main(["site", "check", str(out)]) == 2  # the shipped data has a claim this build lacks
+
+
+def test_page_shows_last_changed_and_the_national_decision(built: Path) -> None:
+    html = page(built)
+    t = text_of(html)
+    assert t.count("Last changed:") == 8
+    assert "Last changed: 2026-12-04" in t
+    assert 'data-cw-fact="national:event:national-2026-11-23-anc-nec-coalition-latitude"' in html
+    assert "National decisions that affect the metros" in t

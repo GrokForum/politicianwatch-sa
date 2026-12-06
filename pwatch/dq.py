@@ -10,7 +10,8 @@ Checks:
 - every non-Unknown fact has retrieved_at (CHG-PW-002)
 - a profile that links non-gazette sources records at least two matching identity details (CHG-PW-002)
 - a CV profile matches its gazetted roster row (CHG-PW-002, when a roster index is given)
-- source tiers (CHG-PW-004, data/sources.json): no link_only/not_allowed domains; an adverse item or an identity
+- source tiers (CHG-PW-004, data/sources.json): no link_only/not_allowed domains; a registered domain outside its
+  path or channel limit fails; an adverse item or an identity
   link may not rest only on tier-3 sources (CHG-PW-005); unknown domains are warnings, not failures
 - no retrieved_at anywhere in a profile (facts, also_sourced, adverse items) is later than the run time (CHG-PW-003 fix 2); a date-only value is future only if that date is after today's date in SAST (fix 3)
 - a fact that links a source carrying private personal details does so only with an owner-approved exception and the exact note (CHG-PW-011; rule 6 default is Withheld (POPIA), not Unknown)
@@ -29,7 +30,7 @@ from pwatch.ror import check_right_of_reply
 from pwatch.schema import iter_adverse_items, iter_facts, retrieved_at_is_future, validate_profile_shape
 from pwatch.settings import LABELS, PI_SOURCE_APPROVAL_FIELD, PI_SOURCE_NOTE
 from pwatch.withheld import check_withheld_entry_format, check_withheld_facts, load_withheld_sources
-from pwatch.sources import FAIL_TIERS, source_urls, tier_of
+from pwatch.sources import FAIL_TIERS, source_scope_error, source_urls, tier_of
 
 EXIT_OK = 0
 EXIT_NOT_RELEASABLE = 2
@@ -71,6 +72,7 @@ def check_source_tiers(profile: dict[str, Any], locator: str, registry: dict[str
     """CHG-PW-004: source-tier rules (registry in data/sources.json).
 
     - A source on a link_only or not_allowed domain fails.
+    - A source on a registered domain but outside that entry's path or channel limit fails.
     - CHG-PW-005: an adverse item that cites at least one tier-3 URL and no tier-1 or tier-2 URL fails
       (source_url + also_sourced), whatever party, unregistered or other URLs sit alongside it.
     - CHG-PW-005: the same for the identity link (every source other than the gazetted seat source,
@@ -78,6 +80,10 @@ def check_source_tiers(profile: dict[str, Any], locator: str, registry: dict[str
     """
     failures: list[str] = []
     for url in sorted(set(source_urls(profile))):
+        scope = source_scope_error(url)
+        if scope:
+            failures.append(f"{locator}: {scope}")
+            continue
         tier = tier_of(url, registry)
         if tier in FAIL_TIERS:
             failures.append(f"{locator}: source {url} is on a {tier} domain")
@@ -99,6 +105,8 @@ def source_warnings(profile: dict[str, Any], locator: str, registry: dict[str, s
     """Warnings (not failures): source domains that are not in the registry."""
     out = []
     for url in sorted(set(source_urls(profile))):
+        if source_scope_error(url) is not None:
+            continue
         if tier_of(url, registry) is None:
             out.append(f"{locator}: source domain not in data/sources.json: {url}")
     return out

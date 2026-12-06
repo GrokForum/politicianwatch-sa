@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-03",
+  "as_of": "2026-12-06",
   "term": "2026-2031",
   "labels": [
     "Proven",
@@ -903,8 +903,39 @@
               "retrieved_at": "2026-12-03T06:32:11+02:00"
             }
           ]
+        },
+        {
+          "id": "jhb-2026-12-04-mg-partner-complaints",
+          "date": "2026-12-04",
+          "type": "dispute",
+          "summary": "The Mail & Guardian reported that coalition partners accuse the executive mayor of announcing his mayoral committee while talks were still under way, of giving ActionSA three posts where two had reportedly been agreed, and of giving the Water and Sanitation portfolio to Bongani Baloyi (MK Party) instead of the Economic Development post reportedly agreed. It reported that the ANC had reportedly given one of its five seats to the Patriotic Alliance, and that Patriotic Alliance co-leader Kenny Kunene was reportedly passed over for Community Development. It also reported that the partners threatened the pact could collapse if this continued. The paper described the coalition as 18 parties.",
+          "label": "Alleged",
+          "adverse": true,
+          "right_of_reply": {
+            "status": "pending",
+            "draft_path": "drafts/right-of-reply/CHG-PW-033/jhb-2026-12-04-mg-partner-complaints.md",
+            "deadline": null,
+            "deadline_rule": "14 days after the owner sends the draft; the owner sets the date on sending",
+            "sent_at": null,
+            "reply_text": null,
+            "recorded_by": null
+          },
+          "note": "One outlet; the claims rest on a list of agreed names that the paper says it is aware of, and on unnamed coalition sources. The paper says the ANC was due five seats; the City's final ten-member list gives the ANC four. The same article quotes ActionSA spokesperson Matthew George as saying he could not respond to claims from unnamed individuals accusing them of acting in bad faith when all engagements he had been briefed on have been constructive and respectful of all parties, and: \"A great deal of work has gone into clearing up any misunderstandings and we believe all parties are now focused on getting on with the work of delivering for the residents of Joburg which must be our priority.\"",
+          "sources": [
+            {
+              "publisher": "Mail & Guardian",
+              "source_url": "https://mg.co.za/politics/2026-12-03-mashaba-s-tough-balancing-act/",
+              "source_date": "2026-12-04",
+              "retrieved_at": "2026-12-06T12:31:54+02:00"
+            }
+          ]
         }
-      ]
+      ],
+      "last_changed": {
+        "date": "2026-12-01",
+        "event_id": "jhb-2026-12-01-mayco-complete",
+        "summary": "The City named the last three members of the ten-member mayoral committee."
+      }
     },
     {
       "id": "TSH",
@@ -962,11 +993,11 @@
         "partners": [
           "ActionSA",
           "ANC",
-          "EFF"
+          "MK"
         ],
-        "summary": "The executive mayor is from ActionSA and the deputy mayor from the EFF. The MK Party's place in the arrangement is reported differently.",
+        "summary": "The executive mayor is from ActionSA. The EFF said on 4 December 2026 that it had left the governing coalition and would vote issue by issue, but its Omphile Maotwe was still named deputy executive mayor. The MK Party, which withheld its votes at the mayoral election, said it remains in the coalition. ActionSA, ANC and MK seats add to 96 of 214 (a majority is 108), so the arrangement depends on the EFF and smaller parties for votes.",
         "label": "Disputed",
-        "dispute_note": "EWN lists the ANC, ActionSA, EFF and MK Party as the coalition; BusinessTech and IOL describe the ANC, ActionSA and EFF with smaller parties, and IOL reports MK Party councillors spoiling four ballots in the mayoral vote.",
+        "dispute_note": "EWN lists the ANC, ActionSA, EFF and MK Party as the coalition at the 26 November election; BusinessTech and IOL describe the ANC, ActionSA and EFF with smaller parties and IOL reports MK Party councillors spoiling four ballots. Since 4 December the EFF says it has left (Business Day, IOL, The Citizen) while The Citizen reports the MK Party confirmed it remains. The 96-seat figure is the sum of IEC seat counts for the three parties still named, not a reported figure.",
         "sources": [
           {
             "publisher": "EWN",
@@ -985,8 +1016,27 @@
             "source_url": "https://iol.co.za/news/politics/2026-11-27-moya-vows-to-fix-tshwanes-crumbling-infrastructure-as-water-and-power-woes-persist/",
             "source_date": "2026-11-27",
             "retrieved_at": "2026-12-03T06:31:44+02:00"
+          },
+          {
+            "publisher": "Business Day",
+            "source_url": "https://www.businessday.co.za/news/2026-12-04-tshwane-mayor-nasiphi-moya-unveils-her-mayoral-committee/",
+            "source_date": "2026-12-04",
+            "retrieved_at": "2026-12-06T12:32:00+02:00"
+          },
+          {
+            "publisher": "IOL",
+            "source_url": "https://iol.co.za/pretoria-news/news/2026-12-04-tshwane-coalition-cracks-as-eff-pulls-out-after-moya-names-mayoral-committee/",
+            "source_date": "2026-12-04",
+            "retrieved_at": "2026-12-06T12:31:54+02:00"
+          },
+          {
+            "publisher": "The Citizen",
+            "source_url": "https://www.citizen.co.za/news/south-africa/elections/anc-hopeful-eff-will-come-back-to-their-senses-warns-deputy-mayor-may-be-at-risk/",
+            "source_date": "2026-12-05",
+            "retrieved_at": "2026-12-06T12:32:00+02:00"
           }
-        ]
+        ],
+        "note": "The Citizen reports the MK Party also withdrew for a few hours on 4 December in protest at not getting the speaker's post."
       },
       "office_bearers": [
         {
@@ -1044,9 +1094,27 @@
               "source_url": "https://businesstech.co.za/news/government/886463/herman-mashaba-nasiphi-moya-and-geordin-hill-lewis-here-are-all-the-mayors-and-parties-in-charge-of-south-africas-cities-after-the-2026-elections/",
               "source_date": "2026-11-27",
               "retrieved_at": "2026-12-03T06:32:07+02:00"
+            },
+            {
+              "publisher": "IOL",
+              "source_url": "https://iol.co.za/pretoria-news/news/2026-12-04-tshwane-coalition-cracks-as-eff-pulls-out-after-moya-names-mayoral-committee/",
+              "source_date": "2026-12-04",
+              "retrieved_at": "2026-12-06T12:31:54+02:00"
+            },
+            {
+              "publisher": "Business Day",
+              "source_url": "https://www.businessday.co.za/news/2026-12-04-tshwane-mayor-nasiphi-moya-unveils-her-mayoral-committee/",
+              "source_date": "2026-12-04",
+              "retrieved_at": "2026-12-06T12:32:00+02:00"
+            },
+            {
+              "publisher": "The Citizen",
+              "source_url": "https://www.citizen.co.za/news/south-africa/elections/anc-hopeful-eff-will-come-back-to-their-senses-warns-deputy-mayor-may-be-at-risk/",
+              "source_date": "2026-12-05",
+              "retrieved_at": "2026-12-06T12:32:00+02:00"
             }
           ],
-          "note": "Elected unopposed."
+          "note": "Elected unopposed on 26 November. On 5 December The Citizen reported that ANC Tshwane regional secretary George Matjila said it would be \"confusing\" if she stayed on in her position when her party was not part of the ruling coalition, and: \"For her to continue being deputy mayor, she must be an MMC. There is no independent deputy executive mayor outside of the mayoral committee.\" Business Day reported the EFF's statement: \"The EFF has full confidence in our deputy mayor and the work she has already successfully begun in the City of Tshwane.\""
         },
         {
           "office": "speaker",
@@ -1082,26 +1150,339 @@
         }
       ],
       "mayoral_team": {
-        "status": "not_announced",
-        "summary": "No mayoral committee had been announced by 2 December 2026. The announcement set for 1 December was postponed with no reason given.",
-        "announced_on": null,
-        "label": "Not established",
-        "note": "ActionSA's national chairperson said he suspected the names would be announced on Thursday 3 December 2026 and put the delay down to minor points of disagreement; that is his expectation, not an announcement.",
+        "status": "partly_announced",
+        "summary": "On 4 December 2026 the executive mayor announced nine members: the EFF's Omphile Maotwe as deputy executive mayor, four ANC and four ActionSA portfolios. Environment and Agriculture Management, Health, and Community and Social Development Services were left unassigned, to be announced in due course. The MK Party had no member.",
+        "announced_on": "2026-12-04",
+        "label": "Established",
         "sources": [
           {
-            "publisher": "eNCA",
-            "source_url": "https://www.enca.com/news-top-stories/moyas-new-tshwane-mayoral-team-announcement-put-ice",
-            "source_date": "2026-12-01",
-            "retrieved_at": "2026-12-03T06:31:48+02:00"
+            "publisher": "Business Day",
+            "source_url": "https://www.businessday.co.za/news/2026-12-04-tshwane-mayor-nasiphi-moya-unveils-her-mayoral-committee/",
+            "source_date": "2026-12-04",
+            "retrieved_at": "2026-12-06T12:32:00+02:00"
           },
           {
-            "publisher": "Business Day",
-            "source_url": "https://www.businessday.co.za/news/2026-12-02-tshwane-mayoral-committee-appointment-delayed-as-coalition-talks-persist/",
-            "source_date": "2026-12-02",
-            "retrieved_at": "2026-12-03T06:31:50+02:00"
+            "publisher": "eNCA",
+            "source_url": "https://www.enca.com/news-top-stories/tshwane-mayor-unveils-long-awaited-mayoral-committee",
+            "source_date": "2026-12-04",
+            "retrieved_at": "2026-12-06T12:32:02+02:00"
+          },
+          {
+            "publisher": "Politicsweb (statement issued by the Executive Mayor)",
+            "source_url": "https://www.politicsweb.co.za/news/new-tshwane-mayoral-committee-announced-with-three-portfolios-unassigned-nasiphi-moya",
+            "source_date": "2026-12-04",
+            "retrieved_at": "2026-12-06T12:29:44+02:00"
+          },
+          {
+            "publisher": "IOL",
+            "source_url": "https://iol.co.za/pretoria-news/news/2026-12-04-tshwane-coalition-cracks-as-eff-pulls-out-after-moya-names-mayoral-committee/",
+            "source_date": "2026-12-04",
+            "retrieved_at": "2026-12-06T12:31:54+02:00"
           }
         ],
-        "members": []
+        "note": "eNCA and some outlets call it an 11-member committee; the mayor's list names nine and three portfolios open. Business Day lists seven MMCs plus the deputy mayor and omits Community Safety.",
+        "members": [
+          {
+            "role": "deputy_mayor",
+            "portfolio": "Deputy Executive Mayor",
+            "name": "Omphile Maotwe",
+            "party": "EFF",
+            "announced_on": "2026-12-04",
+            "label": "Established",
+            "sources": [
+              {
+                "publisher": "Business Day",
+                "source_url": "https://www.businessday.co.za/news/2026-12-04-tshwane-mayor-nasiphi-moya-unveils-her-mayoral-committee/",
+                "source_date": "2026-12-04",
+                "retrieved_at": "2026-12-06T12:32:00+02:00"
+              },
+              {
+                "publisher": "eNCA",
+                "source_url": "https://www.enca.com/news-top-stories/tshwane-mayor-unveils-long-awaited-mayoral-committee",
+                "source_date": "2026-12-04",
+                "retrieved_at": "2026-12-06T12:32:02+02:00"
+              },
+              {
+                "publisher": "Politicsweb (statement issued by the Executive Mayor)",
+                "source_url": "https://www.politicsweb.co.za/news/new-tshwane-mayoral-committee-announced-with-three-portfolios-unassigned-nasiphi-moya",
+                "source_date": "2026-12-04",
+                "retrieved_at": "2026-12-06T12:29:44+02:00"
+              }
+            ],
+            "education_experience": {
+              "summary": "No education or experience claim was found in the announcement or checked against a primary record for this entry.",
+              "label": "Not established",
+              "sources": []
+            },
+            "note": "Named on the mayor's list although the EFF left the coalition the same day; whether she keeps the post was unclear on 6 December."
+          },
+          {
+            "role": "mmc",
+            "portfolio": "Finance",
+            "name": "Joel Kgomotso Masilela",
+            "party": "ANC",
+            "announced_on": "2026-12-04",
+            "label": "Disputed",
+            "sources": [
+              {
+                "publisher": "Business Day",
+                "source_url": "https://www.businessday.co.za/news/2026-12-04-tshwane-mayor-nasiphi-moya-unveils-her-mayoral-committee/",
+                "source_date": "2026-12-04",
+                "retrieved_at": "2026-12-06T12:32:00+02:00"
+              },
+              {
+                "publisher": "eNCA",
+                "source_url": "https://www.enca.com/news-top-stories/tshwane-mayor-unveils-long-awaited-mayoral-committee",
+                "source_date": "2026-12-04",
+                "retrieved_at": "2026-12-06T12:32:02+02:00"
+              },
+              {
+                "publisher": "Politicsweb (statement issued by the Executive Mayor)",
+                "source_url": "https://www.politicsweb.co.za/news/new-tshwane-mayoral-committee-announced-with-three-portfolios-unassigned-nasiphi-moya",
+                "source_date": "2026-12-04",
+                "retrieved_at": "2026-12-06T12:29:44+02:00"
+              },
+              {
+                "publisher": "The Citizen",
+                "source_url": "https://www.citizen.co.za/news/south-africa/elections/freedom-front-plus-says-its-not-willing-to-save-anc-anc-actionsa-tshwane-coalition/",
+                "source_date": "2026-12-06",
+                "retrieved_at": "2026-12-06T12:32:01+02:00"
+              }
+            ],
+            "education_experience": {
+              "summary": "No education or experience claim was found in the announcement or checked against a primary record for this entry.",
+              "label": "Not established",
+              "sources": []
+            },
+            "dispute_note": "The mayor's statement, Business Day and eNCA give Joel Kgomotso Masilela; The Citizen (6 December) writes Joel Mahlangu. The mayor's published list is followed."
+          },
+          {
+            "role": "mmc",
+            "portfolio": "Water and Sanitation",
+            "name": "Donald Khotso Tsela",
+            "party": "ANC",
+            "announced_on": "2026-12-04",
+            "label": "Established",
+            "sources": [
+              {
+                "publisher": "Business Day",
+                "source_url": "https://www.businessday.co.za/news/2026-12-04-tshwane-mayor-nasiphi-moya-unveils-her-mayoral-committee/",
+                "source_date": "2026-12-04",
+                "retrieved_at": "2026-12-06T12:32:00+02:00"
+              },
+              {
+                "publisher": "eNCA",
+                "source_url": "https://www.enca.com/news-top-stories/tshwane-mayor-unveils-long-awaited-mayoral-committee",
+                "source_date": "2026-12-04",
+                "retrieved_at": "2026-12-06T12:32:02+02:00"
+              },
+              {
+                "publisher": "Politicsweb (statement issued by the Executive Mayor)",
+                "source_url": "https://www.politicsweb.co.za/news/new-tshwane-mayoral-committee-announced-with-three-portfolios-unassigned-nasiphi-moya",
+                "source_date": "2026-12-04",
+                "retrieved_at": "2026-12-06T12:29:44+02:00"
+              }
+            ],
+            "education_experience": {
+              "summary": "No education or experience claim was found in the announcement or checked against a primary record for this entry.",
+              "label": "Not established",
+              "sources": []
+            }
+          },
+          {
+            "role": "mmc",
+            "portfolio": "Roads and Transport",
+            "name": "Tsatsawane Johhanna Ntuli",
+            "party": "ANC",
+            "announced_on": "2026-12-04",
+            "label": "Established",
+            "sources": [
+              {
+                "publisher": "Business Day",
+                "source_url": "https://www.businessday.co.za/news/2026-12-04-tshwane-mayor-nasiphi-moya-unveils-her-mayoral-committee/",
+                "source_date": "2026-12-04",
+                "retrieved_at": "2026-12-06T12:32:00+02:00"
+              },
+              {
+                "publisher": "eNCA",
+                "source_url": "https://www.enca.com/news-top-stories/tshwane-mayor-unveils-long-awaited-mayoral-committee",
+                "source_date": "2026-12-04",
+                "retrieved_at": "2026-12-06T12:32:02+02:00"
+              },
+              {
+                "publisher": "Politicsweb (statement issued by the Executive Mayor)",
+                "source_url": "https://www.politicsweb.co.za/news/new-tshwane-mayoral-committee-announced-with-three-portfolios-unassigned-nasiphi-moya",
+                "source_date": "2026-12-04",
+                "retrieved_at": "2026-12-06T12:29:44+02:00"
+              }
+            ],
+            "education_experience": {
+              "summary": "No education or experience claim was found in the announcement or checked against a primary record for this entry.",
+              "label": "Not established",
+              "sources": []
+            },
+            "note": "Spelling follows the mayor's statement and Business Day; eNCA writes Tsatsawane Johanna."
+          },
+          {
+            "role": "mmc",
+            "portfolio": "Housing and Human Settlements",
+            "name": "Mutshinyani Gloria Matlatle",
+            "party": "ANC",
+            "announced_on": "2026-12-04",
+            "label": "Established",
+            "sources": [
+              {
+                "publisher": "Business Day",
+                "source_url": "https://www.businessday.co.za/news/2026-12-04-tshwane-mayor-nasiphi-moya-unveils-her-mayoral-committee/",
+                "source_date": "2026-12-04",
+                "retrieved_at": "2026-12-06T12:32:00+02:00"
+              },
+              {
+                "publisher": "eNCA",
+                "source_url": "https://www.enca.com/news-top-stories/tshwane-mayor-unveils-long-awaited-mayoral-committee",
+                "source_date": "2026-12-04",
+                "retrieved_at": "2026-12-06T12:32:02+02:00"
+              },
+              {
+                "publisher": "Politicsweb (statement issued by the Executive Mayor)",
+                "source_url": "https://www.politicsweb.co.za/news/new-tshwane-mayoral-committee-announced-with-three-portfolios-unassigned-nasiphi-moya",
+                "source_date": "2026-12-04",
+                "retrieved_at": "2026-12-06T12:29:44+02:00"
+              }
+            ],
+            "education_experience": {
+              "summary": "No education or experience claim was found in the announcement or checked against a primary record for this entry.",
+              "label": "Not established",
+              "sources": []
+            }
+          },
+          {
+            "role": "mmc",
+            "portfolio": "Economic Development and Spatial Planning",
+            "name": "Hluphi Gafane",
+            "party": "ActionSA",
+            "announced_on": "2026-12-04",
+            "label": "Established",
+            "sources": [
+              {
+                "publisher": "Business Day",
+                "source_url": "https://www.businessday.co.za/news/2026-12-04-tshwane-mayor-nasiphi-moya-unveils-her-mayoral-committee/",
+                "source_date": "2026-12-04",
+                "retrieved_at": "2026-12-06T12:32:00+02:00"
+              },
+              {
+                "publisher": "eNCA",
+                "source_url": "https://www.enca.com/news-top-stories/tshwane-mayor-unveils-long-awaited-mayoral-committee",
+                "source_date": "2026-12-04",
+                "retrieved_at": "2026-12-06T12:32:02+02:00"
+              },
+              {
+                "publisher": "Politicsweb (statement issued by the Executive Mayor)",
+                "source_url": "https://www.politicsweb.co.za/news/new-tshwane-mayoral-committee-announced-with-three-portfolios-unassigned-nasiphi-moya",
+                "source_date": "2026-12-04",
+                "retrieved_at": "2026-12-06T12:29:44+02:00"
+              }
+            ],
+            "education_experience": {
+              "summary": "No education or experience claim was found in the announcement or checked against a primary record for this entry.",
+              "label": "Not established",
+              "sources": []
+            }
+          },
+          {
+            "role": "mmc",
+            "portfolio": "Energy and Electricity",
+            "name": "Thabang Gamolemo Sebotsane",
+            "party": "ActionSA",
+            "announced_on": "2026-12-04",
+            "label": "Established",
+            "sources": [
+              {
+                "publisher": "Business Day",
+                "source_url": "https://www.businessday.co.za/news/2026-12-04-tshwane-mayor-nasiphi-moya-unveils-her-mayoral-committee/",
+                "source_date": "2026-12-04",
+                "retrieved_at": "2026-12-06T12:32:00+02:00"
+              },
+              {
+                "publisher": "eNCA",
+                "source_url": "https://www.enca.com/news-top-stories/tshwane-mayor-unveils-long-awaited-mayoral-committee",
+                "source_date": "2026-12-04",
+                "retrieved_at": "2026-12-06T12:32:02+02:00"
+              },
+              {
+                "publisher": "Politicsweb (statement issued by the Executive Mayor)",
+                "source_url": "https://www.politicsweb.co.za/news/new-tshwane-mayoral-committee-announced-with-three-portfolios-unassigned-nasiphi-moya",
+                "source_date": "2026-12-04",
+                "retrieved_at": "2026-12-06T12:29:44+02:00"
+              }
+            ],
+            "education_experience": {
+              "summary": "No education or experience claim was found in the announcement or checked against a primary record for this entry.",
+              "label": "Not established",
+              "sources": []
+            }
+          },
+          {
+            "role": "mmc",
+            "portfolio": "Corporate and Shared Services",
+            "name": "Flora Monama",
+            "party": "ActionSA",
+            "announced_on": "2026-12-04",
+            "label": "Established",
+            "sources": [
+              {
+                "publisher": "Business Day",
+                "source_url": "https://www.businessday.co.za/news/2026-12-04-tshwane-mayor-nasiphi-moya-unveils-her-mayoral-committee/",
+                "source_date": "2026-12-04",
+                "retrieved_at": "2026-12-06T12:32:00+02:00"
+              },
+              {
+                "publisher": "eNCA",
+                "source_url": "https://www.enca.com/news-top-stories/tshwane-mayor-unveils-long-awaited-mayoral-committee",
+                "source_date": "2026-12-04",
+                "retrieved_at": "2026-12-06T12:32:02+02:00"
+              },
+              {
+                "publisher": "Politicsweb (statement issued by the Executive Mayor)",
+                "source_url": "https://www.politicsweb.co.za/news/new-tshwane-mayoral-committee-announced-with-three-portfolios-unassigned-nasiphi-moya",
+                "source_date": "2026-12-04",
+                "retrieved_at": "2026-12-06T12:29:44+02:00"
+              }
+            ],
+            "education_experience": {
+              "summary": "No education or experience claim was found in the announcement or checked against a primary record for this entry.",
+              "label": "Not established",
+              "sources": []
+            }
+          },
+          {
+            "role": "mmc",
+            "portfolio": "Community Safety",
+            "name": "Hannes Coetzee",
+            "party": "ActionSA",
+            "announced_on": "2026-12-04",
+            "label": "Established",
+            "sources": [
+              {
+                "publisher": "eNCA",
+                "source_url": "https://www.enca.com/news-top-stories/tshwane-mayor-unveils-long-awaited-mayoral-committee",
+                "source_date": "2026-12-04",
+                "retrieved_at": "2026-12-06T12:32:02+02:00"
+              },
+              {
+                "publisher": "Politicsweb (statement issued by the Executive Mayor)",
+                "source_url": "https://www.politicsweb.co.za/news/new-tshwane-mayoral-committee-announced-with-three-portfolios-unassigned-nasiphi-moya",
+                "source_date": "2026-12-04",
+                "retrieved_at": "2026-12-06T12:29:44+02:00"
+              }
+            ],
+            "education_experience": {
+              "summary": "No education or experience claim was found in the announcement or checked against a primary record for this entry.",
+              "label": "Not established",
+              "sources": []
+            }
+          }
+        ]
       },
       "events": [
         {
@@ -1126,8 +1507,110 @@
               "retrieved_at": "2026-12-03T06:31:50+02:00"
             }
           ]
+        },
+        {
+          "id": "tsh-2026-12-04-mayco-announced",
+          "date": "2026-12-04",
+          "type": "mayoral_team",
+          "summary": "The executive mayor announced the mayoral committee at a media briefing held an hour late because one coalition partner was not ready with nominations. She named nine members and left three portfolios open.",
+          "label": "Established",
+          "adverse": false,
+          "right_of_reply": null,
+          "sources": [
+            {
+              "publisher": "Business Day",
+              "source_url": "https://www.businessday.co.za/news/2026-12-04-tshwane-mayor-nasiphi-moya-unveils-her-mayoral-committee/",
+              "source_date": "2026-12-04",
+              "retrieved_at": "2026-12-06T12:32:00+02:00"
+            },
+            {
+              "publisher": "eNCA",
+              "source_url": "https://www.enca.com/news-top-stories/tshwane-mayor-unveils-long-awaited-mayoral-committee",
+              "source_date": "2026-12-04",
+              "retrieved_at": "2026-12-06T12:32:02+02:00"
+            },
+            {
+              "publisher": "Politicsweb (statement issued by the Executive Mayor)",
+              "source_url": "https://www.politicsweb.co.za/news/new-tshwane-mayoral-committee-announced-with-three-portfolios-unassigned-nasiphi-moya",
+              "source_date": "2026-12-04",
+              "retrieved_at": "2026-12-06T12:29:44+02:00"
+            }
+          ]
+        },
+        {
+          "id": "tsh-2026-12-04-eff-exit",
+          "date": "2026-12-04",
+          "type": "dispute",
+          "summary": "The EFF said it was no longer part of the Tshwane coalition. It said it took no part in finalising the mayoral committee because the ANC \"sought to impose conditions that would effectively allow it to control the municipality\", and that it would take part in council and vote issue by issue. The Citizen reported the dispute was over the finance portfolio, which the EFF reportedly believed its deputy mayoralty entitled it to. On 5 December the ANC's regional secretary said he hoped the EFF would \"come back to its senses\" and questioned the deputy mayor's position. Jacaranda FM reported on 5 December that Executive Mayor Nasiphi Moya defended her decision to work closely with Deputy Executive Mayor Omphile Maotwe, quoting her as saying they were \"two people that are going to work together for five years, who need to build trust between themselves.\" The same report said it remained unclear whether Maotwe would retain the deputy mayoralty.",
+          "label": "Disputed",
+          "adverse": true,
+          "right_of_reply": {
+            "status": "pending",
+            "draft_path": "drafts/right-of-reply/CHG-PW-033/tsh-2026-12-04-eff-exit.md",
+            "deadline": null,
+            "deadline_rule": "14 days after the owner sends the draft; the owner sets the date on sending",
+            "sent_at": null,
+            "reply_text": null,
+            "recorded_by": null
+          },
+          "dispute_note": "The EFF says the ANC tried to impose conditions to control the city; the ANC says it still has the confidence of most parties in the coalition and hopes the EFF returns. Jacaranda FM reported that the executive mayor defended her decision to work closely with the deputy mayor and quoted her as saying they were \"two people that are going to work together for five years\"; the same report said it remained unclear whether the deputy mayor would retain the post. The coalition agreement text was not seen, and the reported finance-portfolio reason comes from The Citizen's understanding, not from either party's statement.",
+          "sources": [
+            {
+              "publisher": "Business Day",
+              "source_url": "https://www.businessday.co.za/news/2026-12-04-tshwane-mayor-nasiphi-moya-unveils-her-mayoral-committee/",
+              "source_date": "2026-12-04",
+              "retrieved_at": "2026-12-06T12:32:00+02:00"
+            },
+            {
+              "publisher": "IOL",
+              "source_url": "https://iol.co.za/pretoria-news/news/2026-12-04-tshwane-coalition-cracks-as-eff-pulls-out-after-moya-names-mayoral-committee/",
+              "source_date": "2026-12-04",
+              "retrieved_at": "2026-12-06T12:31:54+02:00"
+            },
+            {
+              "publisher": "The Citizen",
+              "source_url": "https://www.citizen.co.za/news/south-africa/elections/no-one-must-attempt-to-govern-alone-through-the-back-door-eff-defiant-as-they-leave-tshwane-coalition/",
+              "source_date": "2026-12-05",
+              "retrieved_at": "2026-12-06T12:32:01+02:00"
+            },
+            {
+              "publisher": "The Citizen",
+              "source_url": "https://www.citizen.co.za/news/south-africa/elections/anc-hopeful-eff-will-come-back-to-their-senses-warns-deputy-mayor-may-be-at-risk/",
+              "source_date": "2026-12-05",
+              "retrieved_at": "2026-12-06T12:32:00+02:00"
+            },
+            {
+              "publisher": "Jacaranda FM",
+              "source_url": "https://www.jacarandafm.com/news/news/moya-defends-working-relationship-with-tshwane-deputy/",
+              "source_date": "2026-12-05",
+              "retrieved_at": "2026-12-06T12:32:02+02:00"
+            }
+          ]
+        },
+        {
+          "id": "tsh-2026-12-06-ffplus-declines",
+          "date": "2026-12-06",
+          "type": "statement",
+          "summary": "The Citizen reported that the Freedom Front Plus (17 seats) reportedly told News24 sources it would not join the ANC and ActionSA coalition, its leader Corné Mulder saying \"the answer is simply no\".",
+          "label": "Alleged",
+          "adverse": false,
+          "right_of_reply": null,
+          "note": "One outlet, relaying a News24 report that was not seen directly.",
+          "sources": [
+            {
+              "publisher": "The Citizen",
+              "source_url": "https://www.citizen.co.za/news/south-africa/elections/freedom-front-plus-says-its-not-willing-to-save-anc-anc-actionsa-tshwane-coalition/",
+              "source_date": "2026-12-06",
+              "retrieved_at": "2026-12-06T12:32:01+02:00"
+            }
+          ]
         }
-      ]
+      ],
+      "last_changed": {
+        "date": "2026-12-04",
+        "event_id": "tsh-2026-12-04-eff-exit",
+        "summary": "The EFF left the coalition and the mayor announced nine of twelve mayoral committee members."
+      }
     },
     {
       "id": "EKU",
@@ -1206,8 +1689,15 @@
             "source_url": "https://businesstech.co.za/news/government/886463/herman-mashaba-nasiphi-moya-and-geordin-hill-lewis-here-are-all-the-mayors-and-parties-in-charge-of-south-africas-cities-after-the-2026-elections/",
             "source_date": "2026-11-27",
             "retrieved_at": "2026-12-03T06:32:07+02:00"
+          },
+          {
+            "publisher": "EWN",
+            "source_url": "https://ewn.co.za/2026/12/06/ekurhuleni-mayor-mziyanda-mketsu-to-unveil-coalition-mayoral-committee",
+            "source_date": "2026-12-06",
+            "retrieved_at": "2026-12-06T12:31:52+02:00"
           }
-        ]
+        ],
+        "note": "EWN (6 December) puts the ANC, ActionSA, EFF and MK Party at 128 of the council's 224 seats; eNCA adds that other parties also backed the mayor."
       },
       "office_bearers": [
         {
@@ -1234,12 +1724,25 @@
               "source_url": "https://businesstech.co.za/news/government/886463/herman-mashaba-nasiphi-moya-and-geordin-hill-lewis-here-are-all-the-mayors-and-parties-in-charge-of-south-africas-cities-after-the-2026-elections/",
               "source_date": "2026-11-27",
               "retrieved_at": "2026-12-03T06:32:07+02:00"
+            },
+            {
+              "publisher": "EWN",
+              "source_url": "https://ewn.co.za/2026/12/06/ekurhuleni-mayor-mziyanda-mketsu-to-unveil-coalition-mayoral-committee",
+              "source_date": "2026-12-06",
+              "retrieved_at": "2026-12-06T12:31:52+02:00"
+            },
+            {
+              "publisher": "eNCA",
+              "source_url": "https://www.enca.com/news/ekurhuleni-mayor-mziyanda-mketsu-unveil-new-mayoral-team",
+              "source_date": "2026-12-06",
+              "retrieved_at": "2026-12-06T12:32:02+02:00"
             }
           ],
           "votes": {
             "for": 141,
             "against": 80
-          }
+          },
+          "note": "141 votes to the DA's Khathutshelo Rasilingwane's 80 (EWN, eNCA, 6 December)."
         },
         {
           "office": "deputy_mayor",
@@ -1314,7 +1817,7 @@
       ],
       "mayoral_team": {
         "status": "not_announced",
-        "summary": "No mayoral committee had been announced by 2 December 2026 (The Citizen, 2 Dec).",
+        "summary": "No mayoral committee names had been published in the allowed sources found when this was re-checked on the afternoon of 6 December 2026 (Africa/Johannesburg). The executive mayor said on 4 December that he would announce the committee on Sunday 6 December at 11:00; EWN and eNCA, re-fetched that afternoon, still described the announcement as expected and did not list names.",
         "announced_on": null,
         "label": "Not established",
         "sources": [
@@ -1323,9 +1826,22 @@
             "source_url": "https://www.citizen.co.za/alberton-record/news-headlines/local-municipal-news/2026/12/02/ekurhuleni-elects-its-top-3-political-leaders/",
             "source_date": "2026-12-02",
             "retrieved_at": "2026-12-03T06:31:54+02:00"
+          },
+          {
+            "publisher": "EWN",
+            "source_url": "https://ewn.co.za/2026/12/06/ekurhuleni-mayor-mziyanda-mketsu-to-unveil-coalition-mayoral-committee",
+            "source_date": "2026-12-06",
+            "retrieved_at": "2026-12-06T13:23:57+02:00"
+          },
+          {
+            "publisher": "eNCA",
+            "source_url": "https://www.enca.com/news/ekurhuleni-mayor-mziyanda-mketsu-unveil-new-mayoral-team",
+            "source_date": "2026-12-06",
+            "retrieved_at": "2026-12-06T13:23:57+02:00"
           }
         ],
-        "members": []
+        "members": [],
+        "note": "Re-checked on 6 December 2026 after 13:00 SAST. No allowed source found had published the names. Nothing is guessed."
       },
       "events": [
         {
@@ -1345,8 +1861,59 @@
             }
           ],
           "note": "One outlet reports the motion and the backing; a second was not found."
+        },
+        {
+          "id": "eku-2026-11-27-offices-elected",
+          "date": "2026-11-27",
+          "type": "office_election",
+          "summary": "Mziyanda Mketsu (ANC) was elected executive mayor, 141 votes to the DA's Khathutshelo Rasilingwane's 80, with the backing of ActionSA, the EFF and the MK Party. The DA, the largest party with 66 seats, was kept out.",
+          "label": "Established",
+          "adverse": false,
+          "right_of_reply": null,
+          "sources": [
+            {
+              "publisher": "EWN",
+              "source_url": "https://ewn.co.za/2026/12/06/ekurhuleni-mayor-mziyanda-mketsu-to-unveil-coalition-mayoral-committee",
+              "source_date": "2026-12-06",
+              "retrieved_at": "2026-12-06T12:31:52+02:00"
+            },
+            {
+              "publisher": "eNCA",
+              "source_url": "https://www.enca.com/news/ekurhuleni-mayor-mziyanda-mketsu-unveil-new-mayoral-team",
+              "source_date": "2026-12-06",
+              "retrieved_at": "2026-12-06T12:32:02+02:00"
+            }
+          ]
+        },
+        {
+          "id": "eku-2026-12-04-mayco-date-set",
+          "date": "2026-12-04",
+          "type": "statement",
+          "summary": "The executive mayor said he would announce the names of his mayoral committee members on Sunday 6 December 2026 at 11:00.",
+          "label": "Established",
+          "adverse": false,
+          "right_of_reply": null,
+          "sources": [
+            {
+              "publisher": "EWN",
+              "source_url": "https://ewn.co.za/2026/12/06/ekurhuleni-mayor-mziyanda-mketsu-to-unveil-coalition-mayoral-committee",
+              "source_date": "2026-12-06",
+              "retrieved_at": "2026-12-06T13:23:57+02:00"
+            },
+            {
+              "publisher": "eNCA",
+              "source_url": "https://www.enca.com/news/ekurhuleni-mayor-mziyanda-mketsu-unveil-new-mayoral-team",
+              "source_date": "2026-12-06",
+              "retrieved_at": "2026-12-06T13:23:57+02:00"
+            }
+          ]
         }
-      ]
+      ],
+      "last_changed": {
+        "date": "2026-11-27",
+        "event_id": "eku-2026-11-27-offices-elected",
+        "summary": "Council offices elected; no later change to offices or arrangement was found, and the mayoral committee was still to be announced."
+      }
     },
     {
       "id": "CPT",
@@ -1505,23 +2072,122 @@
         },
         {
           "office": "chief_whip",
-          "name": null,
-          "party": null,
+          "name": "Eddie Andrews",
+          "party": "DA",
           "elected_on": null,
-          "label": "Not established",
-          "note": "No report of the chief whip election was found in the sources used.",
-          "sources": []
+          "label": "Disputed",
+          "note": "The sources that name him do not state his party; the DA holds the mayoral chain and 133 of 235 seats. The date of his appointment was not found. IOL says he was replaced as deputy mayor by Xanthea Limberg.",
+          "sources": [
+            {
+              "publisher": "Business Day",
+              "source_url": "https://www.businessday.co.za/news/2026-11-27-hill-lewis-says-new-mayoral-committee-governs-for-all-capetonians/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-06T12:31:59+02:00"
+            },
+            {
+              "publisher": "City of Cape Town",
+              "source_url": "https://www.capetown.gov.za/family-and-home/meet-the-city/mayor/mayoral-committee/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-06T13:23:49+02:00"
+            },
+            {
+              "publisher": "City of Cape Town",
+              "source_url": "https://www.capetown.gov.za/media-and-news/mayor-hill-lewis-announces-mayco-tasked-with-building-sa-s-city-of-hope/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-06T13:23:50+02:00"
+            },
+            {
+              "publisher": "City of Cape Town",
+              "source_url": "https://www.capetown.gov.za/media/3vgd1lbt/membership-list-mayoral-committee.pdf",
+              "source_date": "2026-12-01",
+              "retrieved_at": "2026-12-06T13:23:52+02:00"
+            }
+          ],
+          "dispute_note": "The City's 27 November announcement and the current mayoral committee page list Eddie Andrews as chief whip; Business Day reported the same on 27 November. The City's membership list dated 1 December 2026 records the chief whip as vacant."
         }
       ],
       "mayoral_team": {
-        "status": "not_recorded",
-        "summary": "The mayoral committee of the City of Cape Town has not been recorded here.",
-        "announced_on": null,
-        "label": "Not established",
-        "sources": [],
+        "status": "announced",
+        "summary": "On 27 November 2026 the executive mayor announced an eleven-member mayoral committee: Xanthea Limberg (deputy mayor, Energy), Angus McKenzie (Water and Sanitation), Carl Pophaim (Human Settlements), Francine Higham (Community Services and Health), Grant Twigg (Urban Waste), James Vos (Economic Growth), JP Smith (Safety and Security), Kabelo Kgobisa (Corporate Services), Mikhail Manuel (Spatial Planning and Environment), Roberto Quintas (Urban Mobility) and Theresa Uys (Finance). The mayor holds Future Planning and Resilience. Kgobisa, McKenzie and Manuel are new; seven kept their portfolios. Parties are not stated on the City pages, so members are not entered as structured records.",
+        "announced_on": "2026-11-27",
+        "label": "Proven",
+        "sources": [
+          {
+            "publisher": "City of Cape Town",
+            "source_url": "https://www.capetown.gov.za/family-and-home/meet-the-city/mayor/mayoral-committee/",
+            "source_date": "2026-11-27",
+            "retrieved_at": "2026-12-06T13:23:49+02:00"
+          },
+          {
+            "publisher": "City of Cape Town",
+            "source_url": "https://www.capetown.gov.za/media-and-news/mayor-hill-lewis-announces-mayco-tasked-with-building-sa-s-city-of-hope/",
+            "source_date": "2026-11-27",
+            "retrieved_at": "2026-12-06T13:23:50+02:00"
+          },
+          {
+            "publisher": "City of Cape Town",
+            "source_url": "https://www.capetown.gov.za/media/3vgd1lbt/membership-list-mayoral-committee.pdf",
+            "source_date": "2026-12-01",
+            "retrieved_at": "2026-12-06T13:23:52+02:00"
+          },
+          {
+            "publisher": "Business Day",
+            "source_url": "https://www.businessday.co.za/news/2026-11-27-hill-lewis-says-new-mayoral-committee-governs-for-all-capetonians/",
+            "source_date": "2026-11-27",
+            "retrieved_at": "2026-12-06T12:31:59+02:00"
+          },
+          {
+            "publisher": "IOL (Cape Times)",
+            "source_url": "https://iol.co.za/capetimes/news/2026-11-28-hill-lewis-names-three-new-members-to-cape-town-mayoral-committee/",
+            "source_date": "2026-11-28",
+            "retrieved_at": "2026-12-06T12:31:52+02:00"
+          }
+        ],
+        "note": "The City's mayoral committee page, its 27 November announcement and its membership list of 1 December 2026 name the members and portfolios but do not state their parties, so they are listed in the summary rather than as structured members (a named member needs a sourced party). Councillor-hub profile pages that state a party also carry contact details and are not cited. Name forms vary: the 1 December list writes Kabelo Kgobisa-Ngcaba, Jean-Pierre Smith, Roberto Quintas and Urban Waste Management; the committee page writes Kabelo Kgobisa, JP Smith, Roberto Quintas and Urban Waste; the 27 November announcement writes Rob Quintas and Angus Mckenzie; IOL writes Gabriel Twigg and Roberto Quintas. The 1 December list records the chief whip as vacant; the announcement and the committee page list Eddie Andrews.",
         "members": []
       },
-      "events": []
+      "events": [
+        {
+          "id": "cpt-2026-11-27-mayco-announced",
+          "date": "2026-11-27",
+          "type": "mayoral_team",
+          "summary": "The executive mayor announced an eleven-member mayoral committee at the council chambers, with Eddie Andrews as chief whip.",
+          "label": "Proven",
+          "adverse": false,
+          "right_of_reply": null,
+          "sources": [
+            {
+              "publisher": "City of Cape Town",
+              "source_url": "https://www.capetown.gov.za/media-and-news/mayor-hill-lewis-announces-mayco-tasked-with-building-sa-s-city-of-hope/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-06T13:23:50+02:00"
+            },
+            {
+              "publisher": "City of Cape Town",
+              "source_url": "https://www.capetown.gov.za/family-and-home/meet-the-city/mayor/mayoral-committee/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-06T13:23:49+02:00"
+            },
+            {
+              "publisher": "Business Day",
+              "source_url": "https://www.businessday.co.za/news/2026-11-27-hill-lewis-says-new-mayoral-committee-governs-for-all-capetonians/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-06T12:31:59+02:00"
+            },
+            {
+              "publisher": "IOL (Cape Times)",
+              "source_url": "https://iol.co.za/capetimes/news/2026-11-28-hill-lewis-names-three-new-members-to-cape-town-mayoral-committee/",
+              "source_date": "2026-11-28",
+              "retrieved_at": "2026-12-06T12:31:52+02:00"
+            }
+          ]
+        }
+      ],
+      "last_changed": {
+        "date": "2026-11-27",
+        "event_id": "cpt-2026-11-27-mayco-announced",
+        "summary": "Mayoral committee announced; no change since."
+      }
     },
     {
       "id": "ETH",
@@ -1737,8 +2403,37 @@
               "retrieved_at": "2026-12-03T06:32:02+02:00"
             }
           ]
+        },
+        {
+          "id": "eth-2026-12-03-first-exco",
+          "date": "2026-12-03",
+          "type": "executive_committee",
+          "summary": "The new executive committee held its first meeting at Durban City Hall on 3 December 2026 under the executive mayor, Mxolisi Phakathi, who called on all parties to work together. IOL listed the ten members as four MK Party, three DA, two ANC and one IFP, but named only one ANC member (Ntokozo Ngcobo) and said the second ANC name was not indicated.",
+          "label": "Alleged",
+          "adverse": false,
+          "right_of_reply": null,
+          "note": "Both sources are IOL titles, so this counts as one outlet. The DA's presence on the executive committee is reported; no DA coalition role is claimed. The ActionSA question in the 27 November item is unchanged.",
+          "sources": [
+            {
+              "publisher": "IOL (The Mercury)",
+              "source_url": "https://iol.co.za/mercury/news/2026-12-03-da-backs-ethekwini-mayors-call-for-cross-party-service-delivery-drive/",
+              "source_date": "2026-12-03",
+              "retrieved_at": "2026-12-06T12:31:53+02:00"
+            },
+            {
+              "publisher": "IOL",
+              "source_url": "https://iol.co.za/news/south-africa/2026-12-05-phakathi-wastes-no-time-as-he-takes-charge-of-ethekwini/",
+              "source_date": "2026-12-05",
+              "retrieved_at": "2026-12-06T12:31:53+02:00"
+            }
+          ]
         }
-      ]
+      ],
+      "last_changed": {
+        "date": "2026-11-27",
+        "event_id": "eth-2026-11-27-exco",
+        "summary": "Council offices and the ten-member executive committee elected; the first executive committee meeting on 3 December changed nothing recorded here."
+      }
     },
     {
       "id": "NMB",
@@ -1944,22 +2639,243 @@
         }
       ],
       "mayoral_team": {
-        "status": "partly_announced",
-        "summary": "Daily Maverick reported that on 27 November the executive mayor named some mayoral committee members, only for portfolios led by coalition partners, and that the rest were still to be announced. The names are not recorded here.",
-        "announced_on": null,
-        "label": "Alleged",
-        "note": "One outlet reports this; a second was not found.",
+        "status": "announced",
+        "summary": "The executive mayor completed his mayoral committee on 1 December 2026, having named five coalition-partner members at the 27 November sitting. He said he would oversee Budget and Treasury himself. The ten members are: Andries van der Westhuizen (Infrastructure and Engineering), Georgina Faldtman (Electricity and Energy), Jason Grobbelaar (Safety and Security), Ondela Kepe (Human Settlements) and Werner Senekal (Corporate Services), announced on 1 December; and Xoliswa Bobani (Constituency Services, UDM), Bill Harrington (Roads, Transport and Stormwater, FF Plus), Bassie Kamana (Economic Development, Tourism and Agriculture, PAC), Sipho Chris Fayindlala (Public Health, UDM) and Nonkqubela Jonas (Sport, Recreation, Arts and Culture, ActionSA), announced on 27 November. Algoa FM reported that the DA holds six portfolios and the five coalition partners the rest; parties for the five members announced on 1 December were not stated by name, so those five are recorded in this summary only.",
+        "announced_on": "2026-12-01",
+        "label": "Established",
+        "note": "Structured members are only those whose party was stated (Daily Maverick, 27 November). Algoa FM (1 December) and PE Express (2 December) confirm all ten names and portfolios; The Herald reported the completion. Daily Maverick wrote Harrington's portfolio as Roads and Stormwater; the later reports include Transport. The mayor is not entered as a committee member.",
         "sources": [
           {
+            "publisher": "Algoa FM",
+            "source_url": "https://www.algoafm.co.za/politics/odendaal-names-new-mayoral-committee-to-tackle-metro-s-challenges",
+            "source_date": "2026-12-01",
+            "retrieved_at": "2026-12-06T13:23:53+02:00"
+          },
+          {
+            "publisher": "PE Express",
+            "source_url": "https://novanews.co.za/peexpress/odendaal-completes-nelson-mandela-bay-mayoral-committee-appointments/",
+            "source_date": "2026-12-02",
+            "retrieved_at": "2026-12-06T13:23:53+02:00"
+          },
+          {
             "publisher": "Daily Maverick",
-            "source_url": "https://www.dailymaverick.co.za/article/2026-11-27-das-retief-odendaal-seizes-mayoral-crown-in-multiparty-coalition-deal",
+            "source_url": "https://www.dailymaverick.co.za/article/2026-11-27-das-retief-odendaal-seizes-mayoral-crown-in-multiparty-coalition-deal/",
             "source_date": "2026-11-27",
-            "retrieved_at": "2026-12-03T06:32:03+02:00"
+            "retrieved_at": "2026-12-06T13:23:54+02:00"
+          },
+          {
+            "publisher": "The Herald",
+            "source_url": "https://theherald.co.za/politics/2026-12-01-new-mayor-completes-his-team-to-dial-up-delivery/",
+            "source_date": "2026-12-01",
+            "retrieved_at": "2026-12-06T12:31:57+02:00"
           }
         ],
-        "members": []
+        "members": [
+          {
+            "role": "mmc",
+            "portfolio": "Constituency Services",
+            "name": "Xoliswa Bobani",
+            "party": "UDM",
+            "announced_on": "2026-11-27",
+            "label": "Established",
+            "sources": [
+              {
+                "publisher": "Daily Maverick",
+                "source_url": "https://www.dailymaverick.co.za/article/2026-11-27-das-retief-odendaal-seizes-mayoral-crown-in-multiparty-coalition-deal/",
+                "source_date": "2026-11-27",
+                "retrieved_at": "2026-12-06T13:23:54+02:00"
+              },
+              {
+                "publisher": "Algoa FM",
+                "source_url": "https://www.algoafm.co.za/politics/odendaal-names-new-mayoral-committee-to-tackle-metro-s-challenges",
+                "source_date": "2026-12-01",
+                "retrieved_at": "2026-12-06T13:23:53+02:00"
+              },
+              {
+                "publisher": "PE Express",
+                "source_url": "https://novanews.co.za/peexpress/odendaal-completes-nelson-mandela-bay-mayoral-committee-appointments/",
+                "source_date": "2026-12-02",
+                "retrieved_at": "2026-12-06T13:23:53+02:00"
+              }
+            ],
+            "education_experience": {
+              "summary": "No education or experience claim was found in the announcement or checked against a primary record for this entry.",
+              "label": "Not established",
+              "sources": []
+            }
+          },
+          {
+            "role": "mmc",
+            "portfolio": "Roads, Transport and Stormwater",
+            "name": "Bill Harrington",
+            "party": "FF Plus",
+            "announced_on": "2026-11-27",
+            "label": "Established",
+            "sources": [
+              {
+                "publisher": "Daily Maverick",
+                "source_url": "https://www.dailymaverick.co.za/article/2026-11-27-das-retief-odendaal-seizes-mayoral-crown-in-multiparty-coalition-deal/",
+                "source_date": "2026-11-27",
+                "retrieved_at": "2026-12-06T13:23:54+02:00"
+              },
+              {
+                "publisher": "Algoa FM",
+                "source_url": "https://www.algoafm.co.za/politics/odendaal-names-new-mayoral-committee-to-tackle-metro-s-challenges",
+                "source_date": "2026-12-01",
+                "retrieved_at": "2026-12-06T13:23:53+02:00"
+              },
+              {
+                "publisher": "PE Express",
+                "source_url": "https://novanews.co.za/peexpress/odendaal-completes-nelson-mandela-bay-mayoral-committee-appointments/",
+                "source_date": "2026-12-02",
+                "retrieved_at": "2026-12-06T13:23:53+02:00"
+              }
+            ],
+            "education_experience": {
+              "summary": "No education or experience claim was found in the announcement or checked against a primary record for this entry.",
+              "label": "Not established",
+              "sources": []
+            },
+            "note": "Daily Maverick wrote the portfolio as Roads and Stormwater; Algoa FM and PE Express include Transport."
+          },
+          {
+            "role": "mmc",
+            "portfolio": "Economic Development, Tourism and Agriculture",
+            "name": "Bassie Kamana",
+            "party": "PAC",
+            "announced_on": "2026-11-27",
+            "label": "Established",
+            "sources": [
+              {
+                "publisher": "Daily Maverick",
+                "source_url": "https://www.dailymaverick.co.za/article/2026-11-27-das-retief-odendaal-seizes-mayoral-crown-in-multiparty-coalition-deal/",
+                "source_date": "2026-11-27",
+                "retrieved_at": "2026-12-06T13:23:54+02:00"
+              },
+              {
+                "publisher": "Algoa FM",
+                "source_url": "https://www.algoafm.co.za/politics/odendaal-names-new-mayoral-committee-to-tackle-metro-s-challenges",
+                "source_date": "2026-12-01",
+                "retrieved_at": "2026-12-06T13:23:53+02:00"
+              },
+              {
+                "publisher": "PE Express",
+                "source_url": "https://novanews.co.za/peexpress/odendaal-completes-nelson-mandela-bay-mayoral-committee-appointments/",
+                "source_date": "2026-12-02",
+                "retrieved_at": "2026-12-06T13:23:53+02:00"
+              }
+            ],
+            "education_experience": {
+              "summary": "No education or experience claim was found in the announcement or checked against a primary record for this entry.",
+              "label": "Not established",
+              "sources": []
+            }
+          },
+          {
+            "role": "mmc",
+            "portfolio": "Public Health",
+            "name": "Sipho Chris Fayindlala",
+            "party": "UDM",
+            "announced_on": "2026-11-27",
+            "label": "Established",
+            "sources": [
+              {
+                "publisher": "Daily Maverick",
+                "source_url": "https://www.dailymaverick.co.za/article/2026-11-27-das-retief-odendaal-seizes-mayoral-crown-in-multiparty-coalition-deal/",
+                "source_date": "2026-11-27",
+                "retrieved_at": "2026-12-06T13:23:54+02:00"
+              },
+              {
+                "publisher": "Algoa FM",
+                "source_url": "https://www.algoafm.co.za/politics/odendaal-names-new-mayoral-committee-to-tackle-metro-s-challenges",
+                "source_date": "2026-12-01",
+                "retrieved_at": "2026-12-06T13:23:53+02:00"
+              },
+              {
+                "publisher": "PE Express",
+                "source_url": "https://novanews.co.za/peexpress/odendaal-completes-nelson-mandela-bay-mayoral-committee-appointments/",
+                "source_date": "2026-12-02",
+                "retrieved_at": "2026-12-06T13:23:53+02:00"
+              }
+            ],
+            "education_experience": {
+              "summary": "No education or experience claim was found in the announcement or checked against a primary record for this entry.",
+              "label": "Not established",
+              "sources": []
+            }
+          },
+          {
+            "role": "mmc",
+            "portfolio": "Sport, Recreation, Arts and Culture",
+            "name": "Nonkqubela Jonas",
+            "party": "ActionSA",
+            "announced_on": "2026-11-27",
+            "label": "Established",
+            "sources": [
+              {
+                "publisher": "Daily Maverick",
+                "source_url": "https://www.dailymaverick.co.za/article/2026-11-27-das-retief-odendaal-seizes-mayoral-crown-in-multiparty-coalition-deal/",
+                "source_date": "2026-11-27",
+                "retrieved_at": "2026-12-06T13:23:54+02:00"
+              },
+              {
+                "publisher": "Algoa FM",
+                "source_url": "https://www.algoafm.co.za/politics/odendaal-names-new-mayoral-committee-to-tackle-metro-s-challenges",
+                "source_date": "2026-12-01",
+                "retrieved_at": "2026-12-06T13:23:53+02:00"
+              },
+              {
+                "publisher": "PE Express",
+                "source_url": "https://novanews.co.za/peexpress/odendaal-completes-nelson-mandela-bay-mayoral-committee-appointments/",
+                "source_date": "2026-12-02",
+                "retrieved_at": "2026-12-06T13:23:53+02:00"
+              }
+            ],
+            "education_experience": {
+              "summary": "No education or experience claim was found in the announcement or checked against a primary record for this entry.",
+              "label": "Not established",
+              "sources": []
+            }
+          }
+        ]
       },
-      "events": []
+      "events": [
+        {
+          "id": "nmb-2026-12-01-mayco-completed",
+          "date": "2026-12-01",
+          "type": "mayoral_team",
+          "summary": "The executive mayor announced the remaining five members of his mayoral committee on 1 December 2026, completing it: Andries van der Westhuizen (Infrastructure and Engineering), Georgina Faldtman (Electricity and Energy), Jason Grobbelaar (Safety and Security), Ondela Kepe (Human Settlements) and Werner Senekal (Corporate Services). He said he would oversee Budget and Treasury himself.",
+          "label": "Established",
+          "adverse": false,
+          "right_of_reply": null,
+          "note": "Algoa FM, PE Express and The Herald report the completion. Daily Maverick had earlier named the five coalition-partner members announced on 27 November.",
+          "sources": [
+            {
+              "publisher": "The Herald",
+              "source_url": "https://theherald.co.za/politics/2026-12-01-new-mayor-completes-his-team-to-dial-up-delivery/",
+              "source_date": "2026-12-01",
+              "retrieved_at": "2026-12-06T12:31:57+02:00"
+            },
+            {
+              "publisher": "Algoa FM",
+              "source_url": "https://www.algoafm.co.za/politics/odendaal-names-new-mayoral-committee-to-tackle-metro-s-challenges",
+              "source_date": "2026-12-01",
+              "retrieved_at": "2026-12-06T13:23:53+02:00"
+            },
+            {
+              "publisher": "PE Express",
+              "source_url": "https://novanews.co.za/peexpress/odendaal-completes-nelson-mandela-bay-mayoral-committee-appointments/",
+              "source_date": "2026-12-02",
+              "retrieved_at": "2026-12-06T13:23:53+02:00"
+            }
+          ]
+        }
+      ],
+      "last_changed": {
+        "date": "2026-12-01",
+        "event_id": "nmb-2026-12-01-mayco-completed",
+        "summary": "Mayoral committee completed."
+      }
     },
     {
       "id": "BUF",
@@ -2133,14 +3049,46 @@
         }
       ],
       "mayoral_team": {
-        "status": "not_recorded",
-        "summary": "The mayoral committee has not been recorded here.",
-        "announced_on": null,
-        "label": "Not established",
-        "sources": [],
+        "status": "announced",
+        "summary": "The Daily Dispatch reported that the mayoral committee announced on 24 November 2026 includes deputy mayor Yomelela Tyali (ANC, finance and economic development), the EFF's Mkhululi Ndlevu (roads and infrastructure), Mziyanda Hlekiso (electricity and energy) and Noluthando Matyobeni (environmental management), the PAC's Lubabalo Popo (spatial planning and development), the PA's Graham Lottering (sports, recreation, arts and culture), and ANC members Clara Yekiso-Morolong (solid waste), Kwanele Majeke (public safety and emergency services), Nontyilelo Whittington (corporate services), Mayihlome Mcako (human settlements) and Ntombekhaya Ntshebe (water and sanitation).",
+        "announced_on": "2026-11-24",
+        "label": "Alleged",
+        "note": "One allowed outlet; a second was not found. The municipality's own media release of 24 November was seen only in a search extract and is not cited. Members are given as text.",
+        "sources": [
+          {
+            "publisher": "Daily Dispatch",
+            "source_url": "https://dailydispatch.co.za/news/city/2026-11-24-buffalo-city-mayor-promises-to-tackle-potholes-and-boost-services-as-second-term-begins/",
+            "source_date": "2026-11-24",
+            "retrieved_at": "2026-12-06T12:31:51+02:00"
+          }
+        ],
         "members": []
       },
-      "events": []
+      "events": [
+        {
+          "id": "buf-2026-11-24-mayco-announced",
+          "date": "2026-11-24",
+          "type": "mayoral_team",
+          "summary": "The mayoral committee was announced after Princess Faku was re-elected, with the EFF, PAC and PA each holding portfolios and the ANC the rest.",
+          "label": "Alleged",
+          "adverse": false,
+          "right_of_reply": null,
+          "note": "One allowed outlet reports the list.",
+          "sources": [
+            {
+              "publisher": "Daily Dispatch",
+              "source_url": "https://dailydispatch.co.za/news/city/2026-11-24-buffalo-city-mayor-promises-to-tackle-potholes-and-boost-services-as-second-term-begins/",
+              "source_date": "2026-11-24",
+              "retrieved_at": "2026-12-06T12:31:51+02:00"
+            }
+          ]
+        }
+      ],
+      "last_changed": {
+        "date": "2026-11-24",
+        "event_id": "buf-2026-11-24-mayco-announced",
+        "summary": "Offices elected and mayoral committee announced; no change since."
+      }
     },
     {
       "id": "MAN",
@@ -2254,19 +3202,25 @@
         },
         {
           "office": "speaker",
-          "name": "Choeu",
+          "name": "Paseka Choue",
           "party": "ANC",
           "elected_on": "2026-11-27",
-          "label": "Alleged",
+          "label": "Established",
           "sources": [
             {
               "publisher": "BusinessTech",
               "source_url": "https://businesstech.co.za/news/government/886463/herman-mashaba-nasiphi-moya-and-geordin-hill-lewis-here-are-all-the-mayors-and-parties-in-charge-of-south-africas-cities-after-the-2026-elections/",
               "source_date": "2026-11-27",
               "retrieved_at": "2026-12-03T06:32:07+02:00"
+            },
+            {
+              "publisher": "SABC News (YouTube)",
+              "source_url": "https://www.youtube.com/watch?v=RBB4Q9XOcA4",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-06T13:33:52+02:00"
             }
           ],
-          "note": "Given by surname only: the first name differs between reports. One outlet in the sources used names the speaker."
+          "note": "Name forms vary: SABC News (official YouTube channel) writes Paseka Choue; BusinessTech writes Maseka Choeu. The SABC News form is followed."
         },
         {
           "office": "chief_whip",
@@ -2279,14 +3233,90 @@
         }
       ],
       "mayoral_team": {
-        "status": "not_recorded",
-        "summary": "The mayoral committee has not been recorded here.",
+        "status": "not_announced",
+        "summary": "No mayoral committee names were found by 6 December 2026. Polity carried a Democratic Alliance statement of 4 December in which the party's Mangaung caucus leader said that, nearly a week after the 27 November sitting, residents were still waiting to hear who would hold the water, sanitation and roads portfolios.",
         "announced_on": null,
         "label": "Not established",
-        "sources": [],
-        "members": []
+        "sources": [
+          {
+            "publisher": "Polity (DA statement)",
+            "source_url": "https://www.polity.org.za/article/da-demands-answers-on-mangaungs-mayoral-committee-2026-12-04",
+            "source_date": "2026-12-04",
+            "retrieved_at": "2026-12-06T13:23:55+02:00"
+          }
+        ],
+        "members": [],
+        "note": "The Polity item is a party statement, not Polity's own reporting, and it does not name committee members. SABC News videos found from 27–28 November cover the election of the executive mayor, not a committee. Nothing is guessed."
       },
-      "events": []
+      "events": [
+        {
+          "id": "man-2026-11-27-offices-elected",
+          "date": "2026-11-27",
+          "type": "office_election",
+          "summary": "Vumile Nikelo (ANC) was elected executive mayor, with an EFF deputy mayor, at the first council sitting.",
+          "label": "Established",
+          "adverse": false,
+          "right_of_reply": null,
+          "sources": [
+            {
+              "publisher": "BusinessTech",
+              "source_url": "https://businesstech.co.za/news/government/886463/herman-mashaba-nasiphi-moya-and-geordin-hill-lewis-here-are-all-the-mayors-and-parties-in-charge-of-south-africas-cities-after-the-2026-elections/",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:32:07+02:00"
+            },
+            {
+              "publisher": "Netwerk24",
+              "source_url": "https://www.netwerk24.com/nuus/munisipaliteite/mangaung-anc-kies-koalisie-van-chaos-met-9-partye-bo-stabiele-regering-da-20261127-1191",
+              "source_date": "2026-11-27",
+              "retrieved_at": "2026-12-03T06:32:08+02:00"
+            }
+          ]
+        }
+      ],
+      "last_changed": {
+        "date": "2026-11-27",
+        "event_id": "man-2026-11-27-offices-elected",
+        "summary": "Offices elected; no change found since, and no mayoral committee had been published."
+      }
+    }
+  ],
+  "national_events": [
+    {
+      "id": "national-2026-11-23-anc-nec-coalition-latitude",
+      "date": "2026-11-23",
+      "type": "statement",
+      "summary": "The ANC's special National Executive Committee met on the evening of Monday 23 November 2026 on which parties to govern with in hung councils. The Common Sense reported the next day, citing unnamed sources, that the meeting adopted no firm national coalition strategy and left regional structures, including those below provincial level, free to negotiate arrangements of their own choosing. ANC secretary-general Fikile Mbalula then briefed the media at Luthuli House on Friday 27 November, describing term-sheets sent to six parties and agreements reached council by council through a national negotiating team that he leads.",
+      "label": "Disputed",
+      "adverse": false,
+      "right_of_reply": null,
+      "dispute_note": "The Common Sense (unnamed sources, 24 November) says the NEC gave regional structures latitude to choose their own arrangements. The ANC's own 8 November circular, reported by Sunday World, says final arrangements need the secretary-general's written authorisation, and Mbalula's 27 November briefing, reported by The Citizen, describes agreements negotiated by the national team. The Witness reported on 24 November that the ANC's national spokesperson said on 23 November that the NEC would make the final decision. No ANC statement announcing a devolved decision was found.",
+      "note": "No official announcement of a decision letting municipalities or branches choose their own partners was found. Date given is the NEC meeting; the account of its outcome appeared on 24 November, and Mbalula's public briefing was on 27 November. One further outlet (Explain, 26 November) reports the same devolution; it is not on the allowed-source list, so it is not cited.",
+      "sources": [
+        {
+          "publisher": "The Common Sense",
+          "source_url": "https://www.thecommonsense.co.za/politics/anc-indecision-leaves-power-vacuum-centre-south-african",
+          "source_date": "2026-11-24",
+          "retrieved_at": "2026-12-06T12:32:17+02:00"
+        },
+        {
+          "publisher": "The Witness",
+          "source_url": "https://witness.co.za/news/2026/11/24/deal-or-no-deal-anc-nec-weighs-up-coalition-future/",
+          "source_date": "2026-11-24",
+          "retrieved_at": "2026-12-06T12:31:58+02:00"
+        },
+        {
+          "publisher": "Sunday World",
+          "source_url": "https://sundayworld.co.za/politics/mbalula-tightens-his-grip-on-anc-coalition-talks-by-centralising-negotiations/",
+          "source_date": "2026-11-09",
+          "retrieved_at": "2026-12-06T12:31:57+02:00"
+        },
+        {
+          "publisher": "The Citizen",
+          "source_url": "https://www.citizen.co.za/news/south-africa/politics/anc-election-mbalula-coalition-agreements/",
+          "source_date": "2026-11-27",
+          "retrieved_at": "2026-12-06T12:32:01+02:00"
+        }
+      ]
     }
   ]
 }

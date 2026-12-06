@@ -2,11 +2,11 @@
 
 import json
 from copy import deepcopy
-from datetime import date
+from datetime import date, datetime, timezone
 
 from pwatch.dq import check_source_tiers, run
 from pwatch.schema import fact
-from pwatch.sources import REGISTRY_PATH, TIERS, load_registry, tier_of
+from pwatch.sources import REGISTRY_PATH, TIERS, load_registry, source_scope_error, tier_of
 
 REG = {"gazette.test": "1", "bignews.test": "2", "smallvoice.test": "3", "aggregator.test": "not_allowed", "esp.test": "link_only", "party.test": "party"}
 GAZ = "https://gazette.test/55741.pdf"
@@ -131,3 +131,107 @@ def test_identity_tier3_with_tier2_passes():
 def test_party_and_unregistered_without_tier3_are_not_a_tier3_failure():
     fails = check_source_tiers(_profile([PARTY, UNREG], adverse_urls=[PARTY, UNREG]), "p", REG)
     assert not any("tier-3" in f for f in fails)
+
+
+from pwatch.coalitions import check_claim
+from pwatch.dq import source_warnings
+
+PE_EXPRESS = "https://novanews.co.za/peexpress/odendaal-completes-nelson-mandela-bay-mayoral-committee-appointments/"
+BLOEM_EXPRESS = "https://novanews.co.za/bloemnewsexpress/anc-vat-hande-met-eff-vir-leierskapsrolle-in-mangaung/"
+SABC_WATCH = "https://www.youtube.com/watch?v=RBB4Q9XOcA4"
+SABC_SHORT = "https://youtu.be/RBB4Q9XOcA4"
+SABC_HANDLE = "https://www.youtube.com/@sabcdigitalnews"
+SABC_CHANNEL = "https://www.youtube.com/channel/UC8yH-uI81UUtEMDsowQyx1g"
+OTHER_YT = "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+OTHER_HANDLE = "https://www.youtube.com/@SomeOtherChannel"
+
+
+def test_novanews_path_prefix_allows_pe_express_only():
+    assert source_scope_error(PE_EXPRESS) is None
+    assert tier_of(PE_EXPRESS) == "2"
+    assert tier_of("https://novanews.co.za/peexpress") == "2"
+    assert tier_of("https://novanews.co.za/PEExpress/foo") == "2"
+    # The whole peexpress.co.za domain is the PE Express redirect; no path limit.
+    assert tier_of("https://peexpress.co.za/anything") == "2"
+    # Dot-segments and their percent-encoded forms must not satisfy the /peexpress/ prefix.
+    for url in (
+        "https://novanews.co.za/peexpress/../bloemnewsexpress/x",
+        "https://novanews.co.za/peexpress/%2e%2e/bloemnewsexpress/x",
+        "https://novanews.co.za/peexpress/%2E%2E/bloemnewsexpress/x",
+        "https://novanews.co.za/peexpress/%2e%2E/bloemnewsexpress/x",
+        "https://novanews.co.za/peexpress/%2e%2e%2fbloemnewsexpress/x",
+        "https://novanews.co.za/peexpress/%2E%2e%2Fbloemnewsexpress/x",
+    ):
+        assert source_scope_error(url), url
+        assert tier_of(url) is None, url
+        assert "outside the allowed path" in source_scope_error(url)
+    # A normal PE Express article still passes.
+    assert source_scope_error(PE_EXPRESS) is None
+    assert tier_of(PE_EXPRESS) == "2"
+    # Other Nova News titles on the same host, and lookalike paths, are out of scope.
+    for url in (
+        BLOEM_EXPRESS,
+        "https://novanews.co.za/peexpress-evil/x",
+        "https://novanews.co.za/?x=/peexpress/",
+        "https://novanews.co.za/",
+        "https://www.novanews.co.za/news/something",
+    ):
+        assert source_scope_error(url), url
+        assert tier_of(url) is None, url
+        assert "outside the allowed path" in source_scope_error(url)
+
+
+def test_novanews_non_pe_express_url_fails_dq_and_does_not_warn():
+    fails = check_source_tiers(_profile([BLOEM_EXPRESS]), "p", REG)
+    assert any("outside the allowed path" in f and "bloemnewsexpress" in f for f in fails)
+    warns = source_warnings(_profile([BLOEM_EXPRESS]), "p", REG)
+    assert not any("not in data/sources.json" in w for w in warns)
+    claim = {
+        "label": "Alleged",
+        "sources": [
+            {
+                "publisher": "Nova News",
+                "source_url": BLOEM_EXPRESS,
+                "source_date": "2026-12-01",
+                "retrieved_at": "2026-12-06T12:00:00+02:00",
+            }
+        ],
+    }
+    claim_fails = check_claim(claim, "coalitions.test", registry=load_registry(), now=datetime(2026, 12, 6, 14, 0, tzinfo=timezone.utc), as_of=date(2026, 12, 6))
+    assert any("outside the allowed path" in f for f in claim_fails)
+
+
+def test_youtube_allows_official_sabc_news_only():
+    for url in (SABC_WATCH, SABC_SHORT, SABC_HANDLE, SABC_CHANNEL, SABC_HANDLE + "/videos"):
+        assert source_scope_error(url) is None, url
+        assert tier_of(url) == "2", url
+    for url in (
+        OTHER_YT,
+        OTHER_HANDLE,
+        "https://www.youtube.com/channel/UCxxxxxxxxxxxxxxxxxxxxxxx",
+        "https://www.youtube.com/",
+        "https://youtu.be/dQw4w9WgXcQ",
+        "https://www.youtube.com/shorts/dQw4w9WgXcQ",
+        "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    ):
+        err = source_scope_error(url)
+        assert err, url
+        assert "not from an allowed channel" in err
+        assert tier_of(url) is None, url
+    fails = check_source_tiers(_profile([OTHER_YT]), "p", REG)
+    assert any("not from an allowed channel" in f and "dQw4w9WgXcQ" in f for f in fails)
+    warns = source_warnings(_profile([OTHER_YT]), "p", REG)
+    assert not any("not in data/sources.json" in w for w in warns)
+    claim = {
+        "label": "Alleged",
+        "sources": [
+            {
+                "publisher": "YouTube",
+                "source_url": OTHER_YT,
+                "source_date": "2026-12-01",
+                "retrieved_at": "2026-12-06T12:00:00+02:00",
+            }
+        ],
+    }
+    claim_fails = check_claim(claim, "coalitions.test", registry=load_registry(), now=datetime(2026, 12, 6, 14, 0, tzinfo=timezone.utc), as_of=date(2026, 12, 6))
+    assert any("not from an allowed channel" in f for f in claim_fails)

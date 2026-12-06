@@ -44,6 +44,13 @@
       "items": {
         "$ref": "#/$defs/metro"
       }
+    },
+    "national_events": {
+      "type": "array",
+      "description": "Dated events that apply to more than one metro, for example a national party decision on coalitions (CHG-PW-033). Same shape and evidence rules as a metro event.",
+      "items": {
+        "$ref": "#/$defs/event"
+      }
     }
   },
   "$defs": {
@@ -96,7 +103,8 @@
         "coalition",
         "office_bearers",
         "mayoral_team",
-        "events"
+        "events",
+        "last_changed"
       ],
       "properties": {
         "id": {
@@ -139,6 +147,9 @@
           "items": {
             "$ref": "#/$defs/event"
           }
+        },
+        "last_changed": {
+          "$ref": "#/$defs/last_changed"
         }
       }
     },
@@ -613,6 +624,30 @@
         }
       },
       "description": "Adverse events only. pending until the owner records a send or a reply. The bot never sends."
+    },
+    "last_changed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "date",
+        "event_id",
+        "summary"
+      ],
+      "description": "The date of the latest recorded change to the metro's offices, governing arrangement, seats or mayoral team, and the event of this metro that records it (CHG-PW-033). pwatch dq checks the event exists and has the same date.",
+      "properties": {
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "event_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
     }
   }
 }
