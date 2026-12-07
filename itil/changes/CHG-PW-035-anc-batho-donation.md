@@ -24,7 +24,7 @@ Main has no party-funding or donation-claims structure. This change adds the sma
    - Two monetary receipts from Batho Batho Trust to the African National Congress in 2026/2027, each R15 million: received 1 April 2026 (published as a late submission) and 13 August 2026 (timely). Label **Proven**.
    - Declared total R30 million, label **Proven**.
    - A note that the April receipt is absent from the Quarter 1 report (as at 27 August 2026) and first appears in the Quarter 2 late-submissions list. Label **Proven**.
-   - One adverse allegation from the Sunday Times of 6 December 2026, that a leaked recording attributed to trustee and former deputy minister of health Sibongiseni Dhlomo described a further amount given "through the back door". Label **Alleged**, right of reply pending, unsent draft addressed to the party.
+   - One adverse allegation from the Sunday Times of 6 December 2026, that a leaked recording attributed to former deputy minister of health Sibongiseni Dhlomo described a further amount given "through the back door". Label **Alleged**, right of reply pending, unsent draft addressed to the party.
 2. **Code and contract.** `pwatch/party_funding.py` and a hook in `pwatch dq`; schema; tests for the shipped row, for Proven without a tier-1 source, for a mismatched total, for a private-person donor, for family wording, and for a missing right-of-reply draft marker.
 3. **Provenance.** `config/sources.yaml` entries and `data/raw/iec_party_funding/` checksums for the two official PDFs. Manifest rows for the 7 December 2026 fetches. The PDFs themselves are not committed.
 4. **Documents.** This file, `docs/party-funding.md`, `STATUS.md`, the change log, the CI register (CI-015), and short pointers in `README.md` and `data/raw/README.md`.
