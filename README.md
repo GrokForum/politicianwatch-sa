@@ -18,6 +18,7 @@ This repository is public. Sites stay labelled DRAFT. Nothing new is published u
 | `drafts/right-of-reply/` | Unsent right-of-reply drafts. **The bot never sends these. The owner sends them personally.** |
 | `docs/adr/` | Architecture decision records (ADR-0001: stack reuse from PublicFunds) |
 | `docs/coalitionwatch.md` | CoalitionWatch (`/coalitions/`): the five labels, how they sit beside the profile labels, public-role-only and right-of-reply rules; data in `data/coalitions/`, schema in `schemas/coalitions.schema.json` |
+| `docs/party-funding.md` | Party-funding declarations: official IEC disclosure rows and related reports, entity donors only, CoalitionWatch labels, right of reply on adverse items; data in `data/party-funding/`, schema in `schemas/party-funding.schema.json`. No public funding page in CHG-PW-035. |
 | `docs/sources-joburg-lge-2026.md` | Gazette and IEC URLs, hashes, 270-row counts, ⚠ secondary-source discrepancies |
 | `itil/` | Change enablement, CHG-PW-001, and the change, incident, CI and risk registers |
 | `tests/` | pytest, synthetic fixtures only |

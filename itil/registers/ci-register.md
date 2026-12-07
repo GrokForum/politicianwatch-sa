@@ -16,3 +16,4 @@
 | CI-012 | Nightly workflow | control | `.github/workflows/nightly.yml`; build, gated publish (`PW_PUBLISH_ENABLED` + `PW_SITE_DEPLOY_KEY`), live check; CHG-PW-008 |
 | CI-013 | Nightly records | evidence | branch `nightly-log` (`nightly/log.jsonl`, one line per night) + 90-day run artifacts; written by CI-012 only |
 | CI-014 | Source register | contract + data | `data/sources/source-register.json`, `schemas/source-register.schema.json`, `docs/source-register.md`; every public source with scope, terms, access method, cadence and POPIA notes; describes policy and authorises no fetch; CHG-PW-024 |
+| CI-015 | Party-funding declarations | data + contract | `data/party-funding/declarations.json`, `schemas/party-funding.schema.json`, gate in `pwatch dq` (`pwatch/party_funding.py`); official disclosure rows and related reports; entity donors only; no public funding page in CHG-PW-035 |
