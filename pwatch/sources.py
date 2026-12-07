@@ -3,7 +3,7 @@
 The registry is data/sources.json (domain -> tier); the human-readable list is docs/allowed-sources.md.
 A domain matches itself and its subdomains ("www." is ignored).
 
-Some entries also restrict the URL path or, for YouTube, the channel or video. A path-limited entry also rejects a URL whose decoded path contains '.' or '..' segments (including percent-encoded forms such as %2e%2e, mixed case, and encoded slashes). A URL on a
+Some entries also restrict the URL path or, for YouTube, the channel or video. A path-limited entry also rejects a URL whose decoded path contains '.' or '..' segments (including percent-encoded forms such as %2e%2e, mixed case, and encoded slashes). A backslash, including %5C after repeated decoding, counts as a slash. A URL on a
 registered domain that fails those limits is out of scope: `tier_of` returns None and the
 DQ gate fails the source (it is not merely a warning). Path and channel checks use the URL
 alone; they do not fetch the remote page.
@@ -56,8 +56,13 @@ def load_registry(path: Path = REGISTRY_PATH) -> dict[str, str]:
     return {entry["domain"]: entry["tier"] for entry in load_entries(path)}
 
 
+def _parse(url: str):
+    """urlparse with a backslash read as a slash, as browsers do (so a backslash cannot hide the path)."""
+    return urlparse(str(url).replace("\\", "/"))
+
+
 def host_of(url: str) -> str:
-    host = (urlparse(str(url)).hostname or "").lower()
+    host = (_parse(url).hostname or "").lower()
     return host.removeprefix("www.")
 
 
@@ -74,13 +79,15 @@ def _matching_entry(url: str, entries: tuple[dict[str, Any], ...] | None = None)
 
 
 def _decode_path(path: str) -> str:
-    """Percent-decode a URL path, including repeated encoding, then collapse slashes."""
+    """Percent-decode a URL path (repeatedly), treat backslash as slash, then collapse slashes."""
     current = path or "/"
     for _ in range(8):
         nxt = unquote(current)
         if nxt == current:
             break
         current = nxt
+    # Browsers and many servers treat a backslash like a slash, so do the same.
+    current = current.replace("\\", "/")
     if not current.startswith("/"):
         current = "/" + current
     while "//" in current:
@@ -89,7 +96,7 @@ def _decode_path(path: str) -> str:
 
 
 def _normalised_path(url: str) -> str:
-    return _decode_path(urlparse(str(url)).path or "/")
+    return _decode_path(_parse(url).path or "/")
 
 
 def _path_has_dot_segments(path: str) -> bool:
@@ -111,7 +118,7 @@ def _path_allowed(path: str, prefixes: list[str]) -> bool:
 
 
 def _youtube_video_id(url: str) -> str | None:
-    parsed = urlparse(str(url))
+    parsed = _parse(url)
     host = (parsed.hostname or "").lower().removeprefix("www.")
     path = _normalised_path(url)
     if host == "youtu.be":

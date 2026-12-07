@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-06",
+  "as_of": "2026-12-07",
   "term": "2026-2031",
   "labels": [
     "Proven",
@@ -1178,9 +1178,15 @@
             "source_url": "https://iol.co.za/pretoria-news/news/2026-12-04-tshwane-coalition-cracks-as-eff-pulls-out-after-moya-names-mayoral-committee/",
             "source_date": "2026-12-04",
             "retrieved_at": "2026-12-06T12:31:54+02:00"
+          },
+          {
+            "publisher": "Rekord (The Citizen)",
+            "source_url": "https://www.citizen.co.za/rekord/news-headlines/2026/12/04/moya-unveils-tshwane-mayoral-committee/",
+            "source_date": "2026-12-04",
+            "retrieved_at": "2026-12-07T09:39:43+02:00"
           }
         ],
-        "note": "eNCA and some outlets call it an 11-member committee; the mayor's list names nine and three portfolios open. Business Day lists seven MMCs plus the deputy mayor and omits Community Safety.",
+        "note": "eNCA and some outlets call it an 11-member committee; the mayor's list names nine and three portfolios open. Business Day lists seven MMCs plus the deputy mayor and omits Community Safety. The Rekord (The Citizen's Pretoria title, 4 December) names the three open portfolios as Health Services, Community and Social Development, and Agriculture and Waste Management, and says the EFF had yet to submit nominations for them; the mayor's statement says only that Environment and Agriculture Management, Health, and Community and Social Development Services are yet to be assigned, and gives no reason. The Rekord's reason is one outlet's statement and is not recorded as fact. As of about 09:40 SAST on 7 December 2026 no supplementary statement filling the three posts was found.",
         "members": [
           {
             "role": "deputy_mayor",
@@ -1222,7 +1228,7 @@
             "name": "Joel Kgomotso Masilela",
             "party": "ANC",
             "announced_on": "2026-12-04",
-            "label": "Disputed",
+            "label": "Established",
             "sources": [
               {
                 "publisher": "Business Day",
@@ -1247,6 +1253,12 @@
                 "source_url": "https://www.citizen.co.za/news/south-africa/elections/freedom-front-plus-says-its-not-willing-to-save-anc-anc-actionsa-tshwane-coalition/",
                 "source_date": "2026-12-06",
                 "retrieved_at": "2026-12-06T12:32:01+02:00"
+              },
+              {
+                "publisher": "Rekord (The Citizen)",
+                "source_url": "https://www.citizen.co.za/rekord/news-headlines/2026/12/04/moya-unveils-tshwane-mayoral-committee/",
+                "source_date": "2026-12-04",
+                "retrieved_at": "2026-12-07T09:39:43+02:00"
               }
             ],
             "education_experience": {
@@ -1254,7 +1266,7 @@
               "label": "Not established",
               "sources": []
             },
-            "dispute_note": "The mayor's statement, Business Day and eNCA give Joel Kgomotso Masilela; The Citizen (6 December) writes Joel Mahlangu. The mayor's published list is followed."
+            "note": "Name forms: the mayor's statement, Business Day and eNCA write Joel Kgomotso Masilela; The Citizen (6 December) writes Joel Mahlangu; Rekord (The Citizen's Pretoria title, 4 December) writes Joel Masilela-ka-Mahlangu. The forms plausibly refer to one person by parts of one compound surname. Party (ANC), post (Finance) and the 4 December announcement agree across these sources. The mayor's published list is followed."
           },
           {
             "role": "mmc",
@@ -1697,7 +1709,7 @@
             "retrieved_at": "2026-12-06T12:31:52+02:00"
           }
         ],
-        "note": "EWN (6 December) puts the ANC, ActionSA, EFF and MK Party at 128 of the council's 224 seats; eNCA adds that other parties also backed the mayor."
+        "note": "On 6 and 7 December the EFF withdrew its mayoral committee nominee and said it was acting against what the partners had agreed, and the MK Party said it was aggrieved but had not left the coalition (see the events). The council votes on 27 November are unchanged."
       },
       "office_bearers": [
         {
@@ -1750,7 +1762,7 @@
           "party": null,
           "elected_on": null,
           "label": "Not established",
-          "note": "The post did not exist at the time of the election. The executive mayor tabled a motion to create it, which most parties backed; it still needs approval from the Gauteng provincial government (IOL, 28 Nov). BusinessTech lists the post as not yet existing.",
+          "note": "The post did not exist at the time of the election. The executive mayor tabled a motion to create it, which most parties backed; it still needs approval from the Gauteng provincial government (IOL, 28 Nov). BusinessTech lists the post as not yet existing. On 6 December Sowetan reported the executive mayor saying the post is the subject of ongoing discussion with the provincial cooperative governance department.",
           "sources": [
             {
               "publisher": "IOL",
@@ -1763,6 +1775,12 @@
               "source_url": "https://businesstech.co.za/news/government/886463/herman-mashaba-nasiphi-moya-and-geordin-hill-lewis-here-are-all-the-mayors-and-parties-in-charge-of-south-africas-cities-after-the-2026-elections/",
               "source_date": "2026-11-27",
               "retrieved_at": "2026-12-03T06:32:07+02:00"
+            },
+            {
+              "publisher": "Sowetan",
+              "source_url": "https://www.sowetan.co.za/politics/2026-12-06-here-are-ekurhulenis-new-mmcs/",
+              "source_date": "2026-12-06",
+              "retrieved_at": "2026-12-07T09:36:18+02:00"
             }
           ]
         },
@@ -1816,32 +1834,239 @@
         }
       ],
       "mayoral_team": {
-        "status": "not_announced",
-        "summary": "No mayoral committee names had been published in the allowed sources found when this was re-checked on the afternoon of 6 December 2026 (Africa/Johannesburg). The executive mayor said on 4 December that he would announce the committee on Sunday 6 December at 11:00; EWN and eNCA, re-fetched that afternoon, still described the announcement as expected and did not list names.",
-        "announced_on": null,
-        "label": "Not established",
+        "status": "partly_announced",
+        "summary": "On 6 December 2026 the executive mayor named seven members: four from the ANC (Finance and ICT; Water, Sanitation and ERWAT; Energy; Community Services) and three from ActionSA (Corporate and Shared Services; Public Safety; City Planning, Economic Development and EDA). Some outlets also report that the EFF's Dineo Matsi was named for Roads and Transport and was withdrawn by her party within hours. Human Settlements and Solid Waste were left vacant. The deputy mayor post is under discussion with the provincial cooperative governance department.",
+        "announced_on": "2026-12-06",
+        "label": "Disputed",
+        "dispute_note": "Sowetan, EWN and TimesLIVE count eight members named, including the EFF's Dineo Matsi for Roads and Transport, and two posts vacant (Human Settlements and Solid Waste). eNCA and The Citizen list seven named and three vacant, with Roads and Transport among the vacant posts. The seven ANC and ActionSA parties and posts agree across Sowetan and eNCA; the name forms differ. Sowetan writes Khula Xaba, Clarise de Lange and Mojalefa Boya; eNCA writes Nokuthula Xaba, Clarice De Lange and Mjalefa Boya. The Sowetan forms are used in the name fields, and both forms are recorded in the member notes.",
         "sources": [
           {
-            "publisher": "The Citizen",
-            "source_url": "https://www.citizen.co.za/alberton-record/news-headlines/local-municipal-news/2026/12/02/ekurhuleni-elects-its-top-3-political-leaders/",
-            "source_date": "2026-12-02",
-            "retrieved_at": "2026-12-03T06:31:54+02:00"
-          },
-          {
-            "publisher": "EWN",
-            "source_url": "https://ewn.co.za/2026/12/06/ekurhuleni-mayor-mziyanda-mketsu-to-unveil-coalition-mayoral-committee",
+            "publisher": "Sowetan",
+            "source_url": "https://www.sowetan.co.za/politics/2026-12-06-here-are-ekurhulenis-new-mmcs/",
             "source_date": "2026-12-06",
-            "retrieved_at": "2026-12-06T13:23:57+02:00"
+            "retrieved_at": "2026-12-07T09:36:18+02:00"
           },
           {
             "publisher": "eNCA",
-            "source_url": "https://www.enca.com/news/ekurhuleni-mayor-mziyanda-mketsu-unveil-new-mayoral-team",
+            "source_url": "https://www.enca.com/news-top-stories/more-vacancies-anc-comes-out-tops-mketsus-mayoral-committee",
             "source_date": "2026-12-06",
-            "retrieved_at": "2026-12-06T13:23:57+02:00"
+            "retrieved_at": "2026-12-07T09:36:19+02:00"
+          },
+          {
+            "publisher": "TimesLIVE",
+            "source_url": "https://www.timeslive.co.za/politics/2026-12-06-eff-withdraws-mmc-hours-after-appointment-in-ekurhuleni/",
+            "source_date": "2026-12-06",
+            "retrieved_at": "2026-12-07T09:36:19+02:00"
+          },
+          {
+            "publisher": "EWN",
+            "source_url": "https://ewn.co.za/2026/12/07/eff-pulls-out-from-ekurhuleni-s-new-mayoral-committee",
+            "source_date": "2026-12-07",
+            "retrieved_at": "2026-12-07T09:36:20+02:00"
+          },
+          {
+            "publisher": "The Citizen",
+            "source_url": "https://www.citizen.co.za/news/south-africa/elections/mk-party-fires-back-anc-ekurhuleni-coalition-descends-turmoil/",
+            "source_date": "2026-12-07",
+            "retrieved_at": "2026-12-07T09:36:20+02:00"
           }
         ],
-        "members": [],
-        "note": "Re-checked on 6 December 2026 after 13:00 SAST. No allowed source found had published the names. Nothing is guessed."
+        "members": [
+          {
+            "role": "mmc",
+            "portfolio": "Finance and ICT",
+            "name": "Desmond Buitendacht",
+            "party": "ANC",
+            "announced_on": "2026-12-06",
+            "label": "Established",
+            "sources": [
+              {
+                "publisher": "Sowetan",
+                "source_url": "https://www.sowetan.co.za/politics/2026-12-06-here-are-ekurhulenis-new-mmcs/",
+                "source_date": "2026-12-06",
+                "retrieved_at": "2026-12-07T09:36:18+02:00"
+              },
+              {
+                "publisher": "eNCA",
+                "source_url": "https://www.enca.com/news-top-stories/more-vacancies-anc-comes-out-tops-mketsus-mayoral-committee",
+                "source_date": "2026-12-06",
+                "retrieved_at": "2026-12-07T09:36:19+02:00"
+              }
+            ],
+            "education_experience": {
+              "summary": "No education or experience claim was found in the announcement or checked against a primary record for this entry.",
+              "label": "Not established",
+              "sources": []
+            }
+          },
+          {
+            "role": "mmc",
+            "portfolio": "Water, Sanitation and ERWAT",
+            "name": "Khula Xaba",
+            "party": "ANC",
+            "announced_on": "2026-12-06",
+            "label": "Established",
+            "sources": [
+              {
+                "publisher": "Sowetan",
+                "source_url": "https://www.sowetan.co.za/politics/2026-12-06-here-are-ekurhulenis-new-mmcs/",
+                "source_date": "2026-12-06",
+                "retrieved_at": "2026-12-07T09:36:18+02:00"
+              },
+              {
+                "publisher": "eNCA",
+                "source_url": "https://www.enca.com/news-top-stories/more-vacancies-anc-comes-out-tops-mketsus-mayoral-committee",
+                "source_date": "2026-12-06",
+                "retrieved_at": "2026-12-07T09:36:19+02:00"
+              }
+            ],
+            "education_experience": {
+              "summary": "No education or experience claim was found in the announcement or checked against a primary record for this entry.",
+              "label": "Not established",
+              "sources": []
+            },
+            "note": "Name forms: Sowetan writes Khula Xaba (and the portfolio as water and sanitation); eNCA writes Nokuthula Xaba (Water, Sanitation and ERWAT). The Sowetan form is used in the name field."
+          },
+          {
+            "role": "mmc",
+            "portfolio": "Energy",
+            "name": "Mzayifani Ngwenya",
+            "party": "ANC",
+            "announced_on": "2026-12-06",
+            "label": "Established",
+            "sources": [
+              {
+                "publisher": "Sowetan",
+                "source_url": "https://www.sowetan.co.za/politics/2026-12-06-here-are-ekurhulenis-new-mmcs/",
+                "source_date": "2026-12-06",
+                "retrieved_at": "2026-12-07T09:36:18+02:00"
+              },
+              {
+                "publisher": "eNCA",
+                "source_url": "https://www.enca.com/news-top-stories/more-vacancies-anc-comes-out-tops-mketsus-mayoral-committee",
+                "source_date": "2026-12-06",
+                "retrieved_at": "2026-12-07T09:36:19+02:00"
+              }
+            ],
+            "education_experience": {
+              "summary": "No education or experience claim was found in the announcement or checked against a primary record for this entry.",
+              "label": "Not established",
+              "sources": []
+            },
+            "note": "The only returning member (Sowetan)."
+          },
+          {
+            "role": "mmc",
+            "portfolio": "Community Services",
+            "name": "Ruth Sibeko",
+            "party": "ANC",
+            "announced_on": "2026-12-06",
+            "label": "Established",
+            "sources": [
+              {
+                "publisher": "Sowetan",
+                "source_url": "https://www.sowetan.co.za/politics/2026-12-06-here-are-ekurhulenis-new-mmcs/",
+                "source_date": "2026-12-06",
+                "retrieved_at": "2026-12-07T09:36:18+02:00"
+              },
+              {
+                "publisher": "eNCA",
+                "source_url": "https://www.enca.com/news-top-stories/more-vacancies-anc-comes-out-tops-mketsus-mayoral-committee",
+                "source_date": "2026-12-06",
+                "retrieved_at": "2026-12-07T09:36:19+02:00"
+              }
+            ],
+            "education_experience": {
+              "summary": "No education or experience claim was found in the announcement or checked against a primary record for this entry.",
+              "label": "Not established",
+              "sources": []
+            }
+          },
+          {
+            "role": "mmc",
+            "portfolio": "Corporate and Shared Services",
+            "name": "Clarise de Lange",
+            "party": "ActionSA",
+            "announced_on": "2026-12-06",
+            "label": "Established",
+            "sources": [
+              {
+                "publisher": "Sowetan",
+                "source_url": "https://www.sowetan.co.za/politics/2026-12-06-here-are-ekurhulenis-new-mmcs/",
+                "source_date": "2026-12-06",
+                "retrieved_at": "2026-12-07T09:36:18+02:00"
+              },
+              {
+                "publisher": "eNCA",
+                "source_url": "https://www.enca.com/news-top-stories/more-vacancies-anc-comes-out-tops-mketsus-mayoral-committee",
+                "source_date": "2026-12-06",
+                "retrieved_at": "2026-12-07T09:36:19+02:00"
+              }
+            ],
+            "education_experience": {
+              "summary": "No education or experience claim was found in the announcement or checked against a primary record for this entry.",
+              "label": "Not established",
+              "sources": []
+            },
+            "note": "Name forms: Sowetan writes Clarise de Lange; eNCA writes Clarice De Lange. The Sowetan form is used in the name field."
+          },
+          {
+            "role": "mmc",
+            "portfolio": "Public Safety",
+            "name": "Xolani Khumalo",
+            "party": "ActionSA",
+            "announced_on": "2026-12-06",
+            "label": "Established",
+            "sources": [
+              {
+                "publisher": "Sowetan",
+                "source_url": "https://www.sowetan.co.za/politics/2026-12-06-here-are-ekurhulenis-new-mmcs/",
+                "source_date": "2026-12-06",
+                "retrieved_at": "2026-12-07T09:36:18+02:00"
+              },
+              {
+                "publisher": "eNCA",
+                "source_url": "https://www.enca.com/news-top-stories/more-vacancies-anc-comes-out-tops-mketsus-mayoral-committee",
+                "source_date": "2026-12-06",
+                "retrieved_at": "2026-12-07T09:36:19+02:00"
+              }
+            ],
+            "education_experience": {
+              "summary": "No education or experience claim was found in the announcement or checked against a primary record for this entry.",
+              "label": "Not established",
+              "sources": []
+            }
+          },
+          {
+            "role": "mmc",
+            "portfolio": "City Planning, Economic Development and EDA",
+            "name": "Mojalefa Boya",
+            "party": "ActionSA",
+            "announced_on": "2026-12-06",
+            "label": "Established",
+            "sources": [
+              {
+                "publisher": "Sowetan",
+                "source_url": "https://www.sowetan.co.za/politics/2026-12-06-here-are-ekurhulenis-new-mmcs/",
+                "source_date": "2026-12-06",
+                "retrieved_at": "2026-12-07T09:36:18+02:00"
+              },
+              {
+                "publisher": "eNCA",
+                "source_url": "https://www.enca.com/news-top-stories/more-vacancies-anc-comes-out-tops-mketsus-mayoral-committee",
+                "source_date": "2026-12-06",
+                "retrieved_at": "2026-12-07T09:36:19+02:00"
+              }
+            ],
+            "education_experience": {
+              "summary": "No education or experience claim was found in the announcement or checked against a primary record for this entry.",
+              "label": "Not established",
+              "sources": []
+            },
+            "note": "Name forms: Sowetan writes Mojalefa Boya (and the portfolio as city planning); eNCA writes Mjalefa Boya (City Planning, Economic Development and EDA). The Sowetan form is used in the name field."
+          }
+        ],
+        "note": "The seven members' parties are stated in Sowetan and eNCA. Ms Matsi is not entered as a member: her party withdrew her, and outlets disagree on whether she was named. As of about 09:40 SAST on 7 December 2026 no source found had reported a refilled Roads and Transport post."
       },
       "events": [
         {
@@ -1907,12 +2132,92 @@
               "retrieved_at": "2026-12-06T13:23:57+02:00"
             }
           ]
+        },
+        {
+          "id": "eku-2026-12-06-mayco-announced",
+          "date": "2026-12-06",
+          "type": "mayoral_team",
+          "summary": "The executive mayor, Mziyanda Mketsu (ANC), announced a partly filled mayoral committee: four ANC and three ActionSA members, with two or three posts vacant depending on the outlet.",
+          "label": "Disputed",
+          "dispute_note": "Sowetan, EWN and TimesLIVE count eight members named, including the EFF's Dineo Matsi for Roads and Transport, and two posts vacant (Human Settlements and Solid Waste). eNCA and The Citizen list seven named and three vacant, with Roads and Transport among the vacant posts. The seven ANC and ActionSA parties and posts agree across Sowetan and eNCA; the name forms differ. Sowetan writes Khula Xaba, Clarise de Lange and Mojalefa Boya; eNCA writes Nokuthula Xaba, Clarice De Lange and Mjalefa Boya. The Sowetan forms are used in the name fields, and both forms are recorded in the member notes.",
+          "adverse": false,
+          "right_of_reply": null,
+          "sources": [
+            {
+              "publisher": "Sowetan",
+              "source_url": "https://www.sowetan.co.za/politics/2026-12-06-here-are-ekurhulenis-new-mmcs/",
+              "source_date": "2026-12-06",
+              "retrieved_at": "2026-12-07T09:36:18+02:00"
+            },
+            {
+              "publisher": "eNCA",
+              "source_url": "https://www.enca.com/news-top-stories/more-vacancies-anc-comes-out-tops-mketsus-mayoral-committee",
+              "source_date": "2026-12-06",
+              "retrieved_at": "2026-12-07T09:36:19+02:00"
+            },
+            {
+              "publisher": "TimesLIVE",
+              "source_url": "https://www.timeslive.co.za/politics/2026-12-06-eff-withdraws-mmc-hours-after-appointment-in-ekurhuleni/",
+              "source_date": "2026-12-06",
+              "retrieved_at": "2026-12-07T09:36:19+02:00"
+            },
+            {
+              "publisher": "EWN",
+              "source_url": "https://ewn.co.za/2026/12/07/eff-pulls-out-from-ekurhuleni-s-new-mayoral-committee",
+              "source_date": "2026-12-07",
+              "retrieved_at": "2026-12-07T09:36:20+02:00"
+            },
+            {
+              "publisher": "The Citizen",
+              "source_url": "https://www.citizen.co.za/news/south-africa/elections/mk-party-fires-back-anc-ekurhuleni-coalition-descends-turmoil/",
+              "source_date": "2026-12-07",
+              "retrieved_at": "2026-12-07T09:36:20+02:00"
+            }
+          ]
+        },
+        {
+          "id": "eku-2026-12-06-partners-dispute",
+          "date": "2026-12-06",
+          "type": "dispute",
+          "summary": "The EFF said it had withdrawn Dineo Matsi from the Roads and Transport post \"in principle\", that the announcement was made while the ANC, ActionSA, MK Party and EFF were still in a coalition meeting, and that it was \"put together in bad faith\"; it called for the committee to be reconstituted and said the partners had agreed it would be elected chair of chairs. The MK Party said it was \"deeply aggrieved by the manner in which the ANC has conducted itself\" but \"has not walked away from the coalition\", and would meet the other parties on 7 December. The outcome of that meeting was not found.",
+          "label": "Alleged",
+          "adverse": true,
+          "right_of_reply": {
+            "status": "pending",
+            "draft_path": "drafts/right-of-reply/CHG-PW-034/eku-2026-12-06-partners-dispute.md",
+            "deadline": null,
+            "deadline_rule": "14 days after the owner sends the draft; the owner sets the date on sending",
+            "sent_at": null,
+            "reply_text": null,
+            "recorded_by": null
+          },
+          "note": "The withdrawal is reported by several outlets; the accusations are the EFF's and the MK Party's own statements. No reply from the ANC, ActionSA or the executive mayor was found in the articles read. As of about 09:40 SAST on 7 December 2026 no outcome of the 7 December partners' meeting had been published in the allowed sources found.",
+          "sources": [
+            {
+              "publisher": "TimesLIVE",
+              "source_url": "https://www.timeslive.co.za/politics/2026-12-06-eff-withdraws-mmc-hours-after-appointment-in-ekurhuleni/",
+              "source_date": "2026-12-06",
+              "retrieved_at": "2026-12-07T09:36:19+02:00"
+            },
+            {
+              "publisher": "EWN",
+              "source_url": "https://ewn.co.za/2026/12/07/eff-pulls-out-from-ekurhuleni-s-new-mayoral-committee",
+              "source_date": "2026-12-07",
+              "retrieved_at": "2026-12-07T09:36:20+02:00"
+            },
+            {
+              "publisher": "The Citizen",
+              "source_url": "https://www.citizen.co.za/news/south-africa/elections/mk-party-fires-back-anc-ekurhuleni-coalition-descends-turmoil/",
+              "source_date": "2026-12-07",
+              "retrieved_at": "2026-12-07T09:36:20+02:00"
+            }
+          ]
         }
       ],
       "last_changed": {
-        "date": "2026-11-27",
-        "event_id": "eku-2026-11-27-offices-elected",
-        "summary": "Council offices elected; no later change to offices or arrangement was found, and the mayoral committee was still to be announced."
+        "date": "2026-12-06",
+        "event_id": "eku-2026-12-06-mayco-announced",
+        "summary": "The executive mayor named seven mayoral committee members; the EFF withdrew its nominee and the MK Party said it was aggrieved but had not left the coalition."
       }
     },
     {
@@ -2242,7 +2547,7 @@
           "MK",
           "ANC"
         ],
-        "summary": "The MK Party holds the mayor and deputy mayor offices and the ANC the speaker and chief whip offices. ActionSA's place in the arrangement is reported differently.",
+        "summary": "The MK Party holds the mayor and deputy mayor offices and the ANC the speaker and chief whip offices. ActionSA says it voted for the mayor but sits on the opposition benches (IOL, 1 December); earlier reports on 27 November said the deal would accommodate it. See the events.",
         "label": "Established",
         "sources": [
           {
@@ -2262,6 +2567,18 @@
             "source_url": "https://www.timeslive.co.za/politics/elections-2026/2026-11-27-ancs-nyawose-elected-ethekwini-speaker-as-mkp-anc-actionsa-deal-is-cemented/",
             "source_date": "2026-11-27",
             "retrieved_at": "2026-12-03T06:32:02+02:00"
+          },
+          {
+            "publisher": "Sunday Times",
+            "source_url": "https://www.sundaytimes.timeslive.co.za/news/2026-11-28-inside-ethekwinis-coalition-machinations/",
+            "source_date": "2026-11-28",
+            "retrieved_at": "2026-12-07T09:38:34+02:00"
+          },
+          {
+            "publisher": "IOL (Daily News)",
+            "source_url": "https://iol.co.za/dailynews/news/2026-12-01-actionsa-says-johannesburg-deal-helped-collapse-ethekwini-talks-with-mk-party/",
+            "source_date": "2026-12-01",
+            "retrieved_at": "2026-12-07T09:36:21+02:00"
           }
         ]
       },
@@ -2427,12 +2744,44 @@
               "retrieved_at": "2026-12-06T12:31:53+02:00"
             }
           ]
+        },
+        {
+          "id": "eth-2026-12-01-actionsa-opposition",
+          "date": "2026-12-01",
+          "type": "dispute",
+          "summary": "ActionSA's KwaZulu-Natal leader said ActionSA supported the election of the MK Party's Mxolisi Phakathi as mayor but chose to take opposition seats. He said the MK Party made ActionSA's place in the executive depend on arrangements in Johannesburg, that no coalition agreement was signed, and that the MK Party had been \"petty\" in tying eThekwini to Gauteng. The Sunday Times reported the mayor was elected with 139 votes with the support of the ANC and ActionSA.",
+          "label": "Alleged",
+          "adverse": true,
+          "right_of_reply": {
+            "status": "pending",
+            "draft_path": "drafts/right-of-reply/CHG-PW-034/eth-2026-12-01-actionsa-opposition.md",
+            "deadline": null,
+            "deadline_rule": "14 days after the owner sends the draft; the owner sets the date on sending",
+            "sent_at": null,
+            "reply_text": null,
+            "recorded_by": null
+          },
+          "note": "These are ActionSA's statements. The Sunday Times said the MK Party had not responded at the time of publication and IOL said the MK Party's response was being sought; no reply was found. A further report that ActionSA was promised the deputy mayor post is carried only by an outlet that is not on the allowed-source list, so it is not recorded.",
+          "sources": [
+            {
+              "publisher": "Sunday Times",
+              "source_url": "https://www.sundaytimes.timeslive.co.za/news/2026-11-28-inside-ethekwinis-coalition-machinations/",
+              "source_date": "2026-11-28",
+              "retrieved_at": "2026-12-07T09:38:34+02:00"
+            },
+            {
+              "publisher": "IOL (Daily News)",
+              "source_url": "https://iol.co.za/dailynews/news/2026-12-01-actionsa-says-johannesburg-deal-helped-collapse-ethekwini-talks-with-mk-party/",
+              "source_date": "2026-12-01",
+              "retrieved_at": "2026-12-07T09:36:21+02:00"
+            }
+          ]
         }
       ],
       "last_changed": {
-        "date": "2026-11-27",
-        "event_id": "eth-2026-11-27-exco",
-        "summary": "Council offices and the ten-member executive committee elected; the first executive committee meeting on 3 December changed nothing recorded here."
+        "date": "2026-12-01",
+        "event_id": "eth-2026-12-01-actionsa-opposition",
+        "summary": "ActionSA said it sits on the opposition benches; the executive committee elected on 27 November is unchanged."
       }
     },
     {
@@ -3158,9 +3507,15 @@
             "source_url": "https://www.netwerk24.com/nuus/munisipaliteite/mangaung-anc-kies-koalisie-van-chaos-met-9-partye-bo-stabiele-regering-da-20261127-1191",
             "source_date": "2026-11-27",
             "retrieved_at": "2026-12-03T06:32:08+02:00"
+          },
+          {
+            "publisher": "SABC News (YouTube)",
+            "source_url": "https://www.youtube.com/watch?v=RBB4Q9XOcA4",
+            "source_date": "2026-11-27",
+            "retrieved_at": "2026-12-06T13:33:52+02:00"
           }
         ],
-        "note": "The partner list rests on one outlet's table."
+        "note": "The partner list rests on one outlet's table. The description of SABC News's video of the speaker's election lists the coalition partners as the ANC, EFF, SACP, ATM, ActionSA, PA and NSDF and does not name the MK Party; BusinessTech lists the MK Party. The party list is not settled, so the label stays Alleged."
       },
       "office_bearers": [
         {
@@ -3228,13 +3583,13 @@
           "party": null,
           "elected_on": null,
           "label": "Not established",
-          "note": "Reported as deferred at the first sitting; no election was found in the sources used.",
+          "note": "Reported as deferred at the first sitting; no election was found in the sources used. Re-checked on 7 December 2026: still no election found in the allowed sources. A social-media post names a person; it is not an allowed source, so nothing is recorded.",
           "sources": []
         }
       ],
       "mayoral_team": {
         "status": "not_announced",
-        "summary": "No mayoral committee names were found by 6 December 2026. Polity carried a Democratic Alliance statement of 4 December in which the party's Mangaung caucus leader said that, nearly a week after the 27 November sitting, residents were still waiting to hear who would hold the water, sanitation and roads portfolios.",
+        "summary": "No mayoral committee names were found by 6 December 2026. Polity carried a Democratic Alliance statement of 4 December in which the party's Mangaung caucus leader said that, nearly a week after the 27 November sitting, residents were still waiting to hear who would hold the water, sanitation and roads portfolios. Re-checked at about 09:40 SAST on 7 December 2026: still no committee names in the allowed sources found.",
         "announced_on": null,
         "label": "Not established",
         "sources": [
