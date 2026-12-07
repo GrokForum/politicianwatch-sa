@@ -165,6 +165,22 @@ def test_novanews_path_prefix_allows_pe_express_only():
         assert source_scope_error(url), url
         assert tier_of(url) is None, url
         assert "outside the allowed path" in source_scope_error(url)
+    # A backslash counts as a slash, including %5C and double-encoded %255C.
+    for url in (
+        "https://novanews.co.za/peexpress/..\\bloemnewsexpress/x",
+        "https://novanews.co.za/peexpress\\..\\bloemnewsexpress/x",
+        "https://novanews.co.za/peexpress/%5c..%5cbloemnewsexpress/x",
+        "https://novanews.co.za/peexpress/%5C..%5Cbloemnewsexpress/x",
+        "https://novanews.co.za/peexpress/%255c..%255cbloemnewsexpress/x",
+        "https://novanews.co.za/peexpress/..%5Cbloemnewsexpress/x",
+        "https://novanews.co.za\\bloemnewsexpress\\x",
+        "https://novanews.co.za/bloemnewsexpress%5Cpeexpress/x",
+    ):
+        assert source_scope_error(url), url
+        assert tier_of(url) is None, url
+    # Backslash separators inside the allowed prefix are still the PE Express path.
+    assert tier_of("https://novanews.co.za/peexpress\\some-article/") == "2"
+    assert tier_of("https://novanews.co.za/peexpress%5Csome-article/") == "2"
     # A normal PE Express article still passes.
     assert source_scope_error(PE_EXPRESS) is None
     assert tier_of(PE_EXPRESS) == "2"
