@@ -100,6 +100,8 @@ def test_claims_use_their_own_markup_not_profile_claims(built: Path) -> None:
 def test_adverse_item_shows_pending_right_of_reply_and_a_blank_reply(built: Path) -> None:
     claims = [c for c in scan_coalition_claims(page(built)) if c["adverse"]]
     assert sorted(c["fact"] for c in claims) == [
+        "EKU:event:eku-2026-12-06-partners-dispute",
+        "ETH:event:eth-2026-12-01-actionsa-opposition",
         "JHB:event:jhb-2026-12-01-anc-mayco-dispute",
         "JHB:event:jhb-2026-12-04-mg-partner-complaints",
         "TSH:event:tsh-2026-12-04-eff-exit",
@@ -127,7 +129,7 @@ def test_page_has_no_private_details(built: Path) -> None:
 def test_manifest_lists_the_page_and_counts(tmp_path: Path, doc) -> None:
     m = build_site(tmp_path / "s", commit="0" * 40, now=NOW, coalitions=doc)
     assert "coalitions/index.html" in m["pages"]
-    assert m["coalitions"]["metros"] == 8 and m["coalitions"]["adverse"] == 3
+    assert m["coalitions"]["metros"] == 8 and m["coalitions"]["adverse"] == 5
 
 
 def test_method_page_describes_the_coalitions_page_and_five_labels(built: Path) -> None:

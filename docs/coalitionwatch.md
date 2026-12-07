@@ -10,7 +10,7 @@ CoalitionWatch is the `/coalitions/` page of the draft site. For South Africa's 
 | `schemas/coalitions.schema.json` | The JSON Schema for that file (shape, enums, required keys, no extra keys). |
 | `pwatch/coalitions.py` | The gate (`check_coalitions`). `pwatch dq` runs it and exits 2 on any failure. |
 | `pwatch/site_coalitions.py` | Renders the page and re-checks the built HTML (`check_coalition_claims`, `check_coalition_coverage`). |
-| `drafts/right-of-reply/CHG-PW-025/`, `drafts/right-of-reply/CHG-PW-033/` | Unsent right-of-reply drafts for adverse events. |
+| `drafts/right-of-reply/CHG-PW-025/`, `drafts/right-of-reply/CHG-PW-033/`, `drafts/right-of-reply/CHG-PW-034/` | Unsent right-of-reply drafts for adverse events. |
 
 ## The five labels
 
