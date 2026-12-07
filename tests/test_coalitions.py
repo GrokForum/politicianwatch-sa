@@ -512,7 +512,8 @@ def test_new_team_members_are_the_tshwane_announcement_with_the_name_variance_re
     team = metro(doc, "TSH")["mayoral_team"]
     assert team["announced_on"] == "2026-12-04" and len(team["members"]) == 9
     fin = next(x for x in team["members"] if x["portfolio"] == "Finance")
-    assert fin["label"] == "Disputed" and "Mahlangu" in fin["dispute_note"]
+    assert fin["label"] == "Established" and not fin.get("dispute_note")
+    assert "Masilela-ka-Mahlangu" in fin["note"] and "Joel Mahlangu" in fin["note"]
     assert metro(doc, "TSH")["coalition"]["label"] == "Disputed"
 
 
@@ -528,6 +529,11 @@ def test_ekurhuleni_committee_is_disputed_on_count_with_seven_established_member
     assert all(m["label"] == "Established" and len(m["sources"]) >= 2 for m in members)
     # The withdrawn EFF nominee is described in the text, not entered as a member.
     assert "EFF" not in {m["party"] for m in members}
+    assert "parties and posts agree" in team["dispute_note"] and "name forms differ" in team["dispute_note"]
+    forms = {m["name"]: m["note"] for m in members if m.get("note")}
+    assert "Nokuthula Xaba" in forms["Khula Xaba"] and "Sowetan" in forms["Khula Xaba"] and "eNCA" in forms["Khula Xaba"]
+    assert "Clarice De Lange" in forms["Clarise de Lange"]
+    assert "Mjalefa Boya" in forms["Mojalefa Boya"]
 
 
 def test_ekurhuleni_and_ethekwini_drama_items_are_alleged_with_pending_reply(doc) -> None:

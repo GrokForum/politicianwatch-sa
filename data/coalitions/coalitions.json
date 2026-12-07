@@ -1228,7 +1228,7 @@
             "name": "Joel Kgomotso Masilela",
             "party": "ANC",
             "announced_on": "2026-12-04",
-            "label": "Disputed",
+            "label": "Established",
             "sources": [
               {
                 "publisher": "Business Day",
@@ -1253,6 +1253,12 @@
                 "source_url": "https://www.citizen.co.za/news/south-africa/elections/freedom-front-plus-says-its-not-willing-to-save-anc-anc-actionsa-tshwane-coalition/",
                 "source_date": "2026-12-06",
                 "retrieved_at": "2026-12-06T12:32:01+02:00"
+              },
+              {
+                "publisher": "Rekord (The Citizen)",
+                "source_url": "https://www.citizen.co.za/rekord/news-headlines/2026/12/04/moya-unveils-tshwane-mayoral-committee/",
+                "source_date": "2026-12-04",
+                "retrieved_at": "2026-12-07T09:39:43+02:00"
               }
             ],
             "education_experience": {
@@ -1260,7 +1266,7 @@
               "label": "Not established",
               "sources": []
             },
-            "dispute_note": "The mayor's statement, Business Day and eNCA give Joel Kgomotso Masilela; The Citizen (6 December) writes Joel Mahlangu. The mayor's published list is followed."
+            "note": "Name forms: the mayor's statement, Business Day and eNCA write Joel Kgomotso Masilela; The Citizen (6 December) writes Joel Mahlangu; Rekord (The Citizen's Pretoria title, 4 December) writes Joel Masilela-ka-Mahlangu. The forms plausibly refer to one person by parts of one compound surname. Party (ANC), post (Finance) and the 4 December announcement agree across these sources. The mayor's published list is followed."
           },
           {
             "role": "mmc",
@@ -1832,7 +1838,7 @@
         "summary": "On 6 December 2026 the executive mayor named seven members: four from the ANC (Finance and ICT; Water, Sanitation and ERWAT; Energy; Community Services) and three from ActionSA (Corporate and Shared Services; Public Safety; City Planning, Economic Development and EDA). Some outlets also report that the EFF's Dineo Matsi was named for Roads and Transport and was withdrawn by her party within hours. Human Settlements and Solid Waste were left vacant. The deputy mayor post is under discussion with the provincial cooperative governance department.",
         "announced_on": "2026-12-06",
         "label": "Disputed",
-        "dispute_note": "Sowetan, EWN and TimesLIVE count eight members named, including the EFF's Dineo Matsi for Roads and Transport, and two posts vacant (Human Settlements and Solid Waste). eNCA and The Citizen list seven named and three vacant, with Roads and Transport among the vacant posts. The seven ANC and ActionSA names agree across Sowetan and eNCA.",
+        "dispute_note": "Sowetan, EWN and TimesLIVE count eight members named, including the EFF's Dineo Matsi for Roads and Transport, and two posts vacant (Human Settlements and Solid Waste). eNCA and The Citizen list seven named and three vacant, with Roads and Transport among the vacant posts. The seven ANC and ActionSA parties and posts agree across Sowetan and eNCA; the name forms differ. Sowetan writes Khula Xaba, Clarise de Lange and Mojalefa Boya; eNCA writes Nokuthula Xaba, Clarice De Lange and Mjalefa Boya. The Sowetan forms are used in the name fields, and both forms are recorded in the member notes.",
         "sources": [
           {
             "publisher": "Sowetan",
@@ -1919,7 +1925,7 @@
               "label": "Not established",
               "sources": []
             },
-            "note": "eNCA writes Nokuthula Xaba; Sowetan writes Khula Xaba and the portfolio as water and sanitation."
+            "note": "Name forms: Sowetan writes Khula Xaba (and the portfolio as water and sanitation); eNCA writes Nokuthula Xaba (Water, Sanitation and ERWAT). The Sowetan form is used in the name field."
           },
           {
             "role": "mmc",
@@ -2002,7 +2008,7 @@
               "label": "Not established",
               "sources": []
             },
-            "note": "eNCA writes Clarice De Lange."
+            "note": "Name forms: Sowetan writes Clarise de Lange; eNCA writes Clarice De Lange. The Sowetan form is used in the name field."
           },
           {
             "role": "mmc",
@@ -2057,7 +2063,7 @@
               "label": "Not established",
               "sources": []
             },
-            "note": "eNCA writes Mjalefa Boya; Sowetan writes the portfolio as city planning."
+            "note": "Name forms: Sowetan writes Mojalefa Boya (and the portfolio as city planning); eNCA writes Mjalefa Boya (City Planning, Economic Development and EDA). The Sowetan form is used in the name field."
           }
         ],
         "note": "The seven members' parties are stated in Sowetan and eNCA. Ms Matsi is not entered as a member: her party withdrew her, and outlets disagree on whether she was named. As of about 09:40 SAST on 7 December 2026 no source found had reported a refilled Roads and Transport post."
@@ -2133,7 +2139,7 @@
           "type": "mayoral_team",
           "summary": "The executive mayor, Mziyanda Mketsu (ANC), announced a partly filled mayoral committee: four ANC and three ActionSA members, with two or three posts vacant depending on the outlet.",
           "label": "Disputed",
-          "dispute_note": "Sowetan, EWN and TimesLIVE count eight members named, including the EFF's Dineo Matsi for Roads and Transport, and two posts vacant (Human Settlements and Solid Waste). eNCA and The Citizen list seven named and three vacant, with Roads and Transport among the vacant posts. The seven ANC and ActionSA names agree across Sowetan and eNCA.",
+          "dispute_note": "Sowetan, EWN and TimesLIVE count eight members named, including the EFF's Dineo Matsi for Roads and Transport, and two posts vacant (Human Settlements and Solid Waste). eNCA and The Citizen list seven named and three vacant, with Roads and Transport among the vacant posts. The seven ANC and ActionSA parties and posts agree across Sowetan and eNCA; the name forms differ. Sowetan writes Khula Xaba, Clarise de Lange and Mojalefa Boya; eNCA writes Nokuthula Xaba, Clarice De Lange and Mjalefa Boya. The Sowetan forms are used in the name fields, and both forms are recorded in the member notes.",
           "adverse": false,
           "right_of_reply": null,
           "sources": [
