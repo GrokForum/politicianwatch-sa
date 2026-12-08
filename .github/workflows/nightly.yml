@@ -111,7 +111,7 @@ jobs:
           BUILD_ID: ${{ needs.build.outputs.build_id }}
         run: |
           set -eu
-          rsync -a --delete --exclude .git --exclude CNAME --exclude README.md --exclude LICENSE --exclude LICENSE-DATA --exclude COMMERCIAL.md --exclude changes/ _site/ site-repo/
+          rsync -a --checksum --delete --exclude .git --exclude CNAME --exclude README.md --exclude LICENSE --exclude LICENSE-DATA --exclude COMMERCIAL.md --exclude changes/ --exclude tests/ _site/ site-repo/
           cd site-repo
           git config user.name "PoliticianWatch publisher"
           git config user.email "319833888+GrokForum@users.noreply.github.com"
