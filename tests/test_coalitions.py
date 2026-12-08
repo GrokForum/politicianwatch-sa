@@ -454,6 +454,7 @@ def test_dq_passes_on_the_shipped_file(capsys) -> None:
     assert main(["dq"]) == 0
     out = json.loads(capsys.readouterr().out)
     assert out["coalition_metros"] == 8 and out["coalition_claims"] == summary(load_coalitions())["claims"]
+    assert out["party_funding_entries"] == 1 and out["party_funding_receipts"] == 2
 
 
 # --- CHG-PW-033: catch-up to 6 December 2026, last_changed and national events ---------------------------------

@@ -121,7 +121,9 @@ def test_manifest_and_jekyll_config(built: Path) -> None:
     m = json.loads((built / "manifest.json").read_text(encoding="utf-8"))
     assert m["status"] == "draft" and m["build_id"] == "B20261119T013000Z"
     assert m["generated_at_sast"] == "2026-11-19T03:30:00+02:00"
-    assert m["data_refreshed_sast"] == "2026-12-05T11:19:42+02:00"
+    from pwatch.health_line import iso_sast, load_refresh
+    stamp, _, _ = load_refresh()
+    assert m["data_refreshed_sast"] == iso_sast(stamp)
     assert m["data_cadence"] == "weekly"
     assert m["data_refreshed_sast"] != m["generated_at_sast"]
     assert "index.html" in m["files"] and "robots.txt" in m["files"]

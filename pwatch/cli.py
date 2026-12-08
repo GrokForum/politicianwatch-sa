@@ -46,6 +46,12 @@ def cmd_dq(args: argparse.Namespace) -> int:
             locator_prefix="cv_profile",
         )
         from pwatch.coalitions import check_coalitions, coalition_warnings, load_coalitions, summary
+        from pwatch.party_funding import (
+            check_party_funding,
+            load_party_funding,
+            party_funding_warnings,
+            summary as funding_summary,
+        )
 
         coal_doc = load_coalitions(Path(args.coalitions) if args.coalitions else None)
         coal_fails = check_coalitions(
@@ -55,16 +61,21 @@ def cmd_dq(args: argparse.Namespace) -> int:
             drafts_root=drafts_root,
         )
         coal = summary(coal_doc)
+        fund_doc = load_party_funding()
+        fund_fails = check_party_funding(fund_doc, as_of=as_of, drafts_root=drafts_root)
+        fund = funding_summary(fund_doc)
         result = {
-            "status": "pass" if result["status"] == "pass" and cv_result["status"] == "pass" and not coal_fails else "fail",
+            "status": "pass" if result["status"] == "pass" and cv_result["status"] == "pass" and not coal_fails and not fund_fails else "fail",
             "profiles": result["profiles"],
             "cv_profiles": cv_result["profiles"],
             "cv_profiles_on_hold": len(load_held_profiles(cv_dir)),
             "coalition_metros": coal["metros"],
             "coalition_claims": coal["claims"],
-            "failures": result["failures"] + cv_result["failures"] + coal_fails,
-            "failure_count": result["failure_count"] + cv_result["failure_count"] + len(coal_fails),
-            "warnings": result.get("warnings", []) + cv_result.get("warnings", []) + coalition_warnings(coal_doc),
+            "party_funding_entries": fund["entries"],
+            "party_funding_receipts": fund["receipts"],
+            "failures": result["failures"] + cv_result["failures"] + coal_fails + fund_fails,
+            "failure_count": result["failure_count"] + cv_result["failure_count"] + len(coal_fails) + len(fund_fails),
+            "warnings": result.get("warnings", []) + cv_result.get("warnings", []) + coalition_warnings(coal_doc) + party_funding_warnings(fund_doc),
             "as_of": result["as_of"],
         }
     print(json.dumps(result, indent=2))

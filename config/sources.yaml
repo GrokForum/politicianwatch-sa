@@ -39,3 +39,38 @@ sources:
     url: https://www.saflii.org/
     role: manual citation of court judgments only
     fetch: forbidden_automated
+
+  # Official IEC quarterly disclosure PDFs under the Political Party Funding Act.
+  # The published reports list every disclosing party and donor, including private persons.
+  # This project records only party and entity-donor rows named in a change. The PDFs are
+  # not committed (see data/raw/README.md). Re-download and confirm the checksum.
+  iec_party_funding_2026_27_q1:
+    id: iec_party_funding_2026_27_q1
+    name: IEC Published Declarations Report — 2026/2027 Quarter 1
+    authority: Electoral Commission of South Africa
+    financial_year: "2026/2027"
+    quarter: 1
+    period: 2026-04-01 to 2026-06-30
+    date: 2026-08-27
+    url: https://results.elections.org.za/home/PartyFundingReports/9/1/9_1_Published_Declarations_Report.pdf
+    format: PDF
+    sha256: 3d7514335c329aa71705afe6f0695d74efd567c8fa1735978102eecf2c7dadaa
+    fetch_body_sha256: 14050fe2b60a5a4779ba311c5d7bd547d0b18e9a01aa8a1b2a0e99cab4c04be3
+    note: "The HTTP body received on 7 December 2026 had a valid PDF ending at %%EOF, then a trailing HTML viewer page. The sha256 is of the PDF through %%EOF (293428 bytes). fetch_body_sha256 is the full HTTP body (323342 bytes). This report, as at 27 August 2026 13:27, contains no African National Congress or Batho Batho Trust row."
+    role: official party-funding disclosure (section 9(1) and 9(2))
+    fetch: allowed
+  iec_party_funding_2026_27_q2:
+    id: iec_party_funding_2026_27_q2
+    name: IEC Published Declarations Report — 2026/2027 Quarter 2
+    authority: Electoral Commission of South Africa
+    financial_year: "2026/2027"
+    quarter: 2
+    period: 2026-07-01 to 2026-09-30
+    date: 2026-11-26
+    url: https://results.elections.org.za/home/PartyFundingReports/9/2/9_2_Published_Declarations_Report.pdf
+    format: PDF
+    sha256: 0087f984987c94132938a58d76555fc13b21b2339b67f6ab5107a98a8ee1513e
+    note: "Report details as at 26 November 2026 17:29, signed at Centurion on 26 November 2026 by the Chief Executive, Political Party Funding. Section 9(1) timely list includes a R15 million monetary receipt by the African National Congress from Batho Batho Trust on 13 August 2026. The late-submissions list includes a R15 million monetary receipt by the African National Congress from Batho Batho Trust on 1 April 2026."
+    role: official party-funding disclosure (section 9(1) and 9(2))
+    fetch: allowed
+

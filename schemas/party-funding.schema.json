@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://politicianwatch.grokforum.site/schemas/party-funding.schema.json",
+  "title": "PoliticianWatch party-funding declarations",
+  "description": "Officially disclosed political party donations, and news reports about those donations. Recipients are registered parties. Donors are entities only; private persons are not recorded as donors or signatories. Public office-bearers may be named in their public role. Every claim carries one of five CoalitionWatch labels (Proven, Established, Alleged, Disputed, Not established). Adverse items require a right_of_reply object that stays pending until the owner records otherwise. The JSON Schema states the shape; pwatch dq (pwatch/party_funding.py) enforces the evidence and POPIA rules. This file is a data register only; it does not authorise a public funding page.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "as_of", "labels", "scope", "entries"],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "as_of": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "labels": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": { "type": "string" }
+    },
+    "scope": { "type": "string", "minLength": 1 },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/entry" }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["publisher", "source_url", "source_date", "retrieved_at"],
+      "properties": {
+        "publisher": { "type": "string", "minLength": 1 },
+        "source_url": { "type": "string", "minLength": 8 },
+        "source_date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "retrieved_at": { "type": "string", "minLength": 10 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "note": { "type": "string" }
+      }
+    },
+    "right_of_reply": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "draft_path", "sent_at", "reply_text", "deadline"],
+      "properties": {
+        "status": { "type": "string", "enum": ["pending", "sent", "replied", "no_response"] },
+        "draft_path": { "type": "string", "minLength": 1 },
+        "sent_at": { "type": ["string", "null"] },
+        "reply_text": { "type": ["string", "null"] },
+        "deadline": { "type": ["string", "null"] }
+      }
+    },
+    "receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "amount_zar", "received_on", "donation_type", "declaration", "published_in", "label", "sources"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "amount_zar": { "type": "integer", "exclusiveMinimum": 0 },
+        "received_on": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "donation_type": { "type": "string", "enum": ["monetary", "in_kind"] },
+        "declaration": { "type": "string", "enum": ["timely", "late_submission"] },
+        "published_in": { "type": "string", "minLength": 1 },
+        "label": { "type": "string", "enum": ["Proven", "Established", "Alleged", "Disputed", "Not established"] },
+        "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/source" } }
+      }
+    },
+    "allegation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "adverse", "label", "summary", "sources"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "adverse": { "type": "boolean" },
+        "label": { "type": "string", "enum": ["Proven", "Established", "Alleged", "Disputed", "Not established"] },
+        "summary": { "type": "string", "minLength": 1 },
+        "right_of_reply": { "$ref": "#/$defs/right_of_reply" },
+        "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/source" } }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "recipient",
+        "donor",
+        "donor_type",
+        "financial_year",
+        "currency",
+        "declared_receipts",
+        "declared_total_zar",
+        "declared_total_label",
+        "declared_total_sources"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "recipient": { "type": "string", "minLength": 1 },
+        "donor": { "type": "string", "minLength": 1 },
+        "donor_type": {
+          "type": "string",
+          "enum": ["trust", "company", "party", "foundation", "organ_of_state", "other_entity"]
+        },
+        "financial_year": { "type": "string", "pattern": "^[0-9]{4}/[0-9]{4}$" },
+        "currency": { "type": "string", "const": "ZAR" },
+        "declared_receipts": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/receipt" } },
+        "declared_total_zar": { "type": "integer", "minimum": 0 },
+        "declared_total_label": { "type": "string", "enum": ["Proven", "Established", "Alleged", "Disputed", "Not established"] },
+        "declared_total_note": { "type": "string" },
+        "declared_total_sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/source" } },
+        "q1_publication": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["label", "note", "sources"],
+          "properties": {
+            "label": { "type": "string", "enum": ["Proven", "Established", "Alleged", "Disputed", "Not established"] },
+            "note": { "type": "string", "minLength": 1 },
+            "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/source" } }
+          }
+        },
+        "allegations": { "type": "array", "items": { "$ref": "#/$defs/allegation" } }
+      }
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-07",
+  "labels": [
+    "Proven",
+    "Established",
+    "Alleged",
+    "Disputed",
+    "Not established"
+  ],
+  "scope": "Officially disclosed political party donations, and news reports about those donations, recorded from allowed sources. Recipients are registered parties. Donors are only the entities named on the official disclosure or in the cited report. Private persons are not recorded as donors or signatories. Public office-bearers may be named in their public role. Labels follow the CoalitionWatch set: Proven (a primary official record was checked), Established (two independent tier-1 or tier-2 publishers agree), Alleged, Disputed, Not established. This file is a data register only; there is no public funding page in this change.",
+  "entries": [
+    {
+      "id": "anc-batho-batho-trust-2026-27",
+      "recipient": "African National Congress",
+      "donor": "Batho Batho Trust",
+      "donor_type": "trust",
+      "financial_year": "2026/2027",
+      "currency": "ZAR",
+      "declared_receipts": [
+        {
+          "id": "anc-batho-batho-2026-04-01",
+          "amount_zar": 15000000,
+          "received_on": "2026-04-01",
+          "donation_type": "monetary",
+          "declaration": "late_submission",
+          "published_in": "IEC Published Declarations Report, 2026/2027 Quarter 2, late submissions from previous quarter(s), donations declared as contemplated in section 9(1)",
+          "label": "Proven",
+          "sources": [
+            {
+              "publisher": "Electoral Commission of South Africa (Published Declarations Report, 2026/2027 Quarter 2)",
+              "source_url": "https://results.elections.org.za/home/PartyFundingReports/9/2/9_2_Published_Declarations_Report.pdf",
+              "source_date": "2026-11-26",
+              "retrieved_at": "2026-12-07T11:11:48+02:00",
+              "sha256": "0087f984987c94132938a58d76555fc13b21b2339b67f6ab5107a98a8ee1513e"
+            }
+          ]
+        },
+        {
+          "id": "anc-batho-batho-2026-08-13",
+          "amount_zar": 15000000,
+          "received_on": "2026-08-13",
+          "donation_type": "monetary",
+          "declaration": "timely",
+          "published_in": "IEC Published Declarations Report, 2026/2027 Quarter 2, timely list, donations declared as contemplated in section 9(1)",
+          "label": "Proven",
+          "sources": [
+            {
+              "publisher": "Electoral Commission of South Africa (Published Declarations Report, 2026/2027 Quarter 2)",
+              "source_url": "https://results.elections.org.za/home/PartyFundingReports/9/2/9_2_Published_Declarations_Report.pdf",
+              "source_date": "2026-11-26",
+              "retrieved_at": "2026-12-07T11:11:48+02:00",
+              "sha256": "0087f984987c94132938a58d76555fc13b21b2339b67f6ab5107a98a8ee1513e"
+            }
+          ]
+        }
+      ],
+      "declared_total_zar": 30000000,
+      "declared_total_label": "Proven",
+      "declared_total_note": "The two monetary receipts sum to R30 million. IOL (The Star, 30 November 2026) reported the same two amounts and that they reached the annual upper donation limit then in force. The Sunday Times of 6 December 2026 wrote that, according to the Electoral Commission's party declarations list, Batho Batho donated R30 million in cash to the ANC in the year.",
+      "declared_total_sources": [
+        {
+          "publisher": "Electoral Commission of South Africa (Published Declarations Report, 2026/2027 Quarter 2)",
+          "source_url": "https://results.elections.org.za/home/PartyFundingReports/9/2/9_2_Published_Declarations_Report.pdf",
+          "source_date": "2026-11-26",
+          "retrieved_at": "2026-12-07T11:11:48+02:00",
+          "sha256": "0087f984987c94132938a58d76555fc13b21b2339b67f6ab5107a98a8ee1513e"
+        },
+        {
+          "publisher": "IOL / The Star",
+          "source_url": "https://iol.co.za/the-star/news/2026-11-30-political-donations-soar-as-iec-reports-r285-million-in-six-months/",
+          "source_date": "2026-11-30",
+          "retrieved_at": "2026-12-07T11:11:50+02:00"
+        },
+        {
+          "publisher": "Sunday Times",
+          "source_url": "https://www.sundaytimes.timeslive.co.za/news/2026-12-05-r30m-back-door-donation-to-anc-exposed/",
+          "source_date": "2026-12-06",
+          "retrieved_at": "2026-12-07T11:11:49+02:00"
+        }
+      ],
+      "q1_publication": {
+        "label": "Proven",
+        "note": "The 1 April 2026 receipt does not appear in the Quarter 1 Published Declarations Report (as at 27 August 2026 13:27). It was first published in the Quarter 2 report as a late submission.",
+        "sources": [
+          {
+            "publisher": "Electoral Commission of South Africa (Published Declarations Report, 2026/2027 Quarter 1)",
+            "source_url": "https://results.elections.org.za/home/PartyFundingReports/9/1/9_1_Published_Declarations_Report.pdf",
+            "source_date": "2026-08-27",
+            "retrieved_at": "2026-12-07T11:11:48+02:00",
+            "sha256": "3d7514335c329aa71705afe6f0695d74efd567c8fa1735978102eecf2c7dadaa",
+            "note": "Checksum of the PDF through %%EOF. The HTTP body received on 7 December 2026 also had a trailing HTML viewer page; that suffix is not part of this checksum."
+          },
+          {
+            "publisher": "Electoral Commission of South Africa (Published Declarations Report, 2026/2027 Quarter 2)",
+            "source_url": "https://results.elections.org.za/home/PartyFundingReports/9/2/9_2_Published_Declarations_Report.pdf",
+            "source_date": "2026-11-26",
+            "retrieved_at": "2026-12-07T11:11:48+02:00",
+            "sha256": "0087f984987c94132938a58d76555fc13b21b2339b67f6ab5107a98a8ee1513e"
+          }
+        ]
+      },
+      "allegations": [
+        {
+          "id": "anc-batho-batho-undeclared-amount-2026",
+          "adverse": true,
+          "label": "Alleged",
+          "summary": "The Sunday Times of 6 December 2026, in an article headed “R30m ‘back-door’ donation to ANC exposed”, reported that a leaked audio recording captured Batho Batho Trust trustee and former deputy minister of health Sibongiseni Dhlomo saying the trust had given the African National Congress “R30m times two” in the year, and that “the other one we had to donate through the back door, because they needed it to contest elections.” The description of Dhlomo as a Batho Batho Trust trustee is Reported: it appears in that Sunday Times article and in a Business Day editorial of 15 August 2025, which named “one of its trustees, Sibongiseni Dhlomo, a former deputy health minister and an ANC MP.” The IEC Published Declarations Reports for 2026/2027 record two monetary receipts from Batho Batho Trust to the African National Congress totalling R30 million, and do not record a further R30 million from that donor to that party. The newspaper also quoted ANC spokesperson Mahlengi Bhengu as saying the party had approached Batho Batho and other structures for financial support for 2026 “within the prescripts of the law, including the PPFA,” and that “Dr Dhlomo is best placed to respond to what [it] is purported he said.” The article placed the recording in coverage of a legal dispute over the national lottery operator licence; that dispute is not logged as a separate item here. As at 7 December 2026 no second registered outlet was found that reported the recording claim. Right of reply: pending.",
+          "right_of_reply": {
+            "status": "pending",
+            "draft_path": "drafts/right-of-reply/CHG-PW-035/anc-batho-batho-undeclared-amount.md",
+            "sent_at": null,
+            "reply_text": null,
+            "deadline": null
+          },
+          "sources": [
+            {
+              "publisher": "Sunday Times",
+              "source_url": "https://www.sundaytimes.timeslive.co.za/news/2026-12-05-r30m-back-door-donation-to-anc-exposed/",
+              "source_date": "2026-12-06",
+              "retrieved_at": "2026-12-07T11:11:49+02:00"
+            },
+            {
+              "publisher": "Business Day",
+              "source_url": "https://www.businessday.co.za/bd/opinion/editorials/2025-08-15-editorial-funding-disclosure-by-any-and-all-means/",
+              "source_date": "2025-08-15",
+              "retrieved_at": "2026-12-07T11:43:47+02:00",
+              "note": "Corroborates the description of Sibongiseni Dhlomo as a Batho Batho Trust trustee and former deputy health minister. It does not report the further-amount claim."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
