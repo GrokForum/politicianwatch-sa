@@ -20,8 +20,9 @@ def test_default_refresh_is_the_recorded_data_time_not_the_build_clock(tmp_path:
     out = tmp_path / "_site"
     build_site(out, commit="0" * 40, now=NOW)
     html = (out / "index.html").read_text(encoding="utf-8")
-    assert 'data-refreshed="2026-12-05T11:19:42+02:00"' in html
-    assert "5 December 2026, 11:19 SAST" in html
+    stamp, _, _ = H.load_refresh()
+    assert f'data-refreshed="{H.iso_sast(stamp)}"' in html
+    assert H.format_sast(stamp) in html
     assert "19 November 2026, 03:30 SAST" not in html
     assert check_site(out) == []
 
