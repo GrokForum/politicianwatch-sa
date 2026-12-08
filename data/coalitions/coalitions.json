@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-07",
+  "as_of": "2026-12-08",
   "term": "2026-2031",
   "labels": [
     "Proven",
@@ -1709,7 +1709,7 @@
             "retrieved_at": "2026-12-06T12:31:52+02:00"
           }
         ],
-        "note": "On 6 and 7 December the EFF withdrew its mayoral committee nominee and said it was acting against what the partners had agreed, and the MK Party said it was aggrieved but had not left the coalition (see the events). The council votes on 27 November are unchanged."
+        "note": "On 6 and 7 December the EFF withdrew its mayoral committee nominee and said it was acting against what the partners had agreed, and the MK Party said it was aggrieved but had not left the coalition (see the events). On 7 December EWN and Germiston City News reported that the EFF had reversed the withdrawal of its nominee. On 8 December EWN reported that the EFF said consultations with the coalition partners continue. The council votes on 27 November are unchanged."
       },
       "office_bearers": [
         {
@@ -1835,10 +1835,10 @@
       ],
       "mayoral_team": {
         "status": "partly_announced",
-        "summary": "On 6 December 2026 the executive mayor named seven members: four from the ANC (Finance and ICT; Water, Sanitation and ERWAT; Energy; Community Services) and three from ActionSA (Corporate and Shared Services; Public Safety; City Planning, Economic Development and EDA). Some outlets also report that the EFF's Dineo Matsi was named for Roads and Transport and was withdrawn by her party within hours. Human Settlements and Solid Waste were left vacant. The deputy mayor post is under discussion with the provincial cooperative governance department.",
+        "summary": "On 6 December 2026 the executive mayor named a partly filled mayoral committee: four ANC members (Finance and ICT; Water, Sanitation and ERWAT; Energy; Community Services) and three ActionSA members (Corporate and Shared Services; Public Safety; City Planning, Economic Development and EDA). The EFF's Dineo Matsi was named for Roads and Transport, and her party withdrew her \"in principle\" within hours. On 7 December two outlets reported that the EFF had reversed that decision and that she remains in the post. EWN (8 December) reports two portfolios still unoccupied, and Germiston City News says the acceptance leaves two vacant positions in the executive. The deputy mayor post is under discussion with the provincial cooperative governance department.",
         "announced_on": "2026-12-06",
         "label": "Disputed",
-        "dispute_note": "Sowetan, EWN and TimesLIVE count eight members named, including the EFF's Dineo Matsi for Roads and Transport, and two posts vacant (Human Settlements and Solid Waste). eNCA and The Citizen list seven named and three vacant, with Roads and Transport among the vacant posts. The seven ANC and ActionSA parties and posts agree across Sowetan and eNCA; the name forms differ. Sowetan writes Khula Xaba, Clarise de Lange and Mojalefa Boya; eNCA writes Nokuthula Xaba, Clarice De Lange and Mjalefa Boya. The Sowetan forms are used in the name fields, and both forms are recorded in the member notes.",
+        "dispute_note": "Sowetan, EWN and TimesLIVE count eight members named, including the EFF's Dineo Matsi for Roads and Transport, and two posts vacant (Human Settlements and Solid Waste). eNCA and The Citizen list seven named and three vacant, with Roads and Transport among the vacant posts. The seven ANC and ActionSA parties and posts agree across Sowetan and eNCA; the name forms differ. Sowetan writes Khula Xaba, Clarise de Lange and Mojalefa Boya; eNCA writes Nokuthula Xaba, Clarice De Lange and Mjalefa Boya. The Sowetan forms are used in the name fields, and both forms are recorded in the member notes. The announcement-day count is what is disputed here. After the EFF reversed its withdrawal, EWN (8 December) and Germiston City News (7 December) both report two posts still unoccupied.",
         "sources": [
           {
             "publisher": "Sowetan",
@@ -2064,9 +2064,37 @@
               "sources": []
             },
             "note": "Name forms: Sowetan writes Mojalefa Boya (and the portfolio as city planning); eNCA writes Mjalefa Boya (City Planning, Economic Development and EDA). The Sowetan form is used in the name field."
+          },
+          {
+            "role": "mmc",
+            "portfolio": "Roads and Transport",
+            "name": "Dineo Matsi",
+            "party": "EFF",
+            "announced_on": "2026-12-06",
+            "label": "Established",
+            "sources": [
+              {
+                "publisher": "EWN",
+                "source_url": "https://www.ewn.co.za/eff-reverses-decision-confirms-dineo-matsi-will-stay-on-as-ekurhuleni-mmc/",
+                "source_date": "2026-12-07",
+                "retrieved_at": "2026-12-08T09:30:27+02:00"
+              },
+              {
+                "publisher": "Germiston City News (The Citizen)",
+                "source_url": "https://www.citizen.co.za/germiston-city-news/news-headlines/local-municipal-news/2026/12/07/eff-accepts-mmc-position-in-ekurhuleni/",
+                "source_date": "2026-12-07",
+                "retrieved_at": "2026-12-08T09:30:17+02:00"
+              }
+            ],
+            "education_experience": {
+              "summary": "No education or experience claim was found in the announcement or checked against a primary record for this entry.",
+              "label": "Not established",
+              "sources": []
+            },
+            "note": "Named on 6 December and withdrawn by her party \"in principle\" within hours (see the 6 December events). On 7 December EWN and Germiston City News reported that the EFF had reversed that decision and that she remains in the post; EWN reports the executive mayor confirmed; Germiston City News reports the city spokesperson confirmed. EWN also reports that an EFF Gauteng chairperson confirmed it. Germiston City News puts the EFF's acceptance on the evening of 6 December."
           }
         ],
-        "note": "The seven members' parties are stated in Sowetan and eNCA. Ms Matsi is not entered as a member: her party withdrew her, and outlets disagree on whether she was named. As of about 09:40 SAST on 7 December 2026 no source found had reported a refilled Roads and Transport post."
+        "note": "The seven ANC and ActionSA members' parties are stated in Sowetan and eNCA. Ms Matsi was not entered as a member in the 7 December sweep, because her party had withdrawn her and outlets disagreed on whether she was named. She is now entered: EWN and Germiston City News (7 December) report that the EFF reversed its withdrawal and that she remains in the post."
       },
       "events": [
         {
@@ -2212,12 +2240,42 @@
               "retrieved_at": "2026-12-07T09:36:20+02:00"
             }
           ]
+        },
+        {
+          "id": "eku-2026-12-07-eff-reversal",
+          "date": "2026-12-07",
+          "type": "mayoral_team",
+          "summary": "The EFF reversed its decision to withdraw Dineo Matsi from the mayoral committee and confirmed that she will remain the MMC for Roads and Transport. EWN reports that an EFF Gauteng chairperson confirmed this to EWN and that the executive mayor also confirmed the appointment. Germiston City News reports that the City of Ekurhuleni spokesperson confirmed her appointment, and puts the EFF's acceptance on the evening of 6 December. On 8 December EWN reported that the EFF said consultations with the coalition partners continue, and that two portfolios remain unoccupied.",
+          "label": "Established",
+          "adverse": false,
+          "right_of_reply": null,
+          "note": "Two publishers (EWN and The Citizen's Germiston City News) agree on the person, the post and the EFF reversal. The date of the reversal differs (evening of 6 December in Germiston City News; reported on 7 December by EWN); the event is dated by the reports of 7 December. No outcome of the planned 7 December partners' meeting was found in these articles beyond the continuing consultations.",
+          "sources": [
+            {
+              "publisher": "EWN",
+              "source_url": "https://www.ewn.co.za/eff-reverses-decision-confirms-dineo-matsi-will-stay-on-as-ekurhuleni-mmc/",
+              "source_date": "2026-12-07",
+              "retrieved_at": "2026-12-08T09:30:27+02:00"
+            },
+            {
+              "publisher": "Germiston City News (The Citizen)",
+              "source_url": "https://www.citizen.co.za/germiston-city-news/news-headlines/local-municipal-news/2026/12/07/eff-accepts-mmc-position-in-ekurhuleni/",
+              "source_date": "2026-12-07",
+              "retrieved_at": "2026-12-08T09:30:17+02:00"
+            },
+            {
+              "publisher": "EWN",
+              "source_url": "https://www.ewn.co.za/2026/12/08/eff-confirms-coalition-governance-talks-continue-partners-in-ekurhuleni",
+              "source_date": "2026-12-08",
+              "retrieved_at": "2026-12-08T09:30:28+02:00"
+            }
+          ]
         }
       ],
       "last_changed": {
-        "date": "2026-12-06",
-        "event_id": "eku-2026-12-06-mayco-announced",
-        "summary": "The executive mayor named seven mayoral committee members; the EFF withdrew its nominee and the MK Party said it was aggrieved but had not left the coalition."
+        "date": "2026-12-07",
+        "event_id": "eku-2026-12-07-eff-reversal",
+        "summary": "The EFF reversed its withdrawal of Dineo Matsi, who remains the MMC for Roads and Transport; consultations among the partners continue."
       }
     },
     {
