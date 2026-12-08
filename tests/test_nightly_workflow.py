@@ -179,7 +179,9 @@ def test_record_script_appends_to_nightly_log_branch(tmp_path: Path) -> None:
 # only excluded .git, CNAME and README.md. --delete does not remove excluded names
 # unless --delete-excluded is also set, so that flag must stay absent.
 PRESERVED_SITE_ROOT = ("CNAME", "README.md", "LICENSE", "LICENSE-DATA", "COMMERCIAL.md")
-PRESERVED_RSYNC_EXCLUDES = (".git",) + PRESERVED_SITE_ROOT + ("changes/",)
+# CHG-PW-038: tests/ on politicianwatch-site holds tests/test_health_line_limits.py, which the
+# 8 Dec 2026 publish deleted because the build has no tests/ and --delete was not excluding it.
+PRESERVED_RSYNC_EXCLUDES = (".git",) + PRESERVED_SITE_ROOT + ("changes/", "tests/")
 
 
 def publish_rsync_argv() -> list[str]:
@@ -214,6 +216,9 @@ def test_publish_rsync_excludes_licence_files_cname_readme_and_git() -> None:
     assert "-a" in argv
     assert "--delete" in argv
     assert "--delete-excluded" not in argv
+    # CHG-PW-038: without --checksum, rsync's size-and-mtime quick check skips files whose
+    # content changed but whose size did not, when the mtimes also match.
+    assert "--checksum" in argv
     assert rsync_exclude_patterns(argv) == list(PRESERVED_RSYNC_EXCLUDES)
     assert argv[-2:] == ["_site/", "site-repo/"]
     script = "\n".join(s.get("run") or "" for s in wf()["jobs"]["publish"]["steps"])
@@ -282,6 +287,40 @@ def test_publish_rsync_keeps_preserved_files_and_deletes_stale(tmp_path: Path) -
     assert (dest / "LICENSE").read_text(encoding="utf-8") == tokens["LICENSE"]
     assert (dest / "README.md").read_text(encoding="utf-8") == tokens["README.md"]
     assert (dest / "changes" / "RFC-KEEP.md").read_text(encoding="utf-8") == "SITE CHANGES TOKEN-CHANGES\n"
+
+
+def test_publish_rsync_updates_same_size_same_mtime_pages_and_keeps_site_tests(tmp_path: Path) -> None:
+    """CHG-PW-038: the 8 Dec 2026 publish left 135 of 269 profile pages on the 5 Dec stamp.
+
+    Those pages had the same size as the new build (the stamp and build id changed but the
+    byte length did not). With matching mtimes, rsync's quick check skipped them. The same
+    run's --delete removed the site repo's tests/test_health_line_limits.py.
+    """
+    if shutil.which("rsync") is None:
+        pytest.skip("rsync is not installed")
+    argv = publish_rsync_argv()
+    src = tmp_path / "site"
+    dest = tmp_path / "site-repo"
+    (src / "profiles" / "example").mkdir(parents=True)
+    (dest / "profiles" / "example").mkdir(parents=True)
+    old_page = '<time datetime="2026-12-05T11:19:42+02:00">5 December 2026, 11:19 SAST</time> B20261205T091942Z\n'
+    new_page = '<time datetime="2026-12-07T10:45:37+02:00">7 December 2026, 10:45 SAST</time> B20261208T111042Z\n'
+    assert len(old_page.encode()) == len(new_page.encode())
+    (dest / "profiles" / "example" / "index.html").write_text(old_page, encoding="utf-8")
+    (src / "profiles" / "example" / "index.html").write_text(new_page, encoding="utf-8")
+    (dest / "tests").mkdir()
+    site_test = dest / "tests" / "test_health_line_limits.py"
+    site_test.write_text("SITE TESTS TOKEN\n", encoding="utf-8")
+
+    same = 1_765_188_642  # one fixed second for source and destination
+    for path in (src / "profiles" / "example" / "index.html", dest / "profiles" / "example" / "index.html"):
+        os.utime(path, (same, same))
+
+    cmd = argv[:-2] + [str(src) + "/", str(dest) + "/"]
+    subprocess.run(cmd, check=True, capture_output=True, text=True)
+
+    assert (dest / "profiles" / "example" / "index.html").read_text(encoding="utf-8") == new_page
+    assert site_test.read_text(encoding="utf-8") == "SITE TESTS TOKEN\n"
 
 
 def test_nightly_site_build_does_not_set_data_refresh_to_build_time() -> None:
