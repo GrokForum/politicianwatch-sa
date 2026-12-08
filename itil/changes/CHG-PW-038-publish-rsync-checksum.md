@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Requested by / date (SAST) | Owner GO, 8 December 2026, 15:03 SAST: fix the PoliticianWatch publish step, merge after two passes, and re-publish with indexing off. This change is the pull request only; merge and re-publish are separate steps. |
+| Requested by / date (SAST) | Owner GO, 8 December 2026, 15:03 SAST: fix the publish step in this repository, merge after two passes, and re-publish with indexing off. This change is the pull request only; merge and re-publish are separate steps. |
 | Type | Standard-low (publish copy flags only; no data, schema or page-content change) |
 | Environment | DEV. Pull request only. No merge, publish or dispatch in this change. |
 | Branch | `fix/chg-pw-038-publish-rsync` from `origin/main` `0073487dad9e91f3526e050639ff781724304615` |
