@@ -14,7 +14,7 @@
 
 `data/coalitions/coalitions.json`, `as_of` 8 December 2026, Ekurhuleni only:
 
-- Dineo Matsi (EFF) is entered as the MMC for Roads and Transport (Established: EWN and Germiston City News, both 7 December, report that the EFF reversed its 6 December withdrawal and that she remains in the post; both report that the executive mayor confirmed the appointment).
+- Dineo Matsi (EFF) is entered as the MMC for Roads and Transport (Established: EWN and Germiston City News, both 7 December, report that the EFF reversed its 6 December withdrawal and that she remains in the post; EWN reports the executive mayor confirmed; Germiston City News reports the city spokesperson confirmed).
 - Team summary and dispute note: the announcement-day count dispute stays (Disputed). After the reversal, EWN (8 December) and Germiston City News (7 December) both report two posts still unoccupied.
 - New event `eku-2026-12-07-eff-reversal` (Established, not adverse). `last_changed` points to it.
 - Coalition note updated: consultations among the partners continue (EWN, 8 December).
