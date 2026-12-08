@@ -128,8 +128,13 @@ def test_manifest_and_jekyll_config(built: Path) -> None:
     assert m["data_refreshed_sast"] != m["generated_at_sast"]
     assert "index.html" in m["files"] and "robots.txt" in m["files"]
     assert "assets/health-line.js" in m["files"]
-    cfg = (built / "_config.yml").read_text(encoding="utf-8")
-    assert "README.md" in cfg and "changes/" in cfg
+    import yaml
+
+    cfg = yaml.safe_load((built / "_config.yml").read_text(encoding="utf-8"))
+    exclude = cfg.get("exclude") if isinstance(cfg, dict) else None
+    assert isinstance(exclude, list), exclude
+    assert "README.md" in exclude
+    assert "changes/" in exclude
 
 
 @pytest.mark.parametrize(

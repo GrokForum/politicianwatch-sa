@@ -21,3 +21,7 @@ Both now read the stamp from `data/refresh.json` through `load_refresh()`. Only 
 ## Rollback
 
 Leave the pull request unmerged, or `git revert` this commit. Pre-change commit `1ce018e7b370d4fe54bdc1d5668424bb7a18687c`.
+
+## Review follow-up
+
+`tests/test_site.py` (`test_manifest_and_jekyll_config`) no longer checks that the text `changes/` appears somewhere in `_config.yml`. The file comment already contains `changes/`, so that substring check would still pass if the `- changes/` exclude entry were removed. The test now parses the YAML `exclude` list and requires `README.md` and `changes/` to be entries in that list.
