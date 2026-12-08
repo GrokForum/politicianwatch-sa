@@ -29,7 +29,7 @@ from pwatch.coalitions import (
 from pwatch.profiles import load_profile_dir
 from pwatch.settings import COALITIONS_SCHEMA_PATH, PROFILES_DIR, REPO_ROOT
 
-AS_OF = date(2026, 12, 7)
+AS_OF = date(2026, 12, 8)
 PROFILE_LABELS = ("Confirmed", "Reported", "Unknown", "Withheld (POPIA)")
 
 
@@ -459,8 +459,8 @@ def test_dq_passes_on_the_shipped_file(capsys) -> None:
 # --- CHG-PW-033: catch-up to 6 December 2026, last_changed and national events ---------------------------------
 
 
-def test_data_is_dated_7_december_and_every_metro_has_last_changed(doc) -> None:
-    assert doc["as_of"] == "2026-12-07"
+def test_data_is_dated_8_december_and_every_metro_has_last_changed(doc) -> None:
+    assert doc["as_of"] == "2026-12-08"
     for m in doc["metros"]:
         lc = m["last_changed"]
         ev = next(e for e in m["events"] if e["id"] == lc["event_id"])
@@ -501,7 +501,7 @@ def test_national_events_follow_the_event_rules(doc) -> None:
     d["national_events"][0]["label"] = "Proven"
     assert gate(d)
     d = deepcopy(doc)
-    d["national_events"][0]["date"] = "2026-12-08"
+    d["national_events"][0]["date"] = "2026-12-09"
     assert failures_with(gate(d), "is after the document date")
     d = deepcopy(doc)
     d["national_events"].append(deepcopy(d["national_events"][0]))
@@ -520,15 +520,16 @@ def test_new_team_members_are_the_tshwane_announcement_with_the_name_variance_re
 # --- CHG-PW-034: daily sweep to 7 December 2026 ----------------------------------------------------------------
 
 
-def test_ekurhuleni_committee_is_disputed_on_count_with_seven_established_members(doc) -> None:
+def test_ekurhuleni_committee_is_disputed_on_count_with_eight_established_members(doc) -> None:
     team = metro(doc, "EKU")["mayoral_team"]
     assert team["status"] == "partly_announced" and team["label"] == "Disputed" and team["dispute_note"].strip()
     members = team["members"]
-    assert len(members) == 7
-    assert sorted(m["party"] for m in members) == ["ANC"] * 4 + ["ActionSA"] * 3
+    assert len(members) == 8
+    assert sorted(m["party"] for m in members) == ["ANC"] * 4 + ["ActionSA"] * 3 + ["EFF"]
     assert all(m["label"] == "Established" and len(m["sources"]) >= 2 for m in members)
-    # The withdrawn EFF nominee is described in the text, not entered as a member.
-    assert "EFF" not in {m["party"] for m in members}
+    # The EFF nominee, withdrawn on 6 December, is entered after the party reversed that withdrawal (CHG-PW-036).
+    matsi = next(m for m in members if m["name"] == "Dineo Matsi")
+    assert matsi["party"] == "EFF" and matsi["portfolio"] == "Roads and Transport" and matsi["label"] == "Established"
     assert "parties and posts agree" in team["dispute_note"] and "name forms differ" in team["dispute_note"]
     forms = {m["name"]: m["note"] for m in members if m.get("note")}
     assert "Nokuthula Xaba" in forms["Khula Xaba"] and "Sowetan" in forms["Khula Xaba"] and "eNCA" in forms["Khula Xaba"]
@@ -543,4 +544,16 @@ def test_ekurhuleni_and_ethekwini_drama_items_are_alleged_with_pending_reply(doc
         assert ev["right_of_reply"]["status"] == "pending"
         assert ev["right_of_reply"]["draft_path"].startswith("drafts/right-of-reply/CHG-PW-034/")
     assert metro(doc, "ETH")["last_changed"]["event_id"] == "eth-2026-12-01-actionsa-opposition"
-    assert metro(doc, "EKU")["last_changed"]["date"] == "2026-12-06"
+    assert metro(doc, "EKU")["last_changed"]["date"] == "2026-12-07"
+
+
+# --- CHG-PW-036: daily sweep to 8 December 2026 ----------------------------------------------------------------
+
+
+def test_ekurhuleni_eff_reversal_is_established_and_is_the_latest_change(doc) -> None:
+    e = metro(doc, "EKU")
+    ev = next(x for x in e["events"] if x["id"] == "eku-2026-12-07-eff-reversal")
+    assert ev["label"] == "Established" and ev["adverse"] is False and ev["right_of_reply"] is None
+    assert len({s["publisher"].split(" (")[-1] for s in ev["sources"]}) >= 2
+    assert e["last_changed"]["event_id"] == "eku-2026-12-07-eff-reversal"
+    assert doc["as_of"] == "2026-12-08"
