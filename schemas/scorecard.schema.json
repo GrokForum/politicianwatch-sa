@@ -1,0 +1,882 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://politicianwatch.grokforum.site/schemas/scorecard.schema.json",
+  "title": "PoliticianWatch SA CoalitionWatch council scorecard",
+  "description": "For South Africa's eight metros: a check of one claim about the DA (from IEC seat calculations and the executive mayors in coalitions.json), councillor pay upper limits from the Government Gazette (upper limit, not actual pay), a small set of delivery measures and the rule on declaring financial interests. Five CoalitionWatch labels. Public offices and public records only; no individual councillor's declared interests, ID numbers, addresses, personal contacts, private family or health details. The gate is pwatch.scorecard.check_scorecard (run by pwatch dq), which also checks the figures against each other and against coalitions.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "as_of",
+    "term",
+    "labels",
+    "scope",
+    "related_links",
+    "claim_check",
+    "pay",
+    "declared_interests",
+    "metros"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "as_of": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "term": {
+      "const": "2026-2031"
+    },
+    "labels": {
+      "const": [
+        "Proven",
+        "Established",
+        "Alleged",
+        "Disputed",
+        "Not established"
+      ]
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "related_links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "url",
+          "use"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "use": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "claim_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claim",
+        "parts",
+        "vote_share_basis",
+        "summary",
+        "verdict",
+        "exceptions",
+        "label",
+        "label_note"
+      ],
+      "properties": {
+        "claim": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "top_three",
+            "over_30_percent",
+            "no_da_mayor"
+          ],
+          "properties": {
+            "top_three": {
+              "type": "string"
+            },
+            "over_30_percent": {
+              "type": "string"
+            },
+            "no_da_mayor": {
+              "type": "string"
+            }
+          }
+        },
+        "vote_share_basis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "top_three",
+            "over_30_percent",
+            "no_da_mayor",
+            "claim_holds",
+            "claim_fails"
+          ],
+          "properties": {
+            "top_three": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/metro_id"
+              }
+            },
+            "over_30_percent": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/metro_id"
+              }
+            },
+            "no_da_mayor": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/metro_id"
+              }
+            },
+            "claim_holds": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/metro_id"
+              }
+            },
+            "claim_fails": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "metro",
+                  "part",
+                  "reason"
+                ],
+                "properties": {
+                  "metro": {
+                    "$ref": "#/$defs/metro_id"
+                  },
+                  "part": {
+                    "enum": [
+                      "top_three",
+                      "over_30_percent",
+                      "no_da_mayor"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "verdict": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "label": {
+          "$ref": "#/$defs/label"
+        },
+        "label_note": {
+          "type": "string"
+        }
+      }
+    },
+    "pay": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "sources",
+        "instrument",
+        "act",
+        "gazette_number",
+        "notice_number",
+        "gazette_date",
+        "effective_from",
+        "financial_year",
+        "pdf_sha256",
+        "caveat",
+        "basis",
+        "grade",
+        "grade_note",
+        "ward_and_pr",
+        "roles"
+      ],
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/label"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "note": {
+          "type": "string"
+        },
+        "instrument": {
+          "type": "string"
+        },
+        "act": {
+          "type": "string"
+        },
+        "gazette_number": {
+          "type": "string",
+          "pattern": "^\\d+$"
+        },
+        "notice_number": {
+          "type": "string",
+          "pattern": "^\\d+$"
+        },
+        "gazette_date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "signed_on": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "effective_from": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "financial_year": {
+          "type": "string",
+          "pattern": "^\\d{4}/\\d{2}$"
+        },
+        "replaces": {
+          "type": "string"
+        },
+        "pdf_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "caveat": {
+          "type": "string",
+          "pattern": "Upper limit, not actual pay\\."
+        },
+        "basis": {
+          "type": "string"
+        },
+        "grade": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "grade_note": {
+          "type": "string"
+        },
+        "ward_and_pr": {
+          "type": "string",
+          "minLength": 1
+        },
+        "roles": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "$ref": "#/$defs/pay_role"
+          }
+        }
+      }
+    },
+    "declared_interests": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "sources",
+        "rule",
+        "summary",
+        "policy"
+      ],
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/label"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "note": {
+          "type": "string"
+        },
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string"
+        },
+        "statute_note": {
+          "type": "string"
+        },
+        "policy": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "metros": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {
+        "$ref": "#/$defs/metro"
+      }
+    }
+  },
+  "$defs": {
+    "label": {
+      "enum": [
+        "Proven",
+        "Established",
+        "Alleged",
+        "Disputed",
+        "Not established"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "publisher",
+        "source_url",
+        "source_date",
+        "retrieved_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "publisher": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "source_date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "retrieved_at": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\+02:00$"
+        }
+      }
+    },
+    "metro_id": {
+      "enum": [
+        "JHB",
+        "TSH",
+        "EKU",
+        "CPT",
+        "ETH",
+        "NMB",
+        "BUF",
+        "MAN"
+      ]
+    },
+    "pay_role": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "notice_column",
+        "full_time_rand",
+        "part_time_rand"
+      ],
+      "properties": {
+        "role": {
+          "enum": [
+            "executive_mayor",
+            "speaker_or_deputy_executive_mayor",
+            "chief_whip_or_mmc",
+            "oversight_committee_chairperson",
+            "ordinary_councillor"
+          ]
+        },
+        "notice_column": {
+          "type": "string"
+        },
+        "full_time_rand": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "part_time_rand": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "party_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "party",
+        "votes",
+        "seats"
+      ],
+      "properties": {
+        "party": {
+          "type": "string"
+        },
+        "votes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "seats": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "results": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "sources",
+        "total_seats",
+        "total_valid_votes",
+        "da_votes",
+        "da_share_pct",
+        "da_seats",
+        "da_rank_seats",
+        "da_rank_votes",
+        "top_three",
+        "printed_on",
+        "pdf_sha256"
+      ],
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/label"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "note": {
+          "type": "string"
+        },
+        "total_seats": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total_valid_votes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "da_votes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "da_share_pct": {
+          "type": "number",
+          "minimum": 0
+        },
+        "da_seats": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "da_ward_seats": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "da_pr_seats": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "da_rank_seats": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "da_rank_votes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "top_three": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/party_result"
+          }
+        },
+        "printed_on": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "pdf_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "metro": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "results",
+        "executive_mayor",
+        "verdict",
+        "delivery",
+        "interests_register"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/metro_id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "results": {
+          "$ref": "#/$defs/results"
+        },
+        "executive_mayor": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "party",
+            "label",
+            "from"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "party": {
+              "type": "string"
+            },
+            "label": {
+              "$ref": "#/$defs/label"
+            },
+            "from": {
+              "const": "data/coalitions/coalitions.json"
+            }
+          }
+        },
+        "verdict": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "top_three",
+            "over_30_percent",
+            "no_da_mayor",
+            "claim_holds",
+            "labels",
+            "label",
+            "text"
+          ],
+          "properties": {
+            "top_three": {
+              "type": "boolean"
+            },
+            "over_30_percent": {
+              "type": "boolean"
+            },
+            "no_da_mayor": {
+              "type": "boolean"
+            },
+            "claim_holds": {
+              "type": "boolean"
+            },
+            "labels": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "top_three",
+                "over_30_percent",
+                "no_da_mayor"
+              ],
+              "properties": {
+                "top_three": {
+                  "$ref": "#/$defs/label"
+                },
+                "over_30_percent": {
+                  "$ref": "#/$defs/label"
+                },
+                "no_da_mayor": {
+                  "$ref": "#/$defs/label"
+                }
+              }
+            },
+            "label": {
+              "$ref": "#/$defs/label"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "delivery": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "audit_outcome",
+            "uifw_closing_balance",
+            "capital_spend",
+            "council_activity",
+            "hundred_day_plan"
+          ],
+          "properties": {
+            "audit_outcome": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "label",
+                "sources",
+                "year",
+                "outcome"
+              ],
+              "properties": {
+                "label": {
+                  "$ref": "#/$defs/label"
+                },
+                "sources": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/source"
+                  }
+                },
+                "note": {
+                  "type": "string"
+                },
+                "year": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "enum": [
+                    "Unqualified with no findings",
+                    "Unqualified with findings",
+                    "Qualified",
+                    "Adverse",
+                    "Disclaimed",
+                    "Outstanding",
+                    null
+                  ]
+                },
+                "movement": {
+                  "enum": [
+                    "Improved",
+                    "Unchanged",
+                    "Regressed",
+                    "New",
+                    null
+                  ]
+                },
+                "basis": {
+                  "type": "string"
+                }
+              }
+            },
+            "uifw_closing_balance": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "label",
+                "sources",
+                "year",
+                "unauthorised_rand",
+                "irregular_rand",
+                "fruitless_and_wasteful_rand"
+              ],
+              "properties": {
+                "label": {
+                  "$ref": "#/$defs/label"
+                },
+                "sources": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/source"
+                  }
+                },
+                "note": {
+                  "type": "string"
+                },
+                "year": {
+                  "type": "string"
+                },
+                "unauthorised_rand": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "irregular_rand": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "fruitless_and_wasteful_rand": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                }
+              }
+            },
+            "capital_spend": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "label",
+                "sources",
+                "value_pct"
+              ],
+              "properties": {
+                "label": {
+                  "$ref": "#/$defs/label"
+                },
+                "sources": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/source"
+                  }
+                },
+                "note": {
+                  "type": "string"
+                },
+                "value_pct": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "council_activity": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "executive_mayor_elected_on",
+                "events_logged",
+                "events_as_of",
+                "from"
+              ],
+              "properties": {
+                "executive_mayor_elected_on": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "events_logged": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "events_as_of": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "from": {
+                  "const": "data/coalitions/coalitions.json"
+                }
+              }
+            },
+            "hundred_day_plan": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "label",
+                "sources",
+                "status"
+              ],
+              "properties": {
+                "label": {
+                  "$ref": "#/$defs/label"
+                },
+                "sources": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/source"
+                  }
+                },
+                "note": {
+                  "type": "string"
+                },
+                "status": {
+                  "enum": [
+                    "published",
+                    "announced",
+                    "promised",
+                    "not_found"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "interests_register": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "label",
+            "sources",
+            "status",
+            "url"
+          ],
+          "properties": {
+            "label": {
+              "$ref": "#/$defs/label"
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/source"
+              }
+            },
+            "note": {
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "published",
+                "not_published",
+                "Unknown"
+              ]
+            },
+            "url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
