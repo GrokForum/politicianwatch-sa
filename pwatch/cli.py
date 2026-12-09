@@ -55,6 +55,11 @@ def cmd_dq(args: argparse.Namespace) -> int:
             drafts_root=drafts_root,
         )
         coal = summary(coal_doc)
+        from pwatch.scorecard import check_scorecard, load_scorecard, scorecard_summary
+
+        score_doc = load_scorecard(Path(args.scorecard) if args.scorecard else None)
+        score_fails = check_scorecard(score_doc, coalitions=coal_doc, as_of=as_of)
+        coal_fails = coal_fails + score_fails
         result = {
             "status": "pass" if result["status"] == "pass" and cv_result["status"] == "pass" and not coal_fails else "fail",
             "profiles": result["profiles"],
@@ -62,6 +67,7 @@ def cmd_dq(args: argparse.Namespace) -> int:
             "cv_profiles_on_hold": len(load_held_profiles(cv_dir)),
             "coalition_metros": coal["metros"],
             "coalition_claims": coal["claims"],
+            "scorecard_metros": scorecard_summary(score_doc)["metros"],
             "failures": result["failures"] + cv_result["failures"] + coal_fails,
             "failure_count": result["failure_count"] + cv_result["failure_count"] + len(coal_fails),
             "warnings": result.get("warnings", []) + cv_result.get("warnings", []) + coalition_warnings(coal_doc),
@@ -192,6 +198,7 @@ def build_parser() -> argparse.ArgumentParser:
     dq.add_argument("--as-of", help="YYYY-MM-DD, for no_response deadline checks (default: today)")
     dq.add_argument("--profiles-dir", help="CV profile JSON directory (default: data/profiles/joburg-2026)")
     dq.add_argument("--coalitions", help="CoalitionWatch JSON (default: data/coalitions/coalitions.json)")
+    dq.add_argument("--scorecard", help="Council scorecard JSON (default: data/coalitions/scorecard.json)")
     dq.set_defaults(func=cmd_dq)
     rd = sub.add_parser("render", help="write markdown renderings next to CV profile JSON files")
     rd.add_argument("--profiles-dir", help="CV profile JSON directory (default: data/profiles/joburg-2026)")

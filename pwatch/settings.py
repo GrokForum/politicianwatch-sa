@@ -14,6 +14,9 @@ PROFILES_DIR = DATA_DIR / "profiles" / "joburg-2026"
 # CoalitionWatch (CHG-PW-025): metro coalitions and mayoral teams, with their own five-label set.
 COALITIONS_PATH = DATA_DIR / "coalitions" / "coalitions.json"
 COALITIONS_SCHEMA_PATH = REPO_ROOT / "schemas" / "coalitions.schema.json"
+# Council scorecard (CHG-PW-039): DA claim check, councillor pay upper limits, delivery measures, interests rule.
+SCORECARD_PATH = DATA_DIR / "coalitions" / "scorecard.json"
+SCORECARD_SCHEMA_PATH = REPO_ROOT / "schemas" / "scorecard.schema.json"
 # Profiles on hold (CHG-PW-003 fix 1) live in this subdirectory and/or carry status "on_hold".
 # They are kept for the record but are not part of any batch: dq and render skip them.
 HOLD_DIRNAME = "_hold"

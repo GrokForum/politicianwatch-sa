@@ -1,0 +1,1151 @@
+{
+ "schema_version": 1,
+ "as_of": "2026-12-09",
+ "term": "2026-2031",
+ "labels": [
+  "Proven",
+  "Established",
+  "Alleged",
+  "Disputed",
+  "Not established"
+ ],
+ "scope": "A council scorecard for South Africa's eight metropolitan municipalities after the 4 November 2026 local government elections: a check of one claim about the DA, the legal upper limits on councillor pay, a small set of delivery measures and the rules on declaring financial interests. Public offices and public records only. Data only: there is no public page for it yet.",
+ "related_links": [
+  {
+   "title": "ElectionSePush",
+   "url": "https://esp.info",
+   "use": "Link only. Not scraped and not used as a source."
+  }
+ ],
+ "claim_check": {
+  "claim": "In the metros, the DA finished in the top three with more than 30% of the votes, yet holds no executive mayor post.",
+  "parts": {
+   "top_three": "The DA was among the three parties with the most council seats.",
+   "over_30_percent": "The DA's share of the valid votes in the IEC seat calculation was above 30%.",
+   "no_da_mayor": "The executive mayor is not from the DA."
+  },
+  "vote_share_basis": "The DA's votes divided by the total valid votes cast for all parties (value A on the IEC seat calculation PDF). This is the total the IEC uses to allocate council seats. It is not the PR-ballot-only share, which was not used.",
+  "summary": {
+   "top_three": [
+    "JHB",
+    "TSH",
+    "EKU",
+    "CPT",
+    "ETH",
+    "NMB",
+    "BUF",
+    "MAN"
+   ],
+   "over_30_percent": [
+    "JHB",
+    "TSH",
+    "EKU",
+    "CPT",
+    "NMB",
+    "MAN"
+   ],
+   "no_da_mayor": [
+    "JHB",
+    "TSH",
+    "EKU",
+    "ETH",
+    "BUF",
+    "MAN"
+   ],
+   "claim_holds": [
+    "JHB",
+    "TSH",
+    "EKU",
+    "MAN"
+   ],
+   "claim_fails": [
+    {
+     "metro": "CPT",
+     "part": "no_da_mayor",
+     "reason": "The executive mayor, Geordin Hill-Lewis, is from the DA."
+    },
+    {
+     "metro": "ETH",
+     "part": "over_30_percent",
+     "reason": "The DA's share was 25.51%."
+    },
+    {
+     "metro": "NMB",
+     "part": "no_da_mayor",
+     "reason": "The executive mayor, Retief Odendaal, is from the DA."
+    },
+    {
+     "metro": "BUF",
+     "part": "over_30_percent",
+     "reason": "The DA's share was 16.87%."
+    }
+   ]
+  },
+  "verdict": "Partly true. The DA was in the top three in all eight metros and above 30% in six. It holds the executive mayor post in two metros (Cape Town and Nelson Mandela Bay), so 'no mayors' is wrong there. All three parts hold together in four metros: Johannesburg, Tshwane, Ekurhuleni and Mangaung.",
+  "label": "Established",
+  "label_note": "Seats, votes and shares are Proven from the IEC seat calculations. Executive mayors are Established from CoalitionWatch (two or more independent outlets each), so the combined verdict is Established."
+ },
+ "pay": {
+  "instrument": "Determination of Upper Limits of Salaries, Allowances and Benefits of Different Members of Municipal Councils",
+  "act": "Remuneration of Public Office Bearers Act, 1998 (Act No. 20 of 1998)",
+  "gazette_number": "55749",
+  "notice_number": "8194",
+  "gazette_date": "2026-11-17",
+  "signed_on": "2026-11-16",
+  "effective_from": "2026-07-01",
+  "financial_year": "2026/27",
+  "replaces": "Government Notice 7159, Government Gazette 54179 of 20 February 2026",
+  "pdf_sha256": "cba454880d106682689e6f429e06aad01ff3acc18b9b66bce380ac5300d28545",
+  "caveat": "Upper limit, not actual pay. The notice sets the most a council may pay each office in a year. A council sets actual pay by resolution, within these limits and with the MEC's concurrence, and may pay less.",
+  "basis": "Annual total remuneration package as the notice defines it (item 1): basic salary, motor vehicle allowance, housing allowance and the municipality's contributions under item 13. Allowances outside the package (for example cell phone and data, items 11 and 12) are not included.",
+  "grade": 6,
+  "grade_note": "The notice sets limits for grades 1 to 6. A council's grade follows from points for its total municipal income and its 2022 Census population (items 2 to 4). Each metro's grade is not established in this change; the figures below are the grade 6 limits, the highest in the notice, and apply only to a council that is grade 6.",
+  "ward_and_pr": "The notice sets limits by office and grade. It does not distinguish ward councillors from proportional representation councillors, so a ward and a PR councillor in the same office on the same council share the same upper limit.",
+  "roles": [
+   {
+    "role": "executive_mayor",
+    "notice_column": "Executive mayor or mayor",
+    "full_time_rand": 1716041,
+    "part_time_rand": 961905
+   },
+   {
+    "role": "speaker_or_deputy_executive_mayor",
+    "notice_column": "Speaker, deputy executive mayor or deputy mayor",
+    "full_time_rand": 1385901,
+    "part_time_rand": 813731
+   },
+   {
+    "role": "chief_whip_or_mmc",
+    "notice_column": "Member of the executive committee or mayoral committee, whip or chairperson of a subcouncil",
+    "full_time_rand": 1305503,
+    "part_time_rand": 728301
+   },
+   {
+    "role": "oversight_committee_chairperson",
+    "notice_column": "Chairperson of an oversight committee",
+    "full_time_rand": 1267207,
+    "part_time_rand": 706936
+   },
+   {
+    "role": "ordinary_councillor",
+    "notice_column": "Other part-time members",
+    "full_time_rand": null,
+    "part_time_rand": 642666,
+    "note": "The notice defines a full-time councillor as one elected or appointed to an office designated full-time under section 18(4) of the Structures Act, so it sets no full-time limit for an ordinary councillor."
+   }
+  ],
+  "label": "Proven",
+  "sources": [
+   {
+    "publisher": "Government Gazette No. 55749, Government Notice 8194 (Gazette Finder copy of the GPW issue)",
+    "source_url": "https://www.gazettefinder.co.za/gazettes/government-gazette/2026/55749/government-gazette-55749-2026-11-17.pdf",
+    "source_date": "2026-11-17",
+    "retrieved_at": "2026-12-09T18:16:55+02:00"
+   }
+  ]
+ },
+ "declared_interests": {
+  "rule": "Item 8 (Declaration of interests) of the Code of Conduct for Councillors, Schedule 7 to the Local Government: Municipal Structures Act, 1998, added by Act No. 3 of 2021 with effect from 1 November 2021.",
+  "summary": "Within 60 days of election or appointment, a councillor must declare in writing to the municipal manager the financial interests listed in item 8(1), such as shares, directorships, partnerships, trusts, other business interests, employment and remuneration, property interests, pensions, and subsidies, grants and sponsorships. Changes must be declared every year, and gifts above a prescribed amount must also be declared. The council decides which declared interests are made public (item 8(4)).",
+  "statute_note": "The brief refers to the Municipal Systems Act code. The City of Cape Town's copy of the Code states that it now sits in Schedule 7 to the Municipal Structures Act.",
+  "policy": "This scorecard records only the rule and whether each metro publishes a register. It does not extract or record any councillor's declared interests.",
+  "label": "Proven",
+  "sources": [
+   {
+    "publisher": "City of Cape Town (copy of the Code of Conduct for Councillors, Municipal Structures Act Schedule 7)",
+    "source_url": "https://www.capetown.gov.za/media/5qxd0k5d/code_of_conduct_for_councillors-1.pdf",
+    "source_date": "2023-03-23",
+    "retrieved_at": "2026-12-09T18:13:44+02:00"
+   }
+  ]
+ },
+ "metros": [
+  {
+   "id": "JHB",
+   "name": "City of Johannesburg",
+   "results": {
+    "total_seats": 270,
+    "total_valid_votes": 2478419,
+    "da_votes": 868028,
+    "da_share_pct": 35.02,
+    "da_seats": 91,
+    "da_ward_seats": 51,
+    "da_pr_seats": 40,
+    "da_rank_seats": 1,
+    "da_rank_votes": 1,
+    "top_three": [
+     {
+      "party": "DA",
+      "votes": 868028,
+      "seats": 91
+     },
+     {
+      "party": "ANC",
+      "votes": 503848,
+      "seats": 64
+     },
+     {
+      "party": "ActionSA",
+      "votes": 405202,
+      "seats": 42
+     }
+    ],
+    "printed_on": "2026-11-24",
+    "pdf_sha256": "602d39d80f394f36879273efbd2a370f734720b75b151483500197bb913e928b",
+    "label": "Proven",
+    "sources": [
+     {
+      "publisher": "Electoral Commission of South Africa (seat calculation detail)",
+      "source_url": "https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/GP/JHB.pdf",
+      "source_date": "2026-11-24",
+      "retrieved_at": "2026-12-09T18:13:45+02:00"
+     }
+    ]
+   },
+   "executive_mayor": {
+    "name": "Herman Mashaba",
+    "party": "ActionSA",
+    "label": "Established",
+    "from": "data/coalitions/coalitions.json"
+   },
+   "verdict": {
+    "top_three": true,
+    "over_30_percent": true,
+    "no_da_mayor": true,
+    "claim_holds": true,
+    "labels": {
+     "top_three": "Proven",
+     "over_30_percent": "Proven",
+     "no_da_mayor": "Established"
+    },
+    "label": "Established",
+    "text": "All three parts hold: the DA came first in seats (91 of 270 seats) with 35.02% of the votes, and the executive mayor is from ActionSA."
+   },
+   "delivery": {
+    "audit_outcome": {
+     "year": "2024-25",
+     "outcome": "Qualified",
+     "movement": "Regressed",
+     "basis": "separate financial statements of the municipality",
+     "label": "Proven",
+     "sources": [
+      {
+       "publisher": "Auditor-General of South Africa (MFMA 2024-25 consolidated report, municipality page)",
+       "source_url": "https://mfma-2025.agsa.co.za/municipality/3-city-of-johannesburg-metro",
+       "source_date": "2026-06-24",
+       "retrieved_at": "2026-12-09T18:13:52+02:00"
+      },
+      {
+       "publisher": "IOL (Business Report)",
+       "source_url": "https://iol.co.za/business-report/2026-06-25-ethekwini-bucks-metro-trend-with-unqualified-audit-but-ag-warns-of-governance-failures/",
+       "source_date": "2026-06-25",
+       "retrieved_at": "2026-12-09T18:16:07+02:00"
+      }
+     ],
+     "note": "Separate statements of the City only. IOL reports the Auditor-General's report as saying the consolidated statements of the City and its entities received an unqualified opinion."
+    },
+    "uifw_closing_balance": {
+     "year": "2024-25",
+     "unauthorised_rand": 350153000,
+     "irregular_rand": 7395389000,
+     "fruitless_and_wasteful_rand": 112627000,
+     "label": "Proven",
+     "sources": [
+      {
+       "publisher": "Auditor-General of South Africa (MFMA 2024-25 consolidated report, municipality page)",
+       "source_url": "https://mfma-2025.agsa.co.za/municipality/3-city-of-johannesburg-metro",
+       "source_date": "2026-06-24",
+       "retrieved_at": "2026-12-09T18:13:52+02:00"
+      }
+     ],
+     "note": "Closing balances as the Auditor-General's page shows them: amounts built up over years and not yet dealt with, not spending in one year."
+    },
+    "capital_spend": {
+     "value_pct": null,
+     "label": "Not established",
+     "sources": [],
+     "note": "Capital budget spent was not extracted from National Treasury data in this change."
+    },
+    "council_activity": {
+     "executive_mayor_elected_on": "2026-11-27",
+     "events_logged": 7,
+     "events_as_of": "2026-12-08",
+     "from": "data/coalitions/coalitions.json"
+    },
+    "hundred_day_plan": {
+     "status": "announced",
+     "label": "Established",
+     "sources": [
+      {
+       "publisher": "Mail & Guardian",
+       "source_url": "https://mg.co.za/news/south-africa/2026-12-07-water-electricity-and-infrastructure-top-mashaba-s-100-day-plan-for-joburg/",
+       "source_date": "2026-12-07",
+       "retrieved_at": "2026-12-09T18:14:16+02:00"
+      },
+      {
+       "publisher": "Daily Maverick",
+       "source_url": "https://www.dailymaverick.co.za/article/2026-12-07-joburg-has-eight-days-of-cash-left-as-mashaba-unveils-100-day-action-plan/",
+       "source_date": "2026-12-07",
+       "retrieved_at": "2026-12-09T18:14:17+02:00"
+      }
+     ],
+     "note": "The executive mayor announced a 100-day action plan on 7 December 2026 (Mail & Guardian, Daily Maverick). A published plan document was not found; its targets are not recorded here."
+    }
+   },
+   "interests_register": {
+    "status": "Unknown",
+    "url": null,
+    "label": "Not established",
+    "sources": [],
+    "note": "No public register of councillors' financial interests for the 2026-2031 council was found at this check."
+   }
+  },
+  {
+   "id": "TSH",
+   "name": "City of Tshwane",
+   "results": {
+    "total_seats": 214,
+    "total_valid_votes": 1784003,
+    "da_votes": 615694,
+    "da_share_pct": 34.51,
+    "da_seats": 74,
+    "da_ward_seats": 37,
+    "da_pr_seats": 37,
+    "da_rank_seats": 1,
+    "da_rank_votes": 1,
+    "top_three": [
+     {
+      "party": "DA",
+      "votes": 615694,
+      "seats": 74
+     },
+     {
+      "party": "ActionSA",
+      "votes": 395327,
+      "seats": 48
+     },
+     {
+      "party": "ANC",
+      "votes": 362268,
+      "seats": 44
+     }
+    ],
+    "printed_on": "2026-11-19",
+    "pdf_sha256": "1b573c4d94999bae50716ca69bfdcfe2f5127f7e5bc65cd77ff8624a8633de8f",
+    "label": "Proven",
+    "sources": [
+     {
+      "publisher": "Electoral Commission of South Africa (seat calculation detail)",
+      "source_url": "https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/GP/TSH.pdf",
+      "source_date": "2026-11-19",
+      "retrieved_at": "2026-12-09T18:13:46+02:00"
+     }
+    ]
+   },
+   "executive_mayor": {
+    "name": "Nasiphi Moya",
+    "party": "ActionSA",
+    "label": "Established",
+    "from": "data/coalitions/coalitions.json"
+   },
+   "verdict": {
+    "top_three": true,
+    "over_30_percent": true,
+    "no_da_mayor": true,
+    "claim_holds": true,
+    "labels": {
+     "top_three": "Proven",
+     "over_30_percent": "Proven",
+     "no_da_mayor": "Established"
+    },
+    "label": "Established",
+    "text": "All three parts hold: the DA came first in seats (74 of 214 seats) with 34.51% of the votes, and the executive mayor is from ActionSA."
+   },
+   "delivery": {
+    "audit_outcome": {
+     "year": "2024-25",
+     "outcome": "Qualified",
+     "movement": "Unchanged",
+     "basis": "separate financial statements of the municipality",
+     "label": "Proven",
+     "sources": [
+      {
+       "publisher": "Auditor-General of South Africa (MFMA 2024-25 consolidated report, municipality page)",
+       "source_url": "https://mfma-2025.agsa.co.za/municipality/3-city-of-tshwane-metro",
+       "source_date": "2026-06-24",
+       "retrieved_at": "2026-12-09T18:13:53+02:00"
+      }
+     ]
+    },
+    "uifw_closing_balance": {
+     "year": "2024-25",
+     "unauthorised_rand": 3444077511,
+     "irregular_rand": 18006603277,
+     "fruitless_and_wasteful_rand": 1392125917,
+     "label": "Proven",
+     "sources": [
+      {
+       "publisher": "Auditor-General of South Africa (MFMA 2024-25 consolidated report, municipality page)",
+       "source_url": "https://mfma-2025.agsa.co.za/municipality/3-city-of-tshwane-metro",
+       "source_date": "2026-06-24",
+       "retrieved_at": "2026-12-09T18:13:53+02:00"
+      }
+     ],
+     "note": "Closing balances as the Auditor-General's page shows them: amounts built up over years and not yet dealt with, not spending in one year."
+    },
+    "capital_spend": {
+     "value_pct": null,
+     "label": "Not established",
+     "sources": [],
+     "note": "Capital budget spent was not extracted from National Treasury data in this change."
+    },
+    "council_activity": {
+     "executive_mayor_elected_on": "2026-11-26",
+     "events_logged": 4,
+     "events_as_of": "2026-12-08",
+     "from": "data/coalitions/coalitions.json"
+    },
+    "hundred_day_plan": {
+     "status": "promised",
+     "label": "Not established",
+     "sources": [
+      {
+       "publisher": "Politicsweb",
+       "source_url": "https://www.politicsweb.co.za/news/tshwane-to-get-100-day-programme-of-action-nasiphi-moya",
+       "source_date": "2026-11-26",
+       "retrieved_at": "2026-12-09T18:14:17+02:00"
+      }
+     ],
+     "note": "Politicsweb carries the executive mayor's 26 November 2026 statement that a 100-day programme of action will follow once the mayoral committee is in place. No published programme was found at this check."
+    }
+   },
+   "interests_register": {
+    "status": "Unknown",
+    "url": null,
+    "label": "Not established",
+    "sources": [],
+    "note": "No public register of councillors' financial interests for the 2026-2031 council was found at this check."
+   }
+  },
+  {
+   "id": "EKU",
+   "name": "City of Ekurhuleni",
+   "results": {
+    "total_seats": 224,
+    "total_valid_votes": 1767499,
+    "da_votes": 544829,
+    "da_share_pct": 30.82,
+    "da_seats": 66,
+    "da_ward_seats": 34,
+    "da_pr_seats": 32,
+    "da_rank_seats": 1,
+    "da_rank_votes": 1,
+    "top_three": [
+     {
+      "party": "DA",
+      "votes": 544829,
+      "seats": 66
+     },
+     {
+      "party": "ANC",
+      "votes": 392563,
+      "seats": 59
+     },
+     {
+      "party": "ActionSA",
+      "votes": 328455,
+      "seats": 40
+     }
+    ],
+    "printed_on": "2026-11-20",
+    "pdf_sha256": "5af0646ace670407f0878f951edcfaa4361c1738dbaf29a09c6ebf1f29cdf3f7",
+    "label": "Proven",
+    "sources": [
+     {
+      "publisher": "Electoral Commission of South Africa (seat calculation detail)",
+      "source_url": "https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/GP/EKU.pdf",
+      "source_date": "2026-11-20",
+      "retrieved_at": "2026-12-09T18:13:46+02:00"
+     }
+    ]
+   },
+   "executive_mayor": {
+    "name": "Mziyanda Mketsu",
+    "party": "ANC",
+    "label": "Established",
+    "from": "data/coalitions/coalitions.json"
+   },
+   "verdict": {
+    "top_three": true,
+    "over_30_percent": true,
+    "no_da_mayor": true,
+    "claim_holds": true,
+    "labels": {
+     "top_three": "Proven",
+     "over_30_percent": "Proven",
+     "no_da_mayor": "Established"
+    },
+    "label": "Established",
+    "text": "All three parts hold: the DA came first in seats (66 of 224 seats) with 30.82% of the votes, and the executive mayor is from the ANC."
+   },
+   "delivery": {
+    "audit_outcome": {
+     "year": "2024-25",
+     "outcome": "Qualified",
+     "movement": "Regressed",
+     "basis": "separate financial statements of the municipality",
+     "label": "Proven",
+     "sources": [
+      {
+       "publisher": "Auditor-General of South Africa (MFMA 2024-25 consolidated report, municipality page)",
+       "source_url": "https://mfma-2025.agsa.co.za/municipality/3-city-of-ekurhuleni-metro",
+       "source_date": "2026-06-24",
+       "retrieved_at": "2026-12-09T18:13:53+02:00"
+      }
+     ]
+    },
+    "uifw_closing_balance": {
+     "year": "2024-25",
+     "unauthorised_rand": 397107942,
+     "irregular_rand": 1083092466,
+     "fruitless_and_wasteful_rand": 68766931,
+     "label": "Proven",
+     "sources": [
+      {
+       "publisher": "Auditor-General of South Africa (MFMA 2024-25 consolidated report, municipality page)",
+       "source_url": "https://mfma-2025.agsa.co.za/municipality/3-city-of-ekurhuleni-metro",
+       "source_date": "2026-06-24",
+       "retrieved_at": "2026-12-09T18:13:53+02:00"
+      }
+     ],
+     "note": "Closing balances as the Auditor-General's page shows them: amounts built up over years and not yet dealt with, not spending in one year."
+    },
+    "capital_spend": {
+     "value_pct": null,
+     "label": "Not established",
+     "sources": [],
+     "note": "Capital budget spent was not extracted from National Treasury data in this change."
+    },
+    "council_activity": {
+     "executive_mayor_elected_on": "2026-11-27",
+     "events_logged": 6,
+     "events_as_of": "2026-12-08",
+     "from": "data/coalitions/coalitions.json"
+    },
+    "hundred_day_plan": {
+     "status": "not_found",
+     "label": "Not established",
+     "sources": [],
+     "note": "No published 100-day plan was found from an allowed source at this check."
+    }
+   },
+   "interests_register": {
+    "status": "Unknown",
+    "url": null,
+    "label": "Not established",
+    "sources": [],
+    "note": "No public register of councillors' financial interests for the 2026-2031 council was found at this check."
+   }
+  },
+  {
+   "id": "CPT",
+   "name": "City of Cape Town",
+   "results": {
+    "total_seats": 235,
+    "total_valid_votes": 2306731,
+    "da_votes": 1304818,
+    "da_share_pct": 56.57,
+    "da_seats": 133,
+    "da_ward_seats": 86,
+    "da_pr_seats": 47,
+    "da_rank_seats": 1,
+    "da_rank_votes": 1,
+    "top_three": [
+     {
+      "party": "DA",
+      "votes": 1304818,
+      "seats": 133
+     },
+     {
+      "party": "ANC",
+      "votes": 322662,
+      "seats": 33
+     },
+     {
+      "party": "PA",
+      "votes": 87103,
+      "seats": 9
+     }
+    ],
+    "printed_on": "2026-11-07",
+    "pdf_sha256": "a57c299e7a2cb8db8e83001241dc4e939be142fee92a7f71fa18c78413fa2637",
+    "label": "Proven",
+    "sources": [
+     {
+      "publisher": "Electoral Commission of South Africa (seat calculation detail)",
+      "source_url": "https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/WP/CPT.pdf",
+      "source_date": "2026-11-07",
+      "retrieved_at": "2026-12-09T18:13:47+02:00"
+     }
+    ]
+   },
+   "executive_mayor": {
+    "name": "Geordin Hill-Lewis",
+    "party": "DA",
+    "label": "Established",
+    "from": "data/coalitions/coalitions.json"
+   },
+   "verdict": {
+    "top_three": true,
+    "over_30_percent": true,
+    "no_da_mayor": false,
+    "claim_holds": false,
+    "labels": {
+     "top_three": "Proven",
+     "over_30_percent": "Proven",
+     "no_da_mayor": "Established"
+    },
+    "label": "Established",
+    "text": "The claim is wrong here. The DA came first in seats (133 of 235 seats) with 56.57%, and the executive mayor, Geordin Hill-Lewis, is from the DA."
+   },
+   "delivery": {
+    "audit_outcome": {
+     "year": "2024-25",
+     "outcome": "Unqualified with findings",
+     "movement": "Regressed",
+     "basis": "separate financial statements of the municipality",
+     "label": "Proven",
+     "sources": [
+      {
+       "publisher": "Auditor-General of South Africa (MFMA 2024-25 consolidated report, municipality page)",
+       "source_url": "https://mfma-2025.agsa.co.za/municipality/9-city-of-cape-town-metro",
+       "source_date": "2026-06-24",
+       "retrieved_at": "2026-12-09T18:13:54+02:00"
+      }
+     ]
+    },
+    "uifw_closing_balance": {
+     "year": "2024-25",
+     "unauthorised_rand": 0,
+     "irregular_rand": 40086000,
+     "fruitless_and_wasteful_rand": 0,
+     "label": "Proven",
+     "sources": [
+      {
+       "publisher": "Auditor-General of South Africa (MFMA 2024-25 consolidated report, municipality page)",
+       "source_url": "https://mfma-2025.agsa.co.za/municipality/9-city-of-cape-town-metro",
+       "source_date": "2026-06-24",
+       "retrieved_at": "2026-12-09T18:13:54+02:00"
+      }
+     ],
+     "note": "Closing balances as the Auditor-General's page shows them: amounts built up over years and not yet dealt with, not spending in one year."
+    },
+    "capital_spend": {
+     "value_pct": null,
+     "label": "Not established",
+     "sources": [],
+     "note": "Capital budget spent was not extracted from National Treasury data in this change."
+    },
+    "council_activity": {
+     "executive_mayor_elected_on": "2026-11-19",
+     "events_logged": 1,
+     "events_as_of": "2026-12-08",
+     "from": "data/coalitions/coalitions.json"
+    },
+    "hundred_day_plan": {
+     "status": "not_found",
+     "label": "Not established",
+     "sources": [],
+     "note": "No published 100-day plan was found from an allowed source at this check."
+    }
+   },
+   "interests_register": {
+    "status": "Unknown",
+    "url": null,
+    "label": "Not established",
+    "sources": [],
+    "note": "No public register of councillors' financial interests for the 2026-2031 council was found at this check."
+   }
+  },
+  {
+   "id": "ETH",
+   "name": "eThekwini Municipality",
+   "results": {
+    "total_seats": 223,
+    "total_valid_votes": 2015125,
+    "da_votes": 514159,
+    "da_share_pct": 25.51,
+    "da_seats": 57,
+    "da_ward_seats": 33,
+    "da_pr_seats": 24,
+    "da_rank_seats": 2,
+    "da_rank_votes": 2,
+    "top_three": [
+     {
+      "party": "MK",
+      "votes": 773436,
+      "seats": 86
+     },
+     {
+      "party": "DA",
+      "votes": 514159,
+      "seats": 57
+     },
+     {
+      "party": "ANC",
+      "votes": 331606,
+      "seats": 37
+     }
+    ],
+    "printed_on": "2026-11-19",
+    "pdf_sha256": "1087e8f07b5fe3012968a0d2c90d025e33a9eb903fc74d786f7e06a7031cbfa2",
+    "label": "Proven",
+    "sources": [
+     {
+      "publisher": "Electoral Commission of South Africa (seat calculation detail)",
+      "source_url": "https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/KN/ETH.pdf",
+      "source_date": "2026-11-19",
+      "retrieved_at": "2026-12-09T18:13:48+02:00"
+     }
+    ]
+   },
+   "executive_mayor": {
+    "name": "Mxolisi Phakathi",
+    "party": "MK",
+    "label": "Established",
+    "from": "data/coalitions/coalitions.json"
+   },
+   "verdict": {
+    "top_three": true,
+    "over_30_percent": false,
+    "no_da_mayor": true,
+    "claim_holds": false,
+    "labels": {
+     "top_three": "Proven",
+     "over_30_percent": "Proven",
+     "no_da_mayor": "Established"
+    },
+    "label": "Established",
+    "text": "The claim fails on the 30% part. The DA came second in seats (57 of 223 seats) with 25.51%, below 30%. The executive mayor is from the MK Party, so the no-DA-mayor part holds."
+   },
+   "delivery": {
+    "audit_outcome": {
+     "year": "2024-25",
+     "outcome": "Unqualified with findings",
+     "movement": "Unchanged",
+     "basis": "separate financial statements of the municipality",
+     "label": "Proven",
+     "sources": [
+      {
+       "publisher": "Auditor-General of South Africa (MFMA 2024-25 consolidated report, municipality page)",
+       "source_url": "https://mfma-2025.agsa.co.za/municipality/4-ethekwini-metro",
+       "source_date": "2026-06-24",
+       "retrieved_at": "2026-12-09T18:13:54+02:00"
+      }
+     ]
+    },
+    "uifw_closing_balance": {
+     "year": "2024-25",
+     "unauthorised_rand": 0,
+     "irregular_rand": 3246276000,
+     "fruitless_and_wasteful_rand": 81464000,
+     "label": "Proven",
+     "sources": [
+      {
+       "publisher": "Auditor-General of South Africa (MFMA 2024-25 consolidated report, municipality page)",
+       "source_url": "https://mfma-2025.agsa.co.za/municipality/4-ethekwini-metro",
+       "source_date": "2026-06-24",
+       "retrieved_at": "2026-12-09T18:13:54+02:00"
+      }
+     ],
+     "note": "Closing balances as the Auditor-General's page shows them: amounts built up over years and not yet dealt with, not spending in one year."
+    },
+    "capital_spend": {
+     "value_pct": null,
+     "label": "Not established",
+     "sources": [],
+     "note": "Capital budget spent was not extracted from National Treasury data in this change."
+    },
+    "council_activity": {
+     "executive_mayor_elected_on": "2026-11-27",
+     "events_logged": 3,
+     "events_as_of": "2026-12-08",
+     "from": "data/coalitions/coalitions.json"
+    },
+    "hundred_day_plan": {
+     "status": "not_found",
+     "label": "Not established",
+     "sources": [],
+     "note": "No published 100-day plan was found from an allowed source at this check."
+    }
+   },
+   "interests_register": {
+    "status": "Unknown",
+    "url": null,
+    "label": "Not established",
+    "sources": [],
+    "note": "No public register of councillors' financial interests for the 2026-2031 council was found at this check."
+   }
+  },
+  {
+   "id": "NMB",
+   "name": "Nelson Mandela Bay Metropolitan Municipality",
+   "results": {
+    "total_seats": 120,
+    "total_valid_votes": 651572,
+    "da_votes": 289529,
+    "da_share_pct": 44.44,
+    "da_seats": 53,
+    "da_ward_seats": 28,
+    "da_pr_seats": 25,
+    "da_rank_seats": 1,
+    "da_rank_votes": 1,
+    "top_three": [
+     {
+      "party": "DA",
+      "votes": 289529,
+      "seats": 53
+     },
+     {
+      "party": "ANC",
+      "votes": 167001,
+      "seats": 32
+     },
+     {
+      "party": "EFF",
+      "votes": 36363,
+      "seats": 7
+     }
+    ],
+    "printed_on": "2026-11-07",
+    "pdf_sha256": "b97bb2268a1fa744160ef991e68f096d153f73a5e156ad6429830c4692136fa4",
+    "label": "Proven",
+    "sources": [
+     {
+      "publisher": "Electoral Commission of South Africa (seat calculation detail)",
+      "source_url": "https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/EC/NMA.pdf",
+      "source_date": "2026-11-07",
+      "retrieved_at": "2026-12-09T18:13:49+02:00"
+     }
+    ]
+   },
+   "executive_mayor": {
+    "name": "Retief Odendaal",
+    "party": "DA",
+    "label": "Established",
+    "from": "data/coalitions/coalitions.json"
+   },
+   "verdict": {
+    "top_three": true,
+    "over_30_percent": true,
+    "no_da_mayor": false,
+    "claim_holds": false,
+    "labels": {
+     "top_three": "Proven",
+     "over_30_percent": "Proven",
+     "no_da_mayor": "Established"
+    },
+    "label": "Established",
+    "text": "The claim is wrong here. The DA came first in seats (53 of 120 seats) with 44.44%, and the executive mayor, Retief Odendaal, is from the DA."
+   },
+   "delivery": {
+    "audit_outcome": {
+     "year": "2024-25",
+     "outcome": "Qualified",
+     "movement": "Unchanged",
+     "basis": "separate financial statements of the municipality",
+     "label": "Proven",
+     "sources": [
+      {
+       "publisher": "Auditor-General of South Africa (MFMA 2024-25 consolidated report, municipality page)",
+       "source_url": "https://mfma-2025.agsa.co.za/municipality/1-nelson-mandela-bay-metro",
+       "source_date": "2026-06-24",
+       "retrieved_at": "2026-12-09T18:13:54+02:00"
+      }
+     ]
+    },
+    "uifw_closing_balance": {
+     "year": "2024-25",
+     "unauthorised_rand": 3099824090,
+     "irregular_rand": 24277162763,
+     "fruitless_and_wasteful_rand": 710028272,
+     "label": "Proven",
+     "sources": [
+      {
+       "publisher": "Auditor-General of South Africa (MFMA 2024-25 consolidated report, municipality page)",
+       "source_url": "https://mfma-2025.agsa.co.za/municipality/1-nelson-mandela-bay-metro",
+       "source_date": "2026-06-24",
+       "retrieved_at": "2026-12-09T18:13:54+02:00"
+      }
+     ],
+     "note": "Closing balances as the Auditor-General's page shows them: amounts built up over years and not yet dealt with, not spending in one year."
+    },
+    "capital_spend": {
+     "value_pct": null,
+     "label": "Not established",
+     "sources": [],
+     "note": "Capital budget spent was not extracted from National Treasury data in this change."
+    },
+    "council_activity": {
+     "executive_mayor_elected_on": "2026-11-27",
+     "events_logged": 1,
+     "events_as_of": "2026-12-08",
+     "from": "data/coalitions/coalitions.json"
+    },
+    "hundred_day_plan": {
+     "status": "not_found",
+     "label": "Not established",
+     "sources": [],
+     "note": "No published 100-day plan was found from an allowed source at this check."
+    }
+   },
+   "interests_register": {
+    "status": "Unknown",
+    "url": null,
+    "label": "Not established",
+    "sources": [],
+    "note": "No public register of councillors' financial interests for the 2026-2031 council was found at this check."
+   }
+  },
+  {
+   "id": "BUF",
+   "name": "Buffalo City Metropolitan Municipality",
+   "results": {
+    "total_seats": 100,
+    "total_valid_votes": 496965,
+    "da_votes": 83824,
+    "da_share_pct": 16.87,
+    "da_seats": 17,
+    "da_ward_seats": 6,
+    "da_pr_seats": 11,
+    "da_rank_seats": 3,
+    "da_rank_votes": 3,
+    "top_three": [
+     {
+      "party": "ANC",
+      "votes": 208573,
+      "seats": 42
+     },
+     {
+      "party": "UDM",
+      "votes": 91463,
+      "seats": 19
+     },
+     {
+      "party": "DA",
+      "votes": 83824,
+      "seats": 17
+     }
+    ],
+    "printed_on": "2026-11-07",
+    "pdf_sha256": "1b061a16a6ab5958add24728a36d6abad17d5b3e5a43c96fc1c66d1826dbe850",
+    "label": "Proven",
+    "sources": [
+     {
+      "publisher": "Electoral Commission of South Africa (seat calculation detail)",
+      "source_url": "https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/EC/BUF.pdf",
+      "source_date": "2026-11-07",
+      "retrieved_at": "2026-12-09T18:13:50+02:00"
+     }
+    ]
+   },
+   "executive_mayor": {
+    "name": "Princess Faku",
+    "party": "ANC",
+    "label": "Established",
+    "from": "data/coalitions/coalitions.json"
+   },
+   "verdict": {
+    "top_three": true,
+    "over_30_percent": false,
+    "no_da_mayor": true,
+    "claim_holds": false,
+    "labels": {
+     "top_three": "Proven",
+     "over_30_percent": "Proven",
+     "no_da_mayor": "Established"
+    },
+    "label": "Established",
+    "text": "The claim fails on the 30% part. The DA came third in seats (17 of 100 seats) with 16.87%, below 30%. The executive mayor is from the ANC, so the no-DA-mayor part holds."
+   },
+   "delivery": {
+    "audit_outcome": {
+     "year": "2024-25",
+     "outcome": "Qualified",
+     "movement": "Unchanged",
+     "basis": "separate financial statements of the municipality",
+     "label": "Proven",
+     "sources": [
+      {
+       "publisher": "Auditor-General of South Africa (MFMA 2024-25 consolidated report, municipality page)",
+       "source_url": "https://mfma-2025.agsa.co.za/municipality/1-buffalo-city-metro",
+       "source_date": "2026-06-24",
+       "retrieved_at": "2026-12-09T18:13:55+02:00"
+      }
+     ]
+    },
+    "uifw_closing_balance": {
+     "year": "2024-25",
+     "unauthorised_rand": 646822778,
+     "irregular_rand": 11628544224,
+     "fruitless_and_wasteful_rand": 6604490,
+     "label": "Proven",
+     "sources": [
+      {
+       "publisher": "Auditor-General of South Africa (MFMA 2024-25 consolidated report, municipality page)",
+       "source_url": "https://mfma-2025.agsa.co.za/municipality/1-buffalo-city-metro",
+       "source_date": "2026-06-24",
+       "retrieved_at": "2026-12-09T18:13:55+02:00"
+      }
+     ],
+     "note": "Closing balances as the Auditor-General's page shows them: amounts built up over years and not yet dealt with, not spending in one year."
+    },
+    "capital_spend": {
+     "value_pct": null,
+     "label": "Not established",
+     "sources": [],
+     "note": "Capital budget spent was not extracted from National Treasury data in this change."
+    },
+    "council_activity": {
+     "executive_mayor_elected_on": "2026-11-24",
+     "events_logged": 1,
+     "events_as_of": "2026-12-08",
+     "from": "data/coalitions/coalitions.json"
+    },
+    "hundred_day_plan": {
+     "status": "not_found",
+     "label": "Not established",
+     "sources": [],
+     "note": "No published 100-day plan was found from an allowed source at this check."
+    }
+   },
+   "interests_register": {
+    "status": "Unknown",
+    "url": null,
+    "label": "Not established",
+    "sources": [],
+    "note": "No public register of councillors' financial interests for the 2026-2031 council was found at this check."
+   }
+  },
+  {
+   "id": "MAN",
+   "name": "Mangaung Metropolitan Municipality",
+   "results": {
+    "total_seats": 101,
+    "total_valid_votes": 447055,
+    "da_votes": 150324,
+    "da_share_pct": 33.63,
+    "da_seats": 34,
+    "da_ward_seats": 14,
+    "da_pr_seats": 20,
+    "da_rank_seats": 2,
+    "da_rank_votes": 2,
+    "top_three": [
+     {
+      "party": "ANC",
+      "votes": 152153,
+      "seats": 35
+     },
+     {
+      "party": "DA",
+      "votes": 150324,
+      "seats": 34
+     },
+     {
+      "party": "EFF",
+      "votes": 38555,
+      "seats": 9
+     }
+    ],
+    "printed_on": "2026-11-18",
+    "pdf_sha256": "77a12f5f53a2e7ced42c9443851dede3a3695daaa75c467ab3fce560c71d619d",
+    "label": "Proven",
+    "sources": [
+     {
+      "publisher": "Electoral Commission of South Africa (seat calculation detail)",
+      "source_url": "https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/FS/MAN.pdf",
+      "source_date": "2026-11-18",
+      "retrieved_at": "2026-12-09T18:13:51+02:00"
+     }
+    ]
+   },
+   "executive_mayor": {
+    "name": "Vumile Nikelo",
+    "party": "ANC",
+    "label": "Established",
+    "from": "data/coalitions/coalitions.json"
+   },
+   "verdict": {
+    "top_three": true,
+    "over_30_percent": true,
+    "no_da_mayor": true,
+    "claim_holds": true,
+    "labels": {
+     "top_three": "Proven",
+     "over_30_percent": "Proven",
+     "no_da_mayor": "Established"
+    },
+    "label": "Established",
+    "text": "All three parts hold: the DA came second in seats (34 of 101 seats) with 33.63% of the votes, and the executive mayor is from the ANC."
+   },
+   "delivery": {
+    "audit_outcome": {
+     "year": "2024-25",
+     "outcome": "Qualified",
+     "movement": "Unchanged",
+     "basis": "separate financial statements of the municipality",
+     "label": "Proven",
+     "sources": [
+      {
+       "publisher": "Auditor-General of South Africa (MFMA 2024-25 consolidated report, municipality page)",
+       "source_url": "https://mfma-2025.agsa.co.za/municipality/2-mangaung-metro",
+       "source_date": "2026-06-24",
+       "retrieved_at": "2026-12-09T18:13:55+02:00"
+      }
+     ]
+    },
+    "uifw_closing_balance": {
+     "year": "2024-25",
+     "unauthorised_rand": 8925500124,
+     "irregular_rand": 3659186577,
+     "fruitless_and_wasteful_rand": 283840361,
+     "label": "Proven",
+     "sources": [
+      {
+       "publisher": "Auditor-General of South Africa (MFMA 2024-25 consolidated report, municipality page)",
+       "source_url": "https://mfma-2025.agsa.co.za/municipality/2-mangaung-metro",
+       "source_date": "2026-06-24",
+       "retrieved_at": "2026-12-09T18:13:55+02:00"
+      }
+     ],
+     "note": "Closing balances as the Auditor-General's page shows them: amounts built up over years and not yet dealt with, not spending in one year."
+    },
+    "capital_spend": {
+     "value_pct": null,
+     "label": "Not established",
+     "sources": [],
+     "note": "Capital budget spent was not extracted from National Treasury data in this change."
+    },
+    "council_activity": {
+     "executive_mayor_elected_on": "2026-11-27",
+     "events_logged": 1,
+     "events_as_of": "2026-12-08",
+     "from": "data/coalitions/coalitions.json"
+    },
+    "hundred_day_plan": {
+     "status": "not_found",
+     "label": "Not established",
+     "sources": [],
+     "note": "No published 100-day plan was found from an allowed source at this check."
+    }
+   },
+   "interests_register": {
+    "status": "Unknown",
+    "url": null,
+    "label": "Not established",
+    "sources": [],
+    "note": "No public register of councillors' financial interests for the 2026-2031 council was found at this check."
+   }
+  }
+ ]
+}
