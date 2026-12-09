@@ -21,7 +21,7 @@ The owner asked for a council scorecard for the eight metros: a check of a claim
 - `pwatch/cli.py`, `pwatch/settings.py`: `pwatch dq` runs the scorecard gate (new `--scorecard` option) and reports `scorecard_metros`.
 - `tests/test_scorecard.py` (new): data, gate and schema tests.
 - `docs/council-scorecard.md` (new): method, labels, the pay caveat, the tables and what is not measured yet.
-- `data/sources.json`, `docs/allowed-sources.md`: one addition, `agsa.co.za` tier 1 (the owner named the Auditor-General as a primary source on 9 December 2026). Please confirm in review.
+- `data/sources.json`, `docs/allowed-sources.md`: one addition, `agsa.co.za` tier 1. Owner decision, 9 Dec 2026, 18:32 SAST: "Yes, add agsa.co.za as tier 1".
 - `data/raw/manifest.jsonl`: fetch rows for the sources used, 9 December 2026. One row is a gov.za copy of the same Gazette notice fetched for cross-checking; it is not cited.
 - `itil/registers/change-log.md` and `STATUS.md`: one row each.
 
@@ -47,3 +47,13 @@ Leave the pull request unmerged, or `git revert` the merge (back to base `b2450c
 
 - Each metro's remuneration grade, actual councillor pay, capital budget spent, and interests registers for the new term are not established; see `docs/council-scorecard.md`.
 - The Engineering News report on political posts and other CoalitionWatch daily items are out of scope here.
+
+## Review fixes (one forward commit after head 73fa0611)
+
+- dq coupling: a new event in `coalitions.json` no longer makes `pwatch dq` fail. The scorecard's `events_logged` count is a snapshot (as at the coalitions date, 8 December 2026); when it differs from `coalitions.json`, `scorecard_warnings` reports it as a dq warning, so a daily sweep does not have to touch `scorecard.json` and the nightly or daily edition is not blocked. The count must still be a non-negative integer, and the mayor cross-checks still fail on a mismatch. Tests updated: a new coalitions event gives a warning, not a failure.
+- Tests pin the Auditor-General data the way the pay figures are pinned: all eight 2024-25 outcomes and movements, the audit year, the unauthorised, irregular and fruitless and wasteful closing balances, and the eight IEC value A totals used for the DA share.
+- Docs: the DA-share basis is stated as the DA's votes as a share of the total valid votes cast for all parties in the IEC seat calculation (value A), which combines the PR ballot and the ward ballot and counts parties only (votes for independent ward candidates are not included). The basis field in `scorecard.json` uses the same wording.
+- Owner answers, 9 December 2026 18:32 SAST. Registry: Owner decision, 9 Dec 2026, 18:32 SAST: "Yes, add agsa.co.za as tier 1". Recorded in `data/sources.json`, `docs/allowed-sources.md` and `docs/council-scorecard.md`. Claim wording: "Keep it as 'in the metros' and show the exceptions". The claim stays "In the metros, the DA finished in the top three with more than 30% of the votes, yet holds no executive mayor post." Its exceptions are spelled out in `claim_check.exceptions` (data), the docs and the PR body: the DA is under 30% in eThekwini (25.51%) and Buffalo City (16.87%), and it holds the mayoralty in Cape Town and Nelson Mandela Bay. The gate checks that the exceptions list names every metro where the claim fails.
+- Reviewer fixes in the same commit:
+  - Provenance: the eight Auditor-General municipality page fetches logged earlier are about 2 KB JavaScript shell pages, so they do not hold the figures. Eight new manifest rows log the site's public data feed (`https://mfma-2025.agsa.co.za/api/municipalities/<slug>`), with URL, fetch time, SHA-256 and size for each metro; the stored feed copies match the recorded outcomes, movements and balances for all eight. The human page URL stays as the citation link in `scorecard.json`.
+  - Gate pins: `pay.grade` (6), the eight Auditor-General outcomes, movements, audit years and expenditure closing balances, `da_rank_seats` (also cross-checked against the seat rows in `coalitions.json`) and the `claim_check.verdict` text. The coalitions-drift check stays a warning.

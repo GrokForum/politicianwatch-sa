@@ -74,6 +74,7 @@
         "vote_share_basis",
         "summary",
         "verdict",
+        "exceptions",
         "label",
         "label_note"
       ],
@@ -174,6 +175,14 @@
         "verdict": {
           "type": "string",
           "minLength": 1
+        },
+        "exceptions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         },
         "label": {
           "$ref": "#/$defs/label"

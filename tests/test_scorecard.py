@@ -21,6 +21,7 @@ from pwatch.scorecard import (
     REGISTER_STATUSES,
     check_scorecard,
     load_scorecard,
+    scorecard_warnings,
 )
 from pwatch.settings import REPO_ROOT, SCORECARD_PATH, SCORECARD_SCHEMA_PATH
 
@@ -112,6 +113,78 @@ def test_pay_is_proven_from_the_gazette_and_says_upper_limit(doc) -> None:
     assert "does not distinguish ward" in pay["ward_and_pr"]
 
 
+def test_auditor_general_data_is_pinned(doc) -> None:
+    want = {  # outcome, movement, (unauthorised, irregular, fruitless and wasteful) closing balance in rand
+        "JHB": ("Qualified", "Regressed", (350153000, 7395389000, 112627000)),
+        "TSH": ("Qualified", "Unchanged", (3444077511, 18006603277, 1392125917)),
+        "EKU": ("Qualified", "Regressed", (397107942, 1083092466, 68766931)),
+        "CPT": ("Unqualified with findings", "Regressed", (0, 40086000, 0)),
+        "ETH": ("Unqualified with findings", "Unchanged", (0, 3246276000, 81464000)),
+        "NMB": ("Qualified", "Unchanged", (3099824090, 24277162763, 710028272)),
+        "BUF": ("Qualified", "Unchanged", (646822778, 11628544224, 6604490)),
+        "MAN": ("Qualified", "Unchanged", (8925500124, 3659186577, 283840361)),
+    }
+    assert sorted(want) == sorted(METRO_IDS)
+    for mid, (outcome, movement, uifw) in want.items():
+        d = metro(doc, mid)["delivery"]
+        a, u = d["audit_outcome"], d["uifw_closing_balance"]
+        assert a["year"] == "2024-25" and u["year"] == "2024-25", mid
+        assert (a["outcome"], a["movement"]) == (outcome, movement), mid
+        assert (u["unauthorised_rand"], u["irregular_rand"], u["fruitless_and_wasteful_rand"]) == uifw, mid
+        assert a["label"] == "Proven" and u["label"] == "Proven", mid
+
+
+def test_iec_total_valid_votes_a_is_pinned(doc) -> None:
+    want = {  # value A: total valid votes cast for all parties in the IEC seat calculation
+        "JHB": 2478419,
+        "TSH": 1784003,
+        "EKU": 1767499,
+        "CPT": 2306731,
+        "ETH": 2015125,
+        "NMB": 651572,
+        "BUF": 496965,
+        "MAN": 447055,
+    }
+    assert {m["id"]: m["results"]["total_valid_votes"] for m in doc["metros"]} == want
+
+
+def test_claim_exceptions_are_spelled_out(doc, coal) -> None:
+    assert doc["claim_check"]["claim"] == (
+        "In the metros, the DA finished in the top three with more than 30% of the votes, yet holds no executive mayor post."
+    )
+    assert doc["claim_check"]["exceptions"] == [
+        "The DA is under 30% in eThekwini (25.51%) and Buffalo City (16.87%).",
+        "The DA holds the mayoralty in Cape Town and Nelson Mandela Bay.",
+    ]
+    d = deepcopy(doc)
+    d["claim_check"]["exceptions"] = ["The DA holds the mayoralty in Cape Town."]
+    assert any("exceptions: must name" in f for f in gate(d, coal))
+
+
+def test_gate_pins_grade_ag_values_rank_and_verdict(doc, coal) -> None:
+    d = deepcopy(doc)
+    d["pay"]["grade"] = 5
+    assert any("pinned table grade" in f for f in gate(d, coal))
+    d = deepcopy(doc)
+    metro(d, "CPT")["delivery"]["audit_outcome"]["outcome"] = "Qualified"
+    assert any("pinned Auditor-General values" in f for f in gate(d, coal))
+    d = deepcopy(doc)
+    metro(d, "ETH")["delivery"]["uifw_closing_balance"]["irregular_rand"] = 1
+    assert any("pinned Auditor-General values" in f for f in gate(d, coal))
+    d = deepcopy(doc)
+    metro(d, "BUF")["results"]["da_rank_seats"] = 2
+    assert any("da_rank_seats" in f for f in gate(d, coal))
+    c = deepcopy(coal)
+    buf = next(m for m in c["metros"] if m["id"] == "BUF")
+    for row in buf["council"]["seats"]:
+        if row["party"] == "UDM":
+            row["seats"] = 10  # below the DA's 17, so the DA would be second
+    assert any("coalitions.json seat rows put the DA at rank" in f for f in check_scorecard(doc, coalitions=c, as_of=AS_OF))
+    d = deepcopy(doc)
+    d["claim_check"]["verdict"] = "True."
+    assert any("pinned verdict text" in f for f in gate(d, coal))
+
+
 def test_declared_interests_are_mechanism_only(doc) -> None:
     di = doc["declared_interests"]
     assert di["label"] == "Proven" and "Schedule 7" in di["rule"]
@@ -155,8 +228,37 @@ def test_gate_cross_checks_coalitions(doc, coal) -> None:
     d = deepcopy(doc)
     metro(d, "JHB")["results"]["da_seats"] = 90
     assert any("da_seats" in f for f in gate(d, coal))
+
+
+def test_new_coalitions_event_is_a_warning_not_a_failure(doc, coal) -> None:
+    c = deepcopy(coal)
+    tsh = next(m for m in c["metros"] if m["id"] == "TSH")
+    new = deepcopy(tsh["events"][0])
+    new["id"] = "tsh-test-new-event"
+    tsh["events"].append(new)
+    assert gate(doc, c) == []
+    warns = scorecard_warnings(doc, c)
+    assert len(warns) == 1 and warns[0].startswith("scorecard.TSH.delivery.council_activity.events_logged:")
+    assert scorecard_warnings(doc, coal) == []
+
+
+def test_dq_reports_the_event_drift_as_a_warning(tmp_path, capsys, coal) -> None:
+    c = deepcopy(coal)
+    tsh = next(m for m in c["metros"] if m["id"] == "TSH")
+    new = deepcopy(tsh["events"][0])
+    new["id"] = "tsh-test-new-event"
+    tsh["events"].append(new)
+    p = tmp_path / "coalitions.json"
+    p.write_text(json.dumps(c), encoding="utf-8")
+    rc = main(["dq", "--as-of", AS_OF.isoformat(), "--coalitions", str(p)])
+    out = json.loads(capsys.readouterr().out)
+    assert rc == 0 and out["status"] == "pass" and out["failures"] == []
+    assert any("scorecard.TSH.delivery.council_activity.events_logged" in w for w in out["warnings"])
+
+
+def test_council_activity_fields_are_still_checked(doc, coal) -> None:
     d = deepcopy(doc)
-    metro(d, "TSH")["delivery"]["council_activity"]["events_logged"] = 99
+    metro(d, "TSH")["delivery"]["council_activity"]["events_logged"] = -1
     assert any("events_logged" in f for f in gate(d, coal))
 
 

@@ -10,22 +10,28 @@ E&OE. Methodology: [CoalitionWatch](coalitionwatch.md) and this page. Correction
 |---|---|
 | `data/coalitions/scorecard.json` | The data. One object per metro, in the CoalitionWatch order (JHB, TSH, EKU, CPT, ETH, NMB, BUF, MAN), plus the claim check, pay and declared-interests sections. |
 | `schemas/scorecard.schema.json` | The JSON Schema for that file (shape, enums, required keys, no extra keys). |
-| `pwatch/scorecard.py` | The gate (`check_scorecard`). `pwatch dq` runs it with the CoalitionWatch gate and exits 2 on any failure. |
+| `pwatch/scorecard.py` | The gate (`check_scorecard`). `pwatch dq` runs it with the CoalitionWatch gate and exits 2 on any failure. `scorecard_warnings` adds warnings only, for example when the scorecard's count of logged events has drifted from `coalitions.json`. |
 | `tests/test_scorecard.py` | Tests for the data, the gate and the schema. |
 
 ## Labels and sources
 
 The scorecard uses the five CoalitionWatch labels (Proven, Established, Alleged, Disputed, Not established) and the same source rules as `coalitions.json`: Proven needs a tier-1 (official) source; Established needs two independent tier-1 or tier-2 publishers; only Not established may have no source. A label may be lower than the evidence supports, never higher. Gaps are written as Not established or Unknown. Nothing is guessed.
 
-Sources are primary (IEC, Government Gazette, Auditor-General, City) or registered mainstream outlets. Each source was fetched with `pwatch fetch-source`, so its retrieval is logged in `data/raw/manifest.jsonl`. This change adds one registry entry, `agsa.co.za` (tier 1), because the owner named the Auditor-General as a primary source for this work. ElectionSePush (https://esp.info) is linked only; it is not scraped and not used as a source. SAFLII is not used.
+Sources are primary (IEC, Government Gazette, Auditor-General, City) or registered mainstream outlets. Each source was fetched with `pwatch fetch-source`, so its retrieval is logged in `data/raw/manifest.jsonl`. This change adds one registry entry, `agsa.co.za` (tier 1). Owner decision, 9 Dec 2026, 18:32 SAST: "Yes, add agsa.co.za as tier 1". ElectionSePush (https://esp.info) is linked only; it is not scraped and not used as a source. SAFLII is not used.
 
 ## 1. The DA claim
 
 **Claim checked:** In the metros, the DA finished in the top three with more than 30% of the votes, yet holds no executive mayor post.
 
-**Method.** For each metro, the DA's votes, seats and rank come from the IEC's 2026 seat calculation PDF for that council (Proven). The PDFs were fetched again on 9 December 2026 (HTTP 200); their SHA-256 hashes match the copies recorded in `coalitions.json`. The vote share is the DA's votes divided by the total valid votes cast for all parties (value A on the PDF), the total the IEC uses to allocate seats. It is not the PR-ballot-only share, which was not used. Rank is by council seats. The executive mayor and party come from `coalitions.json` (Established there, from two or more independent outlets); the gate checks that the name, party and label match that record on the same metro. Each part of the verdict is recomputed by the gate from these figures.
+**Method.** For each metro, the DA's votes, seats and rank come from the IEC's 2026 seat calculation PDF for that council (Proven). The PDFs were fetched again on 9 December 2026 (HTTP 200); their SHA-256 hashes match the copies recorded in `coalitions.json`. The vote share is The DA's votes as a share of the total valid votes cast for all parties in the IEC seat calculation (value A on the PDF). Under the IEC's metro method (Schedule 1 of the Municipal Structures Act), A combines the PR ballot and the ward ballot, counting votes cast for parties only: votes for independent ward candidates are not included. It is not the PR-ballot-only share, which was not used. Rank is by council seats. The executive mayor and party come from `coalitions.json` (Established there, from two or more independent outlets); the gate checks that the name, party and label match that record on the same metro. Each part of the verdict is recomputed by the gate from these figures. The gate also pins the DA's rank by seats and cross-checks it against the seat rows in `coalitions.json`, pins the verdict text, pins the pay table grade (6) and pins the eight Auditor-General outcomes, movements, years and expenditure balances.
 
 **Verdict.** Partly true. The DA was in the top three in all eight metros and above 30% in six. It holds the executive mayor post in two metros (Cape Town and Nelson Mandela Bay), so 'no mayors' is wrong there. All three parts hold together in four metros: Johannesburg, Tshwane, Ekurhuleni and Mangaung.
+
+**Exceptions.** The claim fails in these metros:
+
+- The DA is under 30% in eThekwini (25.51%) and Buffalo City (16.87%).
+- The DA holds the mayoralty in Cape Town and Nelson Mandela Bay.
+
 
 | Metro | DA share | DA seats | DA rank (seats) | Executive mayor | Top 3 | Over 30% | No DA mayor | Whole claim |
 |---|---|---|---|---|---|---|---|---|
@@ -70,11 +76,11 @@ Note on ordinary councillors: The notice defines a full-time councillor as one e
 
 ## 3. Delivery measures
 
-A small, measurable set. Audit outcomes and expenditure balances are from the Auditor-General's MFMA 2024-25 consolidated report (tabled 24 June 2026), one municipality page per metro (Proven). The outcome is for the municipality's separate financial statements. For Johannesburg, IOL reports the Auditor-General's report as saying the consolidated statements of the City and its entities received an unqualified opinion.
+A small, measurable set. Audit outcomes and expenditure balances are from the Auditor-General's MFMA 2024-25 consolidated report (tabled 24 June 2026), one municipality page per metro (Proven). The outcome is for the municipality's separate financial statements. The municipality pages are JavaScript pages, so the page fetches logged in the manifest are small shells that do not contain the figures. The provenance for the figures is the site's public data feed, `https://mfma-2025.agsa.co.za/api/municipalities/<slug>`, logged in `data/raw/manifest.jsonl` with its URL, fetch time, SHA-256 and size for each of the eight metros. The citation link stays the human page URL. For Johannesburg, IOL reports the Auditor-General's report as saying the consolidated statements of the City and its entities received an unqualified opinion.
 
 Unauthorised / irregular / fruitless and wasteful expenditure are the closing balances the Auditor-General's page shows: amounts built up over years and not yet dealt with, not spending in one year. Exact rand values are in the data.
 
-Council activity is taken from `coalitions.json`: the date the executive mayor was elected and the number of CoalitionWatch events logged since 4 November 2026 (as at that file's date, 8 December 2026). It counts what CoalitionWatch has recorded, not every council sitting.
+Council activity is taken from `coalitions.json`: the date the executive mayor was elected and the number of CoalitionWatch events logged since 4 November 2026 (a snapshot as at that file's date, 8 December 2026). It counts what CoalitionWatch has recorded, not every council sitting.
 
 | Metro | Audit 2024-25 | Unauthorised / irregular / F&W (closing) | Capital budget spent | Mayor elected; events logged | 100-day plan | Interests register |
 |---|---|---|---|---|---|---|
@@ -112,5 +118,5 @@ This scorecard records only the rule and whether each metro publishes a register
 ## How to update
 
 1. Fetch each new source with `uv run pwatch fetch-source <url>` so that `retrieved_at` is logged.
-2. Edit `data/coalitions/scorecard.json`. If `coalitions.json` changes a mayor or adds events, update the matching `executive_mayor` and `council_activity` here; the gate fails until they match.
+2. Edit `data/coalitions/scorecard.json`. If `coalitions.json` changes a mayor, update `executive_mayor` here; the gate fails until they match. If a daily sweep adds an event to `coalitions.json`, the scorecard's `events_logged` count can stay as it is: `pwatch dq` reports the difference as a warning, not a failure, so the sweep does not have to touch `scorecard.json`. Refresh the count when convenient.
 3. Run `uv run pytest -q`, `uv run pwatch dq`, `uv run pwatch render --check`, then build and check the site.

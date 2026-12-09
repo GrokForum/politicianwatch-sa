@@ -24,7 +24,7 @@
    "over_30_percent": "The DA's share of the valid votes in the IEC seat calculation was above 30%.",
    "no_da_mayor": "The executive mayor is not from the DA."
   },
-  "vote_share_basis": "The DA's votes divided by the total valid votes cast for all parties (value A on the IEC seat calculation PDF). This is the total the IEC uses to allocate council seats. It is not the PR-ballot-only share, which was not used.",
+  "vote_share_basis": "The DA's votes as a share of the total valid votes cast for all parties in the IEC seat calculation (value A on the PDF). Under the IEC's metro method (Schedule 1 of the Municipal Structures Act), A combines the PR ballot and the ward ballot, counting votes cast for parties only: votes for independent ward candidates are not included. It is not the PR-ballot-only share, which was not used.",
   "summary": {
    "top_three": [
     "JHB",
@@ -82,6 +82,10 @@
    ]
   },
   "verdict": "Partly true. The DA was in the top three in all eight metros and above 30% in six. It holds the executive mayor post in two metros (Cape Town and Nelson Mandela Bay), so 'no mayors' is wrong there. All three parts hold together in four metros: Johannesburg, Tshwane, Ekurhuleni and Mangaung.",
+  "exceptions": [
+   "The DA is under 30% in eThekwini (25.51%) and Buffalo City (16.87%).",
+   "The DA holds the mayoralty in Cape Town and Nelson Mandela Bay."
+  ],
   "label": "Established",
   "label_note": "Seats, votes and shares are Proven from the IEC seat calculations. Executive mayors are Established from CoalitionWatch (two or more independent outlets each), so the combined verdict is Established."
  },

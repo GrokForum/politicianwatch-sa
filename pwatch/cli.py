@@ -55,7 +55,7 @@ def cmd_dq(args: argparse.Namespace) -> int:
             drafts_root=drafts_root,
         )
         coal = summary(coal_doc)
-        from pwatch.scorecard import check_scorecard, load_scorecard, scorecard_summary
+        from pwatch.scorecard import check_scorecard, load_scorecard, scorecard_summary, scorecard_warnings
 
         score_doc = load_scorecard(Path(args.scorecard) if args.scorecard else None)
         score_fails = check_scorecard(score_doc, coalitions=coal_doc, as_of=as_of)
@@ -70,7 +70,7 @@ def cmd_dq(args: argparse.Namespace) -> int:
             "scorecard_metros": scorecard_summary(score_doc)["metros"],
             "failures": result["failures"] + cv_result["failures"] + coal_fails,
             "failure_count": result["failure_count"] + cv_result["failure_count"] + len(coal_fails),
-            "warnings": result.get("warnings", []) + cv_result.get("warnings", []) + coalition_warnings(coal_doc),
+            "warnings": result.get("warnings", []) + cv_result.get("warnings", []) + coalition_warnings(coal_doc) + scorecard_warnings(score_doc, coal_doc),
             "as_of": result["as_of"],
         }
     print(json.dumps(result, indent=2))

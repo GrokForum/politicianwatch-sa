@@ -205,12 +205,14 @@ def _check_metro(
     if cap.get("label") == NOT_ESTABLISHED and cap.get("value_pct") is not None:
         fails.append(f"{loc}.delivery.capital_spend.value_pct: must be null when Not established")
     act = d.get("council_activity") or {}
-    if cm is not None:
-        ev = [e for e in cm.get("events") or [] if isinstance(e, dict) and str(e.get("date", "")) >= ELECTION_DATE.isoformat()]
-        if act.get("events_logged") != len(ev):
-            fails.append(f"{loc}.delivery.council_activity.events_logged: {act.get('events_logged')!r} but coalitions.json has {len(ev)} since the election")
-        if rec is not None and act.get("executive_mayor_elected_on") != rec.get("elected_on"):
-            fails.append(f"{loc}.delivery.council_activity.executive_mayor_elected_on: differs from coalitions.json")
+    if not isinstance(act, dict):
+        fails.append(f"{loc}.delivery.council_activity: must be an object")
+    elif not _is_int(act.get("events_logged")) or act.get("events_logged") < 0:
+        fails.append(f"{loc}.delivery.council_activity.events_logged: must be a non-negative integer")
+    elif not DATE_RE.match(str(act.get("events_as_of") or "")):
+        fails.append(f"{loc}.delivery.council_activity.events_as_of: must be YYYY-MM-DD")
+    if cm is not None and rec is not None and act.get("executive_mayor_elected_on") != rec.get("elected_on"):
+        fails.append(f"{loc}.delivery.council_activity.executive_mayor_elected_on: differs from coalitions.json")
     plan = d.get("hundred_day_plan") or {}
     fails += _claim(plan, f"{loc}.delivery.hundred_day_plan", **kw)
     if plan.get("status") not in PLAN_STATUSES:
@@ -308,6 +310,7 @@ def check_scorecard(
         if isinstance(m, dict):
             fails += _check_metro(m, f"scorecard.{m.get('id')}", cmap.get(m.get("id")), kw)
 
+    fails += _check_pinned(doc, cmap)
     cc = doc.get("claim_check") or {}
     summ = cc.get("summary") or {}
     verdicts = {m.get("id"): m.get("verdict") or {} for m in metros if isinstance(m, dict)}
@@ -325,6 +328,17 @@ def check_scorecard(
         fails.append("scorecard.claim_check.label: stronger than the weakest metro verdict")
     if not str(cc.get("verdict") or "").strip():
         fails.append("scorecard.claim_check.verdict: required")
+    exc = cc.get("exceptions")
+    if not isinstance(exc, list) or not exc or not all(isinstance(x, str) and x.strip() for x in exc):
+        fails.append("scorecard.claim_check.exceptions: list the metros where the claim fails, one plain sentence each")
+    elif want_fail:
+        text = " ".join(exc).upper()
+        names = {m.get("id"): str(m.get("name") or "").upper() for m in metros if isinstance(m, dict)}
+        for mid in want_fail:
+            # Match the metro name without its "City of" prefix, e.g. "NELSON MANDELA BAY".
+            short = names.get(mid, "").replace("CITY OF ", "").replace(" METROPOLITAN MUNICIPALITY", "").replace(" MUNICIPALITY", "").strip()
+            if short and short not in text:
+                fails.append(f"scorecard.claim_check.exceptions: must name {short.title()} ({mid}), where the claim fails")
 
     fails += _check_pay(doc.get("pay"), kw)
     di = doc.get("declared_interests")
@@ -335,6 +349,104 @@ def check_scorecard(
         if "does not extract or record" not in str(di.get("policy") or ""):
             fails.append("scorecard.declared_interests.policy: must state that no councillor's interests are recorded")
     return fails
+
+
+# Values pinned for CHG-PW-039 (review fix). A change to any of these in scorecard.json fails dq until the
+# pin is changed on purpose, in a reviewed change.
+PINNED_PAY_GRADE = 6
+PINNED_AUDIT = {
+    # metro: (audit year, outcome, movement, unauthorised, irregular, fruitless and wasteful closing balances in rand)
+    "JHB": ("2024-25", "Qualified", "Regressed", 350153000, 7395389000, 112627000),
+    "TSH": ("2024-25", "Qualified", "Unchanged", 3444077511, 18006603277, 1392125917),
+    "EKU": ("2024-25", "Qualified", "Regressed", 397107942, 1083092466, 68766931),
+    "CPT": ("2024-25", "Unqualified with findings", "Regressed", 0, 40086000, 0),
+    "ETH": ("2024-25", "Unqualified with findings", "Unchanged", 0, 3246276000, 81464000),
+    "NMB": ("2024-25", "Qualified", "Unchanged", 3099824090, 24277162763, 710028272),
+    "BUF": ("2024-25", "Qualified", "Unchanged", 646822778, 11628544224, 6604490),
+    "MAN": ("2024-25", "Qualified", "Unchanged", 8925500124, 3659186577, 283840361),
+}
+PINNED_DA_RANK_SEATS = {"JHB": 1, "TSH": 1, "EKU": 1, "CPT": 1, "ETH": 2, "NMB": 1, "BUF": 3, "MAN": 2}
+PINNED_VERDICT = (
+    "Partly true. The DA was in the top three in all eight metros and above 30% in six. It holds the "
+    "executive mayor post in two metros (Cape Town and Nelson Mandela Bay), so 'no mayors' is wrong there. "
+    "All three parts hold together in four metros: Johannesburg, Tshwane, Ekurhuleni and Mangaung."
+)
+
+
+def _seat_rank(party_seats: list[int], seats: int) -> int:
+    return 1 + sum(1 for s in party_seats if s > seats)
+
+
+def _check_pinned(doc: dict[str, Any], cmap: dict[str, dict[str, Any]]) -> list[str]:
+    fails: list[str] = []
+    pay = doc.get("pay") or {}
+    if isinstance(pay, dict) and pay.get("grade") != PINNED_PAY_GRADE:
+        fails.append(f"scorecard.pay.grade: {pay.get('grade')!r} is not the pinned table grade {PINNED_PAY_GRADE}")
+    cc = doc.get("claim_check") or {}
+    if isinstance(cc, dict) and cc.get("verdict") != PINNED_VERDICT:
+        fails.append("scorecard.claim_check.verdict: differs from the pinned verdict text")
+    for m in doc.get("metros") or []:
+        if not isinstance(m, dict):
+            continue
+        mid = m.get("id")
+        loc = f"scorecard.{mid}"
+        d = m.get("delivery") or {}
+        a = d.get("audit_outcome") or {}
+        u = d.get("uifw_closing_balance") or {}
+        pin = PINNED_AUDIT.get(mid)
+        if pin is not None:
+            got = (
+                a.get("year"), a.get("outcome"), a.get("movement"),
+                u.get("unauthorised_rand"), u.get("irregular_rand"), u.get("fruitless_and_wasteful_rand"),
+            )
+            if got != pin:
+                fails.append(f"{loc}.delivery: audit outcome or expenditure balances differ from the pinned Auditor-General values")
+            if u.get("year") != pin[0]:
+                fails.append(f"{loc}.delivery.uifw_closing_balance.year: must be {pin[0]}")
+        res = m.get("results") or {}
+        rank = res.get("da_rank_seats")
+        if mid in PINNED_DA_RANK_SEATS and rank != PINNED_DA_RANK_SEATS[mid]:
+            fails.append(f"{loc}.results.da_rank_seats: {rank!r} is not the pinned rank {PINNED_DA_RANK_SEATS[mid]}")
+        cm = cmap.get(mid)
+        if cm is not None:
+            listed = [s.get("seats") for s in (cm.get("council") or {}).get("seats") or [] if isinstance(s, dict)]
+            da = [s.get("seats") for s in (cm.get("council") or {}).get("seats") or [] if isinstance(s, dict) and s.get("party") == "DA"]
+            if not da or not all(_is_int(x) for x in listed):
+                fails.append(f"{loc}.results.da_rank_seats: coalitions.json has no DA seat row to rank against")
+            else:
+                want = _seat_rank(listed, da[0])
+                if rank != want:
+                    fails.append(f"{loc}.results.da_rank_seats: {rank!r} but the coalitions.json seat rows put the DA at rank {want}")
+    return fails
+
+
+def scorecard_warnings(doc: Any, coalitions: dict[str, Any] | None = None) -> list[str]:
+    """Warnings (not failures): the scorecard's count of CoalitionWatch events logged since the election has
+    drifted from `coalitions.json`. A daily sweep that adds an event to `coalitions.json` should not have to
+    touch `scorecard.json`, and must not block the nightly or daily edition, so this is a warning only."""
+    if not isinstance(doc, dict):
+        return []
+    coalitions = load_coalitions() if coalitions is None else coalitions
+    cmap = {m.get("id"): m for m in coalitions.get("metros") or [] if isinstance(m, dict)}
+    out: list[str] = []
+    for m in doc.get("metros") or []:
+        if not isinstance(m, dict) or m.get("id") not in cmap:
+            continue
+        act = (m.get("delivery") or {}).get("council_activity") or {}
+        logged = act.get("events_logged") if isinstance(act, dict) else None
+        if not _is_int(logged):
+            continue
+        ev = [
+            e for e in cmap[m["id"]].get("events") or []
+            if isinstance(e, dict) and str(e.get("date", "")) >= ELECTION_DATE.isoformat()
+        ]
+        if logged != len(ev):
+            out.append(
+                f"scorecard.{m.get('id')}.delivery.council_activity.events_logged: {logged} "
+                f"(scorecard, as of {act.get('events_as_of')}) but coalitions.json has {len(ev)} since the election; "
+                "refresh the scorecard count when convenient"
+            )
+    return out
 
 
 def scorecard_summary(doc: dict[str, Any]) -> dict[str, Any]:
