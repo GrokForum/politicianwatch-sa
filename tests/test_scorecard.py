@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 import re
 from copy import deepcopy
 from datetime import date
@@ -11,7 +12,7 @@ from typing import Any
 import pytest
 
 from pwatch.cli import main
-from pwatch.coalitions import BOX_PATH_RE, LABELS, METRO_IDS, load_coalitions
+from pwatch.coalitions import BOX_PATH_RE, COALITIONS_PATH, LABELS, METRO_IDS, load_coalitions
 from pwatch.scorecard import (
     AUDIT_OUTCOMES,
     CLAIM_PARTS,
@@ -21,7 +22,6 @@ from pwatch.scorecard import (
     REGISTER_STATUSES,
     check_scorecard,
     load_scorecard,
-    scorecard_warnings,
 )
 from pwatch.settings import REPO_ROOT, SCORECARD_PATH, SCORECARD_SCHEMA_PATH
 
@@ -230,30 +230,31 @@ def test_gate_cross_checks_coalitions(doc, coal) -> None:
     assert any("da_seats" in f for f in gate(d, coal))
 
 
-def test_new_coalitions_event_is_a_warning_not_a_failure(doc, coal) -> None:
-    c = deepcopy(coal)
-    tsh = next(m for m in c["metros"] if m["id"] == "TSH")
-    new = deepcopy(tsh["events"][0])
-    new["id"] = "tsh-test-new-event"
-    tsh["events"].append(new)
-    assert gate(doc, c) == []
-    warns = scorecard_warnings(doc, c)
-    assert len(warns) == 1 and warns[0].startswith("scorecard.TSH.delivery.council_activity.events_logged:")
-    assert scorecard_warnings(doc, coal) == []
+def _tmp_copy_with_extra_event(tmp_path: Path, mid: str = "TSH") -> tuple[Path, Path]:
+    """Copy the committed scorecard and coalitions files to tmp_path and add one event to one metro there.
+
+    The copies start from whatever is committed, so the test is about the extra event only and says nothing
+    about whether the committed pair already differs.
+    """
+    score = tmp_path / "scorecard.json"
+    coal_path = tmp_path / "coalitions.json"
+    score.write_text(SCORECARD_PATH.read_text(encoding="utf-8"), encoding="utf-8")
+    c = json.loads(COALITIONS_PATH.read_text(encoding="utf-8"))
+    m = next(x for x in c["metros"] if x["id"] == mid)
+    events = m.setdefault("events", [])
+    new = deepcopy(events[0]) if events else {"date": "2026-12-09", "type": "statement", "summary": "Test event.", "label": "Not established", "sources": []}
+    new["id"] = f"{mid.lower()}-test-extra-event"
+    events.append(new)
+    coal_path.write_text(json.dumps(c), encoding="utf-8")
+    return score, coal_path
 
 
-def test_dq_reports_the_event_drift_as_a_warning(tmp_path, capsys, coal) -> None:
-    c = deepcopy(coal)
-    tsh = next(m for m in c["metros"] if m["id"] == "TSH")
-    new = deepcopy(tsh["events"][0])
-    new["id"] = "tsh-test-new-event"
-    tsh["events"].append(new)
-    p = tmp_path / "coalitions.json"
-    p.write_text(json.dumps(c), encoding="utf-8")
-    rc = main(["dq", "--as-of", AS_OF.isoformat(), "--coalitions", str(p)])
+def test_new_coalitions_event_is_a_warning_not_a_failure(tmp_path, capsys) -> None:
+    score, coal_path = _tmp_copy_with_extra_event(tmp_path)
+    rc = main(["dq", "--as-of", AS_OF.isoformat(), "--coalitions", str(coal_path), "--scorecard", str(score)])
     out = json.loads(capsys.readouterr().out)
     assert rc == 0 and out["status"] == "pass" and out["failures"] == []
-    assert any("scorecard.TSH.delivery.council_activity.events_logged" in w for w in out["warnings"])
+    assert any(w.startswith("scorecard.TSH.delivery.council_activity.events_logged:") for w in out["warnings"])
 
 
 def test_council_activity_fields_are_still_checked(doc, coal) -> None:

@@ -57,3 +57,9 @@ Leave the pull request unmerged, or `git revert` the merge (back to base `b2450c
 - Reviewer fixes in the same commit:
   - Provenance: the eight Auditor-General municipality page fetches logged earlier are about 2 KB JavaScript shell pages, so they do not hold the figures. Eight new manifest rows log the site's public data feed (`https://mfma-2025.agsa.co.za/api/municipalities/<slug>`), with URL, fetch time, SHA-256 and size for each metro; the stored feed copies match the recorded outcomes, movements and balances for all eight. The human page URL stays as the citation link in `scorecard.json`.
   - Gate pins: `pay.grade` (6), the eight Auditor-General outcomes, movements, audit years and expenditure closing balances, `da_rank_seats` (also cross-checked against the seat rows in `coalitions.json`) and the `claim_check.verdict` text. The coalitions-drift check stays a warning.
+
+## Review fix (one forward commit after head 43e91f9e)
+
+- The earlier test `test_new_coalitions_event_is_a_warning_not_a_failure` also asserted that the committed scorecard and `coalitions.json` had no event drift, so a valid new coalitions event would have failed pytest (the nightly runs pytest before dq). The test is rewritten: it copies both files to a temporary folder, adds one event to the coalitions copy there, and asserts that `pwatch dq` exits 0 with the drift warning. It asserts nothing about drift in the committed data. No other test asserts `events_logged` equality on the committed data. The mayor cross-check tests are unchanged: a mayor that differs from `coalitions.json` still fails.
+- Scratch proof: with one extra Tshwane event added to `coalitions.json` in a scratch copy, pytest passed (301) and `pwatch dq` passed with one warning.
+- `docs/council-scorecard.md`: removed a doubled "The" in the DA-share sentence.
