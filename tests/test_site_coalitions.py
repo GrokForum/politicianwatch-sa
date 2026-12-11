@@ -115,7 +115,7 @@ def test_johannesburg_team_and_not_established_items_render(built: Path) -> None
     t = text_of(page(built))
     assert "Mayoral committee: announced" in t
     assert "Deputy mayor: not established" in t
-    assert "Mayoral committee: not yet announced" in t
+    assert "Mayoral committee: partly announced" in t
 
 
 def test_page_has_no_private_details(built: Path) -> None:
