@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 648" width="960" height="648" role="img" aria-labelledby="seats-and-majority-title seats-and-majority-desc" data-chart="seats-and-majority">
+<title id="seats-and-majority-title">Only one metro council has a party with a majority of the seats: Cape Town</title>
+<desc id="seats-and-majority-desc">Stacked bars of council seats by party in eight metros, each with a tick at the majority line. Johannesburg: largest party DA with 91 of 270 seats, majority is 136. Tshwane: largest party DA with 74 of 214 seats, majority is 108. Ekurhuleni: largest party DA with 66 of 224 seats, majority is 113. Cape Town: largest party DA with 133 of 235 seats, majority is 118. eThekwini: largest party MK with 86 of 223 seats, majority is 112. Nelson Mandela Bay: largest party DA with 53 of 120 seats, majority is 61. Buffalo City: largest party ANC with 42 of 100 seats, majority is 51. Mangaung: largest party ANC with 35 of 101 seats, majority is 51. Only Cape Town has a party at or above the majority line.</desc>
+<rect width="960" height="648" fill="#f7f3ea"/>
+<line x1="40" y1="26" x2="920" y2="26" stroke="#22303c" stroke-width="4"/>
+<line x1="40" y1="32" x2="920" y2="32" stroke="#22303c" stroke-width="1"/>
+<text x="40" y="54" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" letter-spacing="2" fill="#5b6874">POLITICIANWATCH SA · COALITIONWATCH · CHART 3 OF 5</text>
+<text x="40" y="92" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="bold" fill="#22303c" data-role="headline">Only one metro council has a party with a majority of the</text>
+<text x="40" y="126" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="bold" fill="#22303c" data-role="headline">seats: Cape Town</text>
+<text x="40" y="154" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#5b6874" data-role="subhead">Council seats by party. The tick on each bar marks the seats needed for a majority. Unlabelled segments are smaller parties.</text>
+<text x="138" y="204" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#22303c">Johannesburg</text>
+<rect class="seg" data-metro="JHB" data-party="DA" data-value="91" x="150.00" y="184" width="175.26" height="28" fill="#0f6b6b" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="JHB" data-party="ANC" data-value="64" x="325.26" y="184" width="123.26" height="28" fill="#a8453a" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="JHB" data-party="ActionSA" data-value="42" x="448.52" y="184" width="80.89" height="28" fill="#3d5a98" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="JHB" data-party="EFF" data-value="17" x="529.41" y="184" width="32.74" height="28" fill="#c28a14" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="JHB" data-party="MK" data-value="15" x="562.15" y="184" width="28.89" height="28" fill="#6b4c9a" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="JHB" data-party="IFP" data-value="7" x="591.04" y="184" width="13.48" height="28" fill="#5a8f3d" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="JHB" data-party="FF Plus" data-value="5" x="604.52" y="184" width="9.63" height="28" fill="#6f7a85" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="JHB" data-party="PA" data-value="5" x="614.15" y="184" width="9.63" height="28" fill="#aab2b9" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="JHB" data-party="Rise Mzansi" data-value="5" x="623.78" y="184" width="9.63" height="28" fill="#aab2b9" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="JHB" data-party="Other parties" data-value="19" x="633.41" y="184" width="36.59" height="28" fill="#aab2b9" stroke="#f7f3ea" stroke-width="1"/>
+<line class="majority" data-metro="JHB" data-value="136" x1="411.93" y1="179" x2="411.93" y2="217" stroke="#22303c" stroke-width="2.4"/>
+<text x="237.6" y="203" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#ffffff">DA 91</text>
+<text x="386.9" y="203" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#ffffff">ANC 64</text>
+<text x="489.0" y="203" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#ffffff">ActionSA 42</text>
+<text x="684" y="203" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#22303c"><tspan font-weight="bold">DA 91</tspan> of 270 · majority 136</text>
+<text x="138" y="248" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#22303c">Tshwane</text>
+<rect class="seg" data-metro="TSH" data-party="DA" data-value="74" x="150.00" y="228" width="179.81" height="28" fill="#0f6b6b" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="TSH" data-party="ActionSA" data-value="48" x="329.81" y="228" width="116.64" height="28" fill="#3d5a98" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="TSH" data-party="ANC" data-value="44" x="446.45" y="228" width="106.92" height="28" fill="#a8453a" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="TSH" data-party="FF Plus" data-value="17" x="553.36" y="228" width="41.31" height="28" fill="#6f7a85" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="TSH" data-party="EFF" data-value="13" x="594.67" y="228" width="31.59" height="28" fill="#c28a14" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="TSH" data-party="MK" data-value="4" x="626.26" y="228" width="9.72" height="28" fill="#6b4c9a" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="TSH" data-party="SACP" data-value="3" x="635.98" y="228" width="7.29" height="28" fill="#aab2b9" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="TSH" data-party="Other parties" data-value="11" x="643.27" y="228" width="26.73" height="28" fill="#aab2b9" stroke="#f7f3ea" stroke-width="1"/>
+<line class="majority" data-metro="TSH" data-value="108" x1="412.43" y1="223" x2="412.43" y2="261" stroke="#22303c" stroke-width="2.4"/>
+<text x="239.9" y="247" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#ffffff">DA 74</text>
+<text x="388.1" y="247" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#ffffff">ActionSA 48</text>
+<text x="499.9" y="247" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#ffffff">ANC 44</text>
+<text x="684" y="247" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#22303c"><tspan font-weight="bold">DA 74</tspan> of 214 · majority 108</text>
+<text x="138" y="292" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#22303c">Ekurhuleni</text>
+<rect class="seg" data-metro="EKU" data-party="DA" data-value="66" x="150.00" y="272" width="153.21" height="28" fill="#0f6b6b" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="EKU" data-party="ANC" data-value="59" x="303.21" y="272" width="136.96" height="28" fill="#a8453a" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="EKU" data-party="ActionSA" data-value="40" x="440.18" y="272" width="92.86" height="28" fill="#3d5a98" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="EKU" data-party="MK" data-value="15" x="533.04" y="272" width="34.82" height="28" fill="#6b4c9a" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="EKU" data-party="EFF" data-value="14" x="567.86" y="272" width="32.50" height="28" fill="#c28a14" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="EKU" data-party="FF Plus" data-value="11" x="600.36" y="272" width="25.54" height="28" fill="#6f7a85" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="EKU" data-party="IFP" data-value="3" x="625.89" y="272" width="6.96" height="28" fill="#5a8f3d" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="EKU" data-party="PA" data-value="3" x="632.86" y="272" width="6.96" height="28" fill="#aab2b9" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="EKU" data-party="Other parties" data-value="13" x="639.82" y="272" width="30.18" height="28" fill="#aab2b9" stroke="#f7f3ea" stroke-width="1"/>
+<line class="majority" data-metro="EKU" data-value="113" x1="412.32" y1="267" x2="412.32" y2="305" stroke="#22303c" stroke-width="2.4"/>
+<text x="226.6" y="291" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#ffffff">DA 66</text>
+<text x="371.7" y="291" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#ffffff">ANC 59</text>
+<text x="486.6" y="291" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#ffffff">ActionSA 40</text>
+<text x="684" y="291" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#22303c"><tspan font-weight="bold">DA 66</tspan> of 224 · majority 113</text>
+<text x="138" y="336" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#22303c">Cape Town</text>
+<rect class="seg" data-metro="CPT" data-party="DA" data-value="133" x="150.00" y="316" width="294.30" height="28" fill="#0f6b6b" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="CPT" data-party="ANC" data-value="33" x="444.30" y="316" width="73.02" height="28" fill="#a8453a" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="CPT" data-party="EFF" data-value="9" x="517.32" y="316" width="19.91" height="28" fill="#c28a14" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="CPT" data-party="PA" data-value="9" x="537.23" y="316" width="19.91" height="28" fill="#aab2b9" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="CPT" data-party="FF Plus" data-value="8" x="557.15" y="316" width="17.70" height="28" fill="#6f7a85" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="CPT" data-party="ActionSA" data-value="7" x="574.85" y="316" width="15.49" height="28" fill="#3d5a98" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="CPT" data-party="Al Jama-ah" data-value="6" x="590.34" y="316" width="13.28" height="28" fill="#aab2b9" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="CPT" data-party="GOOD" data-value="6" x="603.62" y="316" width="13.28" height="28" fill="#aab2b9" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="CPT" data-party="Other parties" data-value="24" x="616.89" y="316" width="53.11" height="28" fill="#aab2b9" stroke="#f7f3ea" stroke-width="1"/>
+<line class="majority" data-metro="CPT" data-value="118" x1="411.11" y1="311" x2="411.11" y2="349" stroke="#22303c" stroke-width="2.4"/>
+<text x="297.1" y="335" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#ffffff">DA 133</text>
+<text x="480.8" y="335" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#ffffff">ANC 33</text>
+<text x="643.4" y="335" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#22303c">Other 24</text>
+<text x="684" y="335" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#22303c"><tspan font-weight="bold">DA 133</tspan> of 235 · majority 118</text>
+<text x="138" y="380" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#22303c">eThekwini</text>
+<rect class="seg" data-metro="ETH" data-party="MK" data-value="86" x="150.00" y="360" width="200.54" height="28" fill="#6b4c9a" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="ETH" data-party="DA" data-value="57" x="350.54" y="360" width="132.91" height="28" fill="#0f6b6b" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="ETH" data-party="ANC" data-value="37" x="483.45" y="360" width="86.28" height="28" fill="#a8453a" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="ETH" data-party="IFP" data-value="15" x="569.73" y="360" width="34.98" height="28" fill="#5a8f3d" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="ETH" data-party="ActionSA" data-value="7" x="604.71" y="360" width="16.32" height="28" fill="#3d5a98" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="ETH" data-party="EFF" data-value="4" x="621.03" y="360" width="9.33" height="28" fill="#c28a14" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="ETH" data-party="Other parties" data-value="17" x="630.36" y="360" width="39.64" height="28" fill="#aab2b9" stroke="#f7f3ea" stroke-width="1"/>
+<line class="majority" data-metro="ETH" data-value="112" x1="411.17" y1="355" x2="411.17" y2="393" stroke="#22303c" stroke-width="2.4"/>
+<text x="250.3" y="379" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#ffffff">MK 86</text>
+<text x="417.0" y="379" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#ffffff">DA 57</text>
+<text x="526.6" y="379" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#ffffff">ANC 37</text>
+<text x="684" y="379" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#22303c"><tspan font-weight="bold">MK 86</tspan> of 223 · majority 112</text>
+<text x="138" y="424" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#22303c">Nelson Mandela Bay</text>
+<rect class="seg" data-metro="NMB" data-party="DA" data-value="53" x="150.00" y="404" width="229.67" height="28" fill="#0f6b6b" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="NMB" data-party="ANC" data-value="32" x="379.67" y="404" width="138.67" height="28" fill="#a8453a" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="NMB" data-party="EFF" data-value="7" x="518.33" y="404" width="30.33" height="28" fill="#c28a14" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="NMB" data-party="PA" data-value="4" x="548.67" y="404" width="17.33" height="28" fill="#aab2b9" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="NMB" data-party="SACP" data-value="4" x="566.00" y="404" width="17.33" height="28" fill="#aab2b9" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="NMB" data-party="FF Plus" data-value="3" x="583.33" y="404" width="13.00" height="28" fill="#6f7a85" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="NMB" data-party="UDM" data-value="3" x="596.33" y="404" width="13.00" height="28" fill="#8c5a2b" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="NMB" data-party="ActionSA" data-value="2" x="609.33" y="404" width="8.67" height="28" fill="#3d5a98" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="NMB" data-party="MK" data-value="2" x="618.00" y="404" width="8.67" height="28" fill="#6b4c9a" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="NMB" data-party="ACDP" data-value="1" x="626.67" y="404" width="4.33" height="28" fill="#2f8fb5" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="NMB" data-party="PAC" data-value="1" x="631.00" y="404" width="4.33" height="28" fill="#aab2b9" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="NMB" data-party="Other parties" data-value="8" x="635.33" y="404" width="34.67" height="28" fill="#aab2b9" stroke="#f7f3ea" stroke-width="1"/>
+<line class="majority" data-metro="NMB" data-value="61" x1="414.33" y1="399" x2="414.33" y2="437" stroke="#22303c" stroke-width="2.4"/>
+<text x="264.8" y="423" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#ffffff">DA 53</text>
+<text x="449.0" y="423" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#ffffff">ANC 32</text>
+<text x="684" y="423" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#22303c"><tspan font-weight="bold">DA 53</tspan> of 120 · majority 61</text>
+<text x="138" y="468" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#22303c">Buffalo City</text>
+<rect class="seg" data-metro="BUF" data-party="ANC" data-value="42" x="150.00" y="448" width="218.40" height="28" fill="#a8453a" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="BUF" data-party="UDM" data-value="19" x="368.40" y="448" width="98.80" height="28" fill="#8c5a2b" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="BUF" data-party="DA" data-value="17" x="467.20" y="448" width="88.40" height="28" fill="#0f6b6b" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="BUF" data-party="EFF" data-value="7" x="555.60" y="448" width="36.40" height="28" fill="#c28a14" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="BUF" data-party="SACP" data-value="5" x="592.00" y="448" width="26.00" height="28" fill="#aab2b9" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="BUF" data-party="ActionSA" data-value="2" x="618.00" y="448" width="10.40" height="28" fill="#3d5a98" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="BUF" data-party="PA" data-value="2" x="628.40" y="448" width="10.40" height="28" fill="#aab2b9" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="BUF" data-party="AIC" data-value="1" x="638.80" y="448" width="5.20" height="28" fill="#aab2b9" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="BUF" data-party="PAC" data-value="1" x="644.00" y="448" width="5.20" height="28" fill="#aab2b9" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="BUF" data-party="Other parties" data-value="4" x="649.20" y="448" width="20.80" height="28" fill="#aab2b9" stroke="#f7f3ea" stroke-width="1"/>
+<line class="majority" data-metro="BUF" data-value="51" x1="415.20" y1="443" x2="415.20" y2="481" stroke="#22303c" stroke-width="2.4"/>
+<text x="259.2" y="467" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#ffffff">ANC 42</text>
+<text x="417.8" y="467" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#ffffff">UDM 19</text>
+<text x="511.4" y="467" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#ffffff">DA 17</text>
+<text x="684" y="467" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#22303c"><tspan font-weight="bold">ANC 42</tspan> of 100 · majority 51</text>
+<text x="138" y="512" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#22303c">Mangaung</text>
+<rect class="seg" data-metro="MAN" data-party="ANC" data-value="35" x="150.00" y="492" width="180.20" height="28" fill="#a8453a" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="MAN" data-party="DA" data-value="34" x="330.20" y="492" width="175.05" height="28" fill="#0f6b6b" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="MAN" data-party="EFF" data-value="9" x="505.25" y="492" width="46.34" height="28" fill="#c28a14" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="MAN" data-party="FF Plus" data-value="6" x="551.58" y="492" width="30.89" height="28" fill="#6f7a85" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="MAN" data-party="PA" data-value="4" x="582.48" y="492" width="20.59" height="28" fill="#aab2b9" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="MAN" data-party="ActionSA" data-value="3" x="603.07" y="492" width="15.45" height="28" fill="#3d5a98" stroke="#f7f3ea" stroke-width="1"/>
+<rect class="seg" data-metro="MAN" data-party="Other parties" data-value="10" x="618.51" y="492" width="51.49" height="28" fill="#aab2b9" stroke="#f7f3ea" stroke-width="1"/>
+<line class="majority" data-metro="MAN" data-value="51" x1="412.57" y1="487" x2="412.57" y2="525" stroke="#22303c" stroke-width="2.4"/>
+<text x="240.1" y="511" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#ffffff">ANC 35</text>
+<text x="417.7" y="511" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#ffffff">DA 34</text>
+<text x="528.4" y="511" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#ffffff">EFF 9</text>
+<text x="644.3" y="511" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#22303c">Other 10</text>
+<text x="684" y="511" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#22303c"><tspan font-weight="bold">ANC 35</tspan> of 101 · majority 51</text>
+<line x1="40" y1="562" x2="920" y2="562" stroke="#c9c0ad" stroke-width="1"/>
+<text x="40" y="582" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#22303c" data-role="source">Source: IEC seat calculation detail, printed 7 Nov 2026 to 24 Nov 2026: <a href="https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/GP/JHB.pdf" target="_blank" rel="noopener"><tspan fill="#0f6b6b" text-decoration="underline">JHB</tspan></a> · <a href="https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/GP/TSH.pdf" target="_blank" rel="noopener"><tspan fill="#0f6b6b" text-decoration="underline">TSH</tspan></a> · <a href="https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/GP/EKU.pdf" target="_blank" rel="noopener"><tspan fill="#0f6b6b" text-decoration="underline">EKU</tspan></a> · <a href="https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/WP/CPT.pdf" target="_blank" rel="noopener"><tspan fill="#0f6b6b" text-decoration="underline">CPT</tspan></a> · <a href="https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/KN/ETH.pdf" target="_blank" rel="noopener"><tspan fill="#0f6b6b" text-decoration="underline">ETH</tspan></a> · <a href="https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/EC/NMA.pdf" target="_blank" rel="noopener"><tspan fill="#0f6b6b" text-decoration="underline">NMB</tspan></a> · <a href="https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/EC/BUF.pdf" target="_blank" rel="noopener"><tspan fill="#0f6b6b" text-decoration="underline">BUF</tspan></a> · <a href="https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/FS/MAN.pdf" target="_blank" rel="noopener"><tspan fill="#0f6b6b" text-decoration="underline">MAN</tspan></a></text>
+<text x="40" y="606" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#5b6874" data-role="footer">Data as of 8 Dec 2026 (coalitions) and 9 Dec 2026 (scorecard). Public offices only. E&amp;OE. Corrections: privacy@grokforum.site</text>
+</svg>

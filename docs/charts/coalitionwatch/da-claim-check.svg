@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 642" width="960" height="642" role="img" aria-labelledby="da-claim-check-title da-claim-check-desc" data-chart="da-claim-check">
+<title id="da-claim-check-title">The DA finished in the top three in all eight metros and holds the mayoralty in two</title>
+<desc id="da-claim-check-desc">Grid of eight metros against three parts of a claim about the DA, with a Yes or No in each cell. Johannesburg: top three yes, over 30% yes, no DA mayor yes, claim holds. Tshwane: top three yes, over 30% yes, no DA mayor yes, claim holds. Ekurhuleni: top three yes, over 30% yes, no DA mayor yes, claim holds. Cape Town: top three yes, over 30% yes, no DA mayor no, claim fails. eThekwini: top three yes, over 30% no, no DA mayor yes, claim fails. Nelson Mandela Bay: top three yes, over 30% yes, no DA mayor no, claim fails. Buffalo City: top three yes, over 30% no, no DA mayor yes, claim fails. Mangaung: top three yes, over 30% yes, no DA mayor yes, claim holds.</desc>
+<rect width="960" height="642" fill="#f7f3ea"/>
+<line x1="40" y1="26" x2="920" y2="26" stroke="#22303c" stroke-width="4"/>
+<line x1="40" y1="32" x2="920" y2="32" stroke="#22303c" stroke-width="1"/>
+<text x="40" y="54" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" letter-spacing="2" fill="#5b6874">POLITICIANWATCH SA · COALITIONWATCH · CHART 2 OF 5</text>
+<text x="40" y="92" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="bold" fill="#22303c" data-role="headline">The DA finished in the top three in all eight metros and</text>
+<text x="40" y="126" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="bold" fill="#22303c" data-role="headline">holds the mayoralty in two</text>
+<text x="40" y="154" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#5b6874" data-role="subhead">Claim checked: top three, over 30% of votes, no executive mayor. It holds in four metros and fails in four.</text>
+<text x="242.0" y="184" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#22303c">Top three</text>
+<text x="242.0" y="199" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#22303c">by seats</text>
+<text x="352.0" y="184" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#22303c">Over 30%</text>
+<text x="352.0" y="199" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#22303c">of votes</text>
+<text x="462.0" y="184" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#22303c">No DA</text>
+<text x="462.0" y="199" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#22303c">mayor</text>
+<text x="572.0" y="184" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#22303c">Whole claim</text>
+<text x="644" y="199" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#22303c">DA share · executive mayor</text>
+<text x="178" y="238" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#22303c">Johannesburg</text>
+<rect class="cell" data-metro="JHB" data-part="top_three" data-value="true" x="190" y="217" width="104" height="32" fill="#d7e8e6" stroke="#0f6b6b" stroke-width="1"/>
+<text x="242.0" y="239" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#22303c">Yes</text>
+<rect class="cell" data-metro="JHB" data-part="over_30_percent" data-value="true" x="300" y="217" width="104" height="32" fill="#d7e8e6" stroke="#0f6b6b" stroke-width="1"/>
+<text x="352.0" y="239" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#22303c">Yes</text>
+<rect class="cell" data-metro="JHB" data-part="no_da_mayor" data-value="true" x="410" y="217" width="104" height="32" fill="#d7e8e6" stroke="#0f6b6b" stroke-width="1"/>
+<text x="462.0" y="239" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#22303c">Yes</text>
+<rect class="cell" data-metro="JHB" data-part="claim_holds" data-value="true" x="520" y="217" width="104" height="32" fill="#d7e8e6" stroke="#0f6b6b" stroke-width="2.2"/>
+<text x="572.0" y="239" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#22303c">Holds</text>
+<text x="644" y="238" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#22303c">35.02% · ActionSA</text>
+<text x="178" y="278" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#22303c">Tshwane</text>
+<rect class="cell" data-metro="TSH" data-part="top_three" data-value="true" x="190" y="257" width="104" height="32" fill="#d7e8e6" stroke="#0f6b6b" stroke-width="1"/>
+<text x="242.0" y="279" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#22303c">Yes</text>
+<rect class="cell" data-metro="TSH" data-part="over_30_percent" data-value="true" x="300" y="257" width="104" height="32" fill="#d7e8e6" stroke="#0f6b6b" stroke-width="1"/>
+<text x="352.0" y="279" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#22303c">Yes</text>
+<rect class="cell" data-metro="TSH" data-part="no_da_mayor" data-value="true" x="410" y="257" width="104" height="32" fill="#d7e8e6" stroke="#0f6b6b" stroke-width="1"/>
+<text x="462.0" y="279" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#22303c">Yes</text>
+<rect class="cell" data-metro="TSH" data-part="claim_holds" data-value="true" x="520" y="257" width="104" height="32" fill="#d7e8e6" stroke="#0f6b6b" stroke-width="2.2"/>
+<text x="572.0" y="279" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#22303c">Holds</text>
+<text x="644" y="278" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#22303c">34.51% · ActionSA</text>
+<text x="178" y="318" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#22303c">Ekurhuleni</text>
+<rect class="cell" data-metro="EKU" data-part="top_three" data-value="true" x="190" y="297" width="104" height="32" fill="#d7e8e6" stroke="#0f6b6b" stroke-width="1"/>
+<text x="242.0" y="319" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#22303c">Yes</text>
+<rect class="cell" data-metro="EKU" data-part="over_30_percent" data-value="true" x="300" y="297" width="104" height="32" fill="#d7e8e6" stroke="#0f6b6b" stroke-width="1"/>
+<text x="352.0" y="319" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#22303c">Yes</text>
+<rect class="cell" data-metro="EKU" data-part="no_da_mayor" data-value="true" x="410" y="297" width="104" height="32" fill="#d7e8e6" stroke="#0f6b6b" stroke-width="1"/>
+<text x="462.0" y="319" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#22303c">Yes</text>
+<rect class="cell" data-metro="EKU" data-part="claim_holds" data-value="true" x="520" y="297" width="104" height="32" fill="#d7e8e6" stroke="#0f6b6b" stroke-width="2.2"/>
+<text x="572.0" y="319" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#22303c">Holds</text>
+<text x="644" y="318" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#22303c">30.82% · ANC</text>
+<text x="178" y="358" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#22303c">Cape Town</text>
+<rect class="cell" data-metro="CPT" data-part="top_three" data-value="true" x="190" y="337" width="104" height="32" fill="#d7e8e6" stroke="#0f6b6b" stroke-width="1"/>
+<text x="242.0" y="359" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#22303c">Yes</text>
+<rect class="cell" data-metro="CPT" data-part="over_30_percent" data-value="true" x="300" y="337" width="104" height="32" fill="#d7e8e6" stroke="#0f6b6b" stroke-width="1"/>
+<text x="352.0" y="359" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#22303c">Yes</text>
+<rect class="cell" data-metro="CPT" data-part="no_da_mayor" data-value="false" x="410" y="337" width="104" height="32" fill="#f1d9d4" stroke="#a8453a" stroke-width="1"/>
+<text x="462.0" y="359" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#22303c">No</text>
+<rect class="cell" data-metro="CPT" data-part="claim_holds" data-value="false" x="520" y="337" width="104" height="32" fill="#f1d9d4" stroke="#a8453a" stroke-width="2.2"/>
+<text x="572.0" y="359" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#22303c">Fails</text>
+<text x="644" y="358" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#22303c">56.57% · DA</text>
+<text x="178" y="398" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#22303c">eThekwini</text>
+<rect class="cell" data-metro="ETH" data-part="top_three" data-value="true" x="190" y="377" width="104" height="32" fill="#d7e8e6" stroke="#0f6b6b" stroke-width="1"/>
+<text x="242.0" y="399" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#22303c">Yes</text>
+<rect class="cell" data-metro="ETH" data-part="over_30_percent" data-value="false" x="300" y="377" width="104" height="32" fill="#f1d9d4" stroke="#a8453a" stroke-width="1"/>
+<text x="352.0" y="399" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#22303c">No</text>
+<rect class="cell" data-metro="ETH" data-part="no_da_mayor" data-value="true" x="410" y="377" width="104" height="32" fill="#d7e8e6" stroke="#0f6b6b" stroke-width="1"/>
+<text x="462.0" y="399" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#22303c">Yes</text>
+<rect class="cell" data-metro="ETH" data-part="claim_holds" data-value="false" x="520" y="377" width="104" height="32" fill="#f1d9d4" stroke="#a8453a" stroke-width="2.2"/>
+<text x="572.0" y="399" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#22303c">Fails</text>
+<text x="644" y="398" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#22303c">25.51% · MK</text>
+<text x="178" y="438" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#22303c">Nelson Mandela Bay</text>
+<rect class="cell" data-metro="NMB" data-part="top_three" data-value="true" x="190" y="417" width="104" height="32" fill="#d7e8e6" stroke="#0f6b6b" stroke-width="1"/>
+<text x="242.0" y="439" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#22303c">Yes</text>
+<rect class="cell" data-metro="NMB" data-part="over_30_percent" data-value="true" x="300" y="417" width="104" height="32" fill="#d7e8e6" stroke="#0f6b6b" stroke-width="1"/>
+<text x="352.0" y="439" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#22303c">Yes</text>
+<rect class="cell" data-metro="NMB" data-part="no_da_mayor" data-value="false" x="410" y="417" width="104" height="32" fill="#f1d9d4" stroke="#a8453a" stroke-width="1"/>
+<text x="462.0" y="439" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#22303c">No</text>
+<rect class="cell" data-metro="NMB" data-part="claim_holds" data-value="false" x="520" y="417" width="104" height="32" fill="#f1d9d4" stroke="#a8453a" stroke-width="2.2"/>
+<text x="572.0" y="439" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#22303c">Fails</text>
+<text x="644" y="438" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#22303c">44.44% · DA</text>
+<text x="178" y="478" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#22303c">Buffalo City</text>
+<rect class="cell" data-metro="BUF" data-part="top_three" data-value="true" x="190" y="457" width="104" height="32" fill="#d7e8e6" stroke="#0f6b6b" stroke-width="1"/>
+<text x="242.0" y="479" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#22303c">Yes</text>
+<rect class="cell" data-metro="BUF" data-part="over_30_percent" data-value="false" x="300" y="457" width="104" height="32" fill="#f1d9d4" stroke="#a8453a" stroke-width="1"/>
+<text x="352.0" y="479" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#22303c">No</text>
+<rect class="cell" data-metro="BUF" data-part="no_da_mayor" data-value="true" x="410" y="457" width="104" height="32" fill="#d7e8e6" stroke="#0f6b6b" stroke-width="1"/>
+<text x="462.0" y="479" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#22303c">Yes</text>
+<rect class="cell" data-metro="BUF" data-part="claim_holds" data-value="false" x="520" y="457" width="104" height="32" fill="#f1d9d4" stroke="#a8453a" stroke-width="2.2"/>
+<text x="572.0" y="479" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#22303c">Fails</text>
+<text x="644" y="478" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#22303c">16.87% · ANC</text>
+<text x="178" y="518" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#22303c">Mangaung</text>
+<rect class="cell" data-metro="MAN" data-part="top_three" data-value="true" x="190" y="497" width="104" height="32" fill="#d7e8e6" stroke="#0f6b6b" stroke-width="1"/>
+<text x="242.0" y="519" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#22303c">Yes</text>
+<rect class="cell" data-metro="MAN" data-part="over_30_percent" data-value="true" x="300" y="497" width="104" height="32" fill="#d7e8e6" stroke="#0f6b6b" stroke-width="1"/>
+<text x="352.0" y="519" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#22303c">Yes</text>
+<rect class="cell" data-metro="MAN" data-part="no_da_mayor" data-value="true" x="410" y="497" width="104" height="32" fill="#d7e8e6" stroke="#0f6b6b" stroke-width="1"/>
+<text x="462.0" y="519" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#22303c">Yes</text>
+<rect class="cell" data-metro="MAN" data-part="claim_holds" data-value="true" x="520" y="497" width="104" height="32" fill="#d7e8e6" stroke="#0f6b6b" stroke-width="2.2"/>
+<text x="572.0" y="519" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#22303c">Holds</text>
+<text x="644" y="518" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#22303c">33.63% · ANC</text>
+<line x1="40" y1="556" x2="920" y2="556" stroke="#c9c0ad" stroke-width="1"/>
+<text x="40" y="576" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#22303c" data-role="source">Source: IEC seat calculation detail, printed 7 Nov 2026 to 24 Nov 2026: <a href="https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/GP/JHB.pdf" target="_blank" rel="noopener"><tspan fill="#0f6b6b" text-decoration="underline">JHB</tspan></a> · <a href="https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/GP/TSH.pdf" target="_blank" rel="noopener"><tspan fill="#0f6b6b" text-decoration="underline">TSH</tspan></a> · <a href="https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/GP/EKU.pdf" target="_blank" rel="noopener"><tspan fill="#0f6b6b" text-decoration="underline">EKU</tspan></a> · <a href="https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/WP/CPT.pdf" target="_blank" rel="noopener"><tspan fill="#0f6b6b" text-decoration="underline">CPT</tspan></a> · <a href="https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/KN/ETH.pdf" target="_blank" rel="noopener"><tspan fill="#0f6b6b" text-decoration="underline">ETH</tspan></a> · <a href="https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/EC/NMA.pdf" target="_blank" rel="noopener"><tspan fill="#0f6b6b" text-decoration="underline">NMB</tspan></a> · <a href="https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/EC/BUF.pdf" target="_blank" rel="noopener"><tspan fill="#0f6b6b" text-decoration="underline">BUF</tspan></a> · <a href="https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/FS/MAN.pdf" target="_blank" rel="noopener"><tspan fill="#0f6b6b" text-decoration="underline">MAN</tspan></a> · Executive mayors: CoalitionWatch register, as of 8 Dec 2026</text>
+<text x="40" y="600" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#5b6874" data-role="footer">Data as of 8 Dec 2026 (coalitions) and 9 Dec 2026 (scorecard). Public offices only. E&amp;OE. Corrections: privacy@grokforum.site</text>
+</svg>

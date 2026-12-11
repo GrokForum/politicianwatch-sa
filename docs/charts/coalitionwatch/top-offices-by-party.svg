@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 693" width="960" height="693" role="img" aria-labelledby="top-offices-by-party-title top-offices-by-party-desc" data-chart="top-offices-by-party">
+<title id="top-offices-by-party-title">Of the 24 established top council offices, the ANC holds 11 and the DA holds 6</title>
+<desc id="top-offices-by-party-desc">Grid of eight metros by four offices, each cell naming the party of the office-holder. Johannesburg: executive mayor ActionSA, deputy mayor ANC, speaker ANC, chief whip ANC. Tshwane: executive mayor ActionSA, deputy mayor EFF, speaker ANC, chief whip ANC. Ekurhuleni: executive mayor ANC, deputy mayor not established, speaker EFF, chief whip ANC. Cape Town: executive mayor DA, deputy mayor DA, speaker DA, chief whip DA. eThekwini: executive mayor MK, deputy mayor MK, speaker ANC, chief whip ANC. Nelson Mandela Bay: executive mayor DA, deputy mayor ACDP, speaker DA, chief whip DA. Buffalo City: executive mayor ANC, deputy mayor ANC, speaker ANC, chief whip not established. Mangaung: executive mayor ANC, deputy mayor EFF, speaker ANC, chief whip not established. Established offices by party: ANC 11, DA 6, ActionSA 2, EFF 2, MK 2, ACDP 1. Alleged or disputed: ANC 3, DA 1, EFF 1. Not established: 3.</desc>
+<rect width="960" height="693" fill="#f7f3ea"/>
+<line x1="40" y1="26" x2="920" y2="26" stroke="#22303c" stroke-width="4"/>
+<line x1="40" y1="32" x2="920" y2="32" stroke="#22303c" stroke-width="1"/>
+<text x="40" y="54" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" letter-spacing="2" fill="#5b6874">POLITICIANWATCH SA · COALITIONWATCH · CHART 4 OF 5</text>
+<text x="40" y="92" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="bold" fill="#22303c" data-role="headline">Of the 24 established top council offices, the ANC holds</text>
+<text x="40" y="126" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="bold" fill="#22303c" data-role="headline">11 and the DA holds 6</text>
+<text x="40" y="154" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#5b6874" data-role="subhead">Executive mayor, deputy mayor, speaker and chief whip in each metro, as held by party. Five more are alleged or disputed: ANC</text>
+<text x="40" y="173" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#5b6874" data-role="subhead">3, DA 1, EFF 1. 3 not established.</text>
+<text x="242.5" y="219" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#22303c">Executive mayor</text>
+<text x="433.5" y="219" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#22303c">Deputy mayor</text>
+<text x="624.5" y="219" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#22303c">Speaker</text>
+<text x="815.5" y="219" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#22303c">Chief whip</text>
+<text x="138" y="256" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#22303c">Johannesburg</text>
+<rect class="office" data-metro="JHB" data-office="executive_mayor" data-party="ActionSA" data-label="Established" x="150" y="235" width="185" height="30" fill="#3d5a98" stroke="#f7f3ea" stroke-width="1"/>
+<text x="242.5" y="257" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff">ActionSA</text>
+<rect class="office" data-metro="JHB" data-office="deputy_mayor" data-party="ANC" data-label="Established" x="341" y="235" width="185" height="30" fill="#a8453a" stroke="#f7f3ea" stroke-width="1"/>
+<text x="433.5" y="257" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff">ANC</text>
+<rect class="office" data-metro="JHB" data-office="speaker" data-party="ANC" data-label="Established" x="532" y="235" width="185" height="30" fill="#a8453a" stroke="#f7f3ea" stroke-width="1"/>
+<text x="624.5" y="257" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff">ANC</text>
+<rect class="office" data-metro="JHB" data-office="chief_whip" data-party="ANC" data-label="Established" x="723" y="235" width="185" height="30" fill="#a8453a" stroke="#f7f3ea" stroke-width="1"/>
+<text x="815.5" y="257" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff">ANC</text>
+<text x="138" y="292" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#22303c">Tshwane</text>
+<rect class="office" data-metro="TSH" data-office="executive_mayor" data-party="ActionSA" data-label="Established" x="150" y="271" width="185" height="30" fill="#3d5a98" stroke="#f7f3ea" stroke-width="1"/>
+<text x="242.5" y="293" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff">ActionSA</text>
+<rect class="office" data-metro="TSH" data-office="deputy_mayor" data-party="EFF" data-label="Established" x="341" y="271" width="185" height="30" fill="#c28a14" stroke="#f7f3ea" stroke-width="1"/>
+<text x="433.5" y="293" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff">EFF</text>
+<rect class="office" data-metro="TSH" data-office="speaker" data-party="ANC" data-label="Alleged" x="532" y="271" width="185" height="30" fill="#a8453a" stroke-dasharray="5 3" stroke="#22303c" stroke-width="2.2"/>
+<text x="624.5" y="293" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff">ANC (Alleged)</text>
+<rect class="office" data-metro="TSH" data-office="chief_whip" data-party="ANC" data-label="Alleged" x="723" y="271" width="185" height="30" fill="#a8453a" stroke-dasharray="5 3" stroke="#22303c" stroke-width="2.2"/>
+<text x="815.5" y="293" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff">ANC (Alleged)</text>
+<text x="138" y="328" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#22303c">Ekurhuleni</text>
+<rect class="office" data-metro="EKU" data-office="executive_mayor" data-party="ANC" data-label="Established" x="150" y="307" width="185" height="30" fill="#a8453a" stroke="#f7f3ea" stroke-width="1"/>
+<text x="242.5" y="329" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff">ANC</text>
+<rect class="office" data-metro="EKU" data-office="deputy_mayor" data-party="" data-label="Not established" x="341" y="307" width="185" height="30" fill="none" stroke="#5b6874" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="433.5" y="329" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-style="italic" fill="#5b6874">not established</text>
+<rect class="office" data-metro="EKU" data-office="speaker" data-party="EFF" data-label="Established" x="532" y="307" width="185" height="30" fill="#c28a14" stroke="#f7f3ea" stroke-width="1"/>
+<text x="624.5" y="329" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff">EFF</text>
+<rect class="office" data-metro="EKU" data-office="chief_whip" data-party="ANC" data-label="Established" x="723" y="307" width="185" height="30" fill="#a8453a" stroke="#f7f3ea" stroke-width="1"/>
+<text x="815.5" y="329" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff">ANC</text>
+<text x="138" y="364" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#22303c">Cape Town</text>
+<rect class="office" data-metro="CPT" data-office="executive_mayor" data-party="DA" data-label="Established" x="150" y="343" width="185" height="30" fill="#0f6b6b" stroke="#f7f3ea" stroke-width="1"/>
+<text x="242.5" y="365" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff">DA</text>
+<rect class="office" data-metro="CPT" data-office="deputy_mayor" data-party="DA" data-label="Established" x="341" y="343" width="185" height="30" fill="#0f6b6b" stroke="#f7f3ea" stroke-width="1"/>
+<text x="433.5" y="365" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff">DA</text>
+<rect class="office" data-metro="CPT" data-office="speaker" data-party="DA" data-label="Established" x="532" y="343" width="185" height="30" fill="#0f6b6b" stroke="#f7f3ea" stroke-width="1"/>
+<text x="624.5" y="365" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff">DA</text>
+<rect class="office" data-metro="CPT" data-office="chief_whip" data-party="DA" data-label="Disputed" x="723" y="343" width="185" height="30" fill="#0f6b6b" stroke-dasharray="5 3" stroke="#22303c" stroke-width="2.2"/>
+<text x="815.5" y="365" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff">DA (Disputed)</text>
+<text x="138" y="400" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#22303c">eThekwini</text>
+<rect class="office" data-metro="ETH" data-office="executive_mayor" data-party="MK" data-label="Established" x="150" y="379" width="185" height="30" fill="#6b4c9a" stroke="#f7f3ea" stroke-width="1"/>
+<text x="242.5" y="401" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff">MK</text>
+<rect class="office" data-metro="ETH" data-office="deputy_mayor" data-party="MK" data-label="Established" x="341" y="379" width="185" height="30" fill="#6b4c9a" stroke="#f7f3ea" stroke-width="1"/>
+<text x="433.5" y="401" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff">MK</text>
+<rect class="office" data-metro="ETH" data-office="speaker" data-party="ANC" data-label="Established" x="532" y="379" width="185" height="30" fill="#a8453a" stroke="#f7f3ea" stroke-width="1"/>
+<text x="624.5" y="401" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff">ANC</text>
+<rect class="office" data-metro="ETH" data-office="chief_whip" data-party="ANC" data-label="Established" x="723" y="379" width="185" height="30" fill="#a8453a" stroke="#f7f3ea" stroke-width="1"/>
+<text x="815.5" y="401" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff">ANC</text>
+<text x="138" y="436" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#22303c">Nelson Mandela Bay</text>
+<rect class="office" data-metro="NMB" data-office="executive_mayor" data-party="DA" data-label="Established" x="150" y="415" width="185" height="30" fill="#0f6b6b" stroke="#f7f3ea" stroke-width="1"/>
+<text x="242.5" y="437" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff">DA</text>
+<rect class="office" data-metro="NMB" data-office="deputy_mayor" data-party="ACDP" data-label="Established" x="341" y="415" width="185" height="30" fill="#2f8fb5" stroke="#f7f3ea" stroke-width="1"/>
+<text x="433.5" y="437" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff">ACDP</text>
+<rect class="office" data-metro="NMB" data-office="speaker" data-party="DA" data-label="Established" x="532" y="415" width="185" height="30" fill="#0f6b6b" stroke="#f7f3ea" stroke-width="1"/>
+<text x="624.5" y="437" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff">DA</text>
+<rect class="office" data-metro="NMB" data-office="chief_whip" data-party="DA" data-label="Established" x="723" y="415" width="185" height="30" fill="#0f6b6b" stroke="#f7f3ea" stroke-width="1"/>
+<text x="815.5" y="437" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff">DA</text>
+<text x="138" y="472" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#22303c">Buffalo City</text>
+<rect class="office" data-metro="BUF" data-office="executive_mayor" data-party="ANC" data-label="Established" x="150" y="451" width="185" height="30" fill="#a8453a" stroke="#f7f3ea" stroke-width="1"/>
+<text x="242.5" y="473" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff">ANC</text>
+<rect class="office" data-metro="BUF" data-office="deputy_mayor" data-party="ANC" data-label="Alleged" x="341" y="451" width="185" height="30" fill="#a8453a" stroke-dasharray="5 3" stroke="#22303c" stroke-width="2.2"/>
+<text x="433.5" y="473" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff">ANC (Alleged)</text>
+<rect class="office" data-metro="BUF" data-office="speaker" data-party="ANC" data-label="Established" x="532" y="451" width="185" height="30" fill="#a8453a" stroke="#f7f3ea" stroke-width="1"/>
+<text x="624.5" y="473" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff">ANC</text>
+<rect class="office" data-metro="BUF" data-office="chief_whip" data-party="" data-label="Not established" x="723" y="451" width="185" height="30" fill="none" stroke="#5b6874" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="815.5" y="473" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-style="italic" fill="#5b6874">not established</text>
+<text x="138" y="508" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#22303c">Mangaung</text>
+<rect class="office" data-metro="MAN" data-office="executive_mayor" data-party="ANC" data-label="Established" x="150" y="487" width="185" height="30" fill="#a8453a" stroke="#f7f3ea" stroke-width="1"/>
+<text x="242.5" y="509" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff">ANC</text>
+<rect class="office" data-metro="MAN" data-office="deputy_mayor" data-party="EFF" data-label="Alleged" x="341" y="487" width="185" height="30" fill="#c28a14" stroke-dasharray="5 3" stroke="#22303c" stroke-width="2.2"/>
+<text x="433.5" y="509" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff">EFF (Alleged)</text>
+<rect class="office" data-metro="MAN" data-office="speaker" data-party="ANC" data-label="Established" x="532" y="487" width="185" height="30" fill="#a8453a" stroke="#f7f3ea" stroke-width="1"/>
+<text x="624.5" y="509" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff">ANC</text>
+<rect class="office" data-metro="MAN" data-office="chief_whip" data-party="" data-label="Not established" x="723" y="487" width="185" height="30" fill="none" stroke="#5b6874" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="815.5" y="509" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-style="italic" fill="#5b6874">not established</text>
+<text x="40" y="545" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#22303c" data-role="counts"><tspan font-weight="bold">Established, by party: </tspan>ANC 11 · DA 6 · ActionSA 2 · EFF 2 · MK 2 · ACDP 1  |  Alleged or disputed: ANC 3 · DA 1 · EFF 1  |  Not established: 3</text>
+<line x1="40" y1="607" x2="920" y2="607" stroke="#c9c0ad" stroke-width="1"/>
+<text x="40" y="627" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#22303c" data-role="source">Source: register as of 8 Dec 2026; one 2026 report per metro: <a href="https://businesstech.co.za/news/government/886463/herman-mashaba-nasiphi-moya-and-geordin-hill-lewis-here-are-all-the-mayors-and-parties-in-charge-of-south-africas-cities-after-the-2026-elections/" target="_blank" rel="noopener"><tspan fill="#0f6b6b" text-decoration="underline">JHB 27 Nov</tspan></a> · <a href="https://www.ewn.co.za/2026/11/26/nasiphi-moya-reelected-tshwane-mayor" target="_blank" rel="noopener"><tspan fill="#0f6b6b" text-decoration="underline">TSH 26 Nov</tspan></a> · <a href="https://iol.co.za/news/politics/2026-11-27-breaking-ancs-mziyanda-mketsu-elected-new-ekurhuleni-mayor/" target="_blank" rel="noopener"><tspan fill="#0f6b6b" text-decoration="underline">EKU 27 Nov</tspan></a> · <a href="https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/WP/CPT.pdf" target="_blank" rel="noopener"><tspan fill="#0f6b6b" text-decoration="underline">CPT 7 Nov</tspan></a> · <a href="https://businesstech.co.za/news/government/886463/herman-mashaba-nasiphi-moya-and-geordin-hill-lewis-here-are-all-the-mayors-and-parties-in-charge-of-south-africas-cities-after-the-2026-elections/" target="_blank" rel="noopener"><tspan fill="#0f6b6b" text-decoration="underline">ETH 27 Nov</tspan></a> · <a href="https://www.dailymaverick.co.za/article/2026-11-27-das-retief-odendaal-seizes-mayoral-crown-in-multiparty-coalition-deal" target="_blank" rel="noopener"><tspan fill="#0f6b6b" text-decoration="underline">NMB 27 Nov</tspan></a> · <a href="https://www.enca.com/news-top-stories/faku-re-elected-buffalo-city-mayor" target="_blank" rel="noopener"><tspan fill="#0f6b6b" text-decoration="underline">BUF 24 Nov</tspan></a> · <a href="https://businesstech.co.za/news/government/886463/herman-mashaba-nasiphi-moya-and-geordin-hill-lewis-here-are-all-the-mayors-and-parties-in-charge-of-south-africas-cities-after-the-2026-elections/" target="_blank" rel="noopener"><tspan fill="#0f6b6b" text-decoration="underline">MAN 27 Nov</tspan></a></text>
+<text x="40" y="651" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#5b6874" data-role="footer">Data as of 8 Dec 2026 (coalitions) and 9 Dec 2026 (scorecard). Public offices only. E&amp;OE. Corrections: privacy@grokforum.site</text>
+</svg>
