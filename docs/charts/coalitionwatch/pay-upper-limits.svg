@@ -13,29 +13,29 @@
 <rect x="400" y="216" width="14" height="10" fill="#0f6b6b"/><text x="420" y="225" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#22303c">Part-time limit</text>
 <text x="258" y="262" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#22303c">Executive mayor</text>
 <rect class="bar" data-role="executive_mayor" data-kind="full_time" data-value="1716041" x="270" y="246" width="409.94" height="21" fill="#22303c"/>
-<text x="687.9" y="262" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#22303c">R1,716,041</text>
+<text x="687.9" y="262" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#22303c">up to R1,716,041</text>
 <rect class="bar" data-role="executive_mayor" data-kind="part_time" data-value="961905" x="270" y="273" width="229.79" height="21" fill="#0f6b6b"/>
-<text x="507.8" y="289" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#22303c">R961,905</text>
+<text x="507.8" y="289" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#22303c">up to R961,905</text>
 <text x="258" y="328" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#22303c">Speaker or deputy mayor</text>
 <rect class="bar" data-role="speaker_or_deputy_executive_mayor" data-kind="full_time" data-value="1385901" x="270" y="312" width="331.08" height="21" fill="#22303c"/>
-<text x="609.1" y="328" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#22303c">R1,385,901</text>
+<text x="609.1" y="328" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#22303c">up to R1,385,901</text>
 <rect class="bar" data-role="speaker_or_deputy_executive_mayor" data-kind="part_time" data-value="813731" x="270" y="339" width="194.39" height="21" fill="#0f6b6b"/>
-<text x="472.4" y="355" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#22303c">R813,731</text>
+<text x="472.4" y="355" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#22303c">up to R813,731</text>
 <text x="258" y="394" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#22303c">Chief whip, mayoral committee</text>
 <text x="258" y="409" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#22303c">member or subcouncil chair</text>
 <rect class="bar" data-role="chief_whip_or_mmc" data-kind="full_time" data-value="1305503" x="270" y="378" width="311.87" height="21" fill="#22303c"/>
-<text x="589.9" y="394" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#22303c">R1,305,503</text>
+<text x="589.9" y="394" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#22303c">up to R1,305,503</text>
 <rect class="bar" data-role="chief_whip_or_mmc" data-kind="part_time" data-value="728301" x="270" y="405" width="173.98" height="21" fill="#0f6b6b"/>
-<text x="452.0" y="421" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#22303c">R728,301</text>
+<text x="452.0" y="421" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#22303c">up to R728,301</text>
 <text x="258" y="460" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#22303c">Oversight committee chair</text>
 <rect class="bar" data-role="oversight_committee_chairperson" data-kind="full_time" data-value="1267207" x="270" y="444" width="302.72" height="21" fill="#22303c"/>
-<text x="580.7" y="460" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#22303c">R1,267,207</text>
+<text x="580.7" y="460" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#22303c">up to R1,267,207</text>
 <rect class="bar" data-role="oversight_committee_chairperson" data-kind="part_time" data-value="706936" x="270" y="471" width="168.88" height="21" fill="#0f6b6b"/>
-<text x="446.9" y="487" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#22303c">R706,936</text>
+<text x="446.9" y="487" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#22303c">up to R706,936</text>
 <text x="258" y="526" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#22303c">Ordinary councillor</text>
 <text x="276" y="526" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-style="italic" fill="#5b6874" data-role-none="ordinary_councillor">no full-time limit set</text>
 <rect class="bar" data-role="ordinary_councillor" data-kind="part_time" data-value="642666" x="270" y="537" width="153.53" height="21" fill="#0f6b6b"/>
-<text x="431.5" y="553" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#22303c">R642,666</text>
+<text x="431.5" y="553" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#22303c">up to R642,666</text>
 <line x1="270" y1="238" x2="270" y2="564" stroke="#22303c" stroke-width="1.2"/>
 <line x1="40" y1="612" x2="920" y2="612" stroke="#c9c0ad" stroke-width="1"/>
 <text x="40" y="632" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#22303c" data-role="source">Source: Government Gazette No. 55749, Notice 8194, 17 Nov 2026, effective 1 Jul 2026: <a href="https://www.gazettefinder.co.za/gazettes/government-gazette/2026/55749/government-gazette-55749-2026-11-17.pdf" target="_blank" rel="noopener"><tspan fill="#0f6b6b" text-decoration="underline">notice (Gazette copy)</tspan></a></text>

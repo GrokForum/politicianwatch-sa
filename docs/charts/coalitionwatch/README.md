@@ -7,7 +7,7 @@ Five static SVG charts drawn from `data/coalitions/coalitions.json` and `data/co
 | `da-vote-share.svg` | The DA won more than 30% of the votes in six of the eight metros |
 | `da-claim-check.svg` | The DA finished in the top three in all eight metros and holds the mayoralty in two |
 | `seats-and-majority.svg` | Only one metro council has a party with a majority of the seats: Cape Town |
-| `top-offices-by-party.svg` | Of the 29 top council offices on record, the ANC holds 14 and the DA holds 7 |
+| `top-offices-by-party.svg` | Of the 24 established top council offices, the ANC holds 11 and the DA holds 6 |
 | `pay-upper-limits.svg` | The upper limit for the top council grade (Grade 6) is R1,716,041 a year for an executive mayor and R642,666 for an ordinary councillor |
 
 Each chart has a headline that states the finding, a one-line source note with dated links, alt text (the SVG `title` and `desc`) and a footer with the as-of dates. Pay figures are upper limits, not actual pay.

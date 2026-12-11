@@ -27,7 +27,7 @@ Not changed: `data/`, `schemas/`, `pwatch/dq.py`, `pwatch/cli.py`, `pwatch/site*
 1. `da-vote-share`: "The DA won more than 30% of the votes in six of the eight metros". Bars of the DA's share of valid votes (IEC seat calculations), a dashed line at 30%.
 2. `da-claim-check`: "The DA finished in the top three in all eight metros and holds the mayoralty in two". A Yes or No grid for each part of the claim checked in CHG-PW-039, per metro.
 3. `seats-and-majority`: "Only one metro council has a party with a majority of the seats: Cape Town". Council seats by party with the majority tick on each bar.
-4. `top-offices-by-party`: "Of the 29 top council offices on record, the ANC holds 14 and the DA holds 7". Executive mayor, deputy mayor, speaker and chief whip by party. Parties only, no names. Alleged and Disputed offices have a dashed outline and the word; offices not established are shown empty.
+4. `top-offices-by-party`: "Of the 24 established top council offices, the ANC holds 11 and the DA holds 6". Executive mayor, deputy mayor, speaker and chief whip by party. Parties only, no names. Alleged and Disputed offices have a dashed outline and the word; offices not established are shown empty.
 5. `pay-upper-limits`: "The upper limit for the top council grade (Grade 6) is R1,716,041 a year for an executive mayor and R642,666 for an ordinary councillor". Gazette 55749, Notice 8194. The chart says "Upper limit, not actual pay" and that the figures apply only to a council graded 6 (the highest grade in the notice); no metro's grade is recorded.
 
 Each chart has a plain-language headline that states the finding, a one-line source note with dated links (all links are source URLs already in the data), alt text (`<title>` and `<desc>`) and a footer with the as-of dates and "E&OE". Headlines and counts are computed from the data, so they follow it.
@@ -37,7 +37,7 @@ Style: our own. A paper-ledger look (warm paper, ink text, double rule, serif he
 ## Rules kept
 
 - No new facts: every number is read or counted from the two data files. The pay figures are the Grade 6 limits already in `scorecard.json`.
-- Public role only. The charts name offices, parties and public figures from the data; no person's name appears on the office chart; no private detail, address, ID, personal contact, family or health information.
+- Public role only. The charts name offices and parties from the data; no person's name is drawn on any chart (chart 4 shows parties only); source link addresses may contain a public official's name in the URL itself, which is kept as the source published it; no private detail, address, ID, personal contact, family or health information.
 - Labels are shown where they matter (Alleged and Disputed offices; Proven pay).
 - The charts are a snapshot. `SNAPSHOT.json` records the as-of dates; a test requires the committed SVGs to equal a fresh drawing only while the data's as-of dates are unchanged, so a daily sweep never has to touch them. Regenerate with `python -m pwatch.charts docs/charts/coalitionwatch` when the page is approved.
 
@@ -52,3 +52,13 @@ Low. New files only. The module is not imported by the site, the CLI or the gate
 ## Rollback
 
 Leave the pull request unmerged, or `git revert` the merge (back to base `9d4f550e38ef3e205aef058f925f375d7eab693d`). The change adds files only; reverting removes them with no data migration.
+
+## Review round 2 fixes (one forward commit)
+
+- Chart 4 headline counts established offices only: "Of the 24 established top council offices, the ANC holds 11 and the DA holds 6". The subtitle, the alt text and the count line say that five more are alleged or disputed (ANC 3, DA 1, EFF 1) and that three are not established. The earlier headline counted the alleged and disputed offices as held.
+- Chart 1 subtitle states the basis: ward and PR ballots combined, votes for parties only (the basis recorded in `scorecard.json`).
+- The no-names test scans the raw SVG text of all five charts for every office-holder name and name part in the data. The five source link addresses that carry a public official's name in the URL are allow-listed by exact href; anything else name-like fails.
+- A test injects `&`, `<` and `>` into labels and fails if the text is not escaped.
+- Chart 5 value labels read "up to R...".
+- Long subtitles wrap onto a second line.
+- The "Rules kept" line above no longer says the charts name public figures.

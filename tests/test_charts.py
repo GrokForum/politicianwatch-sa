@@ -152,6 +152,13 @@ def test_da_vote_share_bars_match_the_scorecard(built, score):
     assert vals == sorted(vals, reverse=True)
 
 
+def test_da_vote_share_subtitle_states_the_vote_basis(built, score):
+    basis = score["claim_check"]["vote_share_basis"]
+    assert "combines the PR ballot and the ward ballot" in basis and "parties only" in basis
+    sub = " ".join("".join(e.itertext()) for e in root(built["da-vote-share"]).iter(f"{SVG}text") if e.get("data-role") == "subhead")
+    assert "Ward and PR ballots combined, votes for parties only" in sub
+
+
 def test_da_vote_share_headline_count_matches_data(built, score):
     n = sum(1 for m in score["metros"] if m["results"]["da_share_pct"] > 30)
     assert n == 6
@@ -231,28 +238,119 @@ def test_office_cells_match_office_bearers(built, coal):
         assert c.get("data-label") == o["label"]
 
 
-def test_office_counts_and_headline_match_data(built, coal):
-    chart = built["top-offices-by-party"]
-    counts: dict[str, int] = {}
+def office_split(coal):
+    """Established counts, alleged or disputed counts, not established count, computed from the JSON."""
+    est: dict[str, int] = {}
+    unsettled: dict[str, int] = {}
     blank = 0
     for m in coal["metros"]:
         for o in m["office_bearers"]:
-            if o["party"]:
-                counts[o["party"]] = counts.get(o["party"], 0) + 1
-            else:
+            if not o["party"] or o["label"] == "Not established":
                 blank += 1
-    assert counts["ANC"] == 14 and counts["DA"] == 7 and sum(counts.values()) == 29 and blank == 3
-    assert chart.headline == "Of the 29 top council offices on record, the ANC holds 14 and the DA holds 7"
-    line = next(t for t in texts(chart) if t.startswith("Count by party:"))
-    for p, n in counts.items():
+            elif o["label"] in ("Alleged", "Disputed"):
+                unsettled[o["party"]] = unsettled.get(o["party"], 0) + 1
+            else:
+                est[o["party"]] = est.get(o["party"], 0) + 1
+    return est, unsettled, blank
+
+
+def test_office_counts_and_headline_count_established_offices_only(built, coal):
+    chart = built["top-offices-by-party"]
+    est, unsettled, blank = office_split(coal)
+    assert est == {"ANC": 11, "DA": 6, "ActionSA": 2, "EFF": 2, "MK": 2, "ACDP": 1}
+    assert unsettled == {"ANC": 3, "DA": 1, "EFF": 1}
+    assert sum(est.values()) == 24 and sum(unsettled.values()) == 5 and blank == 3
+    assert chart.headline == "Of the 24 established top council offices, the ANC holds 11 and the DA holds 6"
+    # The subtitle and the alt text say how many more are alleged or disputed.
+    r = root(chart)
+    sub = " ".join("".join(e.itertext()) for e in r.iter(f"{SVG}text") if e.get("data-role") == "subhead")
+    assert "Five more are alleged or disputed: ANC 3, DA 1, EFF 1." in sub
+    assert "3 not established." in sub
+    desc = r.find(f"{SVG}desc").text
+    assert "Alleged or disputed: ANC 3, DA 1, EFF 1." in desc
+    assert "Established offices by party: ANC 11, DA 6" in desc
+    line = next(t for t in texts(chart) if t.startswith("Established, by party:"))
+    for p, n in est.items():
         assert f"{p} {n}" in line
-    assert f"not established {blank}" in line
+    assert "Alleged or disputed: ANC 3 · DA 1 · EFF 1" in line
+    assert "Not established: 3" in line
 
 
-def test_office_chart_names_only_offices_and_parties_not_people(built):
-    printed = " ".join(texts(built["top-offices-by-party"]))
-    for name in ("Mashaba", "Radebe", "Hill-Lewis", "Moya"):
-        assert name not in printed
+def test_office_headline_follows_the_labels_in_the_data(coal, score):
+    c2 = deepcopy(coal)
+    for m in c2["metros"]:
+        if m["id"] == "TSH":
+            for o in m["office_bearers"]:
+                o["label"] = "Established"
+    new = {c.id: c for c in ch.build_charts(c2, score)}
+    assert new["top-offices-by-party"].headline == "Of the 26 established top council offices, the ANC holds 13 and the DA holds 6"
+    sub = " ".join("".join(e.itertext()) for e in root(new["top-offices-by-party"]).iter(f"{SVG}text") if e.get("data-role") == "subhead")
+    assert "Three more are alleged or disputed" in sub
+
+
+# Source links are kept exactly as published, and some of their addresses carry a public official's name in
+# the URL slug. Only these exact hrefs may do so; anywhere else in the raw SVG a name fails the test.
+ALLOWED_NAME_HREFS = (
+    "https://businesstech.co.za/news/government/886463/herman-mashaba-nasiphi-moya-and-geordin-hill-lewis-here-are-all-the-mayors-and-parties-in-charge-of-south-africas-cities-after-the-2026-elections/",
+    "https://iol.co.za/news/politics/2026-11-27-breaking-ancs-mziyanda-mketsu-elected-new-ekurhuleni-mayor/",
+    "https://www.dailymaverick.co.za/article/2026-11-27-das-retief-odendaal-seizes-mayoral-crown-in-multiparty-coalition-deal",
+    "https://www.enca.com/news-top-stories/faku-re-elected-buffalo-city-mayor",
+    "https://www.ewn.co.za/2026/11/26/nasiphi-moya-reelected-tshwane-mayor",
+)
+
+
+def people_tokens(coal, score) -> set[str]:
+    """Every name and name part of an office-holder in the two data files, in lower case."""
+    names: set[str] = set()
+
+    def walk(o):
+        if isinstance(o, dict):
+            if ("office" in o or "role" in o) and isinstance(o.get("name"), str):
+                names.add(o["name"])
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+
+    walk(coal)
+    walk(score)
+    tokens = set()
+    for n in names:
+        tokens.add(n.lower())
+        tokens.update(part.lower() for part in re.split(r"[\s-]+", n) if len(part) >= 3)
+    return tokens - {"van", "von", "der"}
+
+
+def name_hits(svg: str, tokens: set[str]) -> list[str]:
+    """Names found in the raw SVG once the allow-listed hrefs are removed."""
+    text = svg
+    for href in ALLOWED_NAME_HREFS:
+        text = text.replace(f'href="{href}"', 'href=""')
+    low = text.lower().replace("%20", " ").replace("-", " ")
+    return sorted(t for t in tokens if re.search(r"(?<![a-z])" + re.escape(t.replace("-", " ")) + r"(?![a-z])", low))
+
+
+def test_allow_listed_hrefs_are_source_urls_in_the_data(coal, score):
+    known = all_source_urls(coal, score)
+    assert set(ALLOWED_NAME_HREFS) <= known
+
+
+def test_charts_carry_no_person_name_outside_the_allow_listed_source_links(built, coal, score):
+    tokens = people_tokens(coal, score)
+    assert len(tokens) > 40
+    assert {"mashaba", "moya", "mketsu", "odendaal", "faku"} <= tokens
+    for chart in built.values():
+        assert name_hits(chart.svg, tokens) == [], chart.id
+
+
+def test_name_scan_catches_a_name_in_text_or_in_an_unlisted_link(built, coal, score):
+    tokens = people_tokens(coal, score)
+    svg = built["top-offices-by-party"].svg
+    assert name_hits(svg.replace("</svg>", "<text>Herman Mashaba</text></svg>"), tokens) != []
+    assert name_hits(svg.replace("</svg>", "<text>mashaba</text></svg>"), tokens) != []
+    bad = svg.replace('href="https://www.enca.com/', 'href="https://example.org/mashaba/https://www.enca.com/', 1)
+    assert name_hits(bad, tokens) != []
 
 
 # ---------------------------------------------------------------- chart 5: pay
@@ -271,7 +369,9 @@ def test_pay_bars_match_the_scorecard(built, score):
     assert len(ratios) == 1
     printed = texts(chart)
     for v in want.values():
-        assert f"R{v:,}" in printed
+        assert f"up to R{v:,}" in printed
+    assert printed.count([t for t in printed if t.startswith("up to R")][0]) >= 1
+    assert sum(1 for t in printed if t.startswith("up to R")) == len(bars) == 9
     assert "no full-time limit set" in printed
 
 
@@ -301,7 +401,7 @@ def test_headlines_change_when_the_data_changes(coal, score):
     s2["pay"]["roles"][0]["full_time_rand"] = 2_000_000
     new = {c.id: c for c in ch.build_charts(c2, s2)}
     assert new["da-vote-share"].headline.endswith("in five of the eight metros")
-    assert new["top-offices-by-party"].headline == "Of the 29 top council offices on record, the ANC holds 14 and the DA holds 8"
+    assert new["top-offices-by-party"].headline == "Of the 24 established top council offices, the ANC holds 11 and the DA holds 7"
     assert "R2,000,000" in new["pay-upper-limits"].headline
     bars = {b.get("data-metro"): float(b.get("data-value")) for b in marks(new["da-vote-share"], "bar")}
     assert bars["JHB"] == 29.0
@@ -360,3 +460,26 @@ def test_cli_entry_point_writes_five_files(tmp_path):
     assert ch.main([str(tmp_path)]) == 0
     assert sorted(p.stem for p in tmp_path.glob("*.svg")) == sorted(EXPECTED_IDS)
     assert ch.main([]) == 2
+
+
+# ---------------------------------------------------------------- escaping
+
+def test_text_from_the_data_is_escaped(coal, score):
+    """A label containing markup characters must be escaped, or the SVG stops being well formed or gains an element."""
+    c2, s2 = deepcopy(coal), deepcopy(score)
+    odd = 'A&B <script>alert(1)</script> "q"'
+    c2["metros"][0]["name"] = odd
+    c2["metros"][1]["council"]["seats"][0]["party"] = "P&<x>"
+    for o in c2["metros"][2]["office_bearers"]:
+        if o["office"] == "speaker":
+            o["party"] = "E&F"
+    s2["pay"]["roles"][0]["role"] = s2["pay"]["roles"][0]["role"]
+    charts = ch.build_charts(c2, s2)
+    for chart in charts:
+        r = ET.fromstring(chart.svg)  # raises if anything is left unescaped
+        assert "<script" not in chart.svg
+        assert not list(r.iter("script"))
+    joined = "\n".join(c.svg for c in charts)
+    assert "A&amp;B &lt;script&gt;" in joined
+    assert "P&amp;&lt;x&gt;" in joined
+    assert "E&amp;F" in joined

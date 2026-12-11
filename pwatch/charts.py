@@ -170,7 +170,8 @@ def _frame(ctx: _Ctx, cid: str, number: int, total: int, headline: str, sub: str
     for line in _wrap(headline, 58):
         out.append(f'<text x="{MARGIN}" y="{y}" font-family="{SERIF}" font-size="28" font-weight="bold" fill="{INK}" data-role="headline">{escape(line)}</text>')
         y += 34
-    out.append(f'<text x="{MARGIN}" y="{y - 6}" font-family="{SANS}" font-size="14" fill="{INK_SOFT}" data-role="subhead">{escape(sub)}</text>')
+    for n, line in enumerate(_wrap(sub, 125)):
+        out.append(f'<text x="{MARGIN}" y="{y - 6 + n * 19}" font-family="{SANS}" font-size="14" fill="{INK_SOFT}" data-role="subhead">{escape(line)}</text>')
     out.extend(body)
     foot = body_top_fn + body_h + 24
     out.append(f'<line x1="{MARGIN}" y1="{foot - 14}" x2="{WIDTH - MARGIN}" y2="{foot - 14}" stroke="{RULE}" stroke-width="1"/>')
@@ -180,9 +181,9 @@ def _frame(ctx: _Ctx, cid: str, number: int, total: int, headline: str, sub: str
     return "\n".join(out) + "\n"
 
 
-def _head_height(headline: str) -> int:
-    """y where the body may start, given the number of headline lines."""
-    return 92 + 34 * (len(_wrap(headline, 58)) - 1) + 52
+def _head_height(headline: str, sub: str = "") -> int:
+    """y where the body may start, given the number of headline and subtitle lines."""
+    return 92 + 34 * (len(_wrap(headline, 58)) - 1) + 52 + 19 * (len(_wrap(sub, 125)) - 1)
 
 
 def _iec_source(ctx: _Ctx) -> list[str]:
@@ -206,13 +207,16 @@ def chart_da_vote_share(ctx: _Ctx) -> Chart:
     )
     over = [i for i, v in rows if v > OVER_SHARE_PCT]
     headline = f"The DA won more than 30% of the votes in {count_of(len(over), ctx.n)} metros"
-    sub = "DA share of valid votes in the 4 November 2026 council elections, by metro. Teal: above 30%. Grey: not above 30%."
+    sub = (
+        "DA share of valid votes in the 4 November 2026 council elections, by metro. "
+        "Ward and PR ballots combined, votes for parties only. Teal: above 30%. Grey: not above 30%."
+    )
     alt = (
         f"Horizontal bar chart of the DA's share of valid votes in each of {words(ctx.n)} metros, with a dashed line at 30%. "
         + "; ".join(f"{ctx.name(i)} {v:.2f}%" for i, v in rows)
         + f". {len(over)} of {ctx.n} are above 30%: " + ", ".join(ctx.name(i) for i, _ in rows if i in over) + "."
     )
-    top = _head_height(headline) + 18
+    top = _head_height(headline, sub) + 18
     x0, x1, vmax = 190, 740, 60.0
     scale = (x1 - x0) / vmax
     row_h = 38
@@ -271,7 +275,7 @@ def chart_da_claim(ctx: _Ctx) -> Chart:
             for i in ctx.ids
         )
     )
-    top = _head_height(headline) + 36
+    top = _head_height(headline, sub) + 36
     x0, cw, gap, row_h = 190, 104, 6, 40
     cols = [*parts, ("claim_holds", "Whole claim")]
     body: list[str] = []
@@ -304,7 +308,7 @@ def chart_da_claim(ctx: _Ctx) -> Chart:
             f'<text x="{mx}" y="{y + 24}" font-family="{SANS}" font-size="13" fill="{INK}">{res["da_share_pct"]:.2f}% · '
             f'{escape(mayor["party"])}</text>'
         )
-    body_h = row_h * len(ctx.ids) + 12 + (top - _head_height(headline)) - 36
+    body_h = row_h * len(ctx.ids) + 12 + (top - _head_height(headline, sub)) - 36
     source = _iec_source(ctx)
     source[-1] += f" · Executive mayors: CoalitionWatch register, as of {escape(long_date(ctx.coal['as_of']))}"
     return Chart("da-claim-check", headline, alt, _frame(
@@ -343,7 +347,7 @@ def chart_majority(ctx: _Ctx) -> Chart:
         )
         + (f" Only {ctx.name(winners[0])} has a party at or above the majority line." if len(winners) == 1 else "")
     )
-    top = _head_height(headline) + 6
+    top = _head_height(headline, sub) + 6
     x0, bw, row_h = 150, 520, 44
     body: list[str] = []
     for r, i in enumerate(ctx.ids):
@@ -375,7 +379,7 @@ def chart_majority(ctx: _Ctx) -> Chart:
             f'<text x="{x0 + bw + 14}" y="{y + 19}" font-family="{SANS}" font-size="12.5" fill="{INK}">'
             f'<tspan font-weight="bold">{escape(lead["lead"])} {lead["lead_seats"]}</tspan> of {lead["size"]} · majority {lead["majority"]}</text>'
         )
-    body_h = row_h * len(ctx.ids) + 10 + (top - _head_height(headline))
+    body_h = row_h * len(ctx.ids) + 10 + (top - _head_height(headline, sub))
     return Chart("seats-and-majority", headline, alt, _frame(
         ctx, "seats-and-majority", 3, 5, headline, sub, alt, body, body_h, top, _iec_source(ctx)))
 
@@ -389,29 +393,47 @@ def office_table(ctx: _Ctx) -> dict[str, dict[str, dict[str, Any]]]:
     return out
 
 
-def party_counts(ctx: _Ctx) -> tuple[list[tuple[str, int]], int]:
+UNSETTLED_LABELS = ("Alleged", "Disputed")
+
+
+def party_counts(ctx: _Ctx) -> tuple[list[tuple[str, int]], list[tuple[str, int]], int]:
+    """Returns (established counts by party, alleged or disputed counts by party, not established count)."""
     table = office_table(ctx)
-    counts: dict[str, int] = {}
+    est: dict[str, int] = {}
+    unsettled: dict[str, int] = {}
     blank = 0
     for i in ctx.ids:
         for off in OFFICE_ORDER:
-            p = table[i].get(off, {}).get("party")
-            if p:
-                counts[p] = counts.get(p, 0) + 1
-            else:
+            o = table[i].get(off, {})
+            p, label = o.get("party"), o.get("label")
+            if not p or label == "Not established":
                 blank += 1
-    return sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])), blank
+            elif label in UNSETTLED_LABELS:
+                unsettled[p] = unsettled.get(p, 0) + 1
+            else:
+                est[p] = est.get(p, 0) + 1
+    key = lambda kv: (-kv[1], kv[0])
+    return sorted(est.items(), key=key), sorted(unsettled.items(), key=key), blank
 
 
 def chart_offices(ctx: _Ctx) -> Chart:
     table = office_table(ctx)
-    counts, blank = party_counts(ctx)
-    filled = sum(n for _p, n in counts)
+    counts, unsettled, blank = party_counts(ctx)
+    est_total = sum(n for _p, n in counts)
+    more = sum(n for _p, n in unsettled)
     lead, second = counts[0], counts[1]
     headline = (
-        f"Of the {filled} top council offices on record, the {lead[0]} holds {lead[1]} and the {second[0]} holds {second[1]}"
+        f"Of the {est_total} established top council offices, the {lead[0]} holds {lead[1]} and the {second[0]} holds {second[1]}"
     )
-    sub = "Executive mayor, deputy mayor, speaker and chief whip in each metro. Dashed outline: Alleged or Disputed. Empty: not established."
+    more_text = (
+        f"{words(more).capitalize()} more {'is' if more == 1 else 'are'} alleged or disputed"
+        + (": " + ", ".join(f"{p} {n}" for p, n in unsettled) if unsettled else "")
+        + "."
+    )
+    sub = (
+        f"Executive mayor, deputy mayor, speaker and chief whip in each metro, as held by party. {more_text} "
+        f"{blank} not established."
+    )
     alt = (
         f"Grid of {words(ctx.n)} metros by four offices, each cell naming the party of the office-holder. "
         + " ".join(
@@ -420,9 +442,11 @@ def chart_offices(ctx: _Ctx) -> Chart:
             + "."
             for i in ctx.ids
         )
-        + " Count by party: " + ", ".join(f"{p} {n}" for p, n in counts) + f", not established {blank}."
+        + " Established offices by party: " + ", ".join(f"{p} {n}" for p, n in counts) + "."
+        + " Alleged or disputed: " + (", ".join(f"{p} {n}" for p, n in unsettled) or "none") + "."
+        + f" Not established: {blank}."
     )
-    top = _head_height(headline) + 36
+    top = _head_height(headline, sub) + 36
     x0, cw, gap, row_h = 150, 185, 6, 36
     body: list[str] = []
     for c, off in enumerate(OFFICE_ORDER):
@@ -449,11 +473,16 @@ def chart_offices(ctx: _Ctx) -> Chart:
                 body.append(f'<text x="{x + cw / 2}" y="{y + 24}" text-anchor="middle" font-family="{SANS}" font-size="12" font-style="italic" fill="{INK_SOFT}">not established</text>')
     y_sum = top + row_h * len(ctx.ids) + 24
     body.append(
-        f'<text x="{MARGIN}" y="{y_sum}" font-family="{SANS}" font-size="13" fill="{INK}" data-role="counts"><tspan font-weight="bold">Count by party: </tspan>'
-        + escape(" · ".join(f"{p} {n}" for p, n in counts) + f" · not established {blank}")
+        f'<text x="{MARGIN}" y="{y_sum}" font-family="{SANS}" font-size="13" fill="{INK}" data-role="counts"><tspan font-weight="bold">Established, by party: </tspan>'
+        + escape(
+            " · ".join(f"{p} {n}" for p, n in counts)
+            + "  |  Alleged or disputed: "
+            + (" · ".join(f"{p} {n}" for p, n in unsettled) or "none")
+            + f"  |  Not established: {blank}"
+        )
         + "</text>"
     )
-    body_h = row_h * len(ctx.ids) + 40 + (top - _head_height(headline))
+    body_h = row_h * len(ctx.ids) + 40 + (top - _head_height(headline, sub))
     src: list[str] = [f"Source: register as of {escape(long_date(ctx.coal['as_of']))}; one 2026 report per metro: "]
     links = []
     for i in ctx.ids:
@@ -488,7 +517,7 @@ def chart_pay(ctx: _Ctx) -> Chart:
         )
         + f" {PAY_CAVEAT} These limits apply only to a council graded {pay['grade']}; no metro's grade is recorded here."
     )
-    top = _head_height(headline) + 30
+    top = _head_height(headline, sub) + 30
     x0, x1, vmax, row_h = 270, 700, 1_800_000, 66
     scale = (x1 - x0) / vmax
     body: list[str] = []
@@ -503,11 +532,11 @@ def chart_pay(ctx: _Ctx) -> Chart:
             by = y + j * 27
             if v:
                 body.append(f'<rect class="bar" data-role={quoteattr(r["role"])} data-kind="{label}" data-value="{v}" x="{x0}" y="{by + 4}" width="{v * scale:.2f}" height="21" fill="{fill}"/>')
-                body.append(f'<text x="{x0 + v * scale + 8:.1f}" y="{by + 20}" font-family="{SANS}" font-size="13" font-weight="bold" fill="{INK}">{rand(v)}</text>')
+                body.append(f'<text x="{x0 + v * scale + 8:.1f}" y="{by + 20}" font-family="{SANS}" font-size="13" font-weight="bold" fill="{INK}">up to {rand(v)}</text>')
             else:
                 body.append(f'<text x="{x0 + 6}" y="{by + 20}" font-family="{SANS}" font-size="12.5" font-style="italic" fill="{INK_SOFT}" data-role-none="{r["role"]}">no full-time limit set</text>')
     body.append(f'<line x1="{x0}" y1="{top - 4}" x2="{x0}" y2="{top + row_h * len(pay["roles"]) - 8}" stroke="{INK}" stroke-width="1.2"/>')
-    body_h = row_h * len(pay["roles"]) + (top - _head_height(headline))
+    body_h = row_h * len(pay["roles"]) + (top - _head_height(headline, sub))
     src_url = pay["sources"][0]["source_url"]
     src = [
         f"Source: Government Gazette No. {escape(pay['gazette_number'])}, Notice {escape(pay['notice_number'])}, "
