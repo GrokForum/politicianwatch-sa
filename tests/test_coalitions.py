@@ -569,3 +569,34 @@ def test_ekurhuleni_eff_reversal_is_established_and_is_the_latest_change(doc) ->
     assert len({s["publisher"].split(" (")[-1] for s in ev["sources"]}) >= 2
     assert e["last_changed"]["event_id"] == "eku-2026-12-07-eff-reversal"
     assert doc["as_of"] == "2026-12-11"
+
+
+# --- CHG-PW-040: daily sweep to 11 December 2026 ----------------------------------------------------------------
+
+MAN_MAYCO_10_DEC = [
+    ("Finance", "Nthako Matiase", "EFF"),
+    ("Community Services", "Alfred Qai", "AIC"),
+    ("Corporate Services", "Ntebaleng Pholoholo", "ANC"),
+    ("Economic Development", "Eugene Mmule", "ActionSA"),
+    ("Agriculture and Rural Development", "Deliwe Mosebo", "EFF"),
+    ("Integrated Development Planning and Performance", "Nombulelo Sitoe", "ANC"),
+    ("Planning and Human Settlements", "Pule Sefaki", "ANC"),
+    ("Technical Services", "Shine Banyane", "ANC"),
+    ("Waste and Fleet Management", "Pani Twala", "ATM"),
+]
+
+
+def test_mangaung_committee_names_nine_members_and_keeps_its_earlier_source(doc) -> None:
+    m = metro(doc, "MAN")
+    team = m["mayoral_team"]
+    assert team["status"] == "partly_announced" and team["label"] == "Alleged"
+    assert team["announced_on"] == "2026-12-10"
+    assert len(MAN_MAYCO_10_DEC) == 9
+    for portfolio, name, party in MAN_MAYCO_10_DEC:
+        assert f"{portfolio}: {name} ({party}" in team["summary"], (portfolio, name, party)
+    assert "Public Safety and Transport stays vacant" in team["summary"]
+    urls = [s["source_url"] for s in team["sources"]]
+    assert "https://www.polity.org.za/article/da-demands-answers-on-mangaungs-mayoral-committee-2026-12-04" in urls
+    assert "https://www.ofm.co.za/article/centralsa/344315/mangaung-mayor-names-members-of-mayoral-committee" in urls
+    assert m["last_changed"]["event_id"] == "man-2026-12-10-mayco-announced"
+    assert m["last_changed"]["summary"].startswith("Mayoral committee partly announced")

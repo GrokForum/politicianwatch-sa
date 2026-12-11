@@ -115,7 +115,14 @@ def test_johannesburg_team_and_not_established_items_render(built: Path) -> None
     t = text_of(page(built))
     assert "Mayoral committee: announced" in t
     assert "Deputy mayor: not established" in t
-    assert "Mayoral committee: partly announced" in t
+    assert "Mayoral committee: partly announced" in text_of(section(built, "man"))
+
+
+def section(built: Path, mid: str) -> str:
+    html = page(built)
+    start = html.index(f'<section id="{mid}">')
+    end = html.find("<section id=", start + 1)
+    return html[start : end if end != -1 else len(html)]
 
 
 def test_page_has_no_private_details(built: Path) -> None:

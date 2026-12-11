@@ -58,3 +58,12 @@ Leave the pull request unmerged, or `git revert` the merge. Pre-change commit `9
 - eThekwini: no City source on the executive committee found.
 - Buffalo City: calls for the mayor to step down and the march dispute; no resignation, removal or motion outcome found.
 - The metro map (unit 3) is on hold.
+
+## Review fixes (second review round, 11 December 2026)
+
+- The earlier Mangaung team source, the Polity item of 4 December 2026 (Democratic Alliance statement), is linked again beside OFM.
+- The Mangaung team note is rewritten as neutral public text. It no longer describes the source registry, subscription walls, search extracts or sources that are not cited.
+- The Mangaung `last_changed` summary now reads "Mayoral committee partly announced", matching the team status `partly_announced`.
+- `tests/test_site_coalitions.py` checks "Mayoral committee: partly announced" inside the Mangaung section only.
+- New test `test_mangaung_committee_names_nine_members_and_keeps_its_earlier_source` checks the nine portfolios, names and parties, the vacant Public Safety and Transport post, and that both the OFM and Polity links are kept.
+- The handling of OFM as an unregistered domain is unchanged, pending the owner's decision.

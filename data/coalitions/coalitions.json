@@ -3656,10 +3656,16 @@
             "source_url": "https://www.ofm.co.za/article/centralsa/344315/mangaung-mayor-names-members-of-mayoral-committee",
             "source_date": "2026-12-10",
             "retrieved_at": "2026-12-11T09:37:53+02:00"
+          },
+          {
+            "publisher": "Polity (DA statement)",
+            "source_url": "https://www.polity.org.za/article/da-demands-answers-on-mangaungs-mayoral-committee-2026-12-04",
+            "source_date": "2026-12-04",
+            "retrieved_at": "2026-12-06T13:23:55+02:00"
           }
         ],
         "members": [],
-        "note": "One outlet, OFM, gives the list of names; a second outlet naming the members was not found. OFM is not in the source registry; an unregistered domain only raises a data-quality warning. The Netwerk24 article of 10 December 2026 (\"Burgemeester in Mangaung stel sy komitee bekend\") is behind a subscription wall, and its public summary says only that the executive mayor announced the members and their portfolios, so it is not cited for the names. A media statement dated 10 December 2026 on a Facebook page was seen in a search extract and is not cited, because social-media posts are not an allowed source. BloemNews Express also reported the announcement; it is not an allowed source (novanews.co.za is allowed only under /peexpress/). OFM names the finance member as Nthako Matiase and describes that member as also the deputy mayor; the deputy mayor is recorded above as Sam Matiase (Alleged, BusinessTech). Whether these are the same person is not established, and the deputy mayor entry is unchanged. The earlier Polity item is a party statement of 4 December 2026 that did not name committee members. Members are given as text."
+        "note": "The list of members is reported by one outlet, OFM (10 December 2026); a second report naming the members was not found, so the team is Alleged. OFM describes the finance member, Nthako Matiase (EFF), as also the deputy mayor. The deputy mayor is recorded above as Sam Matiase (EFF, Alleged); whether these are the same person is not established. The Polity item is a Democratic Alliance statement of 4 December 2026, published before the committee was announced; it does not name committee members."
       },
       "events": [
         {
@@ -3707,7 +3713,7 @@
       "last_changed": {
         "date": "2026-12-10",
         "event_id": "man-2026-12-10-mayco-announced",
-        "summary": "Mayoral committee announced: nine members named, with Public Safety and Transport vacant pending the Patriotic Alliance's nomination. The chief whip is still Not established."
+        "summary": "Mayoral committee partly announced: nine members named, with Public Safety and Transport vacant pending the Patriotic Alliance's nomination. The chief whip is still Not established."
       }
     }
   ],
