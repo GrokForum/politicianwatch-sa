@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 632" width="960" height="632" role="img" aria-labelledby="da-vote-share-title da-vote-share-desc" data-chart="da-vote-share">
+<title id="da-vote-share-title">The DA won more than 30% of the votes in six of the eight metros</title>
+<desc id="da-vote-share-desc">Horizontal bar chart of the DA's share of valid votes in each of eight metros, with a dashed line at 30%. Cape Town 56.57%; Nelson Mandela Bay 44.44%; Johannesburg 35.02%; Tshwane 34.51%; Mangaung 33.63%; Ekurhuleni 30.82%; eThekwini 25.51%; Buffalo City 16.87%. 6 of 8 are above 30%: Cape Town, Nelson Mandela Bay, Johannesburg, Tshwane, Mangaung, Ekurhuleni.</desc>
+<rect width="960" height="632" fill="#f7f3ea"/>
+<line x1="40" y1="26" x2="920" y2="26" stroke="#22303c" stroke-width="4"/>
+<line x1="40" y1="32" x2="920" y2="32" stroke="#22303c" stroke-width="1"/>
+<text x="40" y="54" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" letter-spacing="2" fill="#5b6874">POLITICIANWATCH SA · COALITIONWATCH · CHART 1 OF 5</text>
+<text x="40" y="92" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="bold" fill="#22303c" data-role="headline">The DA won more than 30% of the votes in six of the eight</text>
+<text x="40" y="126" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="bold" fill="#22303c" data-role="headline">metros</text>
+<text x="40" y="154" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#5b6874" data-role="subhead">DA share of valid votes in the 4 November 2026 council elections, by metro. Teal: above 30%. Grey: not above 30%.</text>
+<line x1="190.0" y1="196" x2="190.0" y2="504" stroke="#c9c0ad" stroke-width="0.8"/>
+<text x="190.0" y="522" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#5b6874">0%</text>
+<line x1="281.7" y1="196" x2="281.7" y2="504" stroke="#c9c0ad" stroke-width="0.8"/>
+<text x="281.7" y="522" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#5b6874">10%</text>
+<line x1="373.3" y1="196" x2="373.3" y2="504" stroke="#c9c0ad" stroke-width="0.8"/>
+<text x="373.3" y="522" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#5b6874">20%</text>
+<line x1="465.0" y1="196" x2="465.0" y2="504" stroke="#c9c0ad" stroke-width="0.8"/>
+<text x="465.0" y="522" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#5b6874">30%</text>
+<line x1="556.7" y1="196" x2="556.7" y2="504" stroke="#c9c0ad" stroke-width="0.8"/>
+<text x="556.7" y="522" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#5b6874">40%</text>
+<line x1="648.3" y1="196" x2="648.3" y2="504" stroke="#c9c0ad" stroke-width="0.8"/>
+<text x="648.3" y="522" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#5b6874">50%</text>
+<line x1="740.0" y1="196" x2="740.0" y2="504" stroke="#c9c0ad" stroke-width="0.8"/>
+<text x="740.0" y="522" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#5b6874">60%</text>
+<line class="threshold" data-value="30" x1="465.0" y1="188" x2="465.0" y2="500" stroke="#22303c" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="465.0" y="182" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#22303c">30%</text>
+<text x="178" y="220" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#22303c">Cape Town</text>
+<rect class="bar" data-metro="CPT" data-value="56.57" x="190" y="202" width="518.56" height="24" fill="#0f6b6b"/>
+<text x="716.6" y="219" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#f7f3ea" stroke="#f7f3ea" stroke-width="5" aria-hidden="true">56.57%</text>
+<text x="716.6" y="219" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#22303c">56.57%</text>
+<text x="178" y="258" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#22303c">Nelson Mandela Bay</text>
+<rect class="bar" data-metro="NMB" data-value="44.44" x="190" y="240" width="407.37" height="24" fill="#0f6b6b"/>
+<text x="605.4" y="257" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#f7f3ea" stroke="#f7f3ea" stroke-width="5" aria-hidden="true">44.44%</text>
+<text x="605.4" y="257" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#22303c">44.44%</text>
+<text x="178" y="296" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#22303c">Johannesburg</text>
+<rect class="bar" data-metro="JHB" data-value="35.02" x="190" y="278" width="321.02" height="24" fill="#0f6b6b"/>
+<text x="519.0" y="295" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#f7f3ea" stroke="#f7f3ea" stroke-width="5" aria-hidden="true">35.02%</text>
+<text x="519.0" y="295" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#22303c">35.02%</text>
+<text x="178" y="334" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#22303c">Tshwane</text>
+<rect class="bar" data-metro="TSH" data-value="34.51" x="190" y="316" width="316.34" height="24" fill="#0f6b6b"/>
+<text x="514.3" y="333" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#f7f3ea" stroke="#f7f3ea" stroke-width="5" aria-hidden="true">34.51%</text>
+<text x="514.3" y="333" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#22303c">34.51%</text>
+<text x="178" y="372" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#22303c">Mangaung</text>
+<rect class="bar" data-metro="MAN" data-value="33.63" x="190" y="354" width="308.27" height="24" fill="#0f6b6b"/>
+<text x="506.3" y="371" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#f7f3ea" stroke="#f7f3ea" stroke-width="5" aria-hidden="true">33.63%</text>
+<text x="506.3" y="371" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#22303c">33.63%</text>
+<text x="178" y="410" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#22303c">Ekurhuleni</text>
+<rect class="bar" data-metro="EKU" data-value="30.82" x="190" y="392" width="282.52" height="24" fill="#0f6b6b"/>
+<text x="480.5" y="409" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#f7f3ea" stroke="#f7f3ea" stroke-width="5" aria-hidden="true">30.82%</text>
+<text x="480.5" y="409" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#22303c">30.82%</text>
+<text x="178" y="448" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#22303c">eThekwini</text>
+<rect class="bar" data-metro="ETH" data-value="25.51" x="190" y="430" width="233.84" height="24" fill="#aab2b9"/>
+<text x="431.8" y="447" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#f7f3ea" stroke="#f7f3ea" stroke-width="5" aria-hidden="true">25.51%</text>
+<text x="431.8" y="447" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#22303c">25.51%</text>
+<text x="178" y="486" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#22303c">Buffalo City</text>
+<rect class="bar" data-metro="BUF" data-value="16.87" x="190" y="468" width="154.64" height="24" fill="#aab2b9"/>
+<text x="352.6" y="485" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#f7f3ea" stroke="#f7f3ea" stroke-width="5" aria-hidden="true">16.87%</text>
+<text x="352.6" y="485" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#22303c">16.87%</text>
+<line x1="40" y1="546" x2="920" y2="546" stroke="#c9c0ad" stroke-width="1"/>
+<text x="40" y="566" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#22303c" data-role="source">Source: IEC seat calculation detail, printed 7 Nov 2026 to 24 Nov 2026: <a href="https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/GP/JHB.pdf" target="_blank" rel="noopener"><tspan fill="#0f6b6b" text-decoration="underline">JHB</tspan></a> · <a href="https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/GP/TSH.pdf" target="_blank" rel="noopener"><tspan fill="#0f6b6b" text-decoration="underline">TSH</tspan></a> · <a href="https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/GP/EKU.pdf" target="_blank" rel="noopener"><tspan fill="#0f6b6b" text-decoration="underline">EKU</tspan></a> · <a href="https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/WP/CPT.pdf" target="_blank" rel="noopener"><tspan fill="#0f6b6b" text-decoration="underline">CPT</tspan></a> · <a href="https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/KN/ETH.pdf" target="_blank" rel="noopener"><tspan fill="#0f6b6b" text-decoration="underline">ETH</tspan></a> · <a href="https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/EC/NMA.pdf" target="_blank" rel="noopener"><tspan fill="#0f6b6b" text-decoration="underline">NMB</tspan></a> · <a href="https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/EC/BUF.pdf" target="_blank" rel="noopener"><tspan fill="#0f6b6b" text-decoration="underline">BUF</tspan></a> · <a href="https://results.elections.org.za/home/LGEPublicReports/1887/Seat%20Calculation%20Detail/FS/MAN.pdf" target="_blank" rel="noopener"><tspan fill="#0f6b6b" text-decoration="underline">MAN</tspan></a></text>
+<text x="40" y="590" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#5b6874" data-role="footer">Data as of 8 Dec 2026 (coalitions) and 9 Dec 2026 (scorecard). Public offices only. E&amp;OE. Corrections: privacy@grokforum.site</text>
+</svg>
