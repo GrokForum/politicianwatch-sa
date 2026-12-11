@@ -251,7 +251,9 @@ def _tmp_copy_with_extra_event(tmp_path: Path, mid: str = "TSH") -> tuple[Path, 
 
 def test_new_coalitions_event_is_a_warning_not_a_failure(tmp_path, capsys) -> None:
     score, coal_path = _tmp_copy_with_extra_event(tmp_path)
-    rc = main(["dq", "--as-of", AS_OF.isoformat(), "--coalitions", str(coal_path), "--scorecard", str(score)])
+    # The run date is the coalitions document date, which moves with each daily sweep.
+    run_date = json.loads(coal_path.read_text(encoding="utf-8"))["as_of"]
+    rc = main(["dq", "--as-of", run_date, "--coalitions", str(coal_path), "--scorecard", str(score)])
     out = json.loads(capsys.readouterr().out)
     assert rc == 0 and out["status"] == "pass" and out["failures"] == []
     assert any(w.startswith("scorecard.TSH.delivery.council_activity.events_logged:") for w in out["warnings"])

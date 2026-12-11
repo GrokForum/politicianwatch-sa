@@ -29,7 +29,7 @@ from pwatch.coalitions import (
 from pwatch.profiles import load_profile_dir
 from pwatch.settings import COALITIONS_SCHEMA_PATH, PROFILES_DIR, REPO_ROOT
 
-AS_OF = date(2026, 12, 8)
+AS_OF = date(2026, 12, 11)
 PROFILE_LABELS = ("Confirmed", "Reported", "Unknown", "Withheld (POPIA)")
 
 
@@ -89,7 +89,8 @@ def test_johannesburg_team_is_ten_members_and_unfilled_portfolios_are_not_establ
     assert len(mmcs) == 10
     assert metro(doc, "TSH")["mayoral_team"]["status"] == "partly_announced"
     assert metro(doc, "EKU")["mayoral_team"]["status"] == "partly_announced"
-    assert metro(doc, "MAN")["mayoral_team"]["label"] == "Not established"
+    assert metro(doc, "MAN")["mayoral_team"]["label"] == "Alleged"
+    assert metro(doc, "MAN")["mayoral_team"]["status"] == "partly_announced"
     assert office(doc, "EKU", "deputy_mayor")["label"] == "Not established"
     assert office(doc, "EKU", "deputy_mayor")["name"] is None
 
@@ -459,8 +460,8 @@ def test_dq_passes_on_the_shipped_file(capsys) -> None:
 # --- CHG-PW-033: catch-up to 6 December 2026, last_changed and national events ---------------------------------
 
 
-def test_data_is_dated_8_december_and_every_metro_has_last_changed(doc) -> None:
-    assert doc["as_of"] == "2026-12-08"
+def test_data_is_dated_11_december_and_every_metro_has_last_changed(doc) -> None:
+    assert doc["as_of"] == "2026-12-11"
     for m in doc["metros"]:
         lc = m["last_changed"]
         ev = next(e for e in m["events"] if e["id"] == lc["event_id"])
@@ -501,7 +502,7 @@ def test_national_events_follow_the_event_rules(doc) -> None:
     d["national_events"][0]["label"] = "Proven"
     assert gate(d)
     d = deepcopy(doc)
-    d["national_events"][0]["date"] = "2026-12-09"
+    d["national_events"][0]["date"] = "2026-12-12"
     assert failures_with(gate(d), "is after the document date")
     d = deepcopy(doc)
     d["national_events"].append(deepcopy(d["national_events"][0]))
@@ -556,4 +557,35 @@ def test_ekurhuleni_eff_reversal_is_established_and_is_the_latest_change(doc) ->
     assert ev["label"] == "Established" and ev["adverse"] is False and ev["right_of_reply"] is None
     assert len({s["publisher"].split(" (")[-1] for s in ev["sources"]}) >= 2
     assert e["last_changed"]["event_id"] == "eku-2026-12-07-eff-reversal"
-    assert doc["as_of"] == "2026-12-08"
+    assert doc["as_of"] == "2026-12-11"
+
+
+# --- CHG-PW-040: daily sweep to 11 December 2026 ----------------------------------------------------------------
+
+MAN_MAYCO_10_DEC = [
+    ("Finance", "Nthako Matiase", "EFF"),
+    ("Community Services", "Alfred Qai", "AIC"),
+    ("Corporate Services", "Ntebaleng Pholoholo", "ANC"),
+    ("Economic Development", "Eugene Mmule", "ActionSA"),
+    ("Agriculture and Rural Development", "Deliwe Mosebo", "EFF"),
+    ("Integrated Development Planning and Performance", "Nombulelo Sitoe", "ANC"),
+    ("Planning and Human Settlements", "Pule Sefaki", "ANC"),
+    ("Technical Services", "Shine Banyane", "ANC"),
+    ("Waste and Fleet Management", "Pani Twala", "ATM"),
+]
+
+
+def test_mangaung_committee_names_nine_members_and_keeps_its_earlier_source(doc) -> None:
+    m = metro(doc, "MAN")
+    team = m["mayoral_team"]
+    assert team["status"] == "partly_announced" and team["label"] == "Alleged"
+    assert team["announced_on"] == "2026-12-10"
+    assert len(MAN_MAYCO_10_DEC) == 9
+    for portfolio, name, party in MAN_MAYCO_10_DEC:
+        assert f"{portfolio}: {name} ({party}" in team["summary"], (portfolio, name, party)
+    assert "Public Safety and Transport stays vacant" in team["summary"]
+    urls = [s["source_url"] for s in team["sources"]]
+    assert "https://www.polity.org.za/article/da-demands-answers-on-mangaungs-mayoral-committee-2026-12-04" in urls
+    assert "https://www.ofm.co.za/article/centralsa/344315/mangaung-mayor-names-members-of-mayoral-committee" in urls
+    assert m["last_changed"]["event_id"] == "man-2026-12-10-mayco-announced"
+    assert m["last_changed"]["summary"].startswith("Mayoral committee partly announced")
