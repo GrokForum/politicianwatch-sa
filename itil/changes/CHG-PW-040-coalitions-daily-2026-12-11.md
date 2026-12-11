@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Requested by / date (SAST) | Daily sweep, 11 December 2026. The request covers this branch and one draft pull request only. |
-| Type | Standard-low (data refresh on an existing page; no code, schema, setting or source-registry change) |
+| Type | Standard-low (data refresh on an existing page, plus one owner-approved source-registry entry; no code, schema or setting change) |
 | Environment | DEV. Draft pull request only. No merge or deploy without the owner's named GO on the exact head. |
 | Branch | `dev/chg-pw-040-coalitions-daily-2026-12-11` from `origin/main` `9d4f550e38ef3e205aef058f925f375d7eab693d` |
 | Pre-change commit (rollback SHA) | `9d4f550e38ef3e205aef058f925f375d7eab693d` |
@@ -26,7 +26,7 @@ No new adverse item, so no new right-of-reply draft. The earlier adverse items k
 ## Sources
 
 - OFM, 10 December 2026: https://www.ofm.co.za/article/centralsa/344315/mangaung-mayor-names-members-of-mayoral-committee
-- OFM (`ofm.co.za`) is not in the source registry. An unregistered domain raises a data-quality warning, not a failure. Adding it to the registry needs the owner's confirmation, so it is not added here. The owner may wish to decide whether OFM should be registered.
+- OFM (`ofm.co.za`) was not in the source registry when this change was first drafted. The owner approved registering it on 11 December 2026; see the owner decision below.
 - Not cited: Netwerk24, 10 December 2026 ("Burgemeester in Mangaung stel sy komitee bekend"), because the article is behind a subscription wall and its public summary does not name members; a media statement dated 10 December 2026 on a Facebook page, because social-media posts are not an allowed source; BloemNews Express, because novanews.co.za is allowed only under /peexpress/.
 - No automated SAFLII request; no ElectionSePush.
 
@@ -38,7 +38,7 @@ The new Mangaung event makes `pwatch dq` print one scorecard warning: `scorecard
 
 Tests that pinned the 8 December data are moved to 11 December:
 
-- `tests/test_coalitions.py`: the gate run date; the document date in two tests; the Mangaung team label (now Alleged, partly announced); the future-date check for national events (now 12 December). The shipped-data test now expects exactly the two OFM unregistered-domain warnings and fails on any other warning.
+- `tests/test_coalitions.py`: the gate run date; the document date in two tests; the Mangaung team label (now Alleged, partly announced); the future-date check for national events (now 12 December). The shipped-data test expects no coalition warnings.
 - `tests/test_scorecard.py`: the drift-warning test runs `dq` with the coalitions document date as the run date, so it does not depend on a fixed date.
 - `tests/test_site_coalitions.py`: no metro is "not yet announced" any more, so the page check looks for "Mayoral committee: partly announced".
 
@@ -66,4 +66,12 @@ Leave the pull request unmerged, or `git revert` the merge. Pre-change commit `9
 - The Mangaung `last_changed` summary now reads "Mayoral committee partly announced", matching the team status `partly_announced`.
 - `tests/test_site_coalitions.py` checks "Mayoral committee: partly announced" inside the Mangaung section only.
 - New test `test_mangaung_committee_names_nine_members_and_keeps_its_earlier_source` checks the nine portfolios, names and parties, the vacant Public Safety and Transport post, and that both the OFM and Polity links are kept.
-- The handling of OFM as an unregistered domain is unchanged, pending the owner's decision.
+- The handling of OFM as an unregistered domain was left unchanged at that point, pending the owner's decision.
+
+## Owner decision on OFM (11 December 2026)
+
+- On 11 December 2026 the owner approved registering OFM: "Yes, register ofm.co.za as a source".
+- `data/sources.json`: `ofm.co.za` is added as a tier-2 regional broadcaster ("OFM news", verified 2026-12-11), beside the other regional FM news stations.
+- `docs/allowed-sources.md`: the status line records the 11 December 2026 approval, and a tier-2 row for OFM news is added.
+- `tests/test_coalitions.py`: the expected OFM unregistered-domain warnings are removed, and the shipped-data test asserts `coalition_warnings(doc) == []`.
+- The Mangaung mayoral committee label stays `Alleged`.

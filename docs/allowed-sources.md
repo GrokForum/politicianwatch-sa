@@ -1,6 +1,6 @@
 # Allowed sources
 
-Status as of 6 December 2026 (SAST). The machine-readable registry was extended on 20 November 2026 after the owner's decision: "Yes, add the five official sources," again on 25 November 2026 after the owner's decision: "Yes, dpsa.gov.za is tier 1," and again on 6 December 2026 when the owner approved five further outlets (City of Cape Town, Algoa FM, PE Express, SABC News on YouTube, and Polity). Changes to this list need the owner's confirmation. The machine-readable registry is `data/sources.json` (domain → tier). `pwatch dq` fails a source on a link-only or not-allowed domain, fails a source on a registered domain that is outside that entry's path or channel limit, fails an adverse item or identity link that rests only on tier-3 sources, and warns about domains that are not in the registry.
+Status as of 11 December 2026 (SAST). The machine-readable registry was extended on 20 November 2026 after the owner's decision: "Yes, add the five official sources," again on 25 November 2026 after the owner's decision: "Yes, dpsa.gov.za is tier 1," and again on 6 December 2026 when the owner approved five further outlets (City of Cape Town, Algoa FM, PE Express, SABC News on YouTube, and Polity), and again on 11 December 2026 when the owner approved registering OFM (ofm.co.za) as a tier-2 regional broadcaster. Changes to this list need the owner's confirmation. The machine-readable registry is `data/sources.json` (domain → tier). `pwatch dq` fails a source on a link-only or not-allowed domain, fails a source on a registered domain that is outside that entry's path or channel limit, fails an adverse item or identity link that rests only on tier-3 sources, and warns about domains that are not in the registry.
 
 Every domain below was checked on 17 Nov 2026: it was reached, or, where our fetcher was refused, confirmed through a search result or a reader fetch. Each was confirmed to be the named outlet. Anything that could not be verified is listed at the end and is **not** on the list.
 
@@ -65,6 +65,7 @@ Outlets aimed at a wide audience, with an editor and a public complaints route. 
 | Radio 702 and 94.7 (Primedia) | 702.co.za and 947.co.za, both now redirect to primediaplus.com |
 | Jacaranda FM news | jacarandafm.com |
 | Algoa FM news (owner, 6 Dec 2026) | algoafm.co.za |
+| OFM news (owner, 11 Dec 2026) | ofm.co.za |
 | SABC News official YouTube channel only (owner, 6 Dec 2026) | youtube.com, youtu.be. Allowed only for the official SABC News channel: handle @sabcdigitalnews, channel id UC8yH-uI81UUtEMDsowQyx1g, or a video id recorded in `data/sources.json` after a fetch confirmed that channel. The data-quality gate uses the URL only; it does not fetch YouTube at check time. Other channels fail. The owner approved the official SABC News channel, not YouTube as a whole. |
 
 **IOL (Independent Media) and its titles**

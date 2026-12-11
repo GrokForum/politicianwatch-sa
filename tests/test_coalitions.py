@@ -62,20 +62,9 @@ def failures_with(fails: list[str], text: str) -> list[str]:
 # --- shipped data ---------------------------------------------------------------------------------------------
 
 
-# CHG-PW-040: the Mangaung mayoral committee list is reported by OFM only. ofm.co.za is not in the
-# source registry, and adding it needs the owner's confirmation, so these two warnings are expected
-# until the owner decides. Any other warning still fails this test.
-EXPECTED_UNREGISTERED_SOURCE_WARNINGS = {
-    "coalitions.MAN:event:man-2026-12-10-mayco-announced: source domain not in data/sources.json: "
-    "https://www.ofm.co.za/article/centralsa/344315/mangaung-mayor-names-members-of-mayoral-committee",
-    "coalitions.MAN:team: source domain not in data/sources.json: "
-    "https://www.ofm.co.za/article/centralsa/344315/mangaung-mayor-names-members-of-mayoral-committee",
-}
-
-
 def test_shipped_data_passes_the_gate(doc, profiles) -> None:
     assert gate(doc, profiles) == []
-    assert set(coalition_warnings(doc)) == EXPECTED_UNREGISTERED_SOURCE_WARNINGS
+    assert coalition_warnings(doc) == []
 
 
 def test_all_eight_metros_and_four_offices_each(doc) -> None:
