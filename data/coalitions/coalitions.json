@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-11",
+  "as_of": "2026-12-12",
   "term": "2026-2031",
   "labels": [
     "Proven",
@@ -2437,9 +2437,9 @@
           "office": "chief_whip",
           "name": "Eddie Andrews",
           "party": "DA",
-          "elected_on": null,
+          "elected_on": "2026-12-10",
           "label": "Disputed",
-          "note": "The sources that name him do not state his party; the DA holds the mayoral chain and 133 of 235 seats. The date of his appointment was not found. IOL says he was replaced as deputy mayor by Xanthea Limberg.",
+          "note": "The sources that name him before 11 December do not state his party; the DA holds the mayoral chain and 133 of 235 seats. IOL (Cape Argus), 11 December 2026, describes him as a DA councillor. IOL says he was replaced as deputy mayor by Xanthea Limberg.",
           "sources": [
             {
               "publisher": "Business Day",
@@ -2464,9 +2464,15 @@
               "source_url": "https://www.capetown.gov.za/media/3vgd1lbt/membership-list-mayoral-committee.pdf",
               "source_date": "2026-12-01",
               "retrieved_at": "2026-12-06T13:23:52+02:00"
+            },
+            {
+              "publisher": "IOL (Cape Argus)",
+              "source_url": "https://iol.co.za/capeargus/news/2026-12-11-eddie-andrews-elected-cape-town-council-chief-whip/",
+              "source_date": "2026-12-11",
+              "retrieved_at": "2026-12-12T09:30:17+02:00"
             }
           ],
-          "dispute_note": "The City's 27 November announcement and the current mayoral committee page list Eddie Andrews as chief whip; Business Day reported the same on 27 November. The City's membership list dated 1 December 2026 records the chief whip as vacant."
+          "dispute_note": "The City's 27 November announcement and the current mayoral committee page list Eddie Andrews as chief whip; Business Day reported the same on 27 November. The City's membership list dated 1 December 2026 records the chief whip as vacant. IOL (Cape Argus) reported on 11 December 2026 that the council elected him chief whip at its second meeting on 10 December 2026. No later City membership list was found, so whether the City still records the post as vacant is not established."
         }
       ],
       "mayoral_team": {
@@ -2544,12 +2550,29 @@
               "retrieved_at": "2026-12-06T12:31:52+02:00"
             }
           ]
+        },
+        {
+          "id": "cpt-2026-12-10-chief-whip-elected",
+          "date": "2026-12-10",
+          "type": "office_election",
+          "summary": "IOL (Cape Argus) reported on 11 December 2026 that Eddie Andrews, the former deputy mayor, was elected chief whip of the council 'yesterday' (10 December 2026) at the second meeting of the council, defeating ANC councillor Banoyolo Yawa and Cape Independence Party councillor Jack Miller. The chief whip remains Disputed: the City's membership list dated 1 December 2026 records the post as vacant, and no later City list was found.",
+          "label": "Alleged",
+          "adverse": false,
+          "right_of_reply": null,
+          "sources": [
+            {
+              "publisher": "IOL (Cape Argus)",
+              "source_url": "https://iol.co.za/capeargus/news/2026-12-11-eddie-andrews-elected-cape-town-council-chief-whip/",
+              "source_date": "2026-12-11",
+              "retrieved_at": "2026-12-12T09:30:17+02:00"
+            }
+          ]
         }
       ],
       "last_changed": {
-        "date": "2026-11-27",
-        "event_id": "cpt-2026-11-27-mayco-announced",
-        "summary": "Mayoral committee announced; no change since."
+        "date": "2026-12-10",
+        "event_id": "cpt-2026-12-10-chief-whip-elected",
+        "summary": "Council elected Eddie Andrews chief whip at its second meeting, as reported by IOL (Cape Argus); the chief whip remains Disputed."
       }
     },
     {
