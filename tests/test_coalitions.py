@@ -611,6 +611,10 @@ def test_cape_town_chief_whip_election_is_recorded_and_stays_disputed(doc) -> No
     assert m["last_changed"] == {
         "date": "2026-12-10",
         "event_id": "cpt-2026-12-10-chief-whip-elected",
-        "summary": m["last_changed"]["summary"],
+        "summary": (
+            "IOL (Cape Argus) reported that council elected Eddie Andrews chief whip on 10 December 2026 "
+            "at its second meeting; the chief whip remains Disputed."
+        ),
     }
+    assert "Disputed" in m["last_changed"]["summary"] and "reported" in m["last_changed"]["summary"]
     assert doc["as_of"] == "2026-12-12"

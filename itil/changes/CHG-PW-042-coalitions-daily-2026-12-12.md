@@ -56,3 +56,9 @@ Leave the pull request unmerged, or `git revert` the merge. Pre-change commit `4
 - Ekurhuleni: no filling of the open mayoral committee posts found.
 - Nelson Mandela Bay and Buffalo City: no change to offices, arrangement or team found.
 - The metro map (unit 3) is on hold.
+
+## Review fixes (second review round, 12 December 2026)
+
+- The Cape Town `last_changed` summary is reworded so that it is attributed: "IOL (Cape Argus) reported that council elected Eddie Andrews chief whip on 10 December 2026 at its second meeting; the chief whip remains Disputed."
+- `test_cape_town_chief_whip_election_is_recorded_and_stays_disputed` compared the `last_changed` summary with itself. It now pins the exact summary text and checks that it contains "Disputed" and "reported".
+- The scorecard counts and the charts snapshot are not changed here.
