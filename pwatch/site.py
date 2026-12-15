@@ -136,13 +136,13 @@ def privacy_body() -> str:
 <section id="data">
 <h2>2. What it shows</h2>
 <p>It shows information about a representative's <strong>public role only</strong>: the name and seat as published in the Government Gazette, party, council, public offices held, career and education as publicly reported, and court matters or reported allegations that concern their public life.</p>
-<p>It uses official public records (such as the Government Gazette, the Electoral Commission, the City of Johannesburg and court judgments) and established news media. Every item shows one of these evidence labels. Every item except an Unknown one also links to its source with a date. An Unknown item has no source yet. A Withheld (POPIA) item is held back because its only source carries personal details. A Withheld item keeps its source link, and only our link text is masked, to the outlet and date; the fact value stays hidden:</p>
+<p>It uses official public records (such as the Government Gazette, the Electoral Commission, the City of Johannesburg and court judgments) and established news media. Every item shows one of these evidence labels. Every item except an Unknown one also links to its source with a date. Unknown means we have found no source yet, so we state no fact about it. A Withheld (POPIA) item is held back because its only source carries personal details. A Withheld item keeps its source link, and only our link text is masked, to the outlet and date; the fact value stays hidden:</p>
 <ul>
 <li><strong>Confirmed</strong>: shown in an official or primary record.</li>
 <li><strong>Reported</strong>: reported by established news media or stated by a party.</li>
 <li><strong>Alleged</strong>: an allegation or charge that no court has decided. An allegation is not a finding.</li>
 <li><strong>Disputed</strong>: sources conflict, or a finding was challenged or set aside.</li>
-<li><strong>Unknown</strong>: not yet found in an allowed source. Nothing is guessed.</li>
+<li><strong>Unknown</strong>: Unknown means we have found no source yet, so we state no fact about it.</li>
 <li><strong>Withheld (POPIA)</strong>: a source exists but carries personal details, so the fact value is not shown. A Withheld item keeps its source link; only our link text is masked, to the outlet and date.</li>
 </ul>
 <p>The Coalitions page lists the public offices that councillors hold in the eight metropolitan municipalities and the parties that govern together. It uses its own five labels (Proven, Established, Alleged, Disputed and Not established), described on the <a href="/method/#coalitions">method</a> page. It carries the same limits: public role only, with a dated source on every item except a Not established one.</p>
@@ -238,7 +238,7 @@ def method_body() -> str:
 <li><strong>Reported</strong>: reported by established news media or stated by a party.</li>
 <li><strong>Alleged</strong>: an allegation or charge that no court has decided. An allegation is not a finding.</li>
 <li><strong>Disputed</strong>: sources conflict, or a finding was challenged or set aside.</li>
-<li><strong>Unknown</strong>: not yet found in an allowed source. Nothing is guessed. Gaps are shown as visible placeholders.</li>
+<li><strong>Unknown</strong>: Unknown means we have found no source yet, so we state no fact about it. Gaps are shown as visible placeholders.</li>
 <li><strong>Withheld (POPIA)</strong>: a source exists but carries personal details, so the fact value is not shown. A Withheld item keeps its source link; only our link text is masked, to the outlet and date.</li>
 </ul>
 <p>Every item except an Unknown one also links to its source with a date. A Withheld (POPIA) item keeps its source link, and only our link text is masked, to the outlet and date; the fact value stays hidden.</p>
