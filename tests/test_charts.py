@@ -257,22 +257,22 @@ def office_split(coal):
 def test_office_counts_and_headline_count_established_offices_only(built, coal):
     chart = built["top-offices-by-party"]
     est, unsettled, blank = office_split(coal)
-    assert est == {"ANC": 11, "DA": 6, "ActionSA": 2, "EFF": 2, "MK": 2, "ACDP": 1}
-    assert unsettled == {"ANC": 3, "DA": 1, "EFF": 1}
-    assert sum(est.values()) == 24 and sum(unsettled.values()) == 5 and blank == 3
-    assert chart.headline == "Of the 24 established top council offices, the ANC holds 11 and the DA holds 6"
+    assert est == {"ANC": 11, "DA": 7, "ActionSA": 2, "EFF": 2, "MK": 2, "ACDP": 1}
+    assert unsettled == {"ANC": 3, "EFF": 1}
+    assert sum(est.values()) == 25 and sum(unsettled.values()) == 4 and blank == 3
+    assert chart.headline == "Of the 25 established top council offices, the ANC holds 11 and the DA holds 7"
     # The subtitle and the alt text say how many more are alleged or disputed.
     r = root(chart)
     sub = " ".join("".join(e.itertext()) for e in r.iter(f"{SVG}text") if e.get("data-role") == "subhead")
-    assert "Five more are alleged or disputed: ANC 3, DA 1, EFF 1." in sub
+    assert "Four more are alleged or disputed: ANC 3, EFF 1." in sub
     assert "3 not established." in sub
     desc = r.find(f"{SVG}desc").text
-    assert "Alleged or disputed: ANC 3, DA 1, EFF 1." in desc
-    assert "Established offices by party: ANC 11, DA 6" in desc
+    assert "Alleged or disputed: ANC 3, EFF 1." in desc
+    assert "Established offices by party: ANC 11, DA 7" in desc
     line = next(t for t in texts(chart) if t.startswith("Established, by party:"))
     for p, n in est.items():
         assert f"{p} {n}" in line
-    assert "Alleged or disputed: ANC 3 · DA 1 · EFF 1" in line
+    assert "Alleged or disputed: ANC 3 · EFF 1" in line
     assert "Not established: 3" in line
 
 
@@ -283,9 +283,9 @@ def test_office_headline_follows_the_labels_in_the_data(coal, score):
             for o in m["office_bearers"]:
                 o["label"] = "Established"
     new = {c.id: c for c in ch.build_charts(c2, score)}
-    assert new["top-offices-by-party"].headline == "Of the 26 established top council offices, the ANC holds 13 and the DA holds 6"
+    assert new["top-offices-by-party"].headline == "Of the 27 established top council offices, the ANC holds 13 and the DA holds 7"
     sub = " ".join("".join(e.itertext()) for e in root(new["top-offices-by-party"]).iter(f"{SVG}text") if e.get("data-role") == "subhead")
-    assert "Three more are alleged or disputed" in sub
+    assert "Two more are alleged or disputed" in sub
 
 
 # Source links are kept exactly as published, and some of their addresses carry a public official's name in
@@ -401,7 +401,7 @@ def test_headlines_change_when_the_data_changes(coal, score):
     s2["pay"]["roles"][0]["full_time_rand"] = 2_000_000
     new = {c.id: c for c in ch.build_charts(c2, s2)}
     assert new["da-vote-share"].headline.endswith("in five of the eight metros")
-    assert new["top-offices-by-party"].headline == "Of the 24 established top council offices, the ANC holds 11 and the DA holds 7"
+    assert new["top-offices-by-party"].headline == "Of the 25 established top council offices, the ANC holds 11 and the DA holds 8"
     assert "R2,000,000" in new["pay-upper-limits"].headline
     bars = {b.get("data-metro"): float(b.get("data-value")) for b in marks(new["da-vote-share"], "bar")}
     assert bars["JHB"] == 29.0

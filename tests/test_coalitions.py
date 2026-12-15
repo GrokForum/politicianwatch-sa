@@ -29,7 +29,7 @@ from pwatch.coalitions import (
 from pwatch.profiles import load_profile_dir
 from pwatch.settings import COALITIONS_SCHEMA_PATH, PROFILES_DIR, REPO_ROOT
 
-AS_OF = date(2026, 12, 12)
+AS_OF = date(2026, 12, 15)
 PROFILE_LABELS = ("Confirmed", "Reported", "Unknown", "Withheld (POPIA)")
 
 
@@ -460,8 +460,8 @@ def test_dq_passes_on_the_shipped_file(capsys) -> None:
 # --- CHG-PW-033: catch-up to 6 December 2026, last_changed and national events ---------------------------------
 
 
-def test_data_is_dated_12_december_and_every_metro_has_last_changed(doc) -> None:
-    assert doc["as_of"] == "2026-12-12"
+def test_data_is_dated_15_december_and_every_metro_has_last_changed(doc) -> None:
+    assert doc["as_of"] == "2026-12-15"
     for m in doc["metros"]:
         lc = m["last_changed"]
         ev = next(e for e in m["events"] if e["id"] == lc["event_id"])
@@ -502,7 +502,7 @@ def test_national_events_follow_the_event_rules(doc) -> None:
     d["national_events"][0]["label"] = "Proven"
     assert gate(d)
     d = deepcopy(doc)
-    d["national_events"][0]["date"] = "2026-12-13"
+    d["national_events"][0]["date"] = "2026-12-16"
     assert failures_with(gate(d), "is after the document date")
     d = deepcopy(doc)
     d["national_events"].append(deepcopy(d["national_events"][0]))
@@ -557,7 +557,7 @@ def test_ekurhuleni_eff_reversal_is_established_and_is_the_latest_change(doc) ->
     assert ev["label"] == "Established" and ev["adverse"] is False and ev["right_of_reply"] is None
     assert len({s["publisher"].split(" (")[-1] for s in ev["sources"]}) >= 2
     assert e["last_changed"]["event_id"] == "eku-2026-12-07-eff-reversal"
-    assert doc["as_of"] == "2026-12-12"
+    assert doc["as_of"] == "2026-12-15"
 
 
 # --- CHG-PW-040: daily sweep to 11 December 2026 ----------------------------------------------------------------
@@ -596,25 +596,44 @@ def test_mangaung_committee_names_nine_members_and_keeps_its_earlier_source(doc)
 CPT_CHIEF_WHIP_REPORT = "https://iol.co.za/capeargus/news/2026-12-11-eddie-andrews-elected-cape-town-council-chief-whip/"
 
 
-def test_cape_town_chief_whip_election_is_recorded_and_stays_disputed(doc) -> None:
+def test_cape_town_chief_whip_election_is_recorded(doc) -> None:
     m = metro(doc, "CPT")
     o = office(doc, "CPT", "chief_whip")
     assert o["name"] == "Eddie Andrews" and o["party"] == "DA"
     assert o["elected_on"] == "2026-12-10"
-    assert o["label"] == "Disputed"
-    assert "10 December 2026" in o["dispute_note"] and "vacant" in o["dispute_note"]
+    # CHG-PW-043: the City list dated 11 December 2026 names him, so the office is Proven.
+    assert o["label"] == "Proven" and "dispute_note" not in o
     assert CPT_CHIEF_WHIP_REPORT in [s["source_url"] for s in o["sources"]]
     ev = next(e for e in m["events"] if e["id"] == "cpt-2026-12-10-chief-whip-elected")
     assert ev["date"] == "2026-12-10" and ev["type"] == "office_election"
     assert ev["label"] == "Alleged" and ev["adverse"] is False and ev["right_of_reply"] is None
     assert [s["source_url"] for s in ev["sources"]] == [CPT_CHIEF_WHIP_REPORT]
+    assert "remains Disputed" in ev["summary"]
+    assert doc["as_of"] == "2026-12-15"
+
+
+# --- CHG-PW-043: daily sweep to 15 December 2026 ----------------------------------------------------------------
+
+CPT_CITY_LIST = "https://www.capetown.gov.za/media/3vgd1lbt/membership-list-mayoral-committee.pdf"
+
+
+def test_cape_town_chief_whip_is_proven_by_the_city_list_of_11_december(doc) -> None:
+    m = metro(doc, "CPT")
+    o = office(doc, "CPT", "chief_whip")
+    assert o["name"] == "Eddie Andrews" and o["label"] == "Proven"
+    assert "dispute_note" not in o
+    city = [s for s in o["sources"] if s["source_url"] == CPT_CITY_LIST]
+    assert sorted(s["source_date"] for s in city) == ["2026-12-01", "2026-12-11"]
+    ev = next(e for e in m["events"] if e["id"] == "cpt-2026-12-11-chief-whip-city-list")
+    assert ev["date"] == "2026-12-11" and ev["label"] == "Proven"
+    assert ev["adverse"] is False and ev["right_of_reply"] is None
+    assert CPT_CITY_LIST in [s["source_url"] for s in ev["sources"]]
     assert m["last_changed"] == {
-        "date": "2026-12-10",
-        "event_id": "cpt-2026-12-10-chief-whip-elected",
+        "date": "2026-12-11",
+        "event_id": "cpt-2026-12-11-chief-whip-city-list",
         "summary": (
-            "IOL (Cape Argus) reported that council elected Eddie Andrews chief whip on 10 December 2026 "
-            "at its second meeting; the chief whip remains Disputed."
+            "The City of Cape Town's membership list dated 11 December 2026 lists Eddie Andrews "
+            "as chief whip; the chief whip is now Proven."
         ),
     }
-    assert "Disputed" in m["last_changed"]["summary"] and "reported" in m["last_changed"]["summary"]
-    assert doc["as_of"] == "2026-12-12"
+    assert doc["as_of"] == "2026-12-15"
