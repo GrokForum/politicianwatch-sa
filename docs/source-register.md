@@ -104,7 +104,7 @@ The codes are National Treasury's demarcation codes, read from its municipalitie
 - **Scope:** courts and tribunals, for `Court matters` on public figures.
 - **Pages:** https://www.justice.gov.za/, https://www.justice.gov.za/about/sa-courts.html, terms at https://www.justice.gov.za/about_web/terms_conditions.htm. The Department's site links to the judiciary site, https://www.judiciary.org.za/. Court rolls and judgments sit with the courts and the judiciary; no court-roll endpoint was found on `justice.gov.za`, and several court-related paths answered 403 or 404 on 3 Dec 2026.
 - **Access: by hand only.** No automated access and no court-roll scraper. A matter is cited by court, case reference, date and URL, and no copy of a judgment is kept in the repository.
-- **POPIA:** a court matter attaches to a public figure only through the two-detail identity rule and carries right of reply `pending`. Private litigants, witnesses, minors and victims are never named; use roles.
+- **POPIA:** a court matter attaches to a public figure only through the two-detail identity rule and carries right of reply `pending`. Private litigants, witnesses, minors and victims are never named; use roles. Where this states privacy or link policy, it defers to the ten watch-site privacy rules in the "Privacy rules" section of the privacy notice.
 - **Domain registry:** `justice.gov.za`, `supremecourtofappeal.org.za` and `lawlibrary.org.za` are registered tier 1. **Proposed addition, owner to confirm:** `judiciary.org.za`.
 
 ### `presidency` — The Presidency

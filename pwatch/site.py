@@ -136,14 +136,14 @@ def privacy_body() -> str:
 <section id="data">
 <h2>2. What it shows</h2>
 <p>It shows information about a representative's <strong>public role only</strong>: the name and seat as published in the Government Gazette, party, council, public offices held, career and education as publicly reported, and court matters or reported allegations that concern their public life.</p>
-<p>It uses official public records (such as the Government Gazette, the Electoral Commission, the City of Johannesburg and court judgments) and established news media. Every item shows one of these evidence labels. Every item except an Unknown or Withheld (POPIA) one also links to its source with a date. An Unknown item has no source yet. A Withheld (POPIA) item is held back because its only source carries personal details, and no source is linked:</p>
+<p>It uses official public records (such as the Government Gazette, the Electoral Commission, the City of Johannesburg and court judgments) and established news media. Every item shows one of these evidence labels. Every item except an Unknown or Withheld (POPIA) one also links to its source with a date. Unknown means we have found no allowed source yet, so we state no fact about it. A Withheld (POPIA) item is held back because its only source carries personal details, and the fact value is not shown:</p>
 <ul>
 <li><strong>Confirmed</strong>: shown in an official or primary record.</li>
 <li><strong>Reported</strong>: reported by established news media or stated by a party.</li>
 <li><strong>Alleged</strong>: an allegation or charge that no court has decided. An allegation is not a finding.</li>
 <li><strong>Disputed</strong>: sources conflict, or a finding was challenged or set aside.</li>
-<li><strong>Unknown</strong>: not yet found in an allowed source. Nothing is guessed.</li>
-<li><strong>Withheld (POPIA)</strong>: a source exists but carries personal details, so it is not published here. There is no link and the fact value is not shown.</li>
+<li><strong>Unknown</strong> means we have found no allowed source yet, so we state no fact about it.</li>
+<li><strong>Withheld (POPIA)</strong>: a source exists but carries personal details, so the fact value is not shown. Withheld items show no link today. Masked outlet-and-date links under rule 8 are planned and not yet in place.</li>
 </ul>
 <p>The Coalitions page lists the public offices that councillors hold in the eight metropolitan municipalities and the parties that govern together. It uses its own five labels (Proven, Established, Alleged, Disputed and Not established), described on the <a href="/method/#coalitions">method</a> page. It carries the same limits: public role only, with a dated source on every item except a Not established one.</p>
 </section>
@@ -190,6 +190,22 @@ def privacy_body() -> str:
 <p>You can ask whether we hold information about you, and ask for a copy of it, by e-mail to {mail}.</p>
 <p>You can ask for a correction of your information, or object to its processing, by e-mail to {mail}.</p>
 <p>You can also complain to the <a href="{INFO_REGULATOR_URL}">Information Regulator (South Africa)</a>.</p>
+</section>
+
+<section id="privacy-rules">
+<h2>Privacy rules</h2>
+<ol>
+<li>Politicians, officials and very public figures are named in their public role, with sources, even when they're accused or caught up in a scandal over public funds. The same rule applies on every site.</li>
+<li>People convicted by a court may be named.</li>
+<li>Private people who are accused, arrested or out on bail get initials or a description, like "a man, 34". Junior police officers count as private people here.</li>
+<li>Children are never named and their school is never given, whether they're a victim, a witness or accused, living or dead. We only link the article.</li>
+<li>Dead adults may be named the way the source names them.</li>
+<li>Places stay at town or police-station level, with no suburb, village, street, farm name or mall.</li>
+<li>Private people are never doxxed. That means no home address, phone, email, ID number, account details or family members.</li>
+<li>Source links are always kept and never dropped. If a link's address or headline breaks these rules, only our link text changes, to the outlet and date.</li>
+<li>Claims stay marked Alleged until they're proven or a court rules, and every fact has a source.</li>
+<li>Anything naming a private person gets a privacy review before it's published. Corrections and removal requests go to privacy@grokforum.site.</li>
+</ol>
 </section>"""
 
 
@@ -222,8 +238,8 @@ def method_body() -> str:
 <li><strong>Reported</strong>: reported by established news media or stated by a party.</li>
 <li><strong>Alleged</strong>: an allegation or charge that no court has decided. An allegation is not a finding.</li>
 <li><strong>Disputed</strong>: sources conflict, or a finding was challenged or set aside.</li>
-<li><strong>Unknown</strong>: not yet found in an allowed source. Nothing is guessed. Gaps are shown as visible placeholders.</li>
-<li><strong>Withheld (POPIA)</strong>: a source exists but carries personal details, so it is not published here. There is no link and the fact value is not shown.</li>
+<li><strong>Unknown</strong> means we have found no allowed source yet, so we state no fact about it. Gaps are shown as visible placeholders.</li>
+<li><strong>Withheld (POPIA)</strong>: a source exists but carries personal details, so the fact value is not shown. Withheld items show no link today. Masked outlet-and-date links under rule 8 are planned and not yet in place.</li>
 </ul>
 <p>Every item except an Unknown or Withheld (POPIA) one also links to its source with a date.</p>
 <p>A news report or a court record is linked to a representative only when at least two details match.</p>
