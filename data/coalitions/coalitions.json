@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-12",
+  "as_of": "2026-12-15",
   "term": "2026-2031",
   "labels": [
     "Proven",
@@ -2438,8 +2438,8 @@
           "name": "Eddie Andrews",
           "party": "DA",
           "elected_on": "2026-12-10",
-          "label": "Disputed",
-          "note": "The sources that name him before 11 December do not state his party; the DA holds the mayoral chain and 133 of 235 seats. IOL (Cape Argus), 11 December 2026, describes him as a DA councillor. IOL says he was replaced as deputy mayor by Xanthea Limberg.",
+          "label": "Proven",
+          "note": "The sources that name him before 11 December do not state his party; the DA holds the mayoral chain and 133 of 235 seats. IOL (Cape Argus), 11 December 2026, describes him as a DA councillor. IOL says he was replaced as deputy mayor by Xanthea Limberg. The City's membership list dated 11 December 2026 lists Ald Eddie Andrews as chief whip, replacing the list dated 1 December 2026 that recorded the post as vacant; the earlier conflict is resolved.",
           "sources": [
             {
               "publisher": "Business Day",
@@ -2470,9 +2470,14 @@
               "source_url": "https://iol.co.za/capeargus/news/2026-12-11-eddie-andrews-elected-cape-town-council-chief-whip/",
               "source_date": "2026-12-11",
               "retrieved_at": "2026-12-12T09:30:17+02:00"
+            },
+            {
+              "publisher": "City of Cape Town",
+              "source_url": "https://www.capetown.gov.za/media/3vgd1lbt/membership-list-mayoral-committee.pdf",
+              "source_date": "2026-12-11",
+              "retrieved_at": "2026-12-15T09:36:47+02:00"
             }
-          ],
-          "dispute_note": "The City's 27 November announcement and the current mayoral committee page list Eddie Andrews as chief whip; Business Day reported the same on 27 November. The City's membership list dated 1 December 2026 records the chief whip as vacant. IOL (Cape Argus) reported on 11 December 2026 that the council elected him chief whip at its second meeting on 10 December 2026. No later City membership list was found, so whether the City still records the post as vacant is not established."
+          ]
         }
       ],
       "mayoral_team": {
@@ -2567,12 +2572,35 @@
               "retrieved_at": "2026-12-12T09:30:17+02:00"
             }
           ]
+        },
+        {
+          "id": "cpt-2026-12-11-chief-whip-city-list",
+          "date": "2026-12-11",
+          "type": "correction",
+          "summary": "The City of Cape Town's mayoral committee membership list dated 11 December 2026 lists Ald Eddie Andrews as chief whip. The list dated 1 December 2026 had recorded the post as vacant. The City's mayoral committee page also lists Eddie Andrews as chief whip, and IOL (Cape Argus) reported on 11 December 2026 that the council elected him on 10 December 2026. The chief whip is now Proven.",
+          "label": "Proven",
+          "adverse": false,
+          "right_of_reply": null,
+          "sources": [
+            {
+              "publisher": "City of Cape Town",
+              "source_url": "https://www.capetown.gov.za/media/3vgd1lbt/membership-list-mayoral-committee.pdf",
+              "source_date": "2026-12-11",
+              "retrieved_at": "2026-12-15T09:36:47+02:00"
+            },
+            {
+              "publisher": "IOL (Cape Argus)",
+              "source_url": "https://iol.co.za/capeargus/news/2026-12-11-eddie-andrews-elected-cape-town-council-chief-whip/",
+              "source_date": "2026-12-11",
+              "retrieved_at": "2026-12-12T09:30:17+02:00"
+            }
+          ]
         }
       ],
       "last_changed": {
-        "date": "2026-12-10",
-        "event_id": "cpt-2026-12-10-chief-whip-elected",
-        "summary": "IOL (Cape Argus) reported that council elected Eddie Andrews chief whip on 10 December 2026 at its second meeting; the chief whip remains Disputed."
+        "date": "2026-12-11",
+        "event_id": "cpt-2026-12-11-chief-whip-city-list",
+        "summary": "The City of Cape Town's membership list dated 11 December 2026 lists Eddie Andrews as chief whip; the chief whip is now Proven."
       }
     },
     {
