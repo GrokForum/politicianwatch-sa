@@ -10,7 +10,110 @@ RAW_DIR = DATA_DIR / "raw"
 ROSTER_DIR = DATA_DIR / "roster"
 SCHEMA_PATH = REPO_ROOT / "schemas" / "profile.schema.json"
 DRAFTS_ROR_DIR = REPO_ROOT / "drafts" / "right-of-reply"
-PROFILES_DIR = DATA_DIR / "profiles" / "joburg-2026"
+PROFILES_ROOT = DATA_DIR / "profiles"
+PROFILES_DIR = PROFILES_ROOT / "joburg-2026"
+
+# Eight metropolitan municipalities in Government Gazette 55741 (13 November 2026, Notice 8183).
+# Each metro expansion is a named change; ACTIVE_METROS lists the metros committed in this repo.
+METRO_SPECS: dict[str, dict[str, object]] = {
+    "JHB": {
+        "code": "JHB",
+        "slug": "joburg-2026",
+        "council": "City of Johannesburg",
+        "province": "Gauteng",
+        "gazette_municipality": "JHB - City of Johannesburg",
+        "ward_prefix": "79800",
+        "expected_seats": 270,
+        "expected_wards": 135,
+        "majority": 136,
+        "gazette_pages": "43-47",
+    },
+    "CPT": {
+        "code": "CPT",
+        "slug": "cape-town-2026",
+        "council": "City of Cape Town",
+        "province": "Western Cape",
+        "gazette_municipality": "CPT - City of Cape Town",
+        "ward_prefix": "19100",
+        "expected_seats": 235,
+        "expected_wards": 118,
+        "majority": 118,
+        "gazette_pages": "137-141",
+    },
+    "TSH": {
+        "code": "TSH",
+        "slug": "tshwane-2026",
+        "council": "City of Tshwane",
+        "province": "Gauteng",
+        "gazette_municipality": "TSH - City of Tshwane",
+        "ward_prefix": "79900",
+        "expected_seats": 214,
+        "expected_wards": 107,
+        "majority": 108,
+        "gazette_pages": "47-50",
+    },
+    "EKU": {
+        "code": "EKU",
+        "slug": "ekurhuleni-2026",
+        "council": "City of Ekurhuleni",
+        "province": "Gauteng",
+        "gazette_municipality": "EKU - Ekurhuleni",
+        "ward_prefix": "79700",
+        "expected_seats": 224,
+        "expected_wards": 112,
+        "majority": 113,
+        "gazette_pages": "40-43",
+    },
+    "ETH": {
+        "code": "ETH",
+        "slug": "ethekwini-2026",
+        "council": "eThekwini Municipality",
+        "province": "KwaZulu-Natal",
+        "gazette_municipality": "ETH - eThekwini",
+        "ward_prefix": "59500",
+        "expected_seats": 223,
+        "expected_wards": 112,
+        "majority": 112,
+        "gazette_pages": "75-78",
+    },
+    "NMA": {
+        "code": "NMA",
+        "slug": "nelson-mandela-bay-2026",
+        "council": "Nelson Mandela Bay",
+        "province": "Eastern Cape",
+        "gazette_municipality": "NMA - Nelson Mandela Bay",
+        "ward_prefix": "29300",
+        "expected_seats": 120,
+        "expected_wards": 60,
+        "majority": 61,
+        "gazette_pages": "22-23",
+    },
+    "BUF": {
+        "code": "BUF",
+        "slug": "buffalo-city-2026",
+        "council": "Buffalo City",
+        "province": "Eastern Cape",
+        "gazette_municipality": "BUF - Buffalo City",
+        "ward_prefix": "29200",
+        "expected_seats": 100,
+        "expected_wards": 50,
+        "majority": 51,
+        "gazette_pages": "23-25",
+    },
+    "MAN": {
+        "code": "MAN",
+        "slug": "mangaung-2026",
+        "council": "Mangaung",
+        "province": "Free State",
+        "gazette_municipality": "MAN - Mangaung",
+        "ward_prefix": "49400",
+        "expected_seats": 101,
+        "expected_wards": 51,
+        "majority": 51,
+        "gazette_pages": "33-34",
+    },
+}
+ACTIVE_METROS: tuple[str, ...] = ("joburg-2026", "cape-town-2026")
 # CoalitionWatch (CHG-PW-025): metro coalitions and mayoral teams, with their own five-label set.
 COALITIONS_PATH = DATA_DIR / "coalitions" / "coalitions.json"
 COALITIONS_SCHEMA_PATH = REPO_ROOT / "schemas" / "coalitions.schema.json"

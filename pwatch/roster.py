@@ -7,7 +7,10 @@ from pathlib import Path
 from typing import Any
 
 from pwatch.schema import fact, unknown_fact
+from collections.abc import Iterable
+
 from pwatch.settings import (
+    ACTIVE_METROS,
     COUNCIL_NAME,
     GAZETTE_DATE,
     GAZETTE_PDF_URL,
@@ -63,3 +66,19 @@ def default_roster_path() -> Path:
 
 def load_joburg_roster(path: Path | None = None) -> list[dict[str, Any]]:
     return load_csv(path or default_roster_path())
+
+
+def roster_path(metro_slug: str) -> Path:
+    return ROSTER_DIR / f"{metro_slug}.csv"
+
+
+def load_metro_roster(metro_slug: str) -> list[dict[str, Any]]:
+    return load_csv(roster_path(metro_slug))
+
+
+def load_all_rosters(metro_slugs: Iterable[str] | None = None) -> list[dict[str, Any]]:
+    slugs = list(ACTIVE_METROS) if metro_slugs is None else list(metro_slugs)
+    out: list[dict[str, Any]] = []
+    for slug in slugs:
+        out.extend(load_metro_roster(slug))
+    return out
