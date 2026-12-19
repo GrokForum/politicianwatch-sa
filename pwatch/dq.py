@@ -244,8 +244,16 @@ def run(
     all_failures: list[str] = []
     all_warnings: list[str] = []
     all_failures.extend(check_withheld_entry_format(load_withheld_sources()))
+    seen_slugs: dict[str, str] = {}
     for i, profile in enumerate(profiles):
         if isinstance(profile, dict):
+            slug = profile.get("slug")
+            if isinstance(slug, str) and slug:
+                loc = f"{locator_prefix}[{i}]"
+                if slug in seen_slugs:
+                    all_failures.append(f"{loc}.slug: duplicate slug {slug!r} (already used by {seen_slugs[slug]})")
+                else:
+                    seen_slugs[slug] = loc
             all_warnings.extend(source_warnings(profile, f"{locator_prefix}[{i}]"))
         all_failures.extend(
             check_profile(

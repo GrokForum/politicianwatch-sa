@@ -10,14 +10,21 @@ from pathlib import Path
 
 from pwatch import __version__
 from pwatch.dq import exit_code, run
-from pwatch.profiles import load_held_profiles, load_profile_dir, render_markdown, roster_index
-from pwatch.roster import load_csv, load_joburg_roster
+from pwatch.profiles import (
+    load_all_held_profiles,
+    load_all_profile_dirs,
+    load_held_profiles,
+    load_profile_dir,
+    render_markdown,
+    roster_index,
+)
+from pwatch.roster import load_all_rosters, load_csv
 from pwatch.settings import PROFILES_DIR, REPO_ROOT
 
 
 def _load_profiles(path: Path | None) -> list[dict]:
     if path is None:
-        return load_joburg_roster()
+        return load_all_rosters()
     if path.suffix.lower() == ".json":
         data = json.loads(path.read_text(encoding="utf-8"))
         if isinstance(data, dict) and "profiles" in data:
@@ -36,8 +43,8 @@ def cmd_dq(args: argparse.Namespace) -> int:
     result = run(profiles, drafts_root=drafts_root, as_of=as_of)
     if path is None:
         # Default run: the gazetted roster plus the CV profiles, each cross-checked to its roster row.
-        cv_dir = Path(args.profiles_dir) if args.profiles_dir else PROFILES_DIR
-        docs = load_profile_dir(cv_dir)
+        docs = load_profile_dir(Path(args.profiles_dir)) if args.profiles_dir else load_all_profile_dirs()
+        held_docs = load_held_profiles(Path(args.profiles_dir)) if args.profiles_dir else load_all_held_profiles()
         cv_result = run(
             [d for _, d in docs],
             drafts_root=drafts_root,
@@ -64,7 +71,7 @@ def cmd_dq(args: argparse.Namespace) -> int:
             "status": "pass" if result["status"] == "pass" and cv_result["status"] == "pass" and not coal_fails else "fail",
             "profiles": result["profiles"],
             "cv_profiles": cv_result["profiles"],
-            "cv_profiles_on_hold": len(load_held_profiles(cv_dir)),
+            "cv_profiles_on_hold": len(held_docs),
             "coalition_metros": coal["metros"],
             "coalition_claims": coal["claims"],
             "scorecard_metros": scorecard_summary(score_doc)["metros"],
@@ -78,9 +85,9 @@ def cmd_dq(args: argparse.Namespace) -> int:
 
 
 def cmd_render(args: argparse.Namespace) -> int:
-    cv_dir = Path(args.profiles_dir) if args.profiles_dir else PROFILES_DIR
+    docs = load_profile_dir(Path(args.profiles_dir)) if args.profiles_dir else load_all_profile_dirs()
     stale = []
-    for p, doc in load_profile_dir(cv_dir):
+    for p, doc in docs:
         md = render_markdown(doc)
         out = p.with_suffix(".md")
         if args.check:
@@ -134,7 +141,7 @@ def cmd_site_build(args: argparse.Namespace) -> int:
 
 def _site_profiles(args: argparse.Namespace) -> list:
     """Active CV profiles for the site (CHG-PW-007). Held profiles (`_hold/`) are never loaded."""
-    return load_profile_dir(Path(args.profiles_dir) if args.profiles_dir else PROFILES_DIR)
+    return load_profile_dir(Path(args.profiles_dir)) if args.profiles_dir else load_all_profile_dirs()
 
 
 def cmd_site_check(args: argparse.Namespace) -> int:
@@ -145,11 +152,12 @@ def cmd_site_check(args: argparse.Namespace) -> int:
     else:
         from pwatch.coalitions import load_coalitions
 
-        cv_dir = Path(args.profiles_dir) if args.profiles_dir else PROFILES_DIR
+        profiles = load_profile_dir(Path(args.profiles_dir)) if args.profiles_dir else load_all_profile_dirs()
+        held = load_held_profiles(Path(args.profiles_dir)) if args.profiles_dir else load_all_held_profiles()
         fails = check_site(
             Path(args.dir),
-            profiles=load_profile_dir(cv_dir),
-            held=load_held_profiles(cv_dir),
+            profiles=profiles,
+            held=held,
             coalitions=load_coalitions(Path(args.coalitions) if args.coalitions else None),
         )
     print(json.dumps({"status": "fail" if fails else "pass", "failures": fails}, indent=2))
