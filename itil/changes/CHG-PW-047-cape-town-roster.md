@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Requested by / date (SAST) | Owner's GO t1357u, 19 December 2026: extend PoliticianWatch beyond Johannesburg (other metros first, then MPs). Named change per metro. |
+| Requested by / date (SAST) | Owner's GO t1357u, 19 December 2026: extend the site beyond Johannesburg (other metros first, then MPs). Named change per metro. |
 | Type | Normal-medium (multi-metro pipeline generalization, City of Cape Town 2026 councillor roster and 235 gazette-only draft profiles, tests) |
 | Environment | DEV. Draft pull request only. No merge, publish, or deploy without the owner's named GO on the exact head. |
 | Branch | `dev/chg-pw-047-cape-town-roster` from `origin/main` `3cff5b0019fd78f45e3eb29cae3b6432aaeb9966` |
