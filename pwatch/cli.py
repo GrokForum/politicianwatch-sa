@@ -122,7 +122,7 @@ def cmd_site_build(args: argparse.Namespace) -> int:
     from pwatch.withheld import check_tree_for_withheld_urls, check_withheld_register_for_profiles
 
     leak_fails = check_withheld_register_for_profiles(profiles)
-    leak_fails += check_tree_for_withheld_urls(out)
+    leak_fails += check_tree_for_withheld_urls(out, profiles=profiles)
     if (out / "private").exists():
         leak_fails.append("site output must not contain the private/ directory")
     if leak_fails:

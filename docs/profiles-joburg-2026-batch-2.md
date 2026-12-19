@@ -36,7 +36,7 @@ Selected as 15, weighted to ward seats (10 ward, 5 PR). After Cassian's blind so
 | Reported | News on the allowed list (News24, TimesLIVE, IOL, EWN, The Citizen, SABC); party statements (DA Gauteng, ActionSA); from fix 1, SA Jewish Report, Southern Courier and Sowetan (named by reviewer Cassian; owner to confirm for the allowed list) |
 | Alleged / Disputed | Not used in this batch |
 | Unknown | No source found; shown as a visible placeholder |
-| Withheld (POPIA) | A source exists but carries personal details, so it is not published here (CHG-PW-011). No link and no fact value. |
+| Withheld (POPIA) | A source exists but carries personal details, so the fact value is not shown (CHG-PW-011; updated by CHG-PW-046 under rule 8). No fact value; source link is kept with masked outlet-and-date link text. |
 
 Fact counts across the 14 active profiles after fix 2 (seat facts, summary fields, known-as and CV entries): **Confirmed 81, Reported 43, Unknown 26 — 150 facts.** 70 of the Confirmed facts are gazette seat facts (5 per profile); 11 come from City of Johannesburg statements (Sekwaila, Makhafola, Magwentshu). (Before fix 1: 15 profiles, Confirmed 86, Reported 41, Unknown 29 — 156. Fix 1 removed Mbatha's 8 facts and added 3 Reported first-year facts; fix 2 dropped Raphadu's CV line about a claim he withdrew.)
 

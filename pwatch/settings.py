@@ -69,28 +69,27 @@ OPTIONAL_FACT_FIELDS = ("known_as", "given_names", "full_name_surname")
 # Minimum independent details that must match before a non-gazette source is linked to a person.
 IDENTITY_MIN_DETAILS = 2
 
-# CHG-PW-011 (owner decision, 19 Nov 2026 18:25 SAST): rule 6 default is that a source carrying
-# private personal details is not linked and the fact is Withheld (POPIA), not Unknown.
-# Unknown means no source was found. The public profile holds no value and no URL. Private
-# references (URL, title, date, fact key) live in private/withheld-sources.json and are never
-# rendered. A fact may still link such a source only with an explicit per-fact owner approval
-# and exactly this note; that exception currently has no uses.
+# CHG-PW-011 / CHG-PW-046 (watch-site privacy rule 8; owner GO t1357u, 19 Dec 2026):
+# A fact whose only source carries private personal details is Withheld (POPIA), not Unknown.
+# Unknown means no source was found. Under Option A (CHG-PW-046), the public profile keeps
+# value: null and stores source_url, source_date, retrieved_at and outlet so builds need no
+# private sidecar; the rendered source link masks visible text to "outlet, date". Private
+# title references live in private/withheld-sources.json (when present) and are never rendered.
+# A fact may still state a value from such a source only with an explicit per-fact owner
+# approval and exactly this note; that exception currently has no uses.
 PI_SOURCE_APPROVAL_FIELD = "owner_approved_pi_source"
 PI_SOURCE_NOTE = "personal details not recorded here"
 WITHHELD_LABEL = "Withheld (POPIA)"
 WITHHELD_PUBLIC_TEXT = (
-    "Withheld (POPIA): a source exists but carries personal details, so it is not published here."
+    "Withheld (POPIA): the fact value is withheld because the source carries personal details; "
+    "the source link is masked to the outlet and date."
 )
 PRIVATE_DIR = REPO_ROOT / "private"
 WITHHELD_SOURCES_PATH = PRIVATE_DIR / "withheld-sources.json"
-# Fail closed: if any profile has a Withheld (POPIA) fact, the private register
-# must exist, be non-empty, and contain a matching entry. Site build and site
-# check use the profiles' fact labels for this, not the words "Withheld (POPIA)"
-# on the privacy page (that wording is always present). A fresh public repository
-# that does not carry private/ must either omit Withheld facts from the seed, or
-# point WITHHELD_SOURCES_PATH at a sidecar store outside the public tree. See
-# docs/FRESH-REPO-PLAN.md. Set this to False only in tests, or in a confirmed
-# seed that contains no Withheld facts.
+# When private/withheld-sources.json is present, dq and site checks validate its entries and
+# consistency with Withheld (POPIA) facts. Under CHG-PW-046 Option A, public profiles carry
+# the Withheld source_url, source_date and outlet, so a build without the private sidecar
+# still succeeds while validating all public Withheld fields.
 WITHHELD_REGISTER_REQUIRED = True
 # Labels that must not carry a public source URL or a public value.
-SOURCELESS_LABELS = ("Unknown", WITHHELD_LABEL)
+SOURCELESS_LABELS = ("Unknown",)

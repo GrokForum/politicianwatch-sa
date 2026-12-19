@@ -143,9 +143,9 @@ def test_cli_site_check_uses_committed_profiles(tmp_path: Path) -> None:
 def test_home_and_profile_wording_exclude_unknown_items(built: Path) -> None:
     """Janus on PR #6, applied to the CHG-PW-007 pages: Unknown items carry no source link."""
     home = (built / "index.html").read_text(encoding="utf-8")
-    assert "every item except an Unknown or Withheld (POPIA) one links to its source with a date" in home
+    assert "every item except an Unknown one links to its source with a date" in home
     prof = (built / "profiles" / "kevin-example" / "index.html").read_text(encoding="utf-8")
-    assert "every item except an Unknown or Withheld (POPIA) one links a dated source" in prof
+    assert "every item except an Unknown one links a dated source" in prof
     assert "Every item shows an evidence label and a dated source" not in prof
 
 
@@ -160,17 +160,125 @@ def test_owner_approved_pi_source_note_is_rendered_next_to_the_source():
     assert "src-note" not in claim("education", "Education", dict(base, note="some other note"))
 
 
-def test_withheld_fact_renders_without_a_source_link():
+def test_withheld_fact_renders_masked_outlet_and_date_link():
     from pwatch.settings import WITHHELD_LABEL, WITHHELD_PUBLIC_TEXT
     from pwatch.site_profiles import check_claims, claim
 
-    fact = {"value": None, "label": WITHHELD_LABEL, "source_url": None, "source_date": None, "retrieved_at": None}
+    fact = {
+        "value": None,
+        "label": WITHHELD_LABEL,
+        "source_url": "https://news.example.test/held/private",
+        "source_date": "2023-06-17",
+        "retrieved_at": "2026-11-19",
+        "outlet": "Example News",
+    }
     html = claim("education", "Education", fact)
     assert WITHHELD_LABEL in html
     assert WITHHELD_PUBLIC_TEXT in html
     assert "Unknown — not yet found" not in html
-    assert "src-link" not in html
+    assert (
+        '<span class="src">Source: <a class="src-link" href="https://news.example.test/held/private" '
+        'rel="noopener noreferrer">Example News</a>, <time datetime="2023-06-17">2023-06-17</time></span>'
+    ) in html
+    assert "retrieved" not in html
     assert check_claims("edu", f"<ul>{html}</ul>") == []
+
+    # also_sourced on a Withheld fact gets the same masked treatment.
+    fact_also = dict(
+        fact,
+        also_sourced=[
+            {
+                "source_url": "https://city.example.test/mmc",
+                "source_date": "2026-11-19",
+                "retrieved_at": "2026-11-19",
+                "outlet": "City Newsroom",
+            }
+        ],
+    )
+    html_also = claim("education", "Education", fact_also)
+    assert (
+        '; also <a class="src-link" href="https://city.example.test/mmc" '
+        'rel="noopener noreferrer">City Newsroom</a>, <time datetime="2026-11-19">2026-11-19</time></span>'
+    ) in html_also
+    assert check_claims("edu", f"<ul>{html_also}</ul>") == []
+
+
+def test_check_claims_rejects_bad_withheld_links():
+    from pwatch.settings import WITHHELD_LABEL, WITHHELD_PUBLIC_TEXT
+    from pwatch.site_profiles import check_claims
+
+    badge = f'<span class="label label-Withheld-POPIA">{WITHHELD_LABEL}</span>'
+    body = f"<strong>Education:</strong> {WITHHELD_PUBLIC_TEXT}"
+
+    # No link at all
+    no_link = f'<ul><li class="claim" data-fact="education" data-label="{WITHHELD_LABEL}">{badge}{body}</li></ul>'
+    assert any("source link" in f for f in check_claims("p", no_link))
+
+    # Missing date
+    no_date = (
+        f'<ul><li class="claim" data-fact="education" data-label="{WITHHELD_LABEL}">{badge}{body}'
+        '<br><span class="src">Source: <a class="src-link" href="https://news.example.test/a">Example News</a></span></li></ul>'
+    )
+    assert any("source date" in f for f in check_claims("p", no_date))
+
+    # Unmasked domain / URL as link text
+    unmasked_domain = (
+        f'<ul><li class="claim" data-fact="education" data-label="{WITHHELD_LABEL}">{badge}{body}'
+        '<br><span class="src">Source: <a class="src-link" href="https://news.example.test/a">news.example.test</a>, '
+        '<time datetime="2023-06-17">2023-06-17</time></span></li></ul>'
+    )
+    assert any("masked outlet" in f for f in check_claims("p", unmasked_domain))
+
+    # Extra text / title in source span
+    extra_text = (
+        f'<ul><li class="claim" data-fact="education" data-label="{WITHHELD_LABEL}">{badge}{body}'
+        '<br><span class="src">Source: <a class="src-link" href="https://news.example.test/a">Example News</a>, '
+        '<time datetime="2023-06-17">2023-06-17</time> — Private Interview Title</span></li></ul>'
+    )
+    assert any("masked to outlet, date only" in f for f in check_claims("p", extra_text))
+
+
+def test_option_a_site_build_and_check_work_without_private_sidecar(tmp_path: Path, monkeypatch) -> None:
+    """CHG-PW-046 Option A: public profile fields allow building and checking masked links without private/."""
+    from datetime import datetime, timezone
+
+    from pwatch import withheld as withheld_mod
+    from pwatch.schema import fact, unknown_fact
+    from pwatch.site import build_site
+
+    now = datetime(2026, 12, 19, 12, 0, tzinfo=timezone.utc)
+    monkeypatch.setattr(withheld_mod, "WITHHELD_SOURCES_PATH", tmp_path / "no-such-register.json")
+    person = {
+        "slug": "synth-withheld",
+        "name": fact("SYNTH WITHHELD", "Confirmed", "https://example.test/g.pdf", "2026-11-13", "2026-11-15", 43),
+        "party": fact("SYNTHETIC PARTY", "Confirmed", "https://example.test/g.pdf", "2026-11-13", "2026-11-15", 43),
+        "seat_type": fact("ward", "Confirmed", "https://example.test/g.pdf", "2026-11-13", "2026-11-15", 43),
+        "ward_number": fact(1, "Confirmed", "https://example.test/g.pdf", "2026-11-13", "2026-11-15", 43),
+        "council": fact("City of Johannesburg", "Confirmed", "https://example.test/g.pdf", "2026-11-13", "2026-11-15", 43),
+        "ward_id": "79800001",
+        "pr_list_rank": None,
+        "positions": unknown_fact(),
+        "career": unknown_fact(),
+        "education": {
+            "value": None,
+            "label": "Withheld (POPIA)",
+            "source_url": "https://news.example.test/held/private",
+            "source_date": "2023-06-17",
+            "retrieved_at": "2026-11-19",
+            "outlet": "Example News",
+        },
+        "cv": [],
+        "court_matters": [],
+        "scandals": [],
+    }
+    profiles = [(tmp_path / "synth-withheld.json", person)]
+    out = tmp_path / "site"
+    build_site(out, profiles=profiles, now=now)
+    assert check_site(out, profiles=profiles) == []
+    # Unknown facts still have no link.
+    html = (out / "profiles" / "synth-withheld" / "index.html").read_text(encoding="utf-8")
+    assert 'data-fact="career" data-label="Unknown"' in html
+    assert 'Example News</a>, <time datetime="2023-06-17">2023-06-17</time>' in html
 
 
 def _write_withheld_register(tmp_path: Path, monkeypatch, *, url: str = "https://news.example.test/held/private", title: str = "Example interview") -> None:
