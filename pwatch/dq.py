@@ -2,7 +2,7 @@
 
 Checks:
 - every fact has a label
-- every fact that is not Unknown or Withheld (POPIA) has a dated source URL
+- every fact that is not Unknown has a dated source URL (Withheld (POPIA) facts also require a validated outlet for masked links)
 - every adverse item (court/criminal matter, scandal, allegation) has a right_of_reply
   object, a draft, and owner-recorded fields that match its status
 - no_response is only allowed after the deadline
@@ -15,7 +15,7 @@ Checks:
   link may not rest only on tier-3 sources (CHG-PW-005); unknown domains are warnings, not failures
 - no retrieved_at anywhere in a profile (facts, also_sourced, adverse items) is later than the run time (CHG-PW-003 fix 2); a date-only value is future only if that date is after today's date in SAST (fix 3)
 - a fact that links a source carrying private personal details does so only with an owner-approved exception and the exact note (CHG-PW-011; rule 6 default is Withheld (POPIA), not Unknown)
-- a Withheld (POPIA) fact has a matching private-source entry, no public URL, and is not an adverse item
+- a Withheld (POPIA) fact has value: null, a valid source_url, source_date and outlet, is not an adverse item, and (when private/withheld-sources.json is present) matches a private-register entry
 """
 
 from __future__ import annotations

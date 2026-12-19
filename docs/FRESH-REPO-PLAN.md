@@ -6,7 +6,7 @@ Status: **plan only**. Nothing here creates a repository, pushes, publishes or c
 
 ### Remaining scope we would call done
 
-1. **Profiles.** Every active CV profile passes `pwatch dq` with zero failures. Each fact is labelled and dated, with an allowed source, Unknown (no source found), or Withheld (POPIA) (a source exists but is not published here), and has public-role information only. The owner recorded the pilot's target as MET on 20 Nov 2026: 269 active of 270, plus one held. Held profiles stay held or return only through a change record.
+1. **Profiles.** Every active CV profile passes `pwatch dq` with zero failures. Each fact is labelled and dated, with an allowed source, Unknown (no source found), or Withheld (POPIA) (a source exists but carries personal details; fact value is null and link text is masked to outlet and date under CHG-PW-046), and has public-role information only. The owner recorded the pilot's target as MET on 20 Nov 2026: 269 active of 270, plus one held. Held profiles stay held or return only through a change record.
 2. **Council offices.** The 2026–2031 executive mayor, speaker and mayoral committee are recorded from an allowed source, or kept Unknown with a dated note.
 3. **Right of reply.** For every adverse item (6 items on 4 profiles today, all "Right of reply: pending"), the owner has recorded the state: sent and date, reply received, or a decision not to send. No adverse item goes public without that record.
 4. **Site.** The DRAFT banner, privacy and corrections page (privacy@grokforum.site), 404, noindex meta and robots `Disallow: /` are all present. `pwatch site check` passes. Publishing has been turned on only after the owner's GO (CHG-PW-008 gate).
@@ -56,7 +56,7 @@ This is a status note, not a claim that the pilot is finished or that the 14-day
 - [ ] Unexplained incidents resolved; no open high or medium risk without an owner decision (ongoing).
 - [ ] gitleaks, actionlint and zizmor clean on `main` (checked on this change's workflow if it changed; streak not ticked).
 
-**Withheld-register contract for a fresh public repository.** Site build and site check require a private register only when a profile fact is labelled Withheld (POPIA). The words on the privacy page do not by themselves require a register (`WITHHELD_REGISTER_REQUIRED`, default True; the check is keyed off fact labels). A seed that does not carry `private/` must omit Withheld facts, or point `WITHHELD_SOURCES_PATH` at a sidecar store outside the public tree. Where that sidecar lives is still a LATER item.
+**Withheld-register contract for a fresh public repository (updated by CHG-PW-046, Option A).** Public profiles store `source_url`, `source_date`, `retrieved_at` and a validated `outlet` on Withheld (POPIA) facts, so a fresh public repository builds the masked outlet-and-date links cleanly without needing `private/` or a private sidecar. When `private/withheld-sources.json` is present (as in the private build repo), its entries and private titles are still checked and never copied into site output.
 
 ## 2. What must NOT carry over to a fresh public repository
 

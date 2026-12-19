@@ -16,8 +16,8 @@ DRAFT PROFILE — not published. Public role only. Every item carries an evidenc
 ## Summary
 
 - **Positions:** Former City of Johannesburg MMC for Community Development (appointed February 2023) · `Confirmed` — [source](https://joburg.org.za/media_/Pages/Media/Media%20Statements/2023%20Media%20Statements/February/Joburg-Executive-Mayor-announces-new-MMCs.aspx), 2023-02-02 (retrieved 2026-11-17, time not logged)
-- **Career:** Withheld (POPIA): a source exists but carries personal details, so it is not published here. · `Withheld (POPIA)`
-- **Education:** Withheld (POPIA): a source exists but carries personal details, so it is not published here. · `Withheld (POPIA)`
+- **Career:** Withheld (POPIA): the fact value is withheld because the source carries personal details; the source link is masked to the outlet and date. · `Withheld (POPIA)` — [The Citizen](https://www.citizen.co.za/news/lubabalo-magwentshu-mmc-interview/), 2023-06-17; also [City of Johannesburg](https://joburg.org.za/about_/government/Pages/Executive/MMCs/MMC-Community-Development.aspx), 2026-11-19
+- **Education:** Withheld (POPIA): the fact value is withheld because the source carries personal details; the source link is masked to the outlet and date. · `Withheld (POPIA)` — [The Citizen](https://www.citizen.co.za/news/lubabalo-magwentshu-mmc-interview/), 2023-06-17; also [City of Johannesburg](https://joburg.org.za/about_/government/Pages/Executive/MMCs/MMC-Community-Development.aspx), 2026-11-19
 
 ## CV (public role)
 

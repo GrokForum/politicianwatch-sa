@@ -94,7 +94,7 @@ def _source_format_failures(src: dict[str, Any], locator: str) -> list[str]:
 
 
 def fact_failures(obj: Any, locator: str) -> list[str]:
-    """Fail if a fact is missing a label, or (when not Unknown or Withheld (POPIA)) missing a source."""
+    """Fail if a fact is missing a label, or (when not Unknown) missing a source."""
     if not is_fact(obj):
         return [f"{locator}: not a fact object (needs value, label, source_url, source_date, retrieved_at)"]
     failures: list[str] = []
@@ -105,9 +105,9 @@ def fact_failures(obj: Any, locator: str) -> list[str]:
     if label in SOURCELESS_LABELS:
         if obj.get("value") is not None:
             failures.append(f"{locator}: {label} fact must have a null value")
-        if label == WITHHELD_LABEL and obj.get("source_url"):
-            failures.append(f"{locator}: {label} fact must not have a public source URL")
         return failures
+    if label == WITHHELD_LABEL and obj.get("value") is not None:
+        failures.append(f"{locator}: {label} fact must have a null value")
     if not obj.get("source_url"):
         failures.append(f"{locator}: fact labelled {label} is missing a source URL")
     if not obj.get("source_date"):
