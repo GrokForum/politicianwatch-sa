@@ -146,11 +146,10 @@ def test_magwentshu_education_and_career_are_withheld_with_masked_option_a_links
         assert d[key]["source_url"] == "https://www.citizen.co.za/news/lubabalo-magwentshu-mmc-interview/"
         assert d[key]["source_date"] == "2023-06-17"
         assert d[key]["outlet"] == "The Citizen"
-        also = d[key].get("also_sourced") or []
-        assert len(also) == 1
-        assert also[0]["source_url"] == "https://joburg.org.za/about_/government/Pages/Executive/MMCs/MMC-Community-Development.aspx"
-        assert also[0]["source_date"] == "2026-11-19"
-        assert also[0]["outlet"] == "City of Johannesburg"
+        # The City page also_sourced link was removed in the review fix: it now returns HTTP 404,
+        # and no archived capture could be verified as live.
+        assert "also_sourced" not in d[key]
+        assert "MMC-Community-Development" not in blob
         assert key not in d["unknown_fields"]
         assert entries_for(d["slug"], key, load_withheld_sources(WITHHELD_SOURCES_PATH))
     first = d["cv"][0]

@@ -53,3 +53,13 @@ Medium. Changes the profile renderer, claim/DQ/leak gates, and one profile's Wit
 ## Rollback
 
 Leave the pull request unmerged, or `git revert` the merge commit back to `3cff5b0019fd78f45e3eb29cae3b6432aaeb9966`. All code, gate, data, and doc changes revert atomically in git.
+
+## Review fix (19 December 2026)
+
+Review of head `30c7c9d0f41c4bfb902c63bcac4b19ea2214357a` found that the City of Johannesburg `also_sourced` link on the Withheld `career` and `education` facts (`https://joburg.org.za/about_/government/Pages/Executive/MMCs/MMC-Community-Development.aspx`) redirects (HTTP 308) to `www.joburg.org.za` and returns HTTP 404 (re-checked 19 December 2026). Its date `2026-11-19` was the date the page was checked under CHG-PW-011, not a publication date.
+
+- The Wayback Machine availability index lists a capture dated 2026-07-15, but the capture itself could not be opened from the build environment (HTTP 429, or the connection failed), so it could not be confirmed as live or confirmed to contain the MMC profile page. No archived capture was therefore used.
+- The dead `also_sourced` City link is removed from `career` and `education` in `data/profiles/joburg-2026/lubabalo-cecil-magwentshu.json`, and the Markdown profile is re-rendered. Both facts keep the working primary Withheld source link, The Citizen, 2023-06-17 (HTTP 200 on 19 December 2026), with the masked `outlet, date` link text. `value` stays `null`.
+- `private/withheld-sources.json` is unchanged: it keeps the City page entries as private references, so the leak check still bans that page's URL and title from site output.
+- `tests/test_dq.py`: the Magwentshu test now asserts that the Withheld facts carry no `also_sourced` and that the City page URL is absent from the public profile.
+- Open follow-up: if a working archived capture of the City page is later verified (HTTP 200 and the MMC profile page present), it can be added back as a masked `also_sourced` link with its capture date, in a separate reviewed change.
