@@ -1,0 +1,36 @@
+{
+  "council": "City of Cape Town",
+  "municipality_id": "CPT",
+  "province": "Western Cape",
+  "election": "2026 Local Government Elections",
+  "seats": 235,
+  "wards": 118,
+  "majority": 118,
+  "roster_rows": 235,
+  "roster_ward_seats": 118,
+  "roster_pr_seats": 117,
+  "executive_mayor": {
+    "value": null,
+    "label": "Unknown",
+    "note": "Gazette-only roster seed (CHG-PW-047). Office-bearer profiles will be linked from primary City of Cape Town records in a follow-up change; see CoalitionWatch for current metro office-bearer reporting.",
+    "source_url": null,
+    "source_date": null,
+    "retrieved_at": "2026-11-15T16:10:03+00:00"
+  },
+  "coalition_status": {
+    "value": "single_party_majority",
+    "label": "Confirmed",
+    "note": "Democratic Alliance won 133 of 235 gazetted seats (majority threshold: 118) in Government Gazette 55741.",
+    "source_url": "https://www.gazettefinder.co.za/gazettes/government-gazette/2026/55741/government-gazette-55741-2026-11-13.pdf",
+    "source_date": "2026-11-13",
+    "retrieved_at": "2026-11-15T16:10:03+00:00"
+  },
+  "primary_sources": {
+    "gazette": {
+      "url": "https://www.gazettefinder.co.za/gazettes/government-gazette/2026/55741/government-gazette-55741-2026-11-13.pdf",
+      "sha256": "cd544faf2a703a81eb4466bbfcd3618f5ade03c7b456538116b385c266058798",
+      "date": "2026-11-13",
+      "pages": "137-141"
+    }
+  }
+}

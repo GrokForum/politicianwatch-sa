@@ -217,12 +217,12 @@ def method_body() -> str:
 
 <section id="scope">
 <h2>1. Scope</h2>
-<p>The current pilot covers the City of Johannesburg councillors elected on 4 November 2026, as published in the Government Gazette. The site is a draft. It aims to be a neutral, sourced register of elected representatives in their public role. It is not linked to any political party, the Electoral Commission or any council.</p>
+<p>The site currently covers councillors elected on 4 November 2026 in the City of Johannesburg and the City of Cape Town, as published in the Government Gazette, and is expanding across South Africa's remaining metropolitan municipalities. The site is a draft. It aims to be a neutral, sourced register of elected representatives in their public role. It is not linked to any political party, the Electoral Commission or any council.</p>
 </section>
 
 <section id="sources">
 <h2>2. Sources</h2>
-<p>Primary sources are the Electoral Commission (IEC) and the Government Gazette. The Johannesburg 2026 councillor roster is taken from Government Gazette 55741 (13 November 2026).</p>
+<p>Primary sources are the Electoral Commission (IEC) and the Government Gazette. The 2026 metropolitan councillor rosters are taken from Government Gazette 55741 (13 November 2026).</p>
 <p>City of Johannesburg official statements and newsroom pages are used for council information. If an official source has not yet published a fact, it is left Unknown. Nothing is guessed.</p>
 <p>Court judgments are taken from official court records. SAFLII is consulted by hand only and is never fetched automatically.</p>
 <p>Established news media can support a Reported fact. A public source list records which domains may be used, and at what tier.</p>

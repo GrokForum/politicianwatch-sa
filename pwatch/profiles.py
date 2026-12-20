@@ -16,7 +16,9 @@ from typing import Any
 from pwatch.ror import display
 from pwatch.roster import row_to_profile
 from pwatch.schema import iter_facts
-from pwatch.settings import GAZETTE_PDF_URL, HOLD_DIRNAME, HOLD_STATUS, IDENTITY_MIN_DETAILS, PI_SOURCE_APPROVAL_FIELD, PROFILES_DIR, SOURCELESS_LABELS, WITHHELD_LABEL, WITHHELD_PUBLIC_TEXT
+from collections.abc import Iterable
+
+from pwatch.settings import ACTIVE_METROS, GAZETTE_PDF_URL, HOLD_DIRNAME, HOLD_STATUS, IDENTITY_MIN_DETAILS, PI_SOURCE_APPROVAL_FIELD, PROFILES_DIR, PROFILES_ROOT, SOURCELESS_LABELS, WITHHELD_LABEL, WITHHELD_PUBLIC_TEXT
 
 UNKNOWN_PLACEHOLDER = "Unknown — not yet sourced (placeholder)"
 BLANK_REPLY = "_(blank — no reply recorded)_"
@@ -40,7 +42,12 @@ def slug_from_gazetted_name(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
 
 
-def stub_cv_profile(row: dict[str, Any], *, change: str = "CHG-PW-013") -> dict[str, Any]:
+def stub_cv_profile(
+    row: dict[str, Any],
+    *,
+    change: str = "CHG-PW-013",
+    unknown_fields: list[str] | None = None,
+) -> dict[str, Any]:
     """Build a gazette-only CV profile from a roster CSV row (Unknown placeholders, no adverse items)."""
     if isinstance((row.get("name") or None), dict):
         # Already a roster profile object.
@@ -68,7 +75,7 @@ def stub_cv_profile(row: dict[str, Any], *, change: str = "CHG-PW-013") -> dict[
         "cv": [],
         "court_matters": list(base.get("court_matters") or []),
         "scandals": list(base.get("scandals") or []),
-        "unknown_fields": list(STUB_UNKNOWN_FIELDS),
+        "unknown_fields": list(STUB_UNKNOWN_FIELDS if unknown_fields is None else unknown_fields),
     }
 
 
@@ -110,9 +117,42 @@ def load_held_profiles(path: Path | None = None) -> list[tuple[Path, dict[str, A
     return out
 
 
+def load_all_profile_dirs(
+    metro_slugs: Iterable[str] | None = None,
+    *,
+    root: Path | None = None,
+) -> list[tuple[Path, dict[str, Any]]]:
+    """Load active CV profiles across all committed metro directories."""
+    base = root or PROFILES_ROOT
+    slugs = list(ACTIVE_METROS) if metro_slugs is None else list(metro_slugs)
+    out: list[tuple[Path, dict[str, Any]]] = []
+    for slug in slugs:
+        out.extend(load_profile_dir(base / slug))
+    return out
+
+
+def load_all_held_profiles(
+    metro_slugs: Iterable[str] | None = None,
+    *,
+    root: Path | None = None,
+) -> list[tuple[Path, dict[str, Any]]]:
+    """Load held profiles across all committed metro directories."""
+    base = root or PROFILES_ROOT
+    slugs = list(ACTIVE_METROS) if metro_slugs is None else list(metro_slugs)
+    out: list[tuple[Path, dict[str, Any]]] = []
+    for slug in slugs:
+        out.extend(load_held_profiles(base / slug))
+    return out
+
+
 def roster_key(profile: dict[str, Any]) -> str | None:
     name = (profile.get("name") or {}).get("value")
-    return str(name).strip().upper() if name else None
+    if not name:
+        return None
+    council = (profile.get("council") or {}).get("value")
+    if council:
+        return f"{str(council).strip().upper()}::{str(name).strip().upper()}"
+    return str(name).strip().upper()
 
 
 def roster_index(roster_profiles: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:

@@ -209,31 +209,56 @@ def profile_body(p: dict[str, Any]) -> str:
 
 
 def index_body(profiles: list[tuple[Path, dict[str, Any]]], site_name: str) -> str:
+    council_counts: dict[str, int] = {}
     rows = []
-    for _, p in sorted(profiles, key=lambda t: t[1]["name"]["value"]):
+    for _, p in sorted(
+        profiles,
+        key=lambda t: (str((t[1].get("council") or {}).get("value") or ""), t[1]["name"]["value"]),
+    ):
         seat = p["name"]
+        council = str((p.get("council") or {}).get("value") or "")
+        if council:
+            council_counts[council] = council_counts.get(council, 0) + 1
         src = _safe_url(seat.get("source_url"))
         page = f", p.{escape(str(seat['source_page']))}" if seat.get("source_page") else ""
         rows.append(
             f'<tr class="claim" data-fact="index:{escape(p["slug"])}" data-label="{escape(str(seat.get("label")))}">'
             f'<td><a href="/profiles/{escape(p["slug"])}/">{escape(p["name"]["value"])}</a></td>'
+            f"<td>{escape(council)}</td>"
             f"<td>{escape(str((p.get('party') or {}).get('value')))}</td>"
             f"<td>{escape(_seat_text(p))}</td>"
             f"<td>{_label_html(str(seat.get('label')))}"
             f'<a class="src-link" href="{escape(src or "")}" rel="noopener noreferrer">Gazette {GAZETTE_NUMBER}</a>{page}, '
             f'<time datetime="{escape(str(seat.get("source_date")))}">{escape(str(seat.get("source_date")))}</time></td></tr>'
         )
+    if len(council_counts) > 1:
+        breakdown = "; ".join(f"{escape(k)}: {v}" for k, v in sorted(council_counts.items()))
+        scope_line = (
+            f"Neutral, sourced public profiles of South Africa's elected representatives across "
+            f"{len(council_counts)} metropolitan municipalities ({breakdown}) from the 4 November 2026 "
+            f"local government elections. Public role only."
+        )
+    elif len(council_counts) == 1:
+        only_council = escape(next(iter(council_counts)))
+        scope_line = (
+            f"Neutral, sourced public profiles of South Africa's elected representatives, starting with the "
+            f"{only_council} councillors elected on 4 November 2026. Public role only."
+        )
+    else:
+        scope_line = (
+            "Neutral, sourced public profiles of South Africa's elected representatives elected on "
+            "4 November 2026. Public role only."
+        )
     return "\n".join(
         [
             f"<h1>{site_name}</h1>",
-            "<p>Neutral, sourced public profiles of South Africa's elected representatives, starting with the "
-            "City of Johannesburg councillors elected on 4 November 2026. Public role only.</p>",
+            f"<p>{scope_line}</p>",
             f"<p><strong>{len(profiles)} draft profiles.</strong> Seats are as published in Government Gazette "
             f"{GAZETTE_NUMBER} ({GAZETTE_DATE}). Council offices for the 2026–2031 term are shown as Unknown until "
             "they are published. Each profile item shows an evidence label (Confirmed, Reported, Alleged, Disputed or "
             "Unknown or Withheld (POPIA)); every item except an Unknown one links to its source with a date.</p>",
             '<p><a href="/coalitions/">Coalitions and mayoral teams</a> (draft): who holds the council offices in the eight metros.</p>',
-            '<table><thead><tr><th scope="col">Name as gazetted</th><th scope="col">Party</th>'
+            '<table><thead><tr><th scope="col">Name as gazetted</th><th scope="col">Council</th><th scope="col">Party</th>'
             '<th scope="col">Seat</th><th scope="col">Seat source</th></tr></thead><tbody>',
             *rows,
             "</tbody></table>",
