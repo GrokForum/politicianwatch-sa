@@ -54,13 +54,24 @@ def test_normalize_title_casefold_and_whitespace() -> None:
 
 
 def _profile(slug: str, *, withheld: bool = True) -> dict:
-    fact = {
-        "value": None,
-        "label": WITHHELD_LABEL if withheld else "Unknown",
-        "source_url": None,
-        "source_date": None,
-        "retrieved_at": None,
-    }
+    fact = (
+        {
+            "value": None,
+            "label": WITHHELD_LABEL,
+            "source_url": "https://news.example.test/held/private",
+            "source_date": "2023-06-17",
+            "retrieved_at": "2026-11-19",
+            "outlet": "Example News",
+        }
+        if withheld
+        else {
+            "value": None,
+            "label": "Unknown",
+            "source_url": None,
+            "source_date": None,
+            "retrieved_at": None,
+        }
+    )
     return {
         "slug": slug,
         "name": {"value": "SYNTH PERSON", "label": "Confirmed", "source_url": "https://example.test/g.pdf", "source_date": "2026-11-13", "retrieved_at": "2026-11-15"},
@@ -88,11 +99,14 @@ def _write_register(path: Path, slug: str = "synth-person", fact: str = "educati
     return path
 
 
-def test_register_guard_fails_when_withheld_fact_has_no_entry(tmp_path: Path) -> None:
+def test_register_guard_passes_without_sidecar_under_option_a_when_fields_valid(tmp_path: Path) -> None:
     missing = tmp_path / "no-such.json"
-    fails = check_withheld_register_for_profiles([_profile("synth-person")], path=missing)
-    assert fails
-    assert any("missing" in f or "no matching entry" in f for f in fails)
+    assert check_withheld_register_for_profiles([_profile("synth-person")], path=missing) == []
+
+    bad = _profile("synth-person")
+    bad["education"]["outlet"] = None
+    fails = check_withheld_register_for_profiles([bad], path=missing)
+    assert any("outlet" in f for f in fails)
 
 
 def test_register_guard_fails_when_entry_is_for_a_different_fact(tmp_path: Path) -> None:
@@ -166,3 +180,49 @@ def test_url_leak_strips_html_tags_in_the_haystack(tmp_path: Path) -> None:
     entries = [{"source_url": "https://news.example.test/held/private", "title": "Unrelated unique title xyz"}]
     fails = check_tree_for_withheld_urls(site, entries)
     assert any("withheld-source URL" in f for f in fails), fails
+
+
+def test_withheld_url_allowed_only_as_href_on_its_own_masked_claim(tmp_path: Path) -> None:
+    site = tmp_path / "site"
+    prof_dir = site / "profiles" / "synth-person"
+    prof_dir.mkdir(parents=True)
+    entries = [
+        {
+            "slug": "synth-person",
+            "fact": "education",
+            "source_url": "https://news.example.test/held/private",
+            "source_date": "2023-06-17",
+            "title": "Example interview",
+            "outlet": "Example News",
+        }
+    ]
+    good_html = (
+        '<ul><li class="claim" data-fact="education" data-label="Withheld (POPIA)">'
+        '<span class="label label-Withheld-POPIA">Withheld (POPIA)</span>'
+        '<strong>Education:</strong> withheld.<br>'
+        '<span class="src">Source: <a class="src-link" href="https://news.example.test/held/private" '
+        'rel="noopener noreferrer">Example News</a>, <time datetime="2023-06-17">2023-06-17</time></span></li></ul>'
+    )
+    (prof_dir / "index.html").write_text(good_html, encoding="utf-8")
+    assert check_tree_for_withheld_urls(site, entries) == []
+
+    # Same URL as visible text on the same page must fail.
+    (prof_dir / "index.html").write_text(good_html + "<p>https://news.example.test/held/private</p>", encoding="utf-8")
+    assert any("withheld-source URL" in f for f in check_tree_for_withheld_urls(site, entries))
+
+    # Same URL as href on a different claim on the same page must fail.
+    wrong_claim = good_html.replace('data-fact="education"', 'data-fact="career"')
+    (prof_dir / "index.html").write_text(wrong_claim, encoding="utf-8")
+    assert any("outside its masked Withheld claim" in f for f in check_tree_for_withheld_urls(site, entries))
+
+    # Same URL as href on another page must fail.
+    (prof_dir / "index.html").write_text(good_html, encoding="utf-8")
+    other_dir = site / "profiles" / "other-person"
+    other_dir.mkdir(parents=True)
+    (other_dir / "index.html").write_text(good_html, encoding="utf-8")
+    assert any("other-person" in f and "outside its masked Withheld claim" in f for f in check_tree_for_withheld_urls(site, entries))
+
+    # Same URL in an HTML comment must fail.
+    (other_dir / "index.html").unlink()
+    (prof_dir / "index.html").write_text(good_html + "<!-- https://news.example.test/held/private -->", encoding="utf-8")
+    assert any("HTML comment" in f for f in check_tree_for_withheld_urls(site, entries))

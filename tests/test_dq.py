@@ -131,7 +131,7 @@ def test_pi_source_approval_not_allowed_on_adverse_items():
     assert any("adverse item" in f for f in check_pi_source_allowance(p, "p"))
 
 
-def test_magwentshu_education_and_career_are_withheld_without_a_public_url(repo_root):
+def test_magwentshu_education_and_career_are_withheld_with_masked_option_a_links(repo_root):
     import json
 
     from pwatch.settings import WITHHELD_LABEL, WITHHELD_SOURCES_PATH
@@ -139,12 +139,17 @@ def test_magwentshu_education_and_career_are_withheld_without_a_public_url(repo_
 
     d = json.loads((repo_root / "data/profiles/joburg-2026/lubabalo-cecil-magwentshu.json").read_text(encoding="utf-8"))
     blob = json.dumps(d)
-    assert "citizen.co.za/news/lubabalo-magwentshu-mmc-interview" not in blob
-    assert "MMC-Community-Development" not in blob
     assert "owner_approved_pi_source" not in blob
     for key in ("education", "career"):
         assert d[key]["label"] == WITHHELD_LABEL
-        assert d[key]["value"] is None and d[key]["source_url"] is None
+        assert d[key]["value"] is None
+        assert d[key]["source_url"] == "https://www.citizen.co.za/news/lubabalo-magwentshu-mmc-interview/"
+        assert d[key]["source_date"] == "2023-06-17"
+        assert d[key]["outlet"] == "The Citizen"
+        # The City page also_sourced link was removed in the review fix: it now returns HTTP 404,
+        # and no archived capture could be verified as live.
+        assert "also_sourced" not in d[key]
+        assert "MMC-Community-Development" not in blob
         assert key not in d["unknown_fields"]
         assert entries_for(d["slug"], key, load_withheld_sources(WITHHELD_SOURCES_PATH))
     first = d["cv"][0]
@@ -156,7 +161,7 @@ def test_magwentshu_education_and_career_are_withheld_without_a_public_url(repo_
     assert len(d["identity_match"]["matched_details"]) >= 2
 
 
-def test_withheld_fact_requires_private_entry_and_rejects_public_url_or_adverse(synthetic_profiles, repo_root, tmp_path, monkeypatch):
+def test_withheld_fact_option_a_validation_and_register_consistency(synthetic_profiles, repo_root, tmp_path, monkeypatch):
     import json
     from copy import deepcopy
 
@@ -176,6 +181,7 @@ def test_withheld_fact_requires_private_entry_and_rejects_public_url_or_adverse(
                         "source_url": "https://news.example.test/held",
                         "source_date": "2023-06-17",
                         "title": "Example interview",
+                        "outlet": "Example News",
                     }
                 ]
             }
@@ -186,47 +192,71 @@ def test_withheld_fact_requires_private_entry_and_rejects_public_url_or_adverse(
 
     p = deepcopy(synthetic_profiles[0])
     p["slug"] = slug
+    p["identity_match"] = {"matched_details": ["Name matches gazette", "Party and council match gazette"]}
     p["education"] = {
         "value": None,
         "label": WITHHELD_LABEL,
-        "source_url": None,
-        "source_date": None,
-        "retrieved_at": None,
+        "source_url": "https://news.example.test/held",
+        "source_date": "2023-06-17",
+        "retrieved_at": "2026-11-15",
+        "outlet": "Example News",
     }
     assert check_profile(p, drafts_root=repo_root, as_of=date(2026, 11, 15)) == []
 
-    p["education"]["source_url"] = "https://news.example.test/held"
-    assert any("must not carry a public source URL" in f or "must not have a public source URL" in f for f in check_profile(p, drafts_root=repo_root, as_of=date(2026, 11, 15)))
-    p["education"]["source_url"] = None
+    # Missing outlet fails
+    p_no_outlet = deepcopy(p)
+    del p_no_outlet["education"]["outlet"]
+    assert any("outlet" in f for f in check_profile(p_no_outlet, drafts_root=repo_root, as_of=date(2026, 11, 15)))
 
+    # Bad outlet (URL / domain / email / too long / repeats title) fails
+    for bad_outlet in (
+        "https://news.example.test/held",
+        "news.example.test",
+        "editor@example.test",
+        "A" * 61,
+        "Example interview",
+    ):
+        p_bad = deepcopy(p)
+        p_bad["education"]["outlet"] = bad_outlet
+        assert any("outlet" in f for f in check_profile(p_bad, drafts_root=repo_root, as_of=date(2026, 11, 15))), bad_outlet
+
+    # Missing source_date fails
+    p_no_date = deepcopy(p)
+    p_no_date["education"]["source_date"] = None
+    assert any("source_date" in f or "source date" in f for f in check_profile(p_no_date, drafts_root=repo_root, as_of=date(2026, 11, 15)))
+
+    # Non-null value fails
     p["education"]["value"] = "a degree"
     assert any("must have a null value" in f for f in check_profile(p, drafts_root=repo_root, as_of=date(2026, 11, 15)))
     p["education"]["value"] = None
 
+    # Private entry pointing at a fact that is no longer withheld fails
     p2 = deepcopy(p)
-    p2["education"]["label"] = "Unknown"
-    # private entry now points at a fact that is no longer withheld
+    p2["education"] = {"value": None, "label": "Unknown", "source_url": None, "source_date": None, "retrieved_at": None}
     assert any("does not match a" in f for f in check_profile(p2, drafts_root=repo_root, as_of=date(2026, 11, 15)))
 
+    # Withheld fact with no matching entry in present register fails
     p3 = deepcopy(p)
     p3["slug"] = "other-slug"
     assert any("no matching entry" in f for f in check_profile(p3, drafts_root=repo_root, as_of=date(2026, 11, 15)))
 
+    # Adverse Withheld item fails
     p4 = deepcopy(p)
     p4["court_matters"] = [
         {
             "value": None,
             "label": WITHHELD_LABEL,
-            "source_url": None,
-            "source_date": None,
-            "retrieved_at": None,
+            "source_url": "https://news.example.test/held",
+            "source_date": "2023-06-17",
+            "retrieved_at": "2026-11-15",
+            "outlet": "Example News",
         }
     ]
     fails = check_profile(p4, drafts_root=repo_root, as_of=date(2026, 11, 15))
     assert any("adverse item" in f for f in fails)
 
 
-def test_withheld_fact_fails_when_register_is_missing_or_empty(synthetic_profiles, repo_root, tmp_path, monkeypatch):
+def test_withheld_fact_option_a_without_sidecar_passes_and_empty_register_fails(synthetic_profiles, repo_root, tmp_path, monkeypatch):
     import json
     from copy import deepcopy
 
@@ -236,20 +266,22 @@ def test_withheld_fact_fails_when_register_is_missing_or_empty(synthetic_profile
 
     p = deepcopy(synthetic_profiles[0])
     p["slug"] = "synth-withheld"
+    p["identity_match"] = {"matched_details": ["Name matches gazette", "Party and council match gazette"]}
     p["education"] = {
         "value": None,
         "label": WITHHELD_LABEL,
-        "source_url": None,
-        "source_date": None,
-        "retrieved_at": None,
+        "source_url": "https://news.example.test/held",
+        "source_date": "2023-06-17",
+        "retrieved_at": "2026-11-15",
+        "outlet": "Example News",
     }
 
+    # Option A: missing private sidecar still passes when public fields are valid.
     missing = tmp_path / "no-such-register.json"
     monkeypatch.setattr(withheld_mod, "WITHHELD_SOURCES_PATH", missing)
-    fails = check_profile(p, drafts_root=repo_root, as_of=date(2026, 11, 15))
-    assert any("private withheld-sources file is missing" in f for f in fails)
-    assert any("no matching entry" in f for f in fails)
+    assert check_profile(p, drafts_root=repo_root, as_of=date(2026, 11, 15)) == []
 
+    # An existing but empty private register file fails.
     empty = tmp_path / "empty-register.json"
     empty.write_text(json.dumps({"entries": []}), encoding="utf-8")
     monkeypatch.setattr(withheld_mod, "WITHHELD_SOURCES_PATH", empty)

@@ -2,10 +2,12 @@
 
 Renders the active CV profiles (never `_hold/`) as static HTML. Every claim is an
 `<li class="claim" data-fact=... data-label=...>` that shows its evidence label and, unless it is
-Unknown or Withheld (POPIA), links to its source with a `<time datetime>` source date. Adverse items also show the
+Unknown, links to its source with a `<time datetime>` source date (Withheld (POPIA) items mask
+their link text to the outlet and date under rule 8). Adverse items also show the
 right-of-reply line ("Right of reply: pending" until the owner records otherwise) and a blank reply
 field. `check_claims` re-parses built pages and fails any claim that lacks a label, a source link
-or a date (except Unknown and Withheld (POPIA)); `check_coverage` fails if a profile, or any fact in it, is missing from the build, or if
+or a date (except Unknown), or any Withheld (POPIA) claim whose link text is not masked to
+outlet and date; `check_coverage` fails if a profile, or any fact in it, is missing from the build, or if
 a held profile was built.
 """
 
@@ -21,6 +23,7 @@ from urllib.parse import urlparse
 from pwatch.ror import display
 from pwatch.schema import iter_facts
 from pwatch.settings import GAZETTE_DATE, GAZETTE_NUMBER, LABELS, PI_SOURCE_APPROVAL_FIELD, SOURCELESS_LABELS, WITHHELD_LABEL, WITHHELD_PUBLIC_TEXT
+from pwatch.withheld import validate_outlet
 
 UNKNOWN_TEXT = "Unknown — not yet found in an allowed source"
 BLANK_REPLY = "(blank — no reply recorded)"
@@ -39,9 +42,33 @@ def _safe_url(url: Any) -> str | None:
 
 
 def _source_html(f: dict[str, Any]) -> str:
-    """Source link(s) with dates. Empty for Unknown facts."""
+    """Source link(s) with dates. Empty for Unknown facts; masked outlet, date for Withheld (POPIA)."""
     if f.get("label") in SOURCELESS_LABELS:
         return ""
+    if f.get("label") == WITHHELD_LABEL:
+        parts = []
+        url = _safe_url(f.get("source_url"))
+        outlet = str(f.get("outlet") or "").strip()
+        date = f.get("source_date")
+        date_html = f'<time datetime="{escape(str(date))}">{escape(str(date))}</time>' if date else "date missing"
+        link = (
+            f'<a class="src-link" href="{escape(url)}" rel="noopener noreferrer">{escape(outlet)}</a>'
+            if (url and outlet)
+            else "source missing"
+        )
+        parts.append(f"{link}, {date_html}")
+        for a in f.get("also_sourced") or []:
+            aurl = _safe_url(a.get("source_url"))
+            aoutlet = str(a.get("outlet") or "").strip()
+            ad = a.get("source_date")
+            ad_html = f'<time datetime="{escape(str(ad))}">{escape(str(ad))}</time>' if ad else "date missing"
+            alink = (
+                f'<a class="src-link" href="{escape(aurl)}" rel="noopener noreferrer">{escape(aoutlet)}</a>'
+                if (aurl and aoutlet)
+                else "source missing"
+            )
+            parts.append(f"also {alink}, {ad_html}")
+        return '<span class="src">Source: ' + "; ".join(parts) + "</span>"
     parts = []
     url = _safe_url(f.get("source_url"))
     host = urlparse(url).netloc.removeprefix("www.") if url else "source missing"
@@ -108,7 +135,7 @@ def profile_body(p: dict[str, Any]) -> str:
     seat_src = p["name"]
     out = [
         f"<h1>{escape(name)}</h1>",
-        '<p class="note">Draft profile. Public role only. Every item shows an evidence label; every item except an Unknown or Withheld (POPIA) one links a dated source. '
+        '<p class="note">Draft profile. Public role only. Every item shows an evidence label; every item except an Unknown one links a dated source. '
         'To ask for a correction or to send a reply, see <a href="/privacy/#corrections">Privacy and corrections</a>.</p>',
         '<p><a href="/">All profiles</a></p>',
         f"<h2>Seat (Government Gazette {GAZETTE_NUMBER})</h2>",
@@ -229,7 +256,7 @@ def index_body(profiles: list[tuple[Path, dict[str, Any]]], site_name: str) -> s
             f"<p><strong>{len(profiles)} draft profiles.</strong> Seats are as published in Government Gazette "
             f"{GAZETTE_NUMBER} ({GAZETTE_DATE}). Council offices for the 2026–2031 term are shown as Unknown until "
             "they are published. Each profile item shows an evidence label (Confirmed, Reported, Alleged, Disputed or "
-            "Unknown or Withheld (POPIA)); every item except an Unknown or Withheld (POPIA) one links to its source with a date.</p>",
+            "Unknown or Withheld (POPIA)); every item except an Unknown one links to its source with a date.</p>",
             '<p><a href="/coalitions/">Coalitions and mayoral teams</a> (draft): who holds the council offices in the eight metros.</p>',
             '<table><thead><tr><th scope="col">Name as gazetted</th><th scope="col">Council</th><th scope="col">Party</th>'
             '<th scope="col">Seat</th><th scope="col">Seat source</th></tr></thead><tbody>',
@@ -255,6 +282,9 @@ class _ClaimScan(HTMLParser):
         self._stack: list[tuple[str, dict[str, Any] | None]] = []
         self._cur: list[dict[str, Any]] = []
         self._in_label = 0
+        self._in_src = 0
+        self._in_src_link = 0
+        self._in_time = 0
         self._ror_depth: int | None = None
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
@@ -270,7 +300,10 @@ class _ClaimScan(HTMLParser):
                 "adverse": "adverse" in classes,
                 "badge": [],
                 "links": [],
+                "link_items": [],
                 "dates": [],
+                "time_items": [],
+                "src_text": [],
                 "ror": [],
                 "text": [],
             }
@@ -281,10 +314,18 @@ class _ClaimScan(HTMLParser):
             c = self._cur[-1]
             if tag == "span" and any(x.startswith("label") for x in classes):
                 self._in_label = len(self._stack)
+            if tag == "span" and "src" in classes:
+                self._in_src = len(self._stack)
             if tag == "a" and "src-link" in classes:
-                c["links"].append(a.get("href", ""))
+                href = a.get("href", "")
+                c["links"].append(href)
+                c["link_items"].append({"href": href, "text": []})
+                self._in_src_link = len(self._stack)
             if tag == "time":
-                c["dates"].append(a.get("datetime", ""))
+                dt = a.get("datetime", "")
+                c["dates"].append(dt)
+                c["time_items"].append({"datetime": dt, "text": []})
+                self._in_time = len(self._stack)
             if "ror" in classes:
                 c["ror"].append(a.get("data-ror", ""))
                 self._ror_depth = len(self._stack)
@@ -294,6 +335,12 @@ class _ClaimScan(HTMLParser):
             t, rec = self._stack.pop()
             if self._in_label and len(self._stack) < self._in_label:
                 self._in_label = 0
+            if self._in_src and len(self._stack) < self._in_src:
+                self._in_src = 0
+            if self._in_src_link and len(self._stack) < self._in_src_link:
+                self._in_src_link = 0
+            if self._in_time and len(self._stack) < self._in_time:
+                self._in_time = 0
             if self._ror_depth and len(self._stack) < self._ror_depth:
                 self._ror_depth = None
             if rec is not None and self._cur and self._cur[-1] is rec:
@@ -308,6 +355,12 @@ class _ClaimScan(HTMLParser):
         c["text"].append(data)
         if self._in_label:
             c["badge"].append(data.strip())
+        if self._in_src:
+            c["src_text"].append(data)
+        if self._in_src_link and c["link_items"]:
+            c["link_items"][-1]["text"].append(data)
+        if self._in_time and c["time_items"]:
+            c["time_items"][-1]["text"].append(data)
         if self._ror_depth:
             c.setdefault("ror_text", []).append(data)
 
@@ -320,7 +373,10 @@ def scan_claims(html: str) -> list[dict[str, Any]]:
 
 
 def check_claims(rel: str, html: str) -> list[str]:
-    """Every rendered claim shows a valid label; non-Unknown, non-withheld claims link a source with a date."""
+    """Every rendered claim shows a valid label; non-Unknown claims link a source with a date.
+
+    Withheld (POPIA) claims must show the withheld wording and masked outlet, date link(s) only.
+    """
     fails = []
     for c in scan_claims(html):
         where = f"{rel} [{c['fact'] or 'claim'}]"
@@ -332,11 +388,36 @@ def check_claims(rel: str, html: str) -> list[str]:
         if c["label"] == "Unknown":
             continue
         if c["label"] == WITHHELD_LABEL:
-            if any(_safe_url(h) for h in c["links"]):
-                fails.append(f"{where}: {WITHHELD_LABEL} claim must not have a source link")
             text = "".join(c.get("text") or [])
             if WITHHELD_PUBLIC_TEXT not in text:
                 fails.append(f"{where}: {WITHHELD_LABEL} claim does not show the withheld wording")
+            link_items = c.get("link_items") or []
+            time_items = c.get("time_items") or []
+            if not link_items or not all(_safe_url(li["href"]) for li in link_items):
+                fails.append(f"{where}: {WITHHELD_LABEL} claim has no valid http(s) source link")
+            if len(time_items) != len(link_items) or not all(
+                DATE_RE.match(ti["datetime"] or "") and "".join(ti["text"]).strip() == ti["datetime"]
+                for ti in time_items
+            ):
+                fails.append(f"{where}: {WITHHELD_LABEL} claim has no matching YYYY-MM-DD source date")
+            for li in link_items:
+                ltext = "".join(li["text"])
+                outlet_fails = validate_outlet(ltext, where)
+                if outlet_fails:
+                    fails.append(
+                        f"{where}: {WITHHELD_LABEL} link text must be a masked outlet name ({'; '.join(outlet_fails)})"
+                    )
+            if link_items and len(time_items) == len(link_items):
+                expected_parts = []
+                for i, (li, ti) in enumerate(zip(link_items, time_items)):
+                    pair = f'{"".join(li["text"])}, {ti["datetime"]}'
+                    expected_parts.append(pair if i == 0 else f"also {pair}")
+                expected_src = "Source: " + "; ".join(expected_parts)
+                actual_src = "".join(c.get("src_text") or "").strip()
+                if actual_src != expected_src:
+                    fails.append(
+                        f"{where}: {WITHHELD_LABEL} source text must be masked to outlet, date only (got {actual_src!r})"
+                    )
             continue
         if not any(_safe_url(h) for h in c["links"]):
             fails.append(f"{where}: claim has no http(s) source link")

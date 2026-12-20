@@ -65,7 +65,7 @@ DRAFT_MARK = "DRAFT."
 DRAFT_BANNER = (
     '<div class="draft" role="note"><p><strong>DRAFT.</strong> This site is an unfinished draft. '
     "Profiles cover elected representatives' public role only. Every item shows an evidence label; "
-    'every item except an Unknown or Withheld (POPIA) one links a dated source. <a href="/privacy/">Privacy and corrections</a></p></div>'
+    'every item except an Unknown one links a dated source. <a href="/privacy/">Privacy and corrections</a></p></div>'
 )
 # Jekyll (GitHub Pages "legacy" build) would otherwise turn README.md into a page without the
 # noindex meta. HTML files without front matter are copied unchanged.
@@ -136,14 +136,14 @@ def privacy_body() -> str:
 <section id="data">
 <h2>2. What it shows</h2>
 <p>It shows information about a representative's <strong>public role only</strong>: the name and seat as published in the Government Gazette, party, council, public offices held, career and education as publicly reported, and court matters or reported allegations that concern their public life.</p>
-<p>It uses official public records (such as the Government Gazette, the Electoral Commission, the City of Johannesburg and court judgments) and established news media. Every item shows one of these evidence labels. Every item except an Unknown or Withheld (POPIA) one also links to its source with a date. Unknown means we have found no allowed source yet, so we state no fact about it. A Withheld (POPIA) item is held back because its only source carries personal details, and the fact value is not shown:</p>
+<p>It uses official public records (such as the Government Gazette, the Electoral Commission, the City of Johannesburg and court judgments) and established news media. Every item shows one of these evidence labels. Every item except an Unknown one also links to its source with a date. Unknown means we have found no allowed source yet, so we state no fact about it. A Withheld (POPIA) item is held back because its only source carries personal details, and the fact value is not shown:</p>
 <ul>
 <li><strong>Confirmed</strong>: shown in an official or primary record.</li>
 <li><strong>Reported</strong>: reported by established news media or stated by a party.</li>
 <li><strong>Alleged</strong>: an allegation or charge that no court has decided. An allegation is not a finding.</li>
 <li><strong>Disputed</strong>: sources conflict, or a finding was challenged or set aside.</li>
 <li><strong>Unknown</strong> means we have found no allowed source yet, so we state no fact about it.</li>
-<li><strong>Withheld (POPIA)</strong>: a source exists but carries personal details, so the fact value is not shown. Withheld items show no link today. Masked outlet-and-date links under rule 8 are planned and not yet in place.</li>
+<li><strong>Withheld (POPIA)</strong>: a source exists but carries personal details, so the fact value is not shown. Under rule 8, the source link is kept and only our link text is masked, to the outlet and date.</li>
 </ul>
 <p>The Coalitions page lists the public offices that councillors hold in the eight metropolitan municipalities and the parties that govern together. It uses its own five labels (Proven, Established, Alleged, Disputed and Not established), described on the <a href="/method/#coalitions">method</a> page. It carries the same limits: public role only, with a dated source on every item except a Not established one.</p>
 </section>
@@ -239,9 +239,9 @@ def method_body() -> str:
 <li><strong>Alleged</strong>: an allegation or charge that no court has decided. An allegation is not a finding.</li>
 <li><strong>Disputed</strong>: sources conflict, or a finding was challenged or set aside.</li>
 <li><strong>Unknown</strong> means we have found no allowed source yet, so we state no fact about it. Gaps are shown as visible placeholders.</li>
-<li><strong>Withheld (POPIA)</strong>: a source exists but carries personal details, so the fact value is not shown. Withheld items show no link today. Masked outlet-and-date links under rule 8 are planned and not yet in place.</li>
+<li><strong>Withheld (POPIA)</strong>: a source exists but carries personal details, so the fact value is not shown. Under rule 8, the source link is kept and only our link text is masked, to the outlet and date.</li>
 </ul>
-<p>Every item except an Unknown or Withheld (POPIA) one also links to its source with a date.</p>
+<p>Every item except an Unknown one also links to its source with a date.</p>
 <p>A news report or a court record is linked to a representative only when at least two details match.</p>
 <p>Each representative concerned will be offered a right of reply. Until a reply is recorded, an adverse item shows "Right of reply: pending".</p>
 </section>
@@ -496,7 +496,7 @@ def check_site(
     source; `coalitions/index.html` must exist, and with `coalitions` the page must render every metro and claim.
 
     Every page: draft-site rules (`check_page`) and claim rules (`check_claims`: label shown, http(s)
-    source link and source date on every non-Unknown, non-withheld claim, RoR line on adverse items). Fails if a withheld-source URL or title appears in the built output. With
+    source link and source date on every non-Unknown claim, masked outlet-and-date links on Withheld (POPIA) claims, RoR line on adverse items). Fails if a withheld-source title appears anywhere, or a withheld-source URL appears outside its masked Withheld claim href. With
     `profiles`, also coverage: every active profile and fact is rendered and no held profile is,
     and every Withheld (POPIA) fact has a matching private-register entry. The missing-register
     guard keys off those fact labels, not the wording on the privacy page.
@@ -559,7 +559,7 @@ def check_site(
 
     if profiles is not None:
         fails += check_withheld_register_for_profiles(profiles)
-    fails += check_tree_for_withheld_urls(out)
+    fails += check_tree_for_withheld_urls(out, profiles=profiles)
     if (out / "private").exists():
         fails.append("site output must not contain the private/ directory")
     allowed = {".html", ".css", ".js", ".svg", ".txt", ".json", ".yml"}
