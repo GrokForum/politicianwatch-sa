@@ -11,7 +11,7 @@
 
 1. **Common geography key (`geo-ref.lock.json`, `pwatch/geo.py`, schemas, data, `dq`):**
    - Add `geo-ref.lock.json` pinned to `watch-directory` tag `geo-v1.0.0`, commit `5174759ec5e18638d671f523521a4ebffddc5503`, `mdb_vintage: "2021"`.
-   - Wire `mdb_code`, `mdb_vintage`, and canonical 9-code `province_code` (`EC, FS, GP, KZN, LP, MP, NC, NW, WC`; JSON `null` for non-municipal records) into `METRO_SPECS`, `pwatch/roster.py`, and `pwatch/profiles.py` so all future metros inherit them automatically.
+   - Integrate `mdb_code`, `mdb_vintage`, and canonical 9-code `province_code` (`EC, FS, GP, KZN, LP, MP, NC, NW, WC`; JSON `null` for non-municipal records) into `METRO_SPECS`, `pwatch/roster.py`, and `pwatch/profiles.py` so all future metros inherit them automatically.
    - Tag all 504 active profiles (`joburg-2026`: 269 as `JHB`/`GP`; `cape-town-2026`: 235 as `CPT`/`WC`), both council JSONs, and all 8 CoalitionWatch metros (`JHB`/`GP`, `TSH`/`GP`, `EKU`/`GP`, `CPT`/`WC`, `ETH`/`KZN`, `NMB` -> `NMA`/`EC`, `BUF`/`EC`, `MAN`/`FS`).
    - Add fail-closed validation in `pwatch dq` and `check_coalitions` for missing/invalid `geo-ref.lock.json`, unknown `province_code`, or invalid `mdb_vintage`.
 2. **`sitemap.xml`:**
