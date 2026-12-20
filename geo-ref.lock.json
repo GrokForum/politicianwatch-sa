@@ -1,0 +1,22 @@
+{
+  "schema": "watch.geo-ref-lock/v1",
+  "anchor_repo": "GrokForum/watch-directory",
+  "anchor_url": "https://watch.grokforum.site/data/v1/geo/",
+  "tag": "geo-v1.0.0",
+  "commit_sha": "5174759ec5e18638d671f523521a4ebffddc5503",
+  "mdb_vintage": "2021",
+  "files": {
+    "sa_geo_municipalities.json": {
+      "url": "https://watch.grokforum.site/data/v1/geo/sa_geo_municipalities.json",
+      "sha256": "894b02c625438898dac9c7cf544f0425cd8fd76c7ae383a7c9ad88269cd12a7b"
+    },
+    "sa_geo_municipalities.csv": {
+      "url": "https://watch.grokforum.site/data/v1/geo/sa_geo_municipalities.csv",
+      "sha256": "27998ed73ecc58f6aca243cb10cfc24e84405823b9948ddeed21e5dbfcfbe128"
+    },
+    "sa_geo_municipalities.schema.json": {
+      "url": "https://watch.grokforum.site/data/v1/geo/sa_geo_municipalities.schema.json",
+      "sha256": "d953fa73e294db4835eff70d429668dec53f3616c6d78e848465e391c0a1d371"
+    }
+  }
+}

@@ -13,6 +13,7 @@ import unicodedata
 from pathlib import Path
 from typing import Any
 
+from pwatch.geo import geo_for_council
 from pwatch.ror import display
 from pwatch.roster import row_to_profile
 from pwatch.schema import iter_facts
@@ -67,6 +68,9 @@ def stub_cv_profile(
         "seat_type": base["seat_type"],
         "ward_number": base["ward_number"],
         "council": base["council"],
+        "mdb_code": base["mdb_code"] if "mdb_code" in base else geo_for_council((base.get("council") or {}).get("value"))["mdb_code"],
+        "mdb_vintage": base["mdb_vintage"] if "mdb_vintage" in base else geo_for_council((base.get("council") or {}).get("value"))["mdb_vintage"],
+        "province_code": base["province_code"] if "province_code" in base else geo_for_council((base.get("council") or {}).get("value"))["province_code"],
         "ward_id": base.get("ward_id"),
         "pr_list_rank": base.get("pr_list_rank"),
         "positions": base.get("positions") or {"value": None, "label": "Unknown", "source_url": None, "source_date": None, "retrieved_at": None},

@@ -15,6 +15,9 @@
       "id": "JHB",
       "name": "City of Johannesburg",
       "province": "Gauteng",
+      "mdb_code": "JHB",
+      "mdb_vintage": "2021",
+      "province_code": "GP",
       "council": {
         "size": 270,
         "majority": 136,
@@ -941,6 +944,9 @@
       "id": "TSH",
       "name": "City of Tshwane",
       "province": "Gauteng",
+      "mdb_code": "TSH",
+      "mdb_vintage": "2021",
+      "province_code": "GP",
       "council": {
         "size": 214,
         "majority": 108,
@@ -1628,6 +1634,9 @@
       "id": "EKU",
       "name": "City of Ekurhuleni",
       "province": "Gauteng",
+      "mdb_code": "EKU",
+      "mdb_vintage": "2021",
+      "province_code": "GP",
       "council": {
         "size": 224,
         "majority": 113,
@@ -2282,6 +2291,9 @@
       "id": "CPT",
       "name": "City of Cape Town",
       "province": "Western Cape",
+      "mdb_code": "CPT",
+      "mdb_vintage": "2021",
+      "province_code": "WC",
       "council": {
         "size": 235,
         "majority": 118,
@@ -2607,6 +2619,9 @@
       "id": "ETH",
       "name": "eThekwini Municipality",
       "province": "KwaZulu-Natal",
+      "mdb_code": "ETH",
+      "mdb_vintage": "2021",
+      "province_code": "KZN",
       "council": {
         "size": 223,
         "majority": 112,
@@ -2897,6 +2912,9 @@
       "id": "NMB",
       "name": "Nelson Mandela Bay Metropolitan Municipality",
       "province": "Eastern Cape",
+      "mdb_code": "NMA",
+      "mdb_vintage": "2021",
+      "province_code": "EC",
       "council": {
         "size": 120,
         "majority": 61,
@@ -3339,6 +3357,9 @@
       "id": "BUF",
       "name": "Buffalo City Metropolitan Municipality",
       "province": "Eastern Cape",
+      "mdb_code": "BUF",
+      "mdb_vintage": "2021",
+      "province_code": "EC",
       "council": {
         "size": 100,
         "majority": 51,
@@ -3552,6 +3573,9 @@
       "id": "MAN",
       "name": "Mangaung Metropolitan Municipality",
       "province": "Free State",
+      "mdb_code": "MAN",
+      "mdb_vintage": "2021",
+      "province_code": "FS",
       "council": {
         "size": 101,
         "majority": 51,

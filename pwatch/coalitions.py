@@ -25,6 +25,7 @@ from pathlib import Path
 from typing import Any, Iterator
 from urllib.parse import urlparse
 
+from pwatch.geo import COALITION_ID_TO_MDB, METRO_GEO, check_geo_fields, check_geo_ref_lock, load_geo_ref_lock
 from pwatch.ror import check_right_of_reply
 from pwatch.schema import _source_format_failures, retrieved_at_is_future
 from pwatch.settings import COALITIONS_PATH
@@ -427,6 +428,9 @@ def check_coalitions(
     if ids != list(METRO_IDS):
         fails.append(f"coalitions: metros must be exactly {list(METRO_IDS)} in that order, got {ids}")
     fails += check_public_role_only(doc)
+    geo_lock_fails = check_geo_ref_lock()
+    fails += geo_lock_fails
+    locked_vintage = None if geo_lock_fails else str(load_geo_ref_lock().get("mdb_vintage"))
     adverse_seen = 0
     for m in metros:
         if not _is_obj(m):
@@ -436,6 +440,16 @@ def check_coalitions(
         for k in ("name", "province"):
             if not m.get(k):
                 fails.append(f"{loc}: {k} is required")
+        expected_mdb = COALITION_ID_TO_MDB.get(str(mid))
+        expected_prov = METRO_GEO[expected_mdb]["province_code"] if expected_mdb in METRO_GEO else None
+        fails += check_geo_fields(
+            m,
+            locator=loc,
+            require_municipal=True,
+            expected_mdb_code=expected_mdb,
+            expected_province_code=expected_prov,
+            locked_vintage=locked_vintage,
+        )
         council = m.get("council")
         size = None
         if not _is_obj(council):
