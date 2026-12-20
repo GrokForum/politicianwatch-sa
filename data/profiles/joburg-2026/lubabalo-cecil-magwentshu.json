@@ -63,16 +63,18 @@
   "career": {
     "value": null,
     "label": "Withheld (POPIA)",
-    "source_url": null,
-    "source_date": null,
-    "retrieved_at": null
+    "source_url": "https://www.citizen.co.za/news/lubabalo-magwentshu-mmc-interview/",
+    "source_date": "2023-06-17",
+    "retrieved_at": "2026-11-19",
+    "outlet": "The Citizen"
   },
   "education": {
     "value": null,
     "label": "Withheld (POPIA)",
-    "source_url": null,
-    "source_date": null,
-    "retrieved_at": null
+    "source_url": "https://www.citizen.co.za/news/lubabalo-magwentshu-mmc-interview/",
+    "source_date": "2023-06-17",
+    "retrieved_at": "2026-11-19",
+    "outlet": "The Citizen"
   },
   "cv": [
     {

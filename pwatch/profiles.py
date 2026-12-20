@@ -208,6 +208,13 @@ def check_identity(profile: dict[str, Any], locator: str) -> list[str]:
 def _src(f: dict[str, Any]) -> str:
     if f.get("label") in SOURCELESS_LABELS:
         return ""
+    if f.get("label") == WITHHELD_LABEL:
+        outlet = str(f.get("outlet") or "source").strip()
+        out = f" — [{outlet}]({f.get('source_url')}), {f.get('source_date')}"
+        for a in f.get("also_sourced") or []:
+            aoutlet = str(a.get("outlet") or "source").strip()
+            out += f"; also [{aoutlet}]({a.get('source_url')}), {a.get('source_date')}"
+        return out
     page = f" p.{f['source_page']}" if f.get("source_page") else ""
     ret = f.get("retrieved_at")
     ret_txt = f"{ret}, time not logged" if isinstance(ret, str) and len(ret) == 10 else ret
@@ -221,7 +228,7 @@ def _src(f: dict[str, Any]) -> str:
 
 def _fact_line(title: str, f: dict[str, Any]) -> str:
     if isinstance(f, dict) and f.get("label") == WITHHELD_LABEL:
-        return f"- **{title}:** {WITHHELD_PUBLIC_TEXT} · `{WITHHELD_LABEL}`"
+        return f"- **{title}:** {WITHHELD_PUBLIC_TEXT} · `{WITHHELD_LABEL}`{_src(f)}"
     if not isinstance(f, dict) or f.get("label") == "Unknown" or f.get("value") is None:
         if isinstance(f, dict) and f.get("label") != "Unknown" and f.get("value") is None:
             return f"- **{title}:** — (none) · `{f.get('label')}`{_src(f)}"

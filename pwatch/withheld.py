@@ -1,10 +1,15 @@
-"""Private source references for facts labelled Withheld (POPIA) (CHG-PW-011).
+"""Withheld (POPIA) fact validation and leak checks (CHG-PW-011, CHG-PW-046).
 
-A fact whose only source carries private personal details is not Unknown: it is
-Withheld (POPIA). The public profile holds no value and no URL. The private file
-stores only slug, fact key, URL, title and date, so a serious enquirer can be
-referred to the source. The file is never rendered, never copied into a site
-build, and must not be carried to a fresh public repository.
+Under watch-site privacy rule 8 (CHG-PW-046, Option A), a fact whose only source
+carries private personal details is labelled Withheld (POPIA), keeps value: null,
+and stores source_url, source_date, retrieved_at and outlet on the public profile
+so builds need no private sidecar. The rendered source link keeps the href and
+masks visible link text to "outlet, date".
+
+When private/withheld-sources.json is present, its entries (including private
+source titles) are checked for format, consistency with Withheld facts, and
+absence of title leaks. The private directory is never rendered or copied into a
+site build.
 """
 
 from __future__ import annotations
@@ -32,6 +37,31 @@ _HYPHEN_FOLD = dict.fromkeys(
 )
 
 REQUIRED_KEYS = ("slug", "fact", "source_url", "source_date", "title")
+OUTLET_MAX_LEN = 60
+
+_DOMAIN_RE = re.compile(r"^[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$")
+_SA_PHONE_RE = re.compile(r"(?<!\d)(?:\+27|0)[1-8]\d(?:[ -]?\d){7}(?!\d)")
+_SA_ID_RE = re.compile(r"(?<!\d)\d{13}(?!\d)")
+
+
+def validate_outlet(outlet: Any, locator: str = "outlet") -> list[str]:
+    """Validate a masked-link outlet name: non-empty, short, no URL, no email, no phone/ID."""
+    if not isinstance(outlet, str) or not outlet.strip():
+        return [f"{locator}: missing or empty outlet"]
+    failures: list[str] = []
+    if outlet != outlet.strip() or any(ch in outlet for ch in ("\r", "\n", "\t")):
+        failures.append(f"{locator}: outlet must not have leading/trailing whitespace or line breaks")
+    text = outlet.strip()
+    if len(text) > OUTLET_MAX_LEN:
+        failures.append(f"{locator}: outlet must be at most {OUTLET_MAX_LEN} characters, got {len(text)}")
+    lower = text.casefold()
+    if "://" in lower or lower.startswith("www.") or "/" in text or _DOMAIN_RE.match(text):
+        failures.append(f"{locator}: outlet must be an outlet name, not a URL or domain")
+    if "@" in text:
+        failures.append(f"{locator}: outlet must not contain an e-mail address")
+    if _SA_PHONE_RE.search(text) or _SA_ID_RE.search(text):
+        failures.append(f"{locator}: outlet must not contain personal details")
+    return failures
 
 
 def register_path(path: Path | None = None) -> Path:
@@ -149,17 +179,26 @@ def title_is_leaked(needle: str, haystack: str) -> bool:
     return needle in title_phrases(haystack)
 
 
-def _has_public_url(fact: dict[str, Any]) -> bool:
-    if str(fact.get("source_url") or "").strip():
-        return True
-    extra = fact.get("also_sourced") or []
-    if isinstance(extra, list) and any(isinstance(s, dict) and s.get("source_url") for s in extra):
-        return True
-    return False
-
-
 def _profile_has_withheld(profile: dict[str, Any]) -> bool:
     return any(isinstance(f, dict) and f.get("label") == WITHHELD_LABEL for _, f in iter_facts(profile))
+
+
+def _check_withheld_source_fields(src: dict[str, Any], locator: str) -> list[str]:
+    """Validate source_url, source_date and outlet on a Withheld fact or also_sourced item."""
+    failures: list[str] = []
+    url = str(src.get("source_url") or "")
+    parsed = urlparse(url)
+    if not url or parsed.scheme not in ("http", "https") or not parsed.netloc or " " in url:
+        failures.append(f"{locator}: {WITHHELD_LABEL} source_url must be a valid http(s) URL")
+    raw_date = str(src.get("source_date") or "")
+    try:
+        if len(raw_date) != 10:
+            raise ValueError
+        date.fromisoformat(raw_date)
+    except ValueError:
+        failures.append(f"{locator}: {WITHHELD_LABEL} source_date must be YYYY-MM-DD, got {raw_date!r}")
+    failures.extend(validate_outlet(src.get("outlet"), locator))
+    return failures
 
 
 def check_withheld_facts(
@@ -169,26 +208,25 @@ def check_withheld_facts(
     *,
     path: Path | None = None,
 ) -> list[str]:
-    """A withheld fact needs a matching private entry, no public URL, and is not adverse.
+    """Validate Withheld (POPIA) facts under Option A (CHG-PW-046).
 
-    If any fact is Withheld (POPIA) and the register file is missing or empty, that is a failure.
+    Each Withheld fact must have value: null, must not be adverse, and must carry a valid
+    http(s) source_url, YYYY-MM-DD source_date and validated outlet (plus the same on any
+    also_sourced items). Builds work without the private sidecar; when the private register
+    is present (or entries are passed), each Withheld fact must also match a register entry
+    and no outlet may repeat a private register title.
     """
     if not isinstance(profile, dict):
         return []
     reg = register_path(path)
-    loaded_from_disk = entries is None
-    rows = entries if entries is not None else load_withheld_sources(reg)
+    has_register = entries is not None or reg.is_file()
+    rows = entries if entries is not None else (load_withheld_sources(reg) if reg.is_file() else [])
     slug = str(profile.get("slug") or "")
     failures: list[str] = []
-    if _profile_has_withheld(profile) and loaded_from_disk:
-        if not reg.is_file():
-            failures.append(
-                f"{locator}: {WITHHELD_LABEL} fact(s) present but the private withheld-sources file is missing"
-            )
-        elif not rows:
-            failures.append(
-                f"{locator}: {WITHHELD_LABEL} fact(s) present but the private withheld-sources file is empty"
-            )
+    if _profile_has_withheld(profile) and entries is None and reg.is_file() and not rows:
+        failures.append(
+            f"{locator}: {WITHHELD_LABEL} fact(s) present but the private withheld-sources file is empty"
+        )
     adverse = {k for k, _ in iter_adverse_items(profile)}
     for key, fact in iter_facts(profile):
         if not isinstance(fact, dict) or fact.get("label") != WITHHELD_LABEL:
@@ -198,11 +236,46 @@ def check_withheld_facts(
             failures.append(f"{where}: {WITHHELD_LABEL} is not allowed on an adverse item")
         if fact.get("value") is not None:
             failures.append(f"{where}: {WITHHELD_LABEL} fact must have a null value")
-        if _has_public_url(fact):
-            failures.append(f"{where}: {WITHHELD_LABEL} fact must not carry a public source URL")
-        if not slug or not entries_for(slug, key, rows):
-            failures.append(f"{where}: {WITHHELD_LABEL} fact has no matching entry in the private withheld-sources file")
-    if slug:
+        failures.extend(_check_withheld_source_fields(fact, where))
+        fact_urls: list[tuple[str, str]] = []
+        if fact.get("source_url"):
+            fact_urls.append((where, normalize_url(str(fact.get("source_url") or ""))))
+        extra = fact.get("also_sourced")
+        if extra is not None:
+            if not isinstance(extra, list):
+                failures.append(f"{where}.also_sourced: must be a list")
+            else:
+                for i, src in enumerate(extra):
+                    sub = f"{where}.also_sourced[{i}]"
+                    if not isinstance(src, dict):
+                        failures.append(f"{sub}: must be an object")
+                        continue
+                    failures.extend(_check_withheld_source_fields(src, sub))
+                    if src.get("source_url"):
+                        fact_urls.append((sub, normalize_url(str(src.get("source_url") or ""))))
+        if has_register:
+            matched = entries_for(slug, key, rows) if slug else []
+            if not matched:
+                failures.append(
+                    f"{where}: {WITHHELD_LABEL} fact has no matching entry in the private withheld-sources file"
+                )
+            else:
+                reg_urls = {normalize_url(str(e.get("source_url") or "")) for e in matched}
+                reg_titles = {normalize_title(str(e.get("title") or "")) for e in matched} - {""}
+                for src_loc, norm_u in fact_urls:
+                    if norm_u and norm_u not in reg_urls:
+                        failures.append(
+                            f"{src_loc}: Withheld source URL is not in the private withheld-sources register for {slug!r}.{key}"
+                        )
+                outlets_to_check: list[tuple[str, Any]] = [(where, fact.get("outlet"))]
+                if isinstance(extra, list):
+                    for i, src in enumerate(extra):
+                        if isinstance(src, dict):
+                            outlets_to_check.append((f"{where}.also_sourced[{i}]", src.get("outlet")))
+                for o_loc, raw_outlet in outlets_to_check:
+                    if isinstance(raw_outlet, str) and normalize_title(raw_outlet) in reg_titles:
+                        failures.append(f"{o_loc}: outlet must not repeat a withheld-source title")
+    if has_register and slug:
         withheld_keys = {k for k, f in iter_facts(profile) if isinstance(f, dict) and f.get("label") == WITHHELD_LABEL}
         for e in rows:
             if e.get("slug") != slug:
@@ -217,7 +290,7 @@ def check_withheld_facts(
 
 
 def check_withheld_entry_format(entries: list[dict[str, Any]] | None = None) -> list[str]:
-    """Format checks on the private file (URL, date, required keys). No personal-detail scan of titles."""
+    """Format checks on the private file (URL, date, required keys, optional outlet)."""
     rows = entries if entries is not None else load_withheld_sources()
     failures: list[str] = []
     for i, e in enumerate(rows):
@@ -237,6 +310,8 @@ def check_withheld_entry_format(entries: list[dict[str, Any]] | None = None) -> 
                 date.fromisoformat(raw_date)
             except ValueError:
                 failures.append(f"{loc}: source_date must be YYYY-MM-DD, got {raw_date!r}")
+        if "outlet" in e and e.get("outlet") is not None:
+            failures.extend(validate_outlet(e.get("outlet"), loc))
     return failures
 
 
@@ -256,33 +331,34 @@ def _iter_tree_files(root: Path) -> list[Path]:
     return [p for p in root.rglob("*") if p.is_file() and ".git" not in p.parts]
 
 
+def _extract_profile_docs(profiles: list[Any] | None) -> list[dict[str, Any]]:
+    docs: list[dict[str, Any]] = []
+    for item in profiles or []:
+        if isinstance(item, tuple) and len(item) >= 2 and isinstance(item[1], dict):
+            docs.append(item[1])
+        elif isinstance(item, dict):
+            docs.append(item)
+    return docs
+
+
 def check_withheld_register_for_profiles(
     profiles: list[Any] | None,
     *,
     path: Path | None = None,
     require_register: bool | None = None,
 ) -> list[str]:
-    """Fail if a profile has a Withheld fact and the register is missing, empty, or has no entry.
+    """Validate Withheld (POPIA) facts on profiles (and register consistency when present).
 
-    Uses each profile's fact labels, not the words appearing in built HTML. The privacy
-    page always names the Withheld (POPIA) label, so an HTML scan would fail a fresh
-    repository that has no withheld facts and no private register.
-
-    When `require_register` is False (or `WITHHELD_REGISTER_REQUIRED` is False and the
-    argument is omitted), this check is skipped. That is for tests and for a documented
-    seed that has been confirmed to contain no Withheld facts. Default is
-    `WITHHELD_REGISTER_REQUIRED` (True).
+    Under Option A (CHG-PW-046), builds succeed without private/withheld-sources.json as long
+    as each Withheld fact carries valid public fields (source_url, source_date, outlet, null
+    value, non-adverse). When the private register is present, entries are also checked for
+    consistency.
     """
     if require_register is None:
         require_register = WITHHELD_REGISTER_REQUIRED
     if not require_register or not profiles:
         return []
-    docs: list[dict[str, Any]] = []
-    for item in profiles:
-        if isinstance(item, tuple) and len(item) >= 2 and isinstance(item[1], dict):
-            docs.append(item[1])
-        elif isinstance(item, dict):
-            docs.append(item)
+    docs = _extract_profile_docs(profiles)
     if not any(_profile_has_withheld(p) for p in docs):
         return []
     failures: list[str] = []
@@ -292,37 +368,157 @@ def check_withheld_register_for_profiles(
     return failures
 
 
-def check_tree_for_withheld_urls(root: Path, entries: list[dict[str, Any]] | None = None, *, path: Path | None = None) -> list[str]:
-    """Fail if a withheld-source URL or title appears under root, after normalisation.
+class _WithheldAttrScan(HTMLParser):
+    """Find withheld-source URLs in HTML attributes or comments outside their masked Withheld claim."""
 
-    This is the leak check only. Missing-register coverage is `check_withheld_register_for_profiles`,
-    which must be given the profiles so it can key off fact labels rather than HTML wording.
+    def __init__(
+        self,
+        rel: str,
+        url_needles: list[str],
+        allowed_hrefs: set[tuple[str, str, str]],
+    ) -> None:
+        super().__init__(convert_charrefs=True)
+        self.rel = rel
+        self.url_needles = url_needles
+        self.allowed_hrefs = allowed_hrefs
+        self._stack: list[tuple[str, tuple[str, str] | None]] = []
+        self._claims: list[tuple[str, str]] = []
+        self.failures: list[str] = []
 
-    URLs are matched after HTML tags are stripped, then casefold, repeated unquote, html.unescape,
-    and stripping the scheme, a leading www. and a trailing slash. Titles are matched after tag-stripping, NFKC, hyphen
-    folding, casefold, unescape and whitespace normalisation, then compared as a whole
-    punctuation-bounded phrase (not as a raw substring).
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        attr_map = {k.lower(): (v or "") for k, v in attrs}
+        classes = attr_map.get("class", "").split()
+        claim_rec: tuple[str, str] | None = None
+        if "claim" in classes:
+            claim_rec = (attr_map.get("data-fact", ""), attr_map.get("data-label", ""))
+            self._claims.append(claim_rec)
+        if tag not in ("br", "meta", "link", "img", "input", "hr"):
+            self._stack.append((tag, claim_rec))
+
+        cur_claim = self._claims[-1] if self._claims else None
+        for k, raw_v in attrs:
+            if not raw_v:
+                continue
+            v_norm = _decode_text(raw_v).casefold()
+            for needle in self.url_needles:
+                if needle not in v_norm:
+                    continue
+                is_masked_withheld_href = (
+                    tag == "a"
+                    and k.lower() == "href"
+                    and "src-link" in classes
+                    and cur_claim is not None
+                    and cur_claim[1] == WITHHELD_LABEL
+                    and normalize_url(raw_v) == needle
+                    and (self.rel, cur_claim[0], needle) in self.allowed_hrefs
+                )
+                if not is_masked_withheld_href:
+                    self.failures.append(
+                        f"{self.rel}: built output contains a withheld-source URL outside its masked Withheld claim"
+                    )
+                    return
+
+    def handle_endtag(self, tag: str) -> None:
+        while self._stack:
+            t, claim_rec = self._stack.pop()
+            if claim_rec is not None and self._claims and self._claims[-1] == claim_rec:
+                self._claims.pop()
+            if t == tag:
+                break
+
+    def handle_comment(self, data: str) -> None:
+        c_norm = _decode_text(data).casefold()
+        for needle in self.url_needles:
+            if needle in c_norm:
+                self.failures.append(f"{self.rel}: built output contains a withheld-source URL in an HTML comment")
+                return
+
+
+def check_tree_for_withheld_urls(
+    root: Path,
+    entries: list[dict[str, Any]] | None = None,
+    *,
+    path: Path | None = None,
+    profiles: list[Any] | None = None,
+) -> list[str]:
+    """Fail if a withheld-source URL or title leaks under root (CHG-PW-046).
+
+    A withheld-source URL is allowed ONLY as the href of <a class="src-link"> inside its own
+    Withheld (POPIA) claim on its own profile page (profiles/<slug>/index.html). It still fails
+    if the URL appears in visible text anywhere, in an HTML comment, on any other page or claim,
+    or if a register title appears anywhere.
     """
     if not root.exists():
         return []
     reg = register_path(path)
-    rows = entries if entries is not None else load_withheld_sources(reg)
+    rows = list(entries) if entries is not None else load_withheld_sources(reg)
+
+    allowed_hrefs: set[tuple[str, str, str]] = set()
+    url_set: set[str] = set()
+    title_set: set[str] = set()
+
+    for e in rows:
+        nu = normalize_url(str(e.get("source_url") or ""))
+        if nu:
+            url_set.add(nu)
+            slug = str(e.get("slug") or "")
+            fact_key = str(e.get("fact") or "")
+            if slug and fact_key:
+                allowed_hrefs.add((f"profiles/{slug}/index.html", fact_key, nu))
+        nt = normalize_title(str(e.get("title") or ""))
+        if nt:
+            title_set.add(nt)
+
+    for doc in _extract_profile_docs(profiles):
+        slug = str(doc.get("slug") or "")
+        for key, f in iter_facts(doc):
+            if not isinstance(f, dict) or f.get("label") != WITHHELD_LABEL:
+                continue
+            urls = [f.get("source_url")] + [
+                a.get("source_url") for a in (f.get("also_sourced") or []) if isinstance(a, dict)
+            ]
+            for u in urls:
+                nu = normalize_url(str(u or ""))
+                if nu:
+                    url_set.add(nu)
+                    if slug:
+                        allowed_hrefs.add((f"profiles/{slug}/index.html", key, nu))
+
+    url_needles = sorted(url_set, key=len, reverse=True)
+    title_needles = sorted(title_set, key=len, reverse=True)
+    if not url_needles and not title_needles:
+        return []
+
     files = _iter_tree_files(root)
     failures: list[str] = []
 
-    url_needles = sorted({normalize_url(str(e.get("source_url") or "")) for e in rows} - {""}, key=len, reverse=True)
-    title_needles = sorted({normalize_title(str(e.get("title") or "")) for e in rows} - {""}, key=len, reverse=True)
     for fp in files:
         text = _read_text(fp)
         if text is None:
             continue
         rel = fp.name if root.is_file() else str(fp.relative_to(root))
-        # Strip tags so a URL split across elements still matches, then decode and casefold.
-        url_haystack = _decode_text(_strip_html(text)).casefold()
-        for needle in url_needles:
-            if needle in url_haystack:
-                failures.append(f"{rel}: built output contains a withheld-source URL")
-                break
+        is_html = fp.suffix.lower() in {".html", ".htm"}
+
+        if is_html:
+            # 1. Visible text must never contain a withheld-source URL.
+            url_haystack = _decode_text(_strip_html(text)).casefold()
+            for needle in url_needles:
+                if needle in url_haystack:
+                    failures.append(f"{rel}: built output contains a withheld-source URL")
+                    break
+            # 2. Attributes and comments: URL allowed only on href of its own masked Withheld claim.
+            if url_needles:
+                scanner = _WithheldAttrScan(rel, url_needles, allowed_hrefs)
+                scanner.feed(text)
+                scanner.close()
+                failures.extend(scanner.failures)
+        else:
+            raw_haystack = _decode_text(text).casefold()
+            for needle in url_needles:
+                if needle in raw_haystack:
+                    failures.append(f"{rel}: built output contains a withheld-source URL")
+                    break
+
         for needle in title_needles:
             if title_is_leaked(needle, text):
                 failures.append(f"{rel}: built output contains a withheld-source title")

@@ -1,33 +1,37 @@
 {
-  "description": "Private source references for facts labelled Withheld (POPIA). Never rendered, never copied into a site build, and never carried to a fresh public repository. Store only slug, fact key, URL, title and date \u2014 no fact values and no personal details.",
+  "description": "Private source references (including source titles) for facts labelled Withheld (POPIA). Never rendered, never copied into a site build, and never carried to a fresh public repository. Under CHG-PW-046 Option A, public profiles carry source_url, source_date and outlet for masked links; titles stay private here so leak checks can verify no title is ever rendered.",
   "entries": [
     {
       "slug": "lubabalo-cecil-magwentshu",
       "fact": "education",
       "source_url": "https://www.citizen.co.za/news/lubabalo-magwentshu-mmc-interview/",
       "source_date": "2023-06-17",
-      "title": "The Citizen interview"
+      "title": "The Citizen interview",
+      "outlet": "The Citizen"
     },
     {
       "slug": "lubabalo-cecil-magwentshu",
       "fact": "education",
       "source_url": "https://joburg.org.za/about_/government/Pages/Executive/MMCs/MMC-Community-Development.aspx",
       "source_date": "2026-11-19",
-      "title": "City of Johannesburg MMC for Community Development page"
+      "title": "City of Johannesburg MMC for Community Development page",
+      "outlet": "City of Johannesburg"
     },
     {
       "slug": "lubabalo-cecil-magwentshu",
       "fact": "career",
       "source_url": "https://www.citizen.co.za/news/lubabalo-magwentshu-mmc-interview/",
       "source_date": "2023-06-17",
-      "title": "The Citizen interview"
+      "title": "The Citizen interview",
+      "outlet": "The Citizen"
     },
     {
       "slug": "lubabalo-cecil-magwentshu",
       "fact": "career",
       "source_url": "https://joburg.org.za/about_/government/Pages/Executive/MMCs/MMC-Community-Development.aspx",
       "source_date": "2026-11-19",
-      "title": "City of Johannesburg MMC for Community Development page"
+      "title": "City of Johannesburg MMC for Community Development page",
+      "outlet": "City of Johannesburg"
     }
   ]
 }
