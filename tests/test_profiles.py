@@ -211,7 +211,8 @@ def test_cli_dq_counts_active_and_held_profiles_in_repo(capsys):
     code = main(["dq"])
     out = json.loads(capsys.readouterr().out)
     assert code == 0, out["failures"]
-    assert out["cv_profiles"] == 269
+    assert out["profiles"] == 505
+    assert out["cv_profiles"] == 504
     assert out["cv_profiles_on_hold"] == 1
 
 
