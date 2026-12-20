@@ -20,6 +20,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from html import escape
 from html.parser import HTMLParser
@@ -27,11 +28,16 @@ from pathlib import Path
 from typing import Any
 
 from pwatch import health_line as H
+from pwatch.geo import load_geo_ref_lock
 
 ASSETS_DIR = Path(__file__).resolve().parent / "site_assets"
 
+SITE_ID = "politicianwatch"
 SITE_NAME = "PoliticianWatch SA"
 SITE_URL = "https://politicianwatch.grokforum.site"
+SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
+LICENCE_LINE = "Software: AGPL-3.0. Data and text: CC BY-SA 4.0."
+LLMS_DRAFT_STATUS = "Status: DRAFT (not indexed; robots.txt Disallow: /; noindex, nofollow)"
 WATCH_DIRECTORY_URL = "https://watch.grokforum.site/"
 WATCH_BACKLINK = (
     f'<p><a href="{WATCH_DIRECTORY_URL}">Part of the Watch network — watch.grokforum.site</a></p>'
@@ -308,6 +314,59 @@ def extra_pages(profiles: list[tuple[Path, dict[str, Any]]] | None) -> dict[str,
     return {profile_path(d["slug"]): (str(d["name"]["value"]), profile_body(d)) for _, d in profiles or []}
 
 
+def _cadence_days(cadence: str) -> int:
+    return {"daily": 1, "weekly": 7, "monthly": 30}.get(cadence.strip().lower(), 7)
+
+
+def render_sitemap(pages: dict[str, tuple[str, str]], *, lastmod: str) -> str:
+    """Standard Sitemap 0.9 XML for public HTML pages (excludes 404.html, changes/, data/)."""
+    urls: list[str] = []
+    for rel in sorted(pages):
+        norm = rel.lstrip("/")
+        if norm == "404.html" or norm.startswith("changes/") or norm.startswith("data/"):
+            continue
+        if not norm.endswith(".html"):
+            continue
+        canonical = "/" + norm.removesuffix("index.html")
+        urls.append(f"{SITE_URL}{canonical}")
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>', f'<urlset xmlns="{SITEMAP_NS}">']
+    for loc in sorted(set(urls)):
+        lines.append("  <url>")
+        lines.append(f"    <loc>{escape(loc)}</loc>")
+        lines.append(f"    <lastmod>{escape(lastmod)}</lastmod>")
+        lines.append("  </url>")
+    lines.append("</urlset>")
+    return "\n".join(lines) + "\n"
+
+
+def render_llms_txt() -> str:
+    """Machine-readable site summary at /llms.txt (CHG-PW-048, owner GO t1357u)."""
+    lock = load_geo_ref_lock()
+    return (
+        f"# {SITE_NAME}\n\n"
+        "> Neutral, sourced public-role profiles of South Africa's elected representatives and "
+        "CoalitionWatch records for the eight metropolitan municipalities. Every fact carries an "
+        "evidence label and dated source link; placeholders mark gaps.\n\n"
+        f"- {LLMS_DRAFT_STATUS}\n"
+        f"- Licence: {LICENCE_LINE} Closed or proprietary use requires a written agreement "
+        "(see COMMERCIAL.md). Official and third-party source material remains under its own terms.\n"
+        "- Static HTML with one same-origin health-line script. Drafts are labelled. "
+        "Findings are subject to the source data (E&OE).\n"
+        f"- Contact: {PRIVACY_EMAIL}\n\n"
+        "## Key pages\n\n"
+        f"- Home: {SITE_URL}/\n"
+        f"- Coalitions and mayoral teams: {SITE_URL}{COALITIONS_PATH}\n"
+        f"- Methodology: {SITE_URL}{METHOD_PATH}\n"
+        f"- Privacy and corrections: {SITE_URL}/privacy/\n"
+        f"- Sitemap: {SITE_URL}/sitemap.xml\n\n"
+        "## Machine-readable endpoints\n\n"
+        f"- Site manifest: {SITE_URL}/manifest.json\n"
+        f"- Watch network dataset catalogue: {WATCH_DIRECTORY_URL}data/index.json\n"
+        f"- Shared SA geography key ({lock['tag']}, mdb_vintage {lock['mdb_vintage']}): "
+        f"{WATCH_DIRECTORY_URL}data/v1/geo/manifest.json\n"
+    )
+
+
 def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -345,16 +404,37 @@ def build_site(
         target.parent.mkdir(parents=True, exist_ok=True)
         canonical = "/" + rel.removesuffix("index.html") if rel != "404.html" else "/404.html"
         target.write_text(page(title, body, canonical_path=canonical, build_id=build_id, data_refreshed=refreshed, cadence=cadence, grace_hours=grace_hours), encoding="utf-8")
+    data_as_of = refreshed.date().isoformat()
     (out / "robots.txt").write_text(ROBOTS_TXT, encoding="utf-8")
+    (out / "sitemap.xml").write_text(render_sitemap(pages, lastmod=data_as_of), encoding="utf-8")
+    (out / "llms.txt").write_text(render_llms_txt(), encoding="utf-8")
     (out / "_config.yml").write_text(JEKYLL_CONFIG, encoding="utf-8")
     (out / "assets").mkdir(exist_ok=True)
     (out / "assets" / "site.css").write_text((ASSETS_DIR / "site.css").read_text(encoding="utf-8"), encoding="utf-8")
     (out / "assets" / "health-line.js").write_text((ASSETS_DIR / "health-line.js").read_text(encoding="utf-8"), encoding="utf-8")
     (out / "favicon.svg").write_text((ASSETS_DIR / "favicon.svg").read_text(encoding="utf-8"), encoding="utf-8")
     files = sorted(p for p in out.rglob("*") if p.is_file() and p.name != "manifest.json" and ".git" not in p.parts)
+    lock = load_geo_ref_lock()
     manifest = {
+        "site_id": SITE_ID,
         "site": SITE_URL,
         "status": "draft",
+        "indexable": False,
+        "data_as_of": data_as_of,
+        "cadence_days": _cadence_days(cadence),
+        "methodology_url": f"{SITE_URL}{METHOD_PATH}",
+        "privacy_url": f"{SITE_URL}/privacy/",
+        "sitemap_url": f"{SITE_URL}/sitemap.xml",
+        "llms_url": f"{SITE_URL}/llms.txt",
+        "licence_code": "AGPL-3.0",
+        "licence_data": "CC BY-SA 4.0",
+        "commercial_terms": "COMMERCIAL.md",
+        "contact": PRIVACY_EMAIL,
+        "geo_ref": {
+            "tag": lock["tag"],
+            "commit_sha": lock["commit_sha"],
+            "mdb_vintage": lock["mdb_vintage"],
+        },
         "build_id": build_id,
         "generated_at_sast": now.isoformat(timespec="seconds"),
         "data_refreshed_sast": H.iso_sast(refreshed),
@@ -483,6 +563,84 @@ def check_page(rel: str, html: str) -> list[str]:
     return fails
 
 
+def check_sitemap(out: Path) -> list[str]:
+    """Validate /sitemap.xml: Sitemap 0.9 XML, required HTML pages, no 404/changes/data."""
+    path = out / "sitemap.xml"
+    if not path.is_file():
+        return ["sitemap.xml is missing"]
+    try:
+        root = ET.fromstring(path.read_text(encoding="utf-8"))
+    except ET.ParseError as exc:
+        return [f"sitemap.xml: invalid XML ({exc})"]
+    if root.tag != f"{{{SITEMAP_NS}}}urlset":
+        return [f"sitemap.xml: root tag must be {{{SITEMAP_NS}}}urlset, got {root.tag}"]
+    fails: list[str] = []
+    locs: list[str] = []
+    for url_el in root.findall(f"{{{SITEMAP_NS}}}url"):
+        loc = (url_el.findtext(f"{{{SITEMAP_NS}}}loc") or "").strip()
+        lastmod = (url_el.findtext(f"{{{SITEMAP_NS}}}lastmod") or "").strip()
+        if not loc.startswith(f"{SITE_URL}/"):
+            fails.append(f"sitemap.xml: <loc> must start with {SITE_URL}/, got {loc!r}")
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", lastmod):
+            fails.append(f"sitemap.xml: <lastmod> must be YYYY-MM-DD for {loc}, got {lastmod!r}")
+        rel = loc.removeprefix(f"{SITE_URL}/")
+        if rel == "404.html" or rel.startswith("changes/") or rel.startswith("data/"):
+            fails.append(f"sitemap.xml: forbidden entry {loc}")
+        locs.append(loc)
+    for req in (f"{SITE_URL}/", f"{SITE_URL}{METHOD_PATH}", f"{SITE_URL}/privacy/", f"{SITE_URL}{COALITIONS_PATH}"):
+        if req not in locs:
+            fails.append(f"sitemap.xml: missing required page {req}")
+    return fails
+
+
+def check_llms_txt(out: Path) -> list[str]:
+    """Validate /llms.txt: DRAFT/not-indexed status, licences, privacy contact, key links."""
+    path = out / "llms.txt"
+    if not path.is_file():
+        return ["llms.txt is missing"]
+    text = path.read_text(encoding="utf-8")
+    fails: list[str] = []
+    for required in (
+        f"# {SITE_NAME}",
+        LLMS_DRAFT_STATUS,
+        LICENCE_LINE,
+        f"Contact: {PRIVACY_EMAIL}",
+        f"{SITE_URL}{METHOD_PATH}",
+        f"{SITE_URL}/privacy/",
+        f"{SITE_URL}/sitemap.xml",
+        f"{SITE_URL}/manifest.json",
+    ):
+        if required not in text:
+            fails.append(f"llms.txt: missing required line or URL {required!r}")
+    for m in EMAIL_RE.findall(text):
+        if m.lower() != PRIVACY_EMAIL:
+            fails.append(f"llms.txt: e-mail address other than the role contact: {m}")
+    return fails
+
+
+def check_manifest(out: Path) -> list[str]:
+    """Validate /manifest.json RFC-WD-006 catalogue fields."""
+    path = out / "manifest.json"
+    if not path.is_file():
+        return ["manifest.json is missing"]
+    try:
+        m = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return [f"manifest.json: invalid JSON ({exc})"]
+    fails: list[str] = []
+    if m.get("site_id") != SITE_ID:
+        fails.append(f"manifest.json: site_id must be {SITE_ID!r}, got {m.get('site_id')!r}")
+    if m.get("indexable") is not False:
+        fails.append(f"manifest.json: indexable must be false while draft, got {m.get('indexable')!r}")
+    if not re.match(r"^\d{4}-\d{2}-\d{2}$", str(m.get("data_as_of") or "")):
+        fails.append(f"manifest.json: data_as_of must be YYYY-MM-DD, got {m.get('data_as_of')!r}")
+    if not isinstance(m.get("cadence_days"), int) or m["cadence_days"] <= 0:
+        fails.append(f"manifest.json: cadence_days must be a positive integer, got {m.get('cadence_days')!r}")
+    if m.get("methodology_url") != f"{SITE_URL}{METHOD_PATH}":
+        fails.append(f"manifest.json: methodology_url must be {SITE_URL}{METHOD_PATH}, got {m.get('methodology_url')!r}")
+    return fails
+
+
 def check_site(
     out: Path,
     *,
@@ -509,8 +667,9 @@ def check_site(
     robots = out / "robots.txt"
     if not robots.is_file() or robots.read_text(encoding="utf-8") != ROBOTS_TXT:
         fails.append("robots.txt is missing or is not exactly 'User-agent: * / Disallow: /'")
-    if (out / "sitemap.xml").exists():
-        fails.append("sitemap.xml must not exist while the site is a draft")
+    fails += check_sitemap(out)
+    fails += check_llms_txt(out)
+    fails += check_manifest(out)
     privacy = out / "privacy" / "index.html"
     if not privacy.is_file():
         fails.append("privacy/index.html is missing")
@@ -562,7 +721,7 @@ def check_site(
     fails += check_tree_for_withheld_urls(out, profiles=profiles)
     if (out / "private").exists():
         fails.append("site output must not contain the private/ directory")
-    allowed = {".html", ".css", ".js", ".svg", ".txt", ".json", ".yml"}
+    allowed = {".html", ".css", ".js", ".svg", ".txt", ".json", ".yml", ".xml"}
     for p in out.rglob("*"):
         if p.is_file() and ".git" not in p.parts and p.suffix not in allowed and p.name not in ("CNAME", "README.md"):
             fails.append(f"unexpected file type in site: {p.relative_to(out)}")

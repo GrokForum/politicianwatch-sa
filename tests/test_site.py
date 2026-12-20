@@ -42,7 +42,8 @@ def test_built_site_passes_check(built: Path) -> None:
 
 def test_robots_txt_disallows_everything(built: Path) -> None:
     assert (built / "robots.txt").read_text(encoding="utf-8") == ROBOTS_TXT == "User-agent: *\nDisallow: /\n"
-    assert not (built / "sitemap.xml").exists()
+    assert (built / "sitemap.xml").is_file()
+    assert (built / "llms.txt").is_file()
 
 
 def test_every_page_has_noindex_draft_banner_csp_and_privacy_link(built: Path) -> None:

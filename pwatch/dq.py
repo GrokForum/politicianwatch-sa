@@ -25,6 +25,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from pwatch.geo import check_geo_fields, check_geo_ref_lock, geo_for_council, load_geo_ref_lock
 from pwatch.profiles import check_against_roster, check_identity, non_gazette_sources
 from pwatch.ror import check_right_of_reply
 from pwatch.schema import iter_adverse_items, iter_facts, retrieved_at_is_future, validate_profile_shape
@@ -194,6 +195,8 @@ def check_profile(
     locator: str = "profile",
     roster: dict[str, Any] | None = None,
     now: datetime | None = None,
+    require_geo: bool = False,
+    locked_vintage: str | None = None,
 ) -> list[str]:
     """Return DQ failure messages for one profile. Empty means pass."""
     as_of = as_of or date.today()
@@ -213,6 +216,19 @@ def check_profile(
         failures.extend(check_source_tiers(profile, loc))
         failures.extend(check_pi_source_allowance(profile, loc))
         failures.extend(check_withheld_facts(profile, loc))
+        council_val = (profile.get("council") or {}).get("value") if isinstance(profile.get("council"), dict) else None
+        expected_geo = geo_for_council(council_val)
+        is_known_metro = expected_geo["mdb_code"] is not None
+        failures.extend(
+            check_geo_fields(
+                profile,
+                locator=loc,
+                require_municipal=require_geo and is_known_metro,
+                expected_mdb_code=expected_geo["mdb_code"] if is_known_metro else None,
+                expected_province_code=expected_geo["province_code"] if is_known_metro else None,
+                locked_vintage=locked_vintage,
+            )
+        )
         if roster is not None:
             failures.extend(check_against_roster(profile, roster, loc))
     for item_loc, item in iter_adverse_items(profile if isinstance(profile, dict) else {}):
@@ -237,6 +253,8 @@ def run(
     roster: dict[str, Any] | None = None,
     locator_prefix: str = "profile",
     now: datetime | None = None,
+    require_geo: bool = False,
+    geo_lock_path: Path | None = None,
 ) -> dict[str, Any]:
     """Run the gate on a list of profiles. status is pass or fail."""
     as_of = as_of or date.today()
@@ -244,6 +262,9 @@ def run(
     all_failures: list[str] = []
     all_warnings: list[str] = []
     all_failures.extend(check_withheld_entry_format(load_withheld_sources()))
+    geo_lock_fails = check_geo_ref_lock(geo_lock_path)
+    all_failures.extend(geo_lock_fails)
+    locked_vintage = None if geo_lock_fails else str(load_geo_ref_lock(geo_lock_path).get("mdb_vintage"))
     seen_slugs: dict[str, str] = {}
     for i, profile in enumerate(profiles):
         if isinstance(profile, dict):
@@ -263,6 +284,8 @@ def run(
                 locator=f"{locator_prefix}[{i}]",
                 roster=roster,
                 now=now,
+                require_geo=require_geo,
+                locked_vintage=locked_vintage,
             )
         )
     status = "pass" if not all_failures else "fail"

@@ -104,7 +104,10 @@
         "office_bearers",
         "mayoral_team",
         "events",
-        "last_changed"
+        "last_changed",
+        "mdb_code",
+        "mdb_vintage",
+        "province_code"
       ],
       "properties": {
         "id": {
@@ -150,6 +153,40 @@
         },
         "last_changed": {
           "$ref": "#/$defs/last_changed"
+        },
+        "mdb_code": {
+          "enum": [
+            "JHB",
+            "TSH",
+            "EKU",
+            "CPT",
+            "ETH",
+            "NMA",
+            "BUF",
+            "MAN"
+          ],
+          "description": "Official MDB Category A metro code from watch-directory geo-ref.lock.json."
+        },
+        "mdb_vintage": {
+          "enum": [
+            "2021",
+            "2026"
+          ],
+          "description": "MDB boundary vintage."
+        },
+        "province_code": {
+          "enum": [
+            "EC",
+            "FS",
+            "GP",
+            "KZN",
+            "LP",
+            "MP",
+            "NC",
+            "NW",
+            "WC"
+          ],
+          "description": "Canonical 9-value South African province code."
         }
       }
     },

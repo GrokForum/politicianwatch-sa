@@ -6,6 +6,7 @@ import csv
 from pathlib import Path
 from typing import Any
 
+from pwatch.geo import geo_for_council
 from pwatch.schema import fact, unknown_fact
 from collections.abc import Iterable
 
@@ -38,12 +39,21 @@ def row_to_profile(row: dict[str, str], retrieved_at: str | None = None) -> dict
     def sourced(value: Any) -> dict[str, Any]:
         return fact(value, "Confirmed", source_url, source_date, retrieved, page)
 
+    council_name = empty_to_none(row.get("council")) or COUNCIL_NAME
+    geo = geo_for_council(council_name)
+    mdb_code = empty_to_none(row.get("mdb_code")) if "mdb_code" in row else geo["mdb_code"]
+    mdb_vintage = empty_to_none(row.get("mdb_vintage")) if "mdb_vintage" in row else geo["mdb_vintage"]
+    province_code = empty_to_none(row.get("province_code")) if "province_code" in row else geo["province_code"]
+
     return {
         "name": sourced(empty_to_none(row.get("name"))),
         "party": sourced(empty_to_none(row.get("party"))),
         "seat_type": sourced(seat_type),
         "ward_number": sourced(ward_number),
-        "council": sourced(empty_to_none(row.get("council")) or COUNCIL_NAME),
+        "council": sourced(council_name),
+        "mdb_code": mdb_code,
+        "mdb_vintage": mdb_vintage,
+        "province_code": province_code,
         "ward_id": empty_to_none(row.get("ward_id")),
         "pr_list_rank": int(row["pr_list_rank"]) if empty_to_none(row.get("pr_list_rank")) else None,
         "positions": unknown_fact(),

@@ -105,6 +105,52 @@
     "full_name_surname": {
       "$ref": "#/$defs/fact",
       "description": "Surname as part of the full legal name, when not confirmed by a source (label Unknown). Optional."
+    },
+    "mdb_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Z]{2,3}[0-9]*$",
+      "description": "Municipal Demarcation Board (MDB) code from watch-directory geo-ref.lock.json (null for non-municipal entities)."
+    },
+    "mdb_vintage": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "2021",
+        "2026",
+        null
+      ],
+      "description": "MDB boundary vintage (2021 or 2026; null for non-municipal entities)."
+    },
+    "province_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "EC",
+        "FS",
+        "GP",
+        "KZN",
+        "LP",
+        "MP",
+        "NC",
+        "NW",
+        "WC",
+        null
+      ],
+      "description": "Canonical 9-value South African province code enum."
+    },
+    "geo_reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Explicit reason when mdb_code is null (e.g. not_municipal)."
     }
   },
   "$defs": {

@@ -51,6 +51,7 @@ def cmd_dq(args: argparse.Namespace) -> int:
             as_of=as_of,
             roster=roster_index(profiles),
             locator_prefix="cv_profile",
+            require_geo=True,
         )
         from pwatch.coalitions import check_coalitions, coalition_warnings, load_coalitions, summary
 

@@ -12,12 +12,16 @@ SCHEMA_PATH = REPO_ROOT / "schemas" / "profile.schema.json"
 DRAFTS_ROR_DIR = REPO_ROOT / "drafts" / "right-of-reply"
 PROFILES_ROOT = DATA_DIR / "profiles"
 PROFILES_DIR = PROFILES_ROOT / "joburg-2026"
+GEO_REF_LOCK_PATH = REPO_ROOT / "geo-ref.lock.json"
 
 # Eight metropolitan municipalities in Government Gazette 55741 (13 November 2026, Notice 8183).
 # Each metro expansion is a named change; ACTIVE_METROS lists the metros committed in this repo.
 METRO_SPECS: dict[str, dict[str, object]] = {
     "JHB": {
         "code": "JHB",
+        "mdb_code": "JHB",
+        "mdb_vintage": "2021",
+        "province_code": "GP",
         "slug": "joburg-2026",
         "council": "City of Johannesburg",
         "province": "Gauteng",
@@ -30,6 +34,9 @@ METRO_SPECS: dict[str, dict[str, object]] = {
     },
     "CPT": {
         "code": "CPT",
+        "mdb_code": "CPT",
+        "mdb_vintage": "2021",
+        "province_code": "WC",
         "slug": "cape-town-2026",
         "council": "City of Cape Town",
         "province": "Western Cape",
@@ -42,6 +49,9 @@ METRO_SPECS: dict[str, dict[str, object]] = {
     },
     "TSH": {
         "code": "TSH",
+        "mdb_code": "TSH",
+        "mdb_vintage": "2021",
+        "province_code": "GP",
         "slug": "tshwane-2026",
         "council": "City of Tshwane",
         "province": "Gauteng",
@@ -54,6 +64,9 @@ METRO_SPECS: dict[str, dict[str, object]] = {
     },
     "EKU": {
         "code": "EKU",
+        "mdb_code": "EKU",
+        "mdb_vintage": "2021",
+        "province_code": "GP",
         "slug": "ekurhuleni-2026",
         "council": "City of Ekurhuleni",
         "province": "Gauteng",
@@ -66,6 +79,9 @@ METRO_SPECS: dict[str, dict[str, object]] = {
     },
     "ETH": {
         "code": "ETH",
+        "mdb_code": "ETH",
+        "mdb_vintage": "2021",
+        "province_code": "KZN",
         "slug": "ethekwini-2026",
         "council": "eThekwini Municipality",
         "province": "KwaZulu-Natal",
@@ -78,6 +94,9 @@ METRO_SPECS: dict[str, dict[str, object]] = {
     },
     "NMA": {
         "code": "NMA",
+        "mdb_code": "NMA",
+        "mdb_vintage": "2021",
+        "province_code": "EC",
         "slug": "nelson-mandela-bay-2026",
         "council": "Nelson Mandela Bay",
         "province": "Eastern Cape",
@@ -90,6 +109,9 @@ METRO_SPECS: dict[str, dict[str, object]] = {
     },
     "BUF": {
         "code": "BUF",
+        "mdb_code": "BUF",
+        "mdb_vintage": "2021",
+        "province_code": "EC",
         "slug": "buffalo-city-2026",
         "council": "Buffalo City",
         "province": "Eastern Cape",
@@ -102,6 +124,9 @@ METRO_SPECS: dict[str, dict[str, object]] = {
     },
     "MAN": {
         "code": "MAN",
+        "mdb_code": "MAN",
+        "mdb_vintage": "2021",
+        "province_code": "FS",
         "slug": "mangaung-2026",
         "council": "Mangaung",
         "province": "Free State",
