@@ -1,0 +1,73 @@
+{
+  "night_sast": "2026-12-21",
+  "checked_at_sast": "2026-12-21T20:43:59+02:00",
+  "url": "https://politicianwatch.grokforum.site",
+  "result": "red",
+  "pre_publish": false,
+  "build": {
+    "result": "success",
+    "build_id": "B20261221T183919Z",
+    "commit": "59e38294923b547432d7a98efee2d3aa15d99b4c",
+    "profiles": 504
+  },
+  "dq": {
+    "status": "pass",
+    "failure_count": 0,
+    "warnings": 2
+  },
+  "publish": {
+    "enabled": true,
+    "result": "success"
+  },
+  "live": {
+    "ok": false,
+    "checks": [
+      {
+        "name": "robots.txt is Disallow: /",
+        "ok": true,
+        "detail": "HTTP 200"
+      },
+      {
+        "name": "manifest.json served",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "manifest status is draft",
+        "ok": true,
+        "detail": "draft"
+      },
+      {
+        "name": "live build is fresh (<= 48 h)",
+        "ok": true,
+        "detail": "generated 2026-12-21T20:39:19+02:00"
+      },
+      {
+        "name": "live profile count matches tonight's build",
+        "ok": true,
+        "detail": "live 504, build 504"
+      },
+      {
+        "name": "live build id is tonight's build",
+        "ok": true,
+        "detail": "live B20261221T183919Z, build B20261221T183919Z"
+      },
+      {
+        "name": "live site lists profile pages",
+        "ok": true,
+        "detail": "508 pages"
+      },
+      {
+        "name": "508 live pages pass draft and claim rules",
+        "ok": false,
+        "detail": "/profiles/paul-mokoena/: HTTP 503"
+      },
+      {
+        "name": "unknown path returns the DRAFT 404 page",
+        "ok": true,
+        "detail": "HTTP 404"
+      }
+    ]
+  },
+  "run_url": "https://github.com/GrokForum/politicianwatch-sa/actions/runs/50871175697"
+}
