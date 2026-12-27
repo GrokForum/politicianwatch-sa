@@ -100,9 +100,9 @@ def test_committed_cape_town_roster_and_profiles_match_gazette_55741(repo_root: 
     assert check_profile(cpt_active[0][1], drafts_root=repo_root, as_of=AS_OF, roster=roster) == []
 
 
-def test_load_all_rosters_and_profiles_span_both_metros() -> None:
-    assert len(load_all_rosters()) == 505
-    assert len(load_all_profile_dirs()) == 504
+def test_load_all_rosters_and_profiles_span_active_metros() -> None:
+    assert len(load_all_rosters()) == 719
+    assert len(load_all_profile_dirs()) == 718
     assert len(load_all_held_profiles()) == 1
 
 

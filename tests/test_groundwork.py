@@ -90,9 +90,9 @@ def test_metro_specs_and_roster_inherit_geo_keys() -> None:
 
 def test_committed_profiles_and_coalitions_are_geo_tagged() -> None:
     docs = load_all_profile_dirs()
-    assert len(docs) == 504
+    assert len(docs) == 718
     for _, doc in docs:
-        assert doc["mdb_code"] in {"JHB", "CPT"}
+        assert doc["mdb_code"] in {"JHB", "CPT", "TSH"}
         assert doc["mdb_vintage"] == "2021"
         assert doc["province_code"] in PROVINCE_CODES
 
