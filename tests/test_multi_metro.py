@@ -101,8 +101,8 @@ def test_committed_cape_town_roster_and_profiles_match_gazette_55741(repo_root: 
 
 
 def test_load_all_rosters_and_profiles_span_active_metros() -> None:
-    assert len(load_all_rosters()) == 719
-    assert len(load_all_profile_dirs()) == 718
+    assert len(load_all_rosters()) == 943
+    assert len(load_all_profile_dirs()) == 942
     assert len(load_all_held_profiles()) == 1
 
 

@@ -1,0 +1,39 @@
+{
+  "council": "City of Ekurhuleni",
+  "municipality_id": "EKU",
+  "province": "Gauteng",
+  "mdb_code": "EKU",
+  "mdb_vintage": "2021",
+  "province_code": "GP",
+  "election": "2026 Local Government Elections",
+  "seats": 224,
+  "wards": 112,
+  "majority": 113,
+  "roster_rows": 224,
+  "roster_ward_seats": 112,
+  "roster_pr_seats": 112,
+  "executive_mayor": {
+    "value": null,
+    "label": "Unknown",
+    "note": "Gazette-only roster seed (CHG-PW-050). Office-bearer profiles will be linked from primary City of Ekurhuleni records in a follow-up change; see CoalitionWatch for current metro office-bearer reporting.",
+    "source_url": null,
+    "source_date": null,
+    "retrieved_at": "2026-11-15T16:10:03+00:00"
+  },
+  "coalition_status": {
+    "value": "hung",
+    "label": "Confirmed",
+    "note": "No party reached 113 seats. Largest party in Government Gazette 55741 is the Democratic Alliance with 66 seats, followed by the African National Congress with 59 and ActionSA with 40.",
+    "source_url": "https://www.gazettefinder.co.za/gazettes/government-gazette/2026/55741/government-gazette-55741-2026-11-13.pdf",
+    "source_date": "2026-11-13",
+    "retrieved_at": "2026-11-15T16:10:03+00:00"
+  },
+  "primary_sources": {
+    "gazette": {
+      "url": "https://www.gazettefinder.co.za/gazettes/government-gazette/2026/55741/government-gazette-55741-2026-11-13.pdf",
+      "sha256": "cd544faf2a703a81eb4466bbfcd3618f5ade03c7b456538116b385c266058798",
+      "date": "2026-11-13",
+      "pages": "40-43"
+    }
+  }
+}
