@@ -1,0 +1,73 @@
+{
+  "night_sast": "2026-12-28",
+  "checked_at_sast": "2026-12-28T21:52:33+02:00",
+  "url": "https://politicianwatch.grokforum.site",
+  "result": "green",
+  "pre_publish": false,
+  "build": {
+    "result": "success",
+    "build_id": "B20261228T194635Z",
+    "commit": "bf9084021843ee7ad30dd4a0c73d26588d474b03",
+    "profiles": 718
+  },
+  "dq": {
+    "status": "pass",
+    "failure_count": 0,
+    "warnings": 2
+  },
+  "publish": {
+    "enabled": true,
+    "result": "success"
+  },
+  "live": {
+    "ok": true,
+    "checks": [
+      {
+        "name": "robots.txt is Disallow: /",
+        "ok": true,
+        "detail": "HTTP 200"
+      },
+      {
+        "name": "manifest.json served",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "manifest status is draft",
+        "ok": true,
+        "detail": "draft"
+      },
+      {
+        "name": "live build is fresh (<= 48 h)",
+        "ok": true,
+        "detail": "generated 2026-12-28T21:46:35+02:00"
+      },
+      {
+        "name": "live profile count matches tonight's build",
+        "ok": true,
+        "detail": "live 718, build 718"
+      },
+      {
+        "name": "live build id is tonight's build",
+        "ok": true,
+        "detail": "live B20261228T194635Z, build B20261228T194635Z"
+      },
+      {
+        "name": "live site lists profile pages",
+        "ok": true,
+        "detail": "722 pages"
+      },
+      {
+        "name": "722 live pages pass draft and claim rules",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "unknown path returns the DRAFT 404 page",
+        "ok": true,
+        "detail": "HTTP 404"
+      }
+    ]
+  },
+  "run_url": "https://github.com/GrokForum/politicianwatch-sa/actions/runs/52371631897"
+}
