@@ -392,7 +392,10 @@ def build_site(
     data/updates/; invalid weekly updates data stops the build (fail closed).
     """
     from pwatch.coalitions import load_coalitions, summary as coalition_summary
+    from pwatch.internal_names import load_rules, require_clean_site
     from pwatch.site_coalitions import COALITIONS_REL, coalitions_body
+
+    load_rules()  # Fail before writing if the internal-name list is unavailable.
 
     coalitions = coalitions if coalitions is not None else load_coalitions()
     from pwatch.site_updates import updates_pages
@@ -464,6 +467,7 @@ def build_site(
         "files": {str(p.relative_to(out)): _sha256(p) for p in files},
     }
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    require_clean_site(out)
     return manifest
 
 
@@ -684,7 +688,9 @@ def check_site(
     from pwatch.site_updates import check_update_claims, check_updates_coverage
     from pwatch.updates import check_updates, load_updates, weeks_newest_first
 
-    fails: list[str] = []
+    from pwatch.internal_names import check_site_output
+
+    fails: list[str] = check_site_output(out)
     if updates is None:
         update_fails = check_updates()
         fails += [f"updates data: {f}" for f in update_fails]
