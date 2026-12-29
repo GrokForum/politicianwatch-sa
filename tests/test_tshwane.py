@@ -119,14 +119,14 @@ def test_committed_tshwane_profiles_are_gazette_only_and_geo_tagged(repo_root: P
     }
     held = {p.stem for p in (PROFILES_ROOT / "joburg-2026" / "_hold").glob("*.json")}
     assert slugs.isdisjoint(others | held)
-    assert len(load_all_profile_dirs()) == 942
+    assert len(load_all_profile_dirs()) == 1165
 
 
 def test_tshwane_site_build_lists_council_and_keeps_draft_guardrails(tmp_path: Path) -> None:
     profiles = load_all_profile_dirs()
     out = tmp_path / "_site"
     manifest = build_site(out, profiles=profiles, now=NOW)
-    assert manifest["profiles"] == 942
+    assert manifest["profiles"] == 1165
     assert check_site(out, profiles=profiles) == []
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "City of Tshwane: 214" in home
