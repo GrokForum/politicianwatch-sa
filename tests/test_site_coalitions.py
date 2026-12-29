@@ -62,14 +62,14 @@ def test_page_keeps_draft_site_rules(built: Path) -> None:
     assert check_page("coalitions/index.html", html) == []
 
 
-def test_nav_order_is_home_coalitions_method_privacy_on_every_page(built: Path) -> None:
+def test_nav_order_is_home_coalitions_updates_method_privacy_on_every_page(built: Path) -> None:
     pages = sorted(built.rglob("*.html"))
     assert pages
     for p in pages:
         footer = re.search(r"<footer><p>(.*?)</p>", p.read_text(encoding="utf-8"), re.S)
         assert footer, p
         nav = re.sub(r"<[^>]+>", "", footer.group(1))
-        assert re.search(r"Home · Coalitions · Method · Privacy and corrections", nav), (p.name, nav)
+        assert re.search(r"Home · Coalitions · Weekly updates · Method · Privacy and corrections", nav), (p.name, nav)
         assert 'href="/coalitions/"' in footer.group(1)
 
 
