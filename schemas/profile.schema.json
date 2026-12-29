@@ -151,6 +151,145 @@
         "null"
       ],
       "description": "Explicit reason when mdb_code is null (e.g. not_municipal)."
+    },
+    "social_accounts": {
+      "type": "array",
+      "description": "CHG-PW-053. Accounts the person lists themselves (LinkedIn, X, Facebook, personal websites), accepted only after verification test a, b or c. Each accepted account must be cited by at least one self-reported claim.",
+      "items": {
+        "type": "object",
+        "required": [
+          "platform",
+          "account_url",
+          "display_name",
+          "verification_test",
+          "matched_details",
+          "retrieved_at"
+        ],
+        "properties": {
+          "platform": {
+            "type": "string",
+            "enum": [
+              "linkedin",
+              "x",
+              "facebook",
+              "instagram",
+              "threads",
+              "tiktok",
+              "youtube",
+              "personal_website"
+            ]
+          },
+          "account_url": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "display_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "verification_test": {
+            "type": "string",
+            "enum": [
+              "a",
+              "b",
+              "c"
+            ],
+            "description": "a: an official source names the person and points to the account (an official web page, or a post by an official social account); b: identity- or affiliation-verified badge and name, role and municipality/ward/party match; c: the account links to an official profile or people page that names the person in their role."
+          },
+          "platform_verified": {
+            "type": "boolean",
+            "description": "Required true for test b."
+          },
+          "verification_badge": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "x_grey_government",
+              "x_gold_organisation",
+              "linkedin_identity_verified",
+              null
+            ],
+            "description": "Required for test b. X grey government badge, X gold organisation-affiliated badge, or LinkedIn verified identity badge. A paid X blue badge does not count."
+          },
+          "badge_publicly_visible": {
+            "type": "boolean",
+            "description": "Required true for test b with a LinkedIn verified identity badge."
+          },
+          "evidence_kind": {
+    "type": "string",
+    "enum": [
+     "official_page",
+     "official_social_post"
+    ],
+    "description": "Required for test a. official_page: a web page of a municipality, council, party, Parliament, legislature or the IEC, including a party's per-person page. official_social_post: a post by the official social account of the municipality, a party, or Parliament or a legislature."
+   },
+   "evidence_names_person": {
+    "type": "boolean",
+    "description": "Required true for test a: the official source names the person."
+   },
+   "evidence_points_to_account": {
+    "type": "boolean",
+    "description": "Required true for test a: the official source links, tags or mentions the person's own account."
+   },
+   "evidence_is_repost": {
+    "type": "boolean",
+    "description": "Required false for test a with evidence_kind official_social_post: a repost does not count."
+   },
+   "evidence_page_type": {
+            "type": "string",
+            "enum": [
+              "profile",
+              "people_page"
+            ],
+            "description": "Required for test c: an official party, council or legislature profile or people page that names the person in their role. A homepage does not count."
+          },
+          "matched_details": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "kind",
+                "detail"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "name",
+                    "role",
+                    "municipality",
+                    "ward",
+                    "party"
+                  ]
+                },
+                "detail": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "evidence_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Official page or official social post that names the person and points to the account (test a), or official profile or people page that the account links to and that names the person in their role (test c)."
+          },
+          "evidence_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "retrieved_at": {
+            "type": "string"
+          }
+        }
+      }
     }
   },
   "$defs": {
@@ -263,6 +402,19 @@
           "minLength": 1,
           "maxLength": 60,
           "description": "Short outlet name for masked Withheld (POPIA) links (no URL, no email, no private details)."
+        },
+        "self_reported": {
+          "type": "boolean",
+          "description": "CHG-PW-053. True when the fact is taken from an account the person lists themselves. Such facts are labelled Reported."
+        },
+        "verification_test": {
+          "type": "string",
+          "enum": [
+            "a",
+            "b",
+            "c"
+          ],
+          "description": "CHG-PW-053. The verification test passed by the account cited in source_url; must equal the account's record in social_accounts."
         }
       }
     },

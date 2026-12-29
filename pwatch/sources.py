@@ -29,7 +29,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 from pwatch.settings import DATA_DIR
 
 REGISTRY_PATH = DATA_DIR / "sources.json"
-TIERS = ("1", "2", "3", "party", "link_only", "not_allowed")
+TIERS = ("1", "2", "3", "party", "self_reported", "link_only", "not_allowed")  # self_reported: CHG-PW-053
 FAIL_TIERS = ("link_only", "not_allowed")
 
 _VIDEO_ID_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")

@@ -749,6 +749,15 @@ def check_site(
     fails += check_updates_coverage(out, updates)
     if profiles is not None:
         fails += check_coverage(out, profiles, held or [])
+    if profiles is not None:
+        from pwatch.social import check_site_social, check_social_profile
+
+        fails += check_site_social(out, profiles)
+        for _, _doc in profiles:
+            fails += [f"social data: {f}" for f in check_social_profile(_doc, f"profile({_doc.get('slug')})")]
+    from pwatch.social import check_tracked_skip_logs
+
+    fails += check_tracked_skip_logs()
     from pwatch.withheld import check_tree_for_withheld_urls, check_withheld_register_for_profiles
 
     if profiles is not None:

@@ -73,6 +73,9 @@ def cmd_dq(args: argparse.Namespace) -> int:
         updates_fails = check_updates()
         updates_sum = updates_summary(weeks_newest_first(load_updates()[0]))
         coal_fails = coal_fails + updates_fails
+        from pwatch.social import check_skip_logs, check_tracked_skip_logs
+
+        coal_fails = coal_fails + check_skip_logs([d for _, d in docs]) + check_tracked_skip_logs()
         result = {
             "status": "pass" if result["status"] == "pass" and cv_result["status"] == "pass" and not coal_fails else "fail",
             "profiles": result["profiles"],
@@ -142,8 +145,11 @@ def cmd_site_build(args: argparse.Namespace) -> int:
         return 2
     from pwatch.withheld import check_tree_for_withheld_urls, check_withheld_register_for_profiles
 
+    from pwatch.social import check_tracked_skip_logs
+
     leak_fails = check_withheld_register_for_profiles(profiles)
     leak_fails += check_tree_for_withheld_urls(out, profiles=profiles)
+    leak_fails += check_tracked_skip_logs()
     if (out / "private").exists():
         leak_fails.append("site output must not contain the private/ directory")
     if leak_fails:

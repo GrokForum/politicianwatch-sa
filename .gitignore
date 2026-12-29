@@ -35,3 +35,6 @@ data/raw/profile-sources/
 # Collector TLS/certificate error evidence (source, URL, error). Not committed.
 data/raw/**/tls-errors.jsonl
 data/raw/tls-errors.jsonl
+
+# Social profile skip logs pair people with unverified accounts; keep outside the repository.
+social-profile-skips*
