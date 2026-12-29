@@ -138,7 +138,7 @@ METRO_SPECS: dict[str, dict[str, object]] = {
         "gazette_pages": "33-34",
     },
 }
-ACTIVE_METROS: tuple[str, ...] = ("joburg-2026", "cape-town-2026", "tshwane-2026", "ekurhuleni-2026")
+ACTIVE_METROS: tuple[str, ...] = ("joburg-2026", "cape-town-2026", "tshwane-2026", "ekurhuleni-2026", "ethekwini-2026")
 # CoalitionWatch (CHG-PW-025): metro coalitions and mayoral teams, with their own five-label set.
 COALITIONS_PATH = DATA_DIR / "coalitions" / "coalitions.json"
 COALITIONS_SCHEMA_PATH = REPO_ROOT / "schemas" / "coalitions.schema.json"

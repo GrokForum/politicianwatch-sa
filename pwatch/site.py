@@ -225,7 +225,7 @@ def method_body() -> str:
 
 <section id="scope">
 <h2>1. Scope</h2>
-<p>The site currently covers councillors elected on 4 November 2026 in the City of Johannesburg, the City of Cape Town, the City of Tshwane and the City of Ekurhuleni, as published in the Government Gazette, and is expanding across South Africa's remaining metropolitan municipalities. The site is a draft. It aims to be a neutral, sourced register of elected representatives in their public role. It is not linked to any political party, the Electoral Commission or any council.</p>
+<p>The site currently covers councillors elected on 4 November 2026 in the City of Johannesburg, the City of Cape Town, the City of Tshwane, the City of Ekurhuleni and eThekwini Municipality, as published in the Government Gazette, and is expanding across South Africa's remaining metropolitan municipalities. The site is a draft. It aims to be a neutral, sourced register of elected representatives in their public role. It is not linked to any political party, the Electoral Commission or any council.</p>
 </section>
 
 <section id="sources">
