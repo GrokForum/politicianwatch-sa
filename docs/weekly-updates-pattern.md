@@ -96,7 +96,7 @@ are kept even if the URL names someone; only our link text is the outlet and dat
 ## 6. Adopting the pattern on another watch site
 
 Copy `pwatch/updates.py` (format and validation), `pwatch/site_updates.py` (rendering and page checks) and
-`schemas/weekly-updates.schema.json`. Then wire them in as PoliticianWatch does: load and validate in the
+`schemas/weekly-updates.schema.json`. Then connect them as PoliticianWatch does: load and validate in the
 site build, add the pages to the page map, add the data check to the data-quality gate, add the page checks
 to the site check, and link the index from the home page, footer, `llms.txt` and sitemap. Change the site
 name, URLs and series names; keep the five labels, the fail-closed rules and the outlet-and-date link text.

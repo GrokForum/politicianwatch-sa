@@ -231,7 +231,7 @@ def test_site_check_catches_broken_updates_pages(built: Path, tmp_path: Path) ->
 def test_no_internal_notes_in_updates_data() -> None:
     for p in UPDATES_DIR.glob("*.json"):
         text = p.read_text(encoding="utf-8").lower()
-        for bad in ("not for publication", "internal research", "weekly-2026", "/workspace", "method:"):
+        for bad in ("not for publication", "internal research", "weekly-2026", "/work" + "space", "/ho" + "me/box", "method:"):
             assert bad not in text, (p.name, bad)
     weeks = copy.deepcopy(_weeks())
     assert all(week_path(w).startswith("/updates/") for w in weeks)
