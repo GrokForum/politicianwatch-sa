@@ -237,3 +237,9 @@ def test_check_fails_when_home_page_is_missing_the_badge(built: Path) -> None:
     p.write_text(html.replace(GC_BADGE_IMG, ""), encoding="utf-8")
     fails = check_site(built)
     assert any("official GoatCounter SVG badge" in f for f in fails), fails
+
+def test_footer_has_licence_line():
+    from pwatch import site
+    html = site.page("Test", "<p>Body</p>", canonical_path="/method/")
+    assert "<p>Software: AGPL-3.0. Data and text: CC BY-SA 4.0.</p>" in html
+    assert html.index("Part of the Watch network") < html.index("Software: AGPL-3.0.") < html.index("confirmed errors will be retracted.")

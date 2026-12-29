@@ -121,8 +121,9 @@ def page(title: str, body: str, *, canonical_path: str, build_id: str | None = N
             f'<a href="{UPDATES_PATH}">Weekly updates</a> · '
             f'<a href="{METHOD_PATH}">Method</a> · '
             f'<a href="/privacy/">Privacy and corrections</a>{stamp}</p>'
-            f"{EOE_NOTICE}"
             f"{WATCH_BACKLINK}"
+            f"<p>{LICENCE_LINE}</p>"
+            f"{EOE_NOTICE}"
             f"{GC_HOME_MARKUP if canonical_path == '/' else ''}</footer>",
             "</body>",
             "</html>",
