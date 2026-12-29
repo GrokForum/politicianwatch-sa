@@ -4,8 +4,12 @@ A profile may record accounts that the person lists themselves (LinkedIn, X, Fac
 personal websites) and public-role facts taken from those accounts. An account is accepted
 only when one of three verification tests holds:
 
-- "a": an official source (municipality or council, party, Parliament or legislature, IEC)
-  links to the account;
+- "a": an official source names the person and points to the account. The official source is
+  a web page of a municipality, council, party, Parliament, legislature or the IEC
+  (evidence_kind "official_page", including a party's per-person profile or "our councillors"
+  page), or a post by the official, long-standing social account of the municipality, a party,
+  or Parliament or a legislature that names the person and tags, mentions or links the
+  person's own handle or page (evidence_kind "official_social_post"). A repost does not count;
 - "b": the platform shows an identity- or affiliation-verified mark (X grey government or
   gold organisation-affiliated badge, or a publicly visible LinkedIn verified identity badge),
   and the account's name, role and municipality, ward or party match the profile;
@@ -62,7 +66,7 @@ OFFICIAL_HOSTS = (
 )
 
 TEST_TEXT = {
-    "a": "linked from an official source",
+    "a": "an official source names the person and points to the account",
     "b": "identity- or affiliation-verified badge, and name, role and municipality, ward or party match",
     "c": "the account links to an official profile or people page that names the person in their role",
 }
@@ -118,9 +122,109 @@ def is_specific_official_page(url: Any) -> bool:
     return bool(meaningful)
 
 
+# Test (a), extended 29 December 2026: official social accounts whose posts can be evidence.
+# Only posts published by these accounts count; the account handle is read from the post URL.
+EVIDENCE_KINDS = ("official_page", "official_social_post")
+OFFICIAL_SOCIAL_ACCOUNTS = {
+    "x": (
+        "cityofct", "our_da", "westerncapeda", "dagauteng",
+        "myanc", "ancwc", "effsouthafrica", "forgoodza", "action4sa", "vfplus",
+        "aljama_ah", "ifpsouthafrica", "acdp_sa", "patrioticalliancesa",
+        "parliamentofrsa", "wcprovparl", "gpllegislature", "kznlegislature",
+    ),
+    "facebook": (
+        "cityofct", "democraticalliance", "westerncapeda", "myanc", "effsouthafrica",
+        "forgoodza", "parliamentofrsa", "westerncapeprovincialparliament",
+    ),
+    "instagram": (
+        "cityofct", "our_da", "forgoodza", "wcprovparl",
+    ),
+    "linkedin": (
+        "cityofct", "democratic-alliance", "city-of-cape-town",
+    ),
+}
+_SOCIAL_HOSTS = {
+    "x": ("x.com", "twitter.com"),
+    "facebook": ("facebook.com",),
+    "instagram": ("instagram.com",),
+    "linkedin": ("linkedin.com",),
+}
+
+
+def official_social_post_account(url: Any) -> str | None:
+    """Return '<platform>:<account>' if url is a post by a listed official social account, else None.
+
+    Profile pages, home pages and share links are not posts. Reposts cannot be told apart
+    from the URL, so the record must also state evidence_is_repost: false.
+    """
+    if not _https(url):
+        return None
+    host = host_of(url)
+    parts = [unquote(p) for p in urlparse(url).path.split("/") if p]
+    low = [p.lower() for p in parts]
+    platform = next((k for k, hs in _SOCIAL_HOSTS.items() if any(host == h or host.endswith("." + h) for h in hs)), None)
+    if platform is None or not low:
+        return None
+    account = None
+    if platform == "x":
+        if len(low) >= 3 and low[1] == "status" and low[2].isdigit() and low[0] not in ("i", "intent", "share"):
+            account = low[0]
+    elif platform == "facebook":
+        if low[0] == "permalink.php" or (len(low) >= 3 and low[1] in ("posts", "videos", "photos") and low[0] not in ("story.php",)):
+            account = low[0] if low[0] != "permalink.php" else None
+        elif len(low) >= 2 and low[0] == "reel":
+            account = None
+    elif platform == "instagram":
+        if len(low) >= 3 and low[1] in ("p", "reel", "tv"):
+            account = low[0]
+    elif platform == "linkedin":
+        if len(low) >= 2 and low[0] == "posts":
+            account = low[1].split("_", 1)[0]
+        elif len(low) >= 3 and low[0] == "feed" and low[1] == "update":
+            account = None
+    if account and account in OFFICIAL_SOCIAL_ACCOUNTS[platform]:
+        return f"{platform}:{account}"
+    return None
+
+
+def _social_host(url: Any) -> bool:
+    if not _https(url):
+        return False
+    host = host_of(url)
+    return any(host == h or host.endswith("." + h) for hs in _SOCIAL_HOSTS.values() for h in hs)
+
+
 def _norm_url(url: Any) -> str:
     return str(url or "").strip().rstrip("/")
 
+
+
+def _check_test_a(acc: dict[str, Any], loc: str) -> list[str]:
+    """Test (a): an official source names the person and points to the account."""
+    failures: list[str] = []
+    ev = acc.get("evidence_url")
+    kind = acc.get("evidence_kind")
+    if kind not in EVIDENCE_KINDS:
+        failures.append(f"{loc}: test a needs evidence_kind in {EVIDENCE_KINDS}")
+        return failures
+    if acc.get("evidence_names_person") is not True:
+        failures.append(f"{loc}: test a needs evidence_names_person: true (the official source must name the person)")
+    if acc.get("evidence_points_to_account") is not True:
+        failures.append(f"{loc}: test a needs evidence_points_to_account: true (the official source must link, tag or mention the account)")
+    if kind == "official_page":
+        if not is_official_url(ev) or _social_host(ev):
+            failures.append(f"{loc}: evidence_kind official_page needs evidence_url on an official web page (municipality, council, party, Parliament, legislature or IEC)")
+    else:
+        if official_social_post_account(ev) is None:
+            failures.append(
+                f"{loc}: evidence_kind official_social_post needs evidence_url of a post by a listed official social account "
+                "of a municipality, party, Parliament or legislature"
+            )
+        if acc.get("evidence_is_repost") is not False:
+            failures.append(f"{loc}: test a official_social_post needs evidence_is_repost: false; a repost does not count")
+        if _norm_url(ev).lower() == _norm_url(acc.get("account_url")).lower():
+            failures.append(f"{loc}: the evidence post cannot be the person's own account")
+    return failures
 
 def check_social_accounts(profile: dict[str, Any], locator: str) -> tuple[list[str], dict[str, dict[str, Any]]]:
     """Validate profile['social_accounts']; return failures and accepted accounts by URL."""
@@ -181,10 +285,12 @@ def check_social_accounts(profile: dict[str, Any], locator: str) -> tuple[list[s
                 failures.append(f"{loc}: test b needs name, role and municipality, ward or party matches")
         if test in ("a", "c"):
             ev = acc.get("evidence_url")
-            if not is_official_url(ev):
-                failures.append(f"{loc}: test {test} needs evidence_url on an official source")
             if not str(acc.get("evidence_note") or "").strip():
                 failures.append(f"{loc}: test {test} needs evidence_note")
+        if test == "c" and not is_official_url(acc.get("evidence_url")):
+            failures.append(f"{loc}: test c needs evidence_url on an official source")
+        if test == "a":
+            failures.extend(_check_test_a(acc, loc))
         if test == "c":
             if not is_specific_official_page(acc.get("evidence_url")):
                 failures.append(f"{loc}: test c needs a specific official profile or people page, not a homepage")

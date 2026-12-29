@@ -95,3 +95,42 @@ Access: public pages only, no login. LinkedIn public profile pages were read wit
 ## Rollback
 
 Leave the draft pull request unmerged, or revert the squash merge commit to pre-change SHA `a3671016abb6fc5ba81850a3abc92cfefffd33b3`. Git is the rollback.
+
+## Round 3: extended test (a), 29 December 2026
+
+Under the strict rules the pilot accepted 0 of 30 Cape Town councillors. The owner wants the Unknown fields filled wherever the 1:1 match is provable, so test (a) was widened without lowering the bar.
+
+**New definition of test (a).** An official source names the person and points to the account. Official sources are:
+
+- a web page of a municipality, council, party, Parliament, legislature or the IEC (`evidence_kind: official_page`), including a party's per-person page, such as a DA, ANC, EFF or GOOD profile or "our councillors" page that links the account;
+- a post by the official, long-standing social account of the municipality, a party, or Parliament or a legislature (`evidence_kind: official_social_post`), for example @CityofCT on X, where that post names the person and tags, mentions or links the person's own handle or page.
+
+The official post or page is recorded as `evidence_url`. A repost does not count; the official account must itself name the person and point to the account. Tests (b) and (c) and the earlier decisions stay as they are: a paid X blue badge is not verification; test (c) needs an official page naming the person in their role; skip logs stay outside the repository.
+
+**Enforcement.** `pwatch/social.py` requires, for test (a), `evidence_kind` (`official_page` or `official_social_post`), `evidence_names_person: true` and `evidence_points_to_account: true`. For `official_page`, `evidence_url` must be on an official web host. For `official_social_post`, `evidence_url` must be a post URL of a listed official social account (for example `x.com/CityofCT/status/...`, `instagram.com/cityofct/p/...`, `facebook.com/CityofCT/posts/...`, `linkedin.com/posts/cityofct_...`), and `evidence_is_repost` must be `false`. Whether the post names the person and points to the account is recorded by the researcher in those fields and checked by reviewers against the post; the gate enforces that the fields are present and true. `schemas/profile.schema.json` adds the four fields. `docs/allowed-sources.md` and the profile page note use the new wording.
+
+**Pilot rerun, same 30 councillors.** Public pages only, no login. Checked: the City of Cape Town official X posts, including the December 2026 "Meet Councillor ..." / "Meet Alderman ..." series and their images, the City's Instagram and LinkedIn "Meet" posts, other City of Cape Town posts that mention councillor handles, the City website council and mayoral committee pages, DA people and ward pages, GOOD, FF Plus and Al Jama-ah pages, and the Western Cape Provincial Parliament member page for Brett Herron.
+
+| Result | Count |
+|---|---|
+| Attempted | 30 |
+| Councillors with at least one accepted account | 0 |
+| Accepted accounts | 0 |
+| Accepted by test (a), `official_page` | 0 |
+| Accepted by test (a), `official_social_post` | 0 |
+| Accepted by test (b) | 0 |
+| Accepted by test (c) | 0 |
+| Skipped councillors | 30 |
+| Skipped: account found, but no verification test passed | 19 |
+| Skipped: no self-listed account found in public search | 11 |
+
+Hit rate: 0 of 30 councillors (0%). Why the extended test (a) found no match:
+
+- The City's "Meet" posts on X, Instagram and LinkedIn name each mayoral committee member and their portfolio, and the images show the name and portfolio, but none of them tags, mentions or links the person's own handle or page. They name the person but do not point to the account.
+- Other City of Cape Town posts do mention councillor handles, for example "Councillor @RobQuintas", "Alderman @GrantTwigg", "Alderman @AndrewsEddie", "Mayor @geordinhl" and "Alderman @VosJames", but those posts identify the person by handle and role only and do not write the person's name. They point to the account but do not name the person. No City post was found that does both.
+- The City website pages checked link only the City's own social accounts. The DA people and ward pages, and the GOOD, FF Plus and Al Jama-ah pages checked, link only the party's own accounts. No party per-person page linking a councillor's own account was found.
+
+The per-person skip reasons are kept outside the repository.
+
+**Verification, round 3.** `uv run pytest -q`: 518 passed, 7 skipped (21 new tests for the extended test (a)). `pwatch dq`: pass. `pwatch render --check`: exit 0. Site build and site check: pass.
+

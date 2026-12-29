@@ -397,3 +397,93 @@ def test_dq_and_site_checks_run_repository_skip_log_gate(monkeypatch, tmp_path, 
     args = cli.build_parser().parse_args(["dq"])
     assert cli.cmd_dq(args) != 0
     assert message in capsys.readouterr().out
+
+
+# --- Extended test (a), 29 December 2026: an official source names the person and points to the account ---
+
+from pwatch.social import official_social_post_account  # noqa: E402
+
+
+def _test_a(kind="official_social_post", evidence="https://x.com/CityofCT/status/1234567890"):
+    p = _fixture()
+    acc = p["social_accounts"][0]
+    acc.update(
+        verification_test="a",
+        platform_verified=False,
+        evidence_url=evidence,
+        evidence_kind=kind,
+        evidence_names_person=True,
+        evidence_points_to_account=True,
+        evidence_note="Synthetic official post naming the person and mentioning the account.",
+    )
+    acc.pop("verification_badge", None)
+    if kind == "official_social_post":
+        acc["evidence_is_repost"] = False
+    p["positions"]["verification_test"] = "a"
+    return p
+
+
+def test_a_accepts_official_social_post():
+    p = _test_a()
+    assert _fails(p) == []
+    assert check_profile(p, drafts_root=ROOT) == []
+    assert 'data-self-reported="a"' in profile_body(p)
+
+
+def test_a_accepts_official_page_including_party_person_page():
+    for url in ("https://www.da.org.za/people/example", "https://www.capetown.gov.za/x", "https://forgood.org.za/good-team/"):
+        p = _test_a("official_page", url)
+        assert _fails(p) == [], url
+
+
+A_MUTATIONS = {
+    "no_kind": lambda a: a.pop("evidence_kind"),
+    "bad_kind": lambda a: a.__setitem__("evidence_kind", "party_homepage"),
+    "not_named": lambda a: a.__setitem__("evidence_names_person", False),
+    "named_missing": lambda a: a.pop("evidence_names_person"),
+    "not_pointing": lambda a: a.__setitem__("evidence_points_to_account", False),
+    "pointing_missing": lambda a: a.pop("evidence_points_to_account"),
+    "repost": lambda a: a.__setitem__("evidence_is_repost", True),
+    "repost_missing": lambda a: a.pop("evidence_is_repost"),
+    "repost_string": lambda a: a.__setitem__("evidence_is_repost", "false"),
+    "unlisted_account": lambda a: a.__setitem__("evidence_url", "https://x.com/randomfan/status/1234567890"),
+    "persons_own_post": lambda a: a.__setitem__("evidence_url", "https://x.com/examplemayor/status/1234567890"),
+    "profile_not_post": lambda a: a.__setitem__("evidence_url", "https://x.com/CityofCT"),
+    "official_page_as_post": lambda a: a.__setitem__("evidence_url", "https://www.capetown.gov.za/x"),
+    "http_post": lambda a: a.__setitem__("evidence_url", "http://x.com/CityofCT/status/1234567890"),
+    "lookalike_host": lambda a: a.__setitem__("evidence_url", "https://x.com.example.org/CityofCT/status/1234567890"),
+    "missing_evidence": lambda a: a.pop("evidence_url"),
+    "missing_note": lambda a: a.pop("evidence_note"),
+}
+
+
+@pytest.mark.parametrize("name", sorted(A_MUTATIONS))
+def test_a_official_social_post_fails_closed(name):
+    p = _test_a()
+    A_MUTATIONS[name](p["social_accounts"][0])
+    assert _fails(p) or check_profile(p, drafts_root=ROOT), name
+
+
+def test_a_official_page_rejects_social_post_and_unofficial_pages():
+    for url in ("https://x.com/CityofCT/status/1234567890", "https://en.wikipedia.org/wiki/Example", "https://example.org/"):
+        p = _test_a("official_page", url)
+        assert _fails(p), url
+
+
+def test_official_social_post_account_parsing():
+    assert official_social_post_account("https://x.com/CityofCT/status/2130180928794140734") == "x:cityofct"
+    assert official_social_post_account("https://twitter.com/Our_DA/status/1") == "x:our_da"
+    assert official_social_post_account("https://www.instagram.com/cityofct/p/DhCfB2qFDEg/") == "instagram:cityofct"
+    assert official_social_post_account("https://www.facebook.com/CityofCT/posts/123") == "facebook:cityofct"
+    assert official_social_post_account("https://www.linkedin.com/posts/cityofct_meet-activity-1-abcd") == "linkedin:cityofct"
+    for bad in (
+        "https://x.com/i/status/1",
+        "https://x.com/CityofCT",
+        "https://x.com/CityofCT/status/abc",
+        "https://www.instagram.com/cityofct/",
+        "https://www.facebook.com/CityofCT",
+        "https://x.com/someone/status/1",
+        None,
+        "not a url",
+    ):
+        assert official_social_post_account(bad) is None, bad

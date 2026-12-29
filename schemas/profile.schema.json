@@ -194,7 +194,7 @@
               "b",
               "c"
             ],
-            "description": "a: linked from an official source; b: identity- or affiliation-verified badge and name, role and municipality/ward/party match; c: the account links to an official profile or people page that names the person in their role."
+            "description": "a: an official source names the person and points to the account (an official web page, or a post by an official social account); b: identity- or affiliation-verified badge and name, role and municipality/ward/party match; c: the account links to an official profile or people page that names the person in their role."
           },
           "platform_verified": {
             "type": "boolean",
@@ -217,7 +217,27 @@
             "type": "boolean",
             "description": "Required true for test b with a LinkedIn verified identity badge."
           },
-          "evidence_page_type": {
+          "evidence_kind": {
+    "type": "string",
+    "enum": [
+     "official_page",
+     "official_social_post"
+    ],
+    "description": "Required for test a. official_page: a web page of a municipality, council, party, Parliament, legislature or the IEC, including a party's per-person page. official_social_post: a post by the official social account of the municipality, a party, or Parliament or a legislature."
+   },
+   "evidence_names_person": {
+    "type": "boolean",
+    "description": "Required true for test a: the official source names the person."
+   },
+   "evidence_points_to_account": {
+    "type": "boolean",
+    "description": "Required true for test a: the official source links, tags or mentions the person's own account."
+   },
+   "evidence_is_repost": {
+    "type": "boolean",
+    "description": "Required false for test a with evidence_kind official_social_post: a repost does not count."
+   },
+   "evidence_page_type": {
             "type": "string",
             "enum": [
               "profile",
@@ -257,7 +277,7 @@
               "string",
               "null"
             ],
-            "description": "Official page that links the account (test a) or official profile or people page that the account links to and that names the person in their role (test c)."
+            "description": "Official page or official social post that names the person and points to the account (test a), or official profile or people page that the account links to and that names the person in their role (test c)."
           },
           "evidence_note": {
             "type": [
