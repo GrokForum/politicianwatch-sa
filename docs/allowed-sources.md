@@ -116,7 +116,7 @@ Publications with a known public following and a wide-audience intent that are s
 1. A named editor or author who is accountable for the content.
 2. A track record of at least about a year of regular publishing that can be checked (an archive of dated articles).
 3. A wide-audience intent: published openly for the public, not a private newsletter or a personal social-media feed.
-4. It is a publication. Posts on a person's own social-media account remain not allowed (see below), even when the person runs a tier-3 outlet.
+4. It is a publication. Posts on a person's own social-media account are not tier-3 sources, even when the person runs a tier-3 outlet; they are allowed only as `self_reported` sources under the three verification tests below.
 
 ## Party statements (Reported only)
 Official party statements (e.g. DA: da.org.za, dagauteng.org.za; ActionSA: actionsa.org.za). A party statement is not an official City record, so it is never labelled Confirmed. The same applies when a statement is republished on Politicsweb or Polity.
@@ -133,7 +133,7 @@ Default (owner rule, 19 Nov 2026 18:25 SAST): if the only source for a fact also
 Exception, only with the owner's approval for named facts: the source may be linked if (1) no private detail from it is reproduced anywhere in the repo or on the site, (2) each such fact carries the note "personal details not recorded here", and (3) each such fact records the approval as `owner_approved_pi_source: "YYYY-MM-DD HH:MM SAST (CHG-PW-NNN)"`. `pwatch dq` fails a fact that has the note without the approval, the approval without the note or a source link, the approval on an adverse item, or a fact citing an approved source without the approval. The approval is recorded in the change's RFC (date and time only, no personal information). The exception is implemented and tested and currently has no uses.
 
 ## Not allowed
-Wikipedia and Wikidata, gossip sites, councillor aggregators (e.g. Counted.co.za, Mandate SA, Said in Council), personal social media and professional-network profiles.
+Wikipedia and Wikidata, gossip sites, councillor aggregators (e.g. Counted.co.za, Mandate SA, Said in Council), personal social media and professional-network profiles, except under the `self_reported` tier and its three verification tests below.
 
 ## Checked and not added
 | Name given | Finding |
@@ -194,23 +194,26 @@ The owner approved the official SABC News YouTube channel, not YouTube as a whol
 | SABC News (YouTube), Mangaung speaker election | https://www.youtube.com/watch?v=RBB4Q9XOcA4 | 200 (oEmbed and a reader fetch of the watch page); `pwatch fetch-source` received HTTP 429 | 2 | Official SABC News channel (@sabcdigitalnews / UC8yH-uI81UUtEMDsowQyx1g). Title: "ANC councillor Paseka Choue is elected Speaker of the Mangaung Metro municipality." Published 27 November 2026. Video id recorded in the registry after this confirmation. retrieved_at 6 December 2026, 13:33 SAST (Africa/Johannesburg). |
 
 
-## Proposed: self-listed accounts (CHG-PW-053) — owner to confirm
+## Self-listed accounts (CHG-PW-053)
 
-The owner asked on 29 December 2026 whether LinkedIn and other social media where representatives list themselves could fill the Positions, Career, Education and CV gaps, but only for verifiable 1:1 person-to-account matches. Until now the "Not allowed" section above excluded personal social media and professional-network profiles. CHG-PW-053 proposes a narrow new source type, `self_reported`, in `data/sources.json`. It is proposed in a draft pull request and is not confirmed until the owner gives a GO on that head.
+The owner asked on 29 December 2026 to use LinkedIn and other social media where representatives list themselves to fill the Positions, Career, Education and CV gaps, but only for verifiable 1:1 person-to-account matches. The `self_reported` source type in `data/sources.json` is allowed only under the three verification tests below.
 
 | Source | Domain | Tier |
 |---|---|---|
 | LinkedIn public profiles | linkedin.com | self_reported |
 | X public profiles | x.com, twitter.com | self_reported |
 | Facebook public pages | facebook.com | self_reported |
-| Personal website, registered one by one | brettherron.co.za | self_reported |
+
+Personal websites are allowed under this tier only when each one is registered individually.
 
 Rules for this source type:
 
-1. An account is accepted only if at least one test holds: (a) an official source (municipality or council, party, Parliament or legislature, IEC) links to the account; (b) the platform shows the account as verified and its name, role and municipality, ward or party match the profile; (c) the account links to an official page that lists the person. The account name must match the person in every case.
-2. The accepted account records the test, the account URL, the matched details, the official evidence page for tests a and c, and the retrieved date.
+1. An account is accepted only if at least one test holds: (a) an official source (municipality or council, party, Parliament or legislature, IEC) links to the account; (b) the platform shows an identity- or affiliation-verified mark and the account's name, role and municipality, ward or party match the profile; (c) the account links to an official party, council or legislature profile or people page that names the person in their role. The account name must match the person in every case.
+   - Test (b) counts only an X grey (government) badge, an X gold (organisation-affiliated) badge, or LinkedIn's verified identity badge when it is publicly visible. A paid X blue badge is not identity verification.
+   - For test (c), a homepage that merely features the person does not count.
+2. The accepted account records the test, the account URL, the matched details, the badge for test b, the official evidence page for tests a and c, and the retrieved date.
 3. Facts from an accepted account are labelled Reported and marked "self-reported". They never raise a label above Reported.
 4. Only positions, career and education are taken. No family, home address, phone, personal email, photos or non-role personal life.
 5. A self-reported source never supports an adverse item, a seat field or an identity field.
-6. Accounts that are not accepted are skipped, and the skip reason is kept in an internal record that is not published.
+6. Accounts that are not accepted are skipped. Skip logs pair people with unverified accounts and are kept outside the repository; the data-quality and site checks fail if a skip log is tracked.
 7. Public pages only: no login, no undocumented APIs. If a page cannot be read publicly, the account is skipped.

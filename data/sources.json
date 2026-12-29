@@ -551,35 +551,28 @@
       "outlet": "LinkedIn public profiles (self-listed)",
       "tier": "self_reported",
       "verified": "2026-12-29",
-      "note": "CHG-PW-053 proposed source type 'self_reported': an account the person lists themselves, citable only for that person's own positions, career and education, only after verification test a, b or c, and always labelled Reported and marked self-reported. Never for adverse items. Proposed in the draft pull request; registry changes need the owner's confirmation."
+      "note": "CHG-PW-053 source type 'self_reported', confirmed 29 December 2026: an account the person lists themselves, citable only for that person's own positions, career and education, allowed only under verification test a, b or c, and always labelled Reported and marked self-reported. Never for adverse items."
     },
     {
       "domain": "x.com",
       "outlet": "X public profiles (self-listed)",
       "tier": "self_reported",
       "verified": "2026-12-29",
-      "note": "CHG-PW-053 proposed source type 'self_reported': an account the person lists themselves, citable only for that person's own positions, career and education, only after verification test a, b or c, and always labelled Reported and marked self-reported. Never for adverse items. Proposed in the draft pull request; registry changes need the owner's confirmation."
+      "note": "CHG-PW-053 source type 'self_reported', confirmed 29 December 2026: an account the person lists themselves, citable only for that person's own positions, career and education, allowed only under verification test a, b or c, and always labelled Reported and marked self-reported. Never for adverse items."
     },
     {
       "domain": "twitter.com",
       "outlet": "Twitter/X public profiles (self-listed)",
       "tier": "self_reported",
       "verified": "2026-12-29",
-      "note": "CHG-PW-053 proposed source type 'self_reported': an account the person lists themselves, citable only for that person's own positions, career and education, only after verification test a, b or c, and always labelled Reported and marked self-reported. Never for adverse items. Proposed in the draft pull request; registry changes need the owner's confirmation."
+      "note": "CHG-PW-053 source type 'self_reported', confirmed 29 December 2026: an account the person lists themselves, citable only for that person's own positions, career and education, allowed only under verification test a, b or c, and always labelled Reported and marked self-reported. Never for adverse items."
     },
     {
       "domain": "facebook.com",
       "outlet": "Facebook public pages (self-listed)",
       "tier": "self_reported",
       "verified": "2026-12-29",
-      "note": "CHG-PW-053 proposed source type 'self_reported': an account the person lists themselves, citable only for that person's own positions, career and education, only after verification test a, b or c, and always labelled Reported and marked self-reported. Never for adverse items. Proposed in the draft pull request; registry changes need the owner's confirmation."
-    },
-    {
-      "domain": "brettherron.co.za",
-      "outlet": "Brett Herron personal website (self-listed)",
-      "tier": "self_reported",
-      "verified": "2026-12-29",
-      "note": "Personal website registered individually, not as a class. CHG-PW-053 proposed source type 'self_reported': an account the person lists themselves, citable only for that person's own positions, career and education, only after verification test a, b or c, and always labelled Reported and marked self-reported. Never for adverse items. Proposed in the draft pull request; registry changes need the owner's confirmation."
+      "note": "CHG-PW-053 source type 'self_reported', confirmed 29 December 2026: an account the person lists themselves, citable only for that person's own positions, career and education, allowed only under verification test a, b or c, and always labelled Reported and marked self-reported. Never for adverse items."
     }
   ]
 }

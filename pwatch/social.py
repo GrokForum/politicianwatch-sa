@@ -6,25 +6,29 @@ only when one of three verification tests holds:
 
 - "a": an official source (municipality or council, party, Parliament or legislature, IEC)
   links to the account;
-- "b": the platform shows the account as verified, and the account's name, role and
-  municipality, ward or party match the profile;
-- "c": the account links to an official page that lists the person.
+- "b": the platform shows an identity- or affiliation-verified mark (X grey government or
+  gold organisation-affiliated badge, or a publicly visible LinkedIn verified identity badge),
+  and the account's name, role and municipality, ward or party match the profile;
+- "c": the account links to an official party, council or legislature profile or people page
+  that names the person in their role.
 
 Facts from an accepted account are labelled Reported and marked self_reported. The gate
 fails closed: a social claim without an accepted account, a verification test, a retrieved
 date and the Reported label fails `pwatch dq` and the site check.
 
-Skip reasons for accounts that were not accepted are kept in
-private/social-profile-skips-*.json and are never rendered.
+Skip reasons for accounts that were not accepted are kept outside the repository
+and are never rendered.
 """
 
 from __future__ import annotations
 
 import json
+import os
 import re
+import subprocess
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 
 from pwatch.schema import iter_facts
 from pwatch.settings import REPO_ROOT as ROOT
@@ -59,8 +63,8 @@ OFFICIAL_HOSTS = (
 
 TEST_TEXT = {
     "a": "linked from an official source",
-    "b": "platform-verified, and name, role and municipality, ward or party match",
-    "c": "the account links to an official page that lists the person",
+    "b": "identity- or affiliation-verified badge, and name, role and municipality, ward or party match",
+    "c": "the account links to an official profile or people page that names the person in their role",
 }
 
 _EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
@@ -88,6 +92,30 @@ def is_official_url(url: Any) -> bool:
 
 def is_self_reported_source(url: Any) -> bool:
     return isinstance(url, str) and tier_of(url) == SELF_REPORTED_TIER
+
+
+# Test (b): only identity- or affiliation-verified marks count. A paid X blue badge does not.
+VERIFICATION_BADGES = {
+    "x": ("x_grey_government", "x_gold_organisation"),
+    "linkedin": ("linkedin_identity_verified",),
+}
+BADGE_HOSTS = {"x": ("x.com", "twitter.com"), "linkedin": ("linkedin.com",)}
+OFFICIAL_PAGE_TYPES = ("profile", "people_page")
+HOMEPAGE_SEGMENTS = {"index.html", "index.htm", "index.php", "home", "default.aspx", "default.asp"}
+
+
+def is_specific_official_page(url: Any) -> bool:
+    """Test (c): an official page other than a homepage."""
+    if not is_official_url(url):
+        return False
+    path = unquote(urlparse(url.replace("\\", "/")).path)
+    parts = [p.lower() for p in re.split(r"[/\\]+", path) if p and p not in (".", "..")]
+    # Language-only homepages such as /en/ or /en-za/index.html are still homepages.
+    meaningful = [
+        p for p in parts
+        if p not in HOMEPAGE_SEGMENTS and not re.fullmatch(r"[a-z]{2}(?:[-_][a-z]{2})?", p)
+    ]
+    return bool(meaningful)
 
 
 def _norm_url(url: Any) -> str:
@@ -137,6 +165,18 @@ def check_social_accounts(profile: dict[str, Any], locator: str) -> tuple[list[s
         if test == "b":
             if acc.get("platform_verified") is not True:
                 failures.append(f"{loc}: test b needs platform_verified: true")
+            platform = acc.get("platform")
+            badge = acc.get("verification_badge")
+            allowed_badges = VERIFICATION_BADGES.get(platform, ()) if isinstance(platform, str) else ()
+            host = host_of(url) if _https(url) else ""
+            hosts = BADGE_HOSTS.get(platform, ()) if isinstance(platform, str) else ()
+            if badge not in allowed_badges or not any(host == h or host.endswith("." + h) for h in hosts):
+                failures.append(
+                    f"{loc}: test b needs an X grey government or gold organisation-affiliated badge, "
+                    "or a LinkedIn verified identity badge; a paid X blue badge does not count"
+                )
+            if badge == "linkedin_identity_verified" and acc.get("badge_publicly_visible") is not True:
+                failures.append(f"{loc}: test b needs the LinkedIn verified identity badge to be publicly visible")
             if "role" not in kinds or not kinds & {"municipality", "ward", "party"}:
                 failures.append(f"{loc}: test b needs name, role and municipality, ward or party matches")
         if test in ("a", "c"):
@@ -145,6 +185,13 @@ def check_social_accounts(profile: dict[str, Any], locator: str) -> tuple[list[s
                 failures.append(f"{loc}: test {test} needs evidence_url on an official source")
             if not str(acc.get("evidence_note") or "").strip():
                 failures.append(f"{loc}: test {test} needs evidence_note")
+        if test == "c":
+            if not is_specific_official_page(acc.get("evidence_url")):
+                failures.append(f"{loc}: test c needs a specific official profile or people page, not a homepage")
+            if acc.get("evidence_page_type") not in OFFICIAL_PAGE_TYPES:
+                failures.append(f"{loc}: test c needs evidence_page_type profile or people_page")
+            if "role" not in kinds:
+                failures.append(f"{loc}: test c needs a role match because the official page must name the person in their role")
         key = _norm_url(url)
         if key in accepted:
             failures.append(f"{loc}: duplicate account_url {url}")
@@ -288,6 +335,98 @@ SKIP_CODES = (
 )
 
 
+SKIP_LOG_NAME = re.compile(
+    r"social[-_ ]?profile[-_ ]?skips?|skip(?:ped|s)?[-_ ]?(?:log|logs|record|records|report)|"
+    r"(?:^|[/_. -])(?:social|profile|account)[-_ ]?skips?(?:$|[/_. -])",
+    re.I,
+)
+SKIP_LOG_CONTENT = re.compile(
+    rb"skip[_-]?reason|skip[_-]?code|not_verified_no_official_link",
+    re.I,
+)
+EXPORT_EXCLUDES = {".git", ".venv", "__pycache__", ".pytest_cache", ".ruff_cache", ".mypy_cache", "_site", "dist", "node_modules"}
+
+
+def _is_skip_log(name: str, data: bytes) -> bool:
+    if SKIP_LOG_NAME.search(name):
+        return True
+    # Source code and tests define these field names; data and documents must not hold them.
+    if Path(name).suffix.lower() == ".py":
+        return False
+    if SKIP_LOG_CONTENT.search(data):
+        return True
+    if Path(name).suffix.lower() in (".json", ".jsonl") and b"\\u" in data:
+        decoded = re.sub(
+            rb"\\u([0-9a-fA-F]{4})",
+            lambda m: chr(int(m.group(1), 16)).encode("utf-8", "surrogatepass"),
+            data,
+        )
+        return bool(SKIP_LOG_CONTENT.search(decoded))
+    return False
+
+
+def _git(root: Path, *args: str, data: bytes | None = None) -> bytes:
+    r = subprocess.run(
+        ["git", "-C", str(root), *args],
+        input=data,
+        capture_output=True,
+        check=True,
+        timeout=60,
+    )
+    return r.stdout
+
+
+def check_tracked_skip_logs(root: Path = ROOT) -> list[str]:
+    """Fail if the Git index tracks a skip log, whatever its name or location.
+
+    A source export without Git metadata is scanned as files. Git errors fail closed.
+    """
+    root = Path(root)
+    fails: list[str] = []
+    try:
+        if (root / ".git").exists():
+            entries = []
+            for entry in _git(root, "ls-files", "--stage", "-z").split(b"\0"):
+                if not entry:
+                    continue
+                meta, raw_name = entry.split(b"\t", 1)
+                mode, oid, _stage = meta.split()
+                name = raw_name.decode("utf-8", "surrogateescape")
+                entries.append((name, mode, oid))
+            blobs = [oid for _, mode, oid in entries if mode != b"160000"]
+            batch = _git(root, "cat-file", "--batch", data=b"".join(o + b"\n" for o in blobs)) if blobs else b""
+            contents: dict[bytes, bytes] = {}
+            pos = 0
+            for oid in blobs:
+                end = batch.index(b"\n", pos)
+                header = batch[pos:end].split()
+                size = int(header[2])
+                pos = end + 1
+                contents[oid] = batch[pos:pos + size]
+                pos += size + 1
+            for name, mode, oid in entries:
+                data = contents.get(oid, b"")
+                found = _is_skip_log(name, data)
+                # Also catch a tracked file whose working copy was changed into a skip log.
+                f = root / name
+                if not found and f.is_file() and not f.is_symlink():
+                    found = _is_skip_log(name, f.read_bytes())
+                if found:
+                    fails.append(f"{name}: skip log is tracked in the repository; keep skip logs outside it")
+        else:
+            for base, dirs, files in os.walk(root):
+                dirs[:] = [d for d in dirs if d not in EXPORT_EXCLUDES]
+                for filename in files:
+                    f = Path(base) / filename
+                    name = f.relative_to(root).as_posix()
+                    data = f.read_bytes() if not f.is_symlink() else os.readlink(f).encode()
+                    if _is_skip_log(name, data):
+                        fails.append(f"{name}: skip log is in the repository export; keep skip logs outside it")
+    except (OSError, subprocess.SubprocessError, ValueError, IndexError) as exc:
+        fails.append(f"skip log repository check could not run ({exc.__class__.__name__})")
+    return sorted(set(fails))
+
+
 def check_site_social(out: Path, profiles: list[tuple[Path, dict[str, Any]]], private_dir: Path = PRIVATE_DIR) -> list[str]:
     """Site check: every rendered self-reported claim shows its marker and verification test,
     and no internal skip log or skip reason appears in the built site."""
@@ -314,6 +453,6 @@ def check_site_social(out: Path, profiles: list[tuple[Path, dict[str, Any]]], pr
         if list(Path(out).rglob(path.name)):
             fails.append(f"site output contains internal skip log {path.name}")
     for p in Path(out).rglob("*"):
-        if p.is_file() and "social-profile-skips" in p.name:
+        if p.is_file() and SKIP_LOG_NAME.search(p.relative_to(Path(out)).as_posix()):
             fails.append(f"site output contains internal skip log {p.name}")
     return fails

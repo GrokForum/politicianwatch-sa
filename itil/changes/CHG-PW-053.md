@@ -18,8 +18,8 @@ Fill profile gaps (Positions, Career, Education, CV) from accounts the person li
 An account is accepted only if the account name matches the person and at least one test holds:
 
 - **(a) Linked from an official source.** A municipality or council page, party page, Parliament or legislature page, or the IEC links to the account. The official page is recorded as `evidence_url`.
-- **(b) Platform-verified and matching.** The platform shows the account as verified (`platform_verified: true`), and the matched details include the name, the role, and the municipality, ward or party.
-- **(c) Links back to an official page.** The account links to an official page that lists the person. The official page is recorded as `evidence_url`.
+- **(b) Identity- or affiliation-verified and matching.** The platform shows an identity- or affiliation-verified mark (`platform_verified: true` and `verification_badge`), and the matched details include the name, the role, and the municipality, ward or party. Only an X grey (government) badge, an X gold (organisation-affiliated) badge, or LinkedIn's verified identity badge when publicly visible counts. A paid X blue badge does not count.
+- **(c) Links back to an official page.** The account links to an official party, council or legislature profile or people page (`evidence_page_type`) that names the person in their role. A homepage that merely features the person does not count. The official page is recorded as `evidence_url`.
 
 Each accepted account records the platform, account URL, display name, test passed, matched details, evidence URL and note, and retrieved date. When in doubt, the account is skipped.
 
@@ -29,37 +29,38 @@ Claims are labelled **Reported** and marked `self_reported: true`. The page show
 
 ## Scope (files changed)
 
-- `data/sources.json`: new tier `self_reported`; linkedin.com, x.com, twitter.com, facebook.com and the personal website brettherron.co.za registered under it (proposed, owner to confirm).
-- `docs/allowed-sources.md`: proposed section describing the source type and its rules.
+- `data/sources.json`: confirmed tier `self_reported`; linkedin.com, x.com, twitter.com and facebook.com registered under it. The individual registration of Brett Herron's personal website was removed with his entry.
+- `docs/allowed-sources.md`: section describing the source type and its rules.
 - `pwatch/sources.py`: `self_reported` added to the known tiers.
 - `schemas/profile.schema.json`: optional `social_accounts`; optional fact fields `self_reported` and `verification_test`.
-- `pwatch/social.py`: gate for accounts and self-reported claims, internal skip-log check, site check.
-- `pwatch/dq.py`, `pwatch/cli.py`: `pwatch dq` runs the social gate and the skip-log check.
-- `pwatch/site.py`: site check runs the social gate on profiles, checks rendered markers, and fails if an internal skip log is in the output.
+- `pwatch/social.py`: gate for accounts and self-reported claims, internal skip-log validation, repository check against tracked skip logs, site check.
+- `pwatch/dq.py`, `pwatch/cli.py`: `pwatch dq` and `pwatch site build` run the relevant social gates, including the repository check.
+- `pwatch/site.py`: site check runs the social gate on profiles, checks rendered markers, fails if a skip log is tracked in the repository, and fails if an internal skip log is in the output.
 - `pwatch/profiles.py`, `pwatch/site_profiles.py`: markdown and HTML rendering of the self-reported marker and the accepted accounts.
-- `data/profiles/cape-town-2026/geordin-gwyn-hill-lewis.json` and `brett-norton-herron.json`, with their markdown renderings: pilot data.
-- `data/raw/manifest.jsonl`: fetch provenance for the pilot sources.
-- `private/social-profile-skips-chg-pw-053.json`: internal pilot log with every attempt and skip reason. Not rendered and not copied into the site.
-- `tests/test_social_profiles.py`: tests.
+- `.gitignore`: social profile skip logs.
+- Pilot profiles, fetch provenance and skip log: the initial commit added these; the fix round restored both profiles and the fetch provenance to their previous state and removed the skip log from the repository.
+- `tests/test_social_profiles.py`: tests, using an in-memory synthetic fixture.
 - `itil/changes/CHG-PW-053.md`, `itil/registers/change-log.md`, `STATUS.md`.
 
 ## Pilot: City of Cape Town
 
 Sample: 30 councillors, including the mayor, deputy mayor, speaker, chief whip and the mayoral committee members on the roster. The mayoral committee member for Corporate Services is not on the gazetted Cape Town roster under that name and was not sampled.
 
+Final results after the fix round of 29 December 2026:
+
 | Result | Count |
 |---|---|
 | Attempted | 30 |
-| Councillors with at least one accepted account | 2 |
-| Accepted accounts | 3 |
+| Councillors with at least one accepted account | 0 |
+| Accepted accounts | 0 |
 | Accepted by test (a) | 0 |
-| Accepted by test (b) | 1 |
-| Accepted by test (c) | 2 |
-| Skipped councillors | 28 |
-| Skipped: account found, but not platform-verified and no official link either way | 17 |
+| Accepted by test (b) | 0 |
+| Accepted by test (c) | 0 |
+| Skipped councillors | 30 |
+| Skipped: account found, but no verification test passed | 19 |
 | Skipped: no self-listed account found in public search | 11 |
 
-Hit rate: 2 of 30 councillors (7%). No official City, party or legislature page checked linked to an individual councillor's account, so test (a) had no hits. LinkedIn public pages do not show verification status, so LinkedIn accounts can pass only (a) or (c).
+Hit rate: 0 of 30 councillors (0%). The initial pass accepted 2 councillors (3 accounts); none of those 3 accounts meets the rules decided on 29 December 2026. No official City, party or legislature page checked linked to an accepted account, so test (a) had no hits.
 
 Access: public pages only, no login. LinkedIn public profile pages were read without login; experience titles are masked on the public view, while the headline, current organisation and education institution are visible. X profile pages were read through their public preview.
 
@@ -75,22 +76,22 @@ Access: public pages only, no login. LinkedIn public profile pages were read wit
 - Only public-role facts are stored: positions, career and education. Family references in profile headlines ("Husband and Father") were not copied.
 - No phone numbers, emails, home or office addresses, photos or ID numbers. A link hub that lists a phone number was not recorded.
 - The people named are elected councillors in their public role.
-- Skip reasons are internal and name only public accounts and public roles.
+- Skip reasons are internal and name only public accounts and public roles. The skip log is kept outside the repository.
 
-## Open questions for the owner
+## Decisions (decided 29 December 2026)
 
-1. Confirm the new `self_reported` source type and the registry entries. Registry changes need the owner's confirmation, and the allowed-sources list currently excludes personal social media.
-2. Test (c) for Brett Herron: his website links to the GOOD party homepage, which features him, rather than to his party profile page. Is a party homepage that names the person enough for (c)? If not, his entry is removed.
-3. Test (b) treats the X verification badge as platform-verified. On X this badge is a paid subscription, not an identity check by itself; the name, role and party match carries the identity check. Confirm this reading.
-4. The repository is public, so the internal skip log in `private/` is visible on GitHub although it is not on the site. Say if skip logs should be kept off the repository instead.
+1. **Decided, 29 December 2026: source tier confirmed.** The `self_reported` source tier is confirmed. The owner asked for LinkedIn and other self-listed social media to be used. The proposal marker was removed, and `docs/allowed-sources.md` now says this tier is allowed only under the three verification tests.
+2. **Decided, 29 December 2026: test (c) needs a profile or people page.** Test (c) needs an official page that names the person in their role: a party, council or legislature profile or people page. A homepage that merely features someone doesn't count. Brett Herron was re-checked: his website links only to the GOOD party homepage, its donation and volunteer pages, and two GOOD-hosted PDF documents, which are not profile or people pages. The GOOD party team, candidate and other checked pages, and the Western Cape Provincial Parliament member pages, do not link to his website. No qualifying page was found, so his entry was removed. Geordin Hill-Lewis's LinkedIn entry also relied on a party homepage; no qualifying official link was found for it either, and it was removed under the same rule.
+3. **Decided, 29 December 2026: paid badges are not identity verification.** A paid X blue badge is not identity verification. Test (b) counts only identity- or affiliation-verified marks: X grey (government) or gold (organisation-affiliated) badges, and LinkedIn's verified identity badge when it is publicly visible. Geordin Hill-Lewis's X account was re-checked and has a blue badge. No qualifying link for test (a) or (c) was found, so the entry was removed. `pwatch/social.py` enforces this, with tests.
+4. **Decided, 29 December 2026: no skip logs in the public repository.** The skip log pairs people with unverified accounts. It was removed from the branch in a forward commit and is kept outside the repository. `pwatch dq`, the site build and check, and a test fail if any skip log is tracked in the repository. The skip log remains in the earlier commit `ef8c710aff658ba31624079c1a379a9749939805` on this unmerged branch; the pull request must be squash-merged, so that commit will not reach `main`.
 
 ## Verification
 
-- `uv run pytest -q`: 464 passed, 7 skipped (432 passed before this change; 32 new tests).
+- `uv run pytest -q`: 497 passed, 7 skipped (432 passed before this change; 65 new tests).
 - `uv run pwatch dq`: pass, 0 failures.
 - `uv run pwatch render --check`: exit 0.
 - `uv run pwatch site build` and `uv run pwatch site check`: pass.
 
 ## Rollback
 
-Leave the draft pull request unmerged, or revert the merge commit to pre-change SHA `a3671016abb6fc5ba81850a3abc92cfefffd33b3`. Git is the rollback.
+Leave the draft pull request unmerged, or revert the squash merge commit to pre-change SHA `a3671016abb6fc5ba81850a3abc92cfefffd33b3`. Git is the rollback.

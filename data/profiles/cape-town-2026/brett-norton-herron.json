@@ -47,111 +47,33 @@
   "ward_id": null,
   "pr_list_rank": 1,
   "positions": {
-    "value": "Member of parliament representing GOOD (as described on his personal website)",
-    "label": "Reported",
-    "source_url": "https://www.brettherron.co.za/about/",
-    "source_date": "2026-12-29",
-    "retrieved_at": "2026-12-29T04:11:35+00:00",
-    "self_reported": true,
-    "verification_test": "c",
-    "note": "Self-reported on an account the person lists themselves. The source date is the retrieval date because the account page shows no publication date."
+    "value": null,
+    "label": "Unknown",
+    "source_url": null,
+    "source_date": null,
+    "retrieved_at": null
   },
   "career": {
-    "value": "Lawyer by profession, admitted as an attorney in 1994; served in executive city office in Cape Town for almost a decade, including as Mayco Member for Community Services from 2010 and Mayoral Committee Member for Transport from 2011 (as described on his personal website)",
-    "label": "Reported",
-    "source_url": "https://www.brettherron.co.za/about/",
-    "source_date": "2026-12-29",
-    "retrieved_at": "2026-12-29T04:11:35+00:00",
-    "self_reported": true,
-    "verification_test": "c",
-    "note": "Self-reported on an account the person lists themselves. The source date is the retrieval date because the account page shows no publication date."
+    "value": null,
+    "label": "Unknown",
+    "source_url": null,
+    "source_date": null,
+    "retrieved_at": null
   },
   "education": {
-    "value": "BA and postgraduate LLB from the University of Natal (now University of KwaZulu-Natal); MSc in Cities from the London School of Economics and Political Science, 2018 to 2020 (as described on his personal website)",
-    "label": "Reported",
-    "source_url": "https://www.brettherron.co.za/about/",
-    "source_date": "2026-12-29",
-    "retrieved_at": "2026-12-29T04:11:35+00:00",
-    "self_reported": true,
-    "verification_test": "c",
-    "note": "Self-reported on an account the person lists themselves. The source date is the retrieval date because the account page shows no publication date."
+    "value": null,
+    "label": "Unknown",
+    "source_url": null,
+    "source_date": null,
+    "retrieved_at": null
   },
-  "cv": [
-    {
-      "value": "Appointed Mayco Member for Community Services, City of Cape Town",
-      "label": "Reported",
-      "source_url": "https://www.brettherron.co.za/about/",
-      "source_date": "2026-12-29",
-      "retrieved_at": "2026-12-29T04:11:35+00:00",
-      "self_reported": true,
-      "verification_test": "c",
-      "note": "Self-reported on an account the person lists themselves. The source date is the retrieval date because the account page shows no publication date.",
-      "field": "position",
-      "period": "2010"
-    },
-    {
-      "value": "Appointed Mayoral Committee Member for Transport, City of Cape Town",
-      "label": "Reported",
-      "source_url": "https://www.brettherron.co.za/about/",
-      "source_date": "2026-12-29",
-      "retrieved_at": "2026-12-29T04:11:35+00:00",
-      "self_reported": true,
-      "verification_test": "c",
-      "note": "Self-reported on an account the person lists themselves. The source date is the retrieval date because the account page shows no publication date.",
-      "field": "position",
-      "period": "2011"
-    },
-    {
-      "value": "Admitted as an attorney",
-      "label": "Reported",
-      "source_url": "https://www.brettherron.co.za/about/",
-      "source_date": "2026-12-29",
-      "retrieved_at": "2026-12-29T04:11:35+00:00",
-      "self_reported": true,
-      "verification_test": "c",
-      "note": "Self-reported on an account the person lists themselves. The source date is the retrieval date because the account page shows no publication date.",
-      "field": "career",
-      "period": "1994"
-    }
-  ],
+  "cv": [],
   "court_matters": [],
   "scandals": [],
   "unknown_fields": [
+    "career",
+    "education",
     "Council office or portfolio for the 2026–2031 term (not yet linked from an official City of Cape Town directory — not guessed)",
     "Official council contact channel (not yet linked from the City's published councillor directory)"
-  ],
-  "social_accounts": [
-    {
-      "platform": "personal_website",
-      "account_url": "https://www.brettherron.co.za/about/",
-      "display_name": "Brett Herron",
-      "verification_test": "c",
-      "platform_verified": false,
-      "matched_details": [
-        {
-          "kind": "name",
-          "detail": "The website is titled 'Brett Herron' and says 'Hi, I am Brett Herron'; matches the gazetted BRETT NORTON HERRON."
-        },
-        {
-          "kind": "party",
-          "detail": "The website presents him as GOOD Secretary-General; the gazette lists him for GOOD."
-        },
-        {
-          "kind": "municipality",
-          "detail": "The website describes his Cape Town council career and Cape Town campaign; the profile council is City of Cape Town."
-        }
-      ],
-      "evidence_url": "https://forgood.org.za/",
-      "evidence_note": "The website links to the GOOD party site https://forgood.org.za/, whose homepage features 'Brett Herron: A Public Record, 2009 - 2026' and whose 'Who is GOOD' page lists Brett Herron as Secretary General. The homepage link is accepted as the account linking back to an official party page that lists the person; see the open question in the change record.",
-      "retrieved_at": "2026-12-29T04:11:35+00:00"
-    }
-  ],
-  "identity_match": {
-    "matched_details": [
-      "Name: 'Brett Herron' on the personal website matches the gazetted BRETT NORTON HERRON (no other HERRON in the Cape Town roster).",
-      "Party: the website presents him as GOOD Secretary-General; the gazette lists him for GOOD.",
-      "Municipality: the website describes his service on the Cape Town council; the profile council is City of Cape Town."
-    ],
-    "note": "Self-listed personal website accepted under CHG-PW-053 by test c."
-  }
+  ]
 }

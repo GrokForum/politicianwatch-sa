@@ -208,7 +208,7 @@ def profile_body(p: dict[str, Any]) -> str:
         out += [
             f'<h2>Self-listed accounts (verified 1:1)</h2>',
             f'<p class="note">Accounts the person lists themselves, accepted only when linked from an official source, '
-            'platform-verified with matching name, role and municipality, ward or party, or linking to an official page that lists the person. '
+            'verified by an identity or affiliation badge with matching name, role and municipality, ward or party, or linking to an official profile or people page that names the person in their role. '
             'Facts taken from them are labelled Reported and marked self-reported.</p>',
             f'<ul class="note" data-social-accounts="{len(accounts)}">',
         ]
