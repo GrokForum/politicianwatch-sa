@@ -215,6 +215,8 @@ def test_privacy_page_describes_site_wide_goatcounter_pixel(built: Path) -> None
     html = (built / "privacy" / "index.html").read_text(encoding="utf-8")
     assert "no analytics" not in html
     assert "This site uses the GoatCounter visitor counter on every page." in html
+    assert "one self-hosted script that only shows how fresh the page is; it makes no network calls and sets no cookies or storage; the date shows without it." in html
+    assert "without it.." not in html
     assert "no cookies" in html
     assert "[legal wording unverified]" not in html
     assert f"mailto:{PRIVACY_EMAIL}" in html
