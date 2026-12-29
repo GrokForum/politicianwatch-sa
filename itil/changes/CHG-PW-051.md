@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Requested by / date (SAST) | Owner's build GO (29 December 2026, 02:12 SAST) for the next PoliticianWatch SA roadmap milestone: the eThekwini (ETH, KZN) 2026 councillor roster. Named change per metro. |
+| Requested by / date (SAST) | Owner's build GO (29 December 2026, 02:12 SAST) for the next roadmap milestone of this site: the eThekwini (ETH, KZN) 2026 councillor roster. Named change per metro. |
 | Type | Normal-low (data addition on the existing multi-metro pipeline: eThekwini Municipality 2026 councillor roster and 223 gazette-only draft profiles, tests) |
 | Environment | DEV. Draft pull request only. No merge, publish, or deploy without the owner's named GO on the exact head. |
 | Branch | `rfc/CHG-PW-051-ethekwini-roster` from `origin/main` `4014fcfe56b6f5ec673c7387fcf71ffa50762f1e` |
