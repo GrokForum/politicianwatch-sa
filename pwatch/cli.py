@@ -88,6 +88,17 @@ def cmd_dq(args: argparse.Namespace) -> int:
             "warnings": result.get("warnings", []) + cv_result.get("warnings", []) + coalition_warnings(coal_doc) + scorecard_warnings(score_doc, coal_doc),
             "as_of": result["as_of"],
         }
+    from pwatch.internal_names import check_data
+
+    extra = [
+        Path(v)
+        for v in (args.profiles, args.profiles_dir, args.coalitions, args.scorecard)
+        if v
+    ]
+    name_fails = check_data(extra)
+    if name_fails:
+        failures = result["failures"] + name_fails
+        result = {**result, "status": "fail", "failures": failures, "failure_count": len(failures)}
     print(json.dumps(result, indent=2))
     return exit_code(result)
 
@@ -133,11 +144,12 @@ def cmd_site_build(args: argparse.Namespace) -> int:
     from pwatch.coalitions import load_coalitions
 
     coalitions = load_coalitions(Path(args.coalitions) if args.coalitions else None)
+    from pwatch.internal_names import InternalNamesError
     from pwatch.updates import UpdatesError
 
     try:
         manifest = build_site(out, profiles=profiles, commit=args.commit, coalitions=coalitions)
-    except UpdatesError as exc:
+    except (UpdatesError, InternalNamesError) as exc:
         print(json.dumps({"status": "fail", "failures": [str(exc)]}, indent=2))
         return 2
     from pwatch.withheld import check_tree_for_withheld_urls, check_withheld_register_for_profiles
