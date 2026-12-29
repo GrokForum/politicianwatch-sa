@@ -92,7 +92,7 @@ def test_missing_or_empty_registry_fails_closed(monkeypatch: pytest.MonkeyPatch,
     assert fails and any("source registry" in f for f in fails)
 
 
-@pytest.mark.parametrize("url", ["http://[invalid", "https://news24.com:bad/x", "https://user:pass@news24.com/x"])
+@pytest.mark.parametrize("url", ["http://[invalid", "https://news24.com:bad/x", "https://fake-user:fake-pass@example.test/x"])
 def test_malformed_urls_fail_without_raising(url: str) -> None:
     doc = _week()
     doc["items"][0]["sources"][0]["url"] = url
