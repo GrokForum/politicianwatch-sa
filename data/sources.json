@@ -1,5 +1,5 @@
 {
-  "_about": "Source registry: domain -> tier. Tiers: '1' primary (can support Confirmed); '2' mainstream SA news and reference works (Reported); '3' smaller and independent voices (Reported only; never the sole source for an adverse item or an identity link); 'party' party statements (Reported only); 'link_only' (never fetched or reused); 'not_allowed'. A domain matches itself and its subdomains. Human-readable list: docs/allowed-sources.md. Changes need the owner's confirmation.",
+  "_about": "Source registry: domain -> tier. Tiers: '1' primary (can support Confirmed); '2' mainstream SA news and reference works (Reported); '3' smaller and independent voices (Reported only; never the sole source for an adverse item or an identity link); 'party' party statements (Reported only); 'self_reported' accounts the person lists themselves (CHG-PW-053, Reported only, verified 1:1 accounts only); 'link_only' (never fetched or reused); 'not_allowed'. A domain matches itself and its subdomains. Human-readable list: docs/allowed-sources.md. Changes need the owner's confirmation.",
   "sources": [
     {
       "domain": "elections.org.za",
@@ -545,6 +545,41 @@
       "outlet": "Rand Desk",
       "tier": "3",
       "verified": "2026-11-17"
+    },
+    {
+      "domain": "linkedin.com",
+      "outlet": "LinkedIn public profiles (self-listed)",
+      "tier": "self_reported",
+      "verified": "2026-12-29",
+      "note": "CHG-PW-053 proposed source type 'self_reported': an account the person lists themselves, citable only for that person's own positions, career and education, only after verification test a, b or c, and always labelled Reported and marked self-reported. Never for adverse items. Proposed in the draft pull request; registry changes need the owner's confirmation."
+    },
+    {
+      "domain": "x.com",
+      "outlet": "X public profiles (self-listed)",
+      "tier": "self_reported",
+      "verified": "2026-12-29",
+      "note": "CHG-PW-053 proposed source type 'self_reported': an account the person lists themselves, citable only for that person's own positions, career and education, only after verification test a, b or c, and always labelled Reported and marked self-reported. Never for adverse items. Proposed in the draft pull request; registry changes need the owner's confirmation."
+    },
+    {
+      "domain": "twitter.com",
+      "outlet": "Twitter/X public profiles (self-listed)",
+      "tier": "self_reported",
+      "verified": "2026-12-29",
+      "note": "CHG-PW-053 proposed source type 'self_reported': an account the person lists themselves, citable only for that person's own positions, career and education, only after verification test a, b or c, and always labelled Reported and marked self-reported. Never for adverse items. Proposed in the draft pull request; registry changes need the owner's confirmation."
+    },
+    {
+      "domain": "facebook.com",
+      "outlet": "Facebook public pages (self-listed)",
+      "tier": "self_reported",
+      "verified": "2026-12-29",
+      "note": "CHG-PW-053 proposed source type 'self_reported': an account the person lists themselves, citable only for that person's own positions, career and education, only after verification test a, b or c, and always labelled Reported and marked self-reported. Never for adverse items. Proposed in the draft pull request; registry changes need the owner's confirmation."
+    },
+    {
+      "domain": "brettherron.co.za",
+      "outlet": "Brett Herron personal website (self-listed)",
+      "tier": "self_reported",
+      "verified": "2026-12-29",
+      "note": "Personal website registered individually, not as a class. CHG-PW-053 proposed source type 'self_reported': an account the person lists themselves, citable only for that person's own positions, career and education, only after verification test a, b or c, and always labelled Reported and marked self-reported. Never for adverse items. Proposed in the draft pull request; registry changes need the owner's confirmation."
     }
   ]
 }

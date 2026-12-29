@@ -1,0 +1,319 @@
+"""Self-listed social and personal-website accounts (CHG-PW-053).
+
+A profile may record accounts that the person lists themselves (LinkedIn, X, Facebook,
+personal websites) and public-role facts taken from those accounts. An account is accepted
+only when one of three verification tests holds:
+
+- "a": an official source (municipality or council, party, Parliament or legislature, IEC)
+  links to the account;
+- "b": the platform shows the account as verified, and the account's name, role and
+  municipality, ward or party match the profile;
+- "c": the account links to an official page that lists the person.
+
+Facts from an accepted account are labelled Reported and marked self_reported. The gate
+fails closed: a social claim without an accepted account, a verification test, a retrieved
+date and the Reported label fails `pwatch dq` and the site check.
+
+Skip reasons for accounts that were not accepted are kept in
+private/social-profile-skips-*.json and are never rendered.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+from typing import Any
+from urllib.parse import urlparse
+
+from pwatch.schema import iter_facts
+from pwatch.settings import REPO_ROOT as ROOT
+from pwatch.sources import host_of, tier_of
+
+SELF_REPORTED_TIER = "self_reported"
+VERIFICATION_TESTS = ("a", "b", "c")
+PLATFORMS = ("linkedin", "x", "facebook", "instagram", "threads", "tiktok", "youtube", "personal_website")
+MATCH_KINDS = ("name", "role", "municipality", "ward", "party")
+SOCIAL_FACT_KEYS = ("positions", "career", "education")
+SOCIAL_CV_FIELDS = ("position", "career", "education")
+PRIVATE_DIR = ROOT / "private"
+
+# Official sources for tests (a) and (c): municipality/council, party, Parliament and
+# provincial legislatures, IEC. Matched on the host or a subdomain of it.
+OFFICIAL_HOSTS = (
+    "gov.za",
+    "elections.org.za",
+    "parliament.gov.za",
+    "da.org.za",
+    "dagauteng.org.za",
+    "actionsa.org.za",
+    "anc1912.org.za",
+    "effonline.org",
+    "forgood.org.za",
+    "vfplus.org.za",
+    "aljama.co.za",
+    "ifp.org.za",
+    "acdp.org.za",
+    "pa.org.za",
+)
+
+TEST_TEXT = {
+    "a": "linked from an official source",
+    "b": "platform-verified, and name, role and municipality, ward or party match",
+    "c": "the account links to an official page that lists the person",
+}
+
+_EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+_PHONE_RE = re.compile(r"(?:\+27|\b0)[\s-]?\d{2}[\s-]?\d{3}[\s-]?\d{4}\b")
+_ID_RE = re.compile(r"\b\d{13}\b")
+_PRIVATE_WORDS_RE = re.compile(
+    r"\b(husband|wife|spouse|married|father of|mother of|son of|daughter of|children|home address|cellphone|mobile number)\b",
+    re.I,
+)
+
+
+def _https(url: Any) -> bool:
+    if not isinstance(url, str) or " " in url:
+        return False
+    u = urlparse(url)
+    return u.scheme == "https" and bool(u.netloc)
+
+
+def is_official_url(url: Any) -> bool:
+    if not _https(url):
+        return False
+    host = host_of(url)
+    return any(host == h or host.endswith("." + h) for h in OFFICIAL_HOSTS)
+
+
+def is_self_reported_source(url: Any) -> bool:
+    return isinstance(url, str) and tier_of(url) == SELF_REPORTED_TIER
+
+
+def _norm_url(url: Any) -> str:
+    return str(url or "").strip().rstrip("/")
+
+
+def check_social_accounts(profile: dict[str, Any], locator: str) -> tuple[list[str], dict[str, dict[str, Any]]]:
+    """Validate profile['social_accounts']; return failures and accepted accounts by URL."""
+    failures: list[str] = []
+    accepted: dict[str, dict[str, Any]] = {}
+    accounts = profile.get("social_accounts")
+    if accounts is None:
+        return failures, accepted
+    if not isinstance(accounts, list):
+        return [f"{locator}.social_accounts: must be a list"], accepted
+    for i, acc in enumerate(accounts):
+        loc = f"{locator}.social_accounts[{i}]"
+        if not isinstance(acc, dict):
+            failures.append(f"{loc}: must be an object")
+            continue
+        url = acc.get("account_url")
+        if not _https(url):
+            failures.append(f"{loc}: account_url must be an https URL")
+        elif not is_self_reported_source(url):
+            failures.append(f"{loc}: account_url {url} is not a registered self_reported source in data/sources.json")
+        if acc.get("platform") not in PLATFORMS:
+            failures.append(f"{loc}: platform must be one of {PLATFORMS}")
+        if not str(acc.get("display_name") or "").strip():
+            failures.append(f"{loc}: display_name is required")
+        test = acc.get("verification_test")
+        if test not in VERIFICATION_TESTS:
+            failures.append(f"{loc}: verification_test must be one of {VERIFICATION_TESTS}")
+        if not acc.get("retrieved_at"):
+            failures.append(f"{loc}: retrieved_at is required")
+        matches = acc.get("matched_details")
+        kinds = set()
+        if not isinstance(matches, list) or not matches:
+            failures.append(f"{loc}: matched_details must be a non-empty list")
+        else:
+            for m in matches:
+                if not isinstance(m, dict) or m.get("kind") not in MATCH_KINDS or not str(m.get("detail") or "").strip():
+                    failures.append(f"{loc}: each matched detail needs kind in {MATCH_KINDS} and a detail")
+                else:
+                    kinds.add(m["kind"])
+        if "name" not in kinds:
+            failures.append(f"{loc}: matched_details must include a name match")
+        if test == "b":
+            if acc.get("platform_verified") is not True:
+                failures.append(f"{loc}: test b needs platform_verified: true")
+            if "role" not in kinds or not kinds & {"municipality", "ward", "party"}:
+                failures.append(f"{loc}: test b needs name, role and municipality, ward or party matches")
+        if test in ("a", "c"):
+            ev = acc.get("evidence_url")
+            if not is_official_url(ev):
+                failures.append(f"{loc}: test {test} needs evidence_url on an official source")
+            if not str(acc.get("evidence_note") or "").strip():
+                failures.append(f"{loc}: test {test} needs evidence_note")
+        key = _norm_url(url)
+        if key in accepted:
+            failures.append(f"{loc}: duplicate account_url {url}")
+        accepted[key] = acc
+    return failures, accepted
+
+
+def _social_facts(profile: dict[str, Any]) -> list[tuple[str, dict[str, Any]]]:
+    out = []
+    for loc, f in iter_facts(profile):
+        if not isinstance(f, dict):
+            continue
+        if f.get("self_reported") is True or is_self_reported_source(f.get("source_url")):
+            out.append((loc, f))
+        for j, a in enumerate(f.get("also_sourced") or []):
+            if isinstance(a, dict) and is_self_reported_source(a.get("source_url")):
+                out.append((f"{loc}.also_sourced[{j}]", a))
+    return out
+
+
+def check_social_profile(profile: dict[str, Any], locator: str = "profile") -> list[str]:
+    """Gate for self-listed accounts and the claims taken from them."""
+    if not isinstance(profile, dict):
+        return []
+    failures, accepted = check_social_accounts(profile, locator)
+    name = (profile.get("name") or {}).get("value") if isinstance(profile.get("name"), dict) else None
+    loc0 = f"{locator}({name})" if name else locator
+    failures = [f.replace(locator, loc0, 1) for f in failures]
+    social = _social_facts(profile)
+    used: set[str] = set()
+    for loc, f in social:
+        where = f"{loc0}.{loc}"
+        if loc.startswith(("court_matters", "scandals")):
+            failures.append(f"{where}: a self-reported social source cannot support an adverse item")
+            continue
+        if ".also_sourced[" in loc:
+            failures.append(f"{where}: a self-reported social source cannot be an extra source")
+            continue
+        base = loc.split("[")[0]
+        if base in SOCIAL_FACT_KEYS:
+            pass
+        elif base == "cv":
+            if f.get("field") not in SOCIAL_CV_FIELDS:
+                failures.append(f"{where}: self-reported CV items must be position, career or education")
+        else:
+            failures.append(f"{where}: self-reported social sources are allowed only on positions, career, education and CV items")
+            continue
+        if f.get("self_reported") is not True:
+            failures.append(f"{where}: a claim citing a self_reported source must set self_reported: true")
+        if f.get("label") != "Reported":
+            failures.append(f"{where}: self-reported claim must be labelled Reported, got {f.get('label')!r}")
+        url = f.get("source_url")
+        if not _https(url):
+            failures.append(f"{where}: self-reported claim needs an https account URL")
+        elif not is_self_reported_source(url):
+            failures.append(f"{where}: source_url {url} is not a registered self_reported source")
+        if not f.get("retrieved_at"):
+            failures.append(f"{where}: self-reported claim is missing retrieved_at")
+        test = f.get("verification_test")
+        if test not in VERIFICATION_TESTS:
+            failures.append(f"{where}: self-reported claim needs verification_test in {VERIFICATION_TESTS}")
+        acc = accepted.get(_norm_url(url))
+        if acc is None:
+            failures.append(f"{where}: account {url} is not an accepted account in social_accounts")
+        else:
+            used.add(_norm_url(url))
+            if test in VERIFICATION_TESTS and acc.get("verification_test") != test:
+                failures.append(
+                    f"{where}: verification_test {test!r} differs from the account record {acc.get('verification_test')!r}"
+                )
+        value = f.get("value")
+        if isinstance(value, str):
+            for rx, what in ((_EMAIL_RE, "an email address"), (_PHONE_RE, "a phone number"), (_ID_RE, "an ID-number-like value"), (_PRIVATE_WORDS_RE, "private or family wording")):
+                if rx.search(value):
+                    failures.append(f"{where}: self-reported value contains {what}; only public-role facts are stored")
+    if social:
+        im = profile.get("identity_match")
+        details = im.get("matched_details") if isinstance(im, dict) else None
+        if not isinstance(details, list) or len([d for d in details if str(d).strip()]) < 2:
+            failures.append(f"{loc0}: self-reported social claims need identity_match with at least two details")
+    for key, acc in accepted.items():
+        if key not in used:
+            failures.append(f"{loc0}: accepted account {acc.get('account_url')} has no self-reported claim")
+    return failures
+
+
+def load_skip_logs(private_dir: Path = PRIVATE_DIR) -> list[tuple[Path, Any]]:
+    out = []
+    for p in sorted(Path(private_dir).glob("social-profile-skips-*.json")):
+        try:
+            out.append((p, json.loads(p.read_text(encoding="utf-8"))))
+        except (OSError, ValueError) as exc:
+            out.append((p, exc))
+    return out
+
+
+def check_skip_logs(profiles: list[dict[str, Any]], private_dir: Path = PRIVATE_DIR) -> list[str]:
+    """Internal skip logs: well formed, every attempted person has an outcome, none accepted-and-skipped."""
+    failures: list[str] = []
+    by_slug = {p.get("slug"): p for p in profiles if isinstance(p, dict)}
+    for path, doc in load_skip_logs(private_dir):
+        loc = f"private/{path.name}"
+        if isinstance(doc, Exception):
+            failures.append(f"{loc}: unreadable ({doc.__class__.__name__})")
+            continue
+        rows = doc.get("attempts") if isinstance(doc, dict) else None
+        if not isinstance(rows, list):
+            failures.append(f"{loc}: attempts must be a list")
+            continue
+        for i, row in enumerate(rows):
+            rloc = f"{loc}.attempts[{i}]"
+            if not isinstance(row, dict):
+                failures.append(f"{rloc}: must be an object")
+                continue
+            slug = row.get("slug")
+            if slug not in by_slug:
+                failures.append(f"{rloc}: unknown profile slug {slug!r}")
+                continue
+            outcome = row.get("outcome")
+            if outcome not in ("accepted", "skipped"):
+                failures.append(f"{rloc}: outcome must be accepted or skipped")
+            if outcome == "skipped" and not str(row.get("skip_reason") or "").strip():
+                failures.append(f"{rloc}: skipped attempt needs a skip_reason")
+            if outcome == "skipped" and row.get("skip_code") not in SKIP_CODES:
+                failures.append(f"{rloc}: skip_code must be one of {tuple(SKIP_CODES)}")
+            has_accounts = bool(by_slug[slug].get("social_accounts"))
+            if outcome == "accepted" and not has_accounts:
+                failures.append(f"{rloc}: accepted but profile {slug} has no social_accounts")
+            if outcome == "skipped" and has_accounts:
+                failures.append(f"{rloc}: skipped but profile {slug} has social_accounts")
+    return failures
+
+
+SKIP_CODES = (
+    "no_account_found",
+    "not_verified_no_official_link",
+    "different_person",
+    "role_mismatch",
+    "duplicate_or_ambiguous",
+    "not_publicly_readable",
+)
+
+
+def check_site_social(out: Path, profiles: list[tuple[Path, dict[str, Any]]], private_dir: Path = PRIVATE_DIR) -> list[str]:
+    """Site check: every rendered self-reported claim shows its marker and verification test,
+    and no internal skip log or skip reason appears in the built site."""
+    fails: list[str] = []
+    for _, p in profiles:
+        accounts = p.get("social_accounts") or []
+        claims = [(loc, f) for loc, f in _social_facts(p) if ".also_sourced[" not in loc]
+        if not accounts and not claims:
+            continue
+        page = Path(out) / "profiles" / str(p.get("slug")) / "index.html"
+        if not page.is_file():
+            page = Path(out) / "profiles" / f"{p.get('slug')}.html"
+        if not page.is_file():
+            fails.append(f"profiles/{p.get('slug')}: page missing for social check")
+            continue
+        html = page.read_text(encoding="utf-8")
+        for loc, f in claims:
+            marker = f'data-self-reported="{f.get("verification_test")}"'
+            if marker not in html:
+                fails.append(f"profiles/{p.get('slug')}: self-reported claim {loc} does not show its self-reported marker and verification test")
+        if accounts and 'data-social-accounts="' not in html:
+            fails.append(f"profiles/{p.get('slug')}: accepted accounts are not listed on the page")
+    for path, _ in load_skip_logs(private_dir):
+        if list(Path(out).rglob(path.name)):
+            fails.append(f"site output contains internal skip log {path.name}")
+    for p in Path(out).rglob("*"):
+        if p.is_file() and "social-profile-skips" in p.name:
+            fails.append(f"site output contains internal skip log {p.name}")
+    return fails

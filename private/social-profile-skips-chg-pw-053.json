@@ -1,0 +1,186 @@
+{
+  "change": "CHG-PW-053",
+  "pilot": "City of Cape Town councillors, 2026 roster",
+  "internal": "Internal record. Not rendered and not copied into a site build.",
+  "method": "Public pages only; no login. An account is accepted only by test a, b or c.",
+  "attempts": [
+    {
+      "slug": "geordin-gwyn-hill-lewis",
+      "outcome": "accepted",
+      "note": "Accepted: X @geordinhl by test b; LinkedIn /in/geordin-hill-lewis-98a42a231 by test c. Second LinkedIn profile /in/geordin-hill-lewis-83757222 not used (1 connection, no official link)."
+    },
+    {
+      "slug": "xanthea-tyrrell-limberg",
+      "outcome": "skipped",
+      "skip_code": "not_verified_no_official_link",
+      "skip_reason": "X @XantheaLimberg found, not platform-verified, bio shows an earlier role; Facebook page found, no verification shown. Neither linked from or to an official page listing her. Former X handle @EnergyMayco_CT returns 404."
+    },
+    {
+      "slug": "felicity-anne-purchase",
+      "outcome": "skipped",
+      "skip_code": "not_verified_no_official_link",
+      "skip_reason": "LinkedIn /in/felicity-purchase-21a93819 found (City of Cape Town), no verification shown, only website link is a YouTube video; no official page links it."
+    },
+    {
+      "slug": "edwin-peter-andrews",
+      "outcome": "skipped",
+      "skip_code": "not_verified_no_official_link",
+      "skip_reason": "X @AndrewsEddie and LinkedIn /in/eddie-andrews-852311301 found, not platform-verified. His link hub links a City planning page that does not list him."
+    },
+    {
+      "slug": "angus-patrick-mckenzie",
+      "outcome": "skipped",
+      "skip_code": "not_verified_no_official_link",
+      "skip_reason": "LinkedIn /in/angus-mckenzie-12a70510 and X @angusmck found, not platform-verified, no official link either way."
+    },
+    {
+      "slug": "carl-joshua-pophaim",
+      "outcome": "skipped",
+      "skip_code": "not_verified_no_official_link",
+      "skip_reason": "LinkedIn /in/carl-joshua-pophaim-75b803305 and X @CarlPophaim_ZA found, not platform-verified, no website link to an official page."
+    },
+    {
+      "slug": "francine-higham",
+      "outcome": "skipped",
+      "skip_code": "not_verified_no_official_link",
+      "skip_reason": "X @FrancineHigham found, bio matches role and ward 77, but not platform-verified; DA ward page does not link it."
+    },
+    {
+      "slug": "gabriel-grant-twigg",
+      "outcome": "skipped",
+      "skip_code": "not_verified_no_official_link",
+      "skip_reason": "X @GrantTwigg found, bio matches role and ward 7, but not platform-verified, no official link either way."
+    },
+    {
+      "slug": "james-vos",
+      "outcome": "skipped",
+      "skip_code": "not_verified_no_official_link",
+      "skip_reason": "X @VosJames found, bio matches role, but not platform-verified, no official link. LinkedIn results named James Vos were other people (Australia, USA)."
+    },
+    {
+      "slug": "jean-pierre-smith",
+      "outcome": "skipped",
+      "skip_code": "not_verified_no_official_link",
+      "skip_reason": "Facebook page facebook.com/jp4safety found, describes the alderman's activity, no verification shown, no official link. LinkedIn /in/jean-pierre-smith-092ba7a3 is a different person (Pretoria engineer)."
+    },
+    {
+      "slug": "mikhail-manuel",
+      "outcome": "skipped",
+      "skip_code": "not_verified_no_official_link",
+      "skip_reason": "LinkedIn /in/mikhailmanuel5, X @MikhailManuelCT and Facebook page found; none platform-verified, no official link either way."
+    },
+    {
+      "slug": "roberto-miguel-quintas",
+      "outcome": "skipped",
+      "skip_code": "not_verified_no_official_link",
+      "skip_reason": "X @RobQuintas found, not platform-verified, no official link. City of Cape Town X posts name him but do not tag or link his account."
+    },
+    {
+      "slug": "theresa-audry-uys",
+      "outcome": "skipped",
+      "skip_code": "no_account_found",
+      "skip_reason": "No self-listed account found in public search; X @theresauys has no bio and 3 followers, not identifiable as her."
+    },
+    {
+      "slug": "brett-norton-herron",
+      "outcome": "accepted",
+      "note": "Accepted: personal website brettherron.co.za by test c. X @brettherron is platform-verified but its bio says Member of Parliament and does not state the councillor role, so test b not met; not used."
+    },
+    {
+      "slug": "ayesha-mahatey",
+      "outcome": "skipped",
+      "skip_code": "not_verified_no_official_link",
+      "skip_reason": "Link hub and Facebook/Instagram pages found; no platform verification shown, no official link either way."
+    },
+    {
+      "slug": "grant-christopher-ronald-haskin",
+      "outcome": "skipped",
+      "skip_code": "not_verified_no_official_link",
+      "skip_reason": "X @GrantHaskin found, not platform-verified, bio does not state a council role."
+    },
+    {
+      "slug": "ferlon-charles-christians",
+      "outcome": "skipped",
+      "skip_code": "no_account_found",
+      "skip_reason": "No self-listed account found in public search."
+    },
+    {
+      "slug": "shane-luandrua-christie",
+      "outcome": "skipped",
+      "skip_code": "not_verified_no_official_link",
+      "skip_reason": "X @SchristieEsau found, not platform-verified, bio does not identify a councillor role."
+    },
+    {
+      "slug": "tessa-louisa-jacobs",
+      "outcome": "skipped",
+      "skip_code": "no_account_found",
+      "skip_reason": "No self-listed account found in public search."
+    },
+    {
+      "slug": "bongani-ngcombolo",
+      "outcome": "skipped",
+      "skip_code": "no_account_found",
+      "skip_reason": "No self-listed account found in public search."
+    },
+    {
+      "slug": "ayanda-tetani",
+      "outcome": "skipped",
+      "skip_code": "no_account_found",
+      "skip_reason": "No self-listed account found in public search."
+    },
+    {
+      "slug": "bongeka-sigonyela",
+      "outcome": "skipped",
+      "skip_code": "no_account_found",
+      "skip_reason": "No self-listed account found in public search."
+    },
+    {
+      "slug": "carin-antoinette-brynard",
+      "outcome": "skipped",
+      "skip_code": "not_verified_no_official_link",
+      "skip_reason": "LinkedIn /in/carin-brynard-a41221a4 found, no verification shown, no official link; FF Plus candidate page does not link it."
+    },
+    {
+      "slug": "achmad-hendricks",
+      "outcome": "skipped",
+      "skip_code": "no_account_found",
+      "skip_reason": "No self-listed account found; Al Jama-ah candidate page does not link one."
+    },
+    {
+      "slug": "randall-selwyn-witbooi",
+      "outcome": "skipped",
+      "skip_code": "no_account_found",
+      "skip_reason": "No self-listed account found in public search."
+    },
+    {
+      "slug": "ellen-pakkies",
+      "outcome": "skipped",
+      "skip_code": "no_account_found",
+      "skip_reason": "No self-listed account found in public search."
+    },
+    {
+      "slug": "yagyah-adams",
+      "outcome": "skipped",
+      "skip_code": "no_account_found",
+      "skip_reason": "No self-listed account found in public search."
+    },
+    {
+      "slug": "jack-lawrence-miller",
+      "outcome": "skipped",
+      "skip_code": "no_account_found",
+      "skip_reason": "No self-listed account found in public search."
+    },
+    {
+      "slug": "beverley-van-reenen",
+      "outcome": "skipped",
+      "skip_code": "not_verified_no_official_link",
+      "skip_reason": "Facebook page facebook.com/CllrvanReenenMMC found, states ward 25 councillor, no verification shown, no official link either way."
+    },
+    {
+      "slug": "zahid-ahmed-badroodien",
+      "outcome": "skipped",
+      "skip_code": "not_verified_no_official_link",
+      "skip_reason": "LinkedIn /in/dr-zahid-badroodien-61384a286, X @ZahidBadroodien and Facebook page found; X not platform-verified; X bio names a Water and Sanitation mayoral committee role that the City's current committee list does not give him. No official link either way."
+    }
+  ]
+}

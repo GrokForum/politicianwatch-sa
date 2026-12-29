@@ -73,6 +73,9 @@ def cmd_dq(args: argparse.Namespace) -> int:
         updates_fails = check_updates()
         updates_sum = updates_summary(weeks_newest_first(load_updates()[0]))
         coal_fails = coal_fails + updates_fails
+        from pwatch.social import check_skip_logs
+
+        coal_fails = coal_fails + check_skip_logs([d for _, d in docs])
         result = {
             "status": "pass" if result["status"] == "pass" and cv_result["status"] == "pass" and not coal_fails else "fail",
             "profiles": result["profiles"],

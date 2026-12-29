@@ -193,3 +193,24 @@ The owner approved the official SABC News YouTube channel, not YouTube as a whol
 | Polity (DA statement on Mangaung committee) | https://www.polity.org.za/article/da-demands-answers-on-mangaungs-mayoral-committee-2026-12-04 | 200 | 2 | Party statement, 4 December 2026; does not name committee members. |
 | SABC News (YouTube), Mangaung speaker election | https://www.youtube.com/watch?v=RBB4Q9XOcA4 | 200 (oEmbed and a reader fetch of the watch page); `pwatch fetch-source` received HTTP 429 | 2 | Official SABC News channel (@sabcdigitalnews / UC8yH-uI81UUtEMDsowQyx1g). Title: "ANC councillor Paseka Choue is elected Speaker of the Mangaung Metro municipality." Published 27 November 2026. Video id recorded in the registry after this confirmation. retrieved_at 6 December 2026, 13:33 SAST (Africa/Johannesburg). |
 
+
+## Proposed: self-listed accounts (CHG-PW-053) — owner to confirm
+
+The owner asked on 29 December 2026 whether LinkedIn and other social media where representatives list themselves could fill the Positions, Career, Education and CV gaps, but only for verifiable 1:1 person-to-account matches. Until now the "Not allowed" section above excluded personal social media and professional-network profiles. CHG-PW-053 proposes a narrow new source type, `self_reported`, in `data/sources.json`. It is proposed in a draft pull request and is not confirmed until the owner gives a GO on that head.
+
+| Source | Domain | Tier |
+|---|---|---|
+| LinkedIn public profiles | linkedin.com | self_reported |
+| X public profiles | x.com, twitter.com | self_reported |
+| Facebook public pages | facebook.com | self_reported |
+| Personal website, registered one by one | brettherron.co.za | self_reported |
+
+Rules for this source type:
+
+1. An account is accepted only if at least one test holds: (a) an official source (municipality or council, party, Parliament or legislature, IEC) links to the account; (b) the platform shows the account as verified and its name, role and municipality, ward or party match the profile; (c) the account links to an official page that lists the person. The account name must match the person in every case.
+2. The accepted account records the test, the account URL, the matched details, the official evidence page for tests a and c, and the retrieved date.
+3. Facts from an accepted account are labelled Reported and marked "self-reported". They never raise a label above Reported.
+4. Only positions, career and education are taken. No family, home address, phone, personal email, photos or non-role personal life.
+5. A self-reported source never supports an adverse item, a seat field or an identity field.
+6. Accounts that are not accepted are skipped, and the skip reason is kept in an internal record that is not published.
+7. Public pages only: no login, no undocumented APIs. If a page cannot be read publicly, the account is skipped.

@@ -91,6 +91,14 @@ def _source_html(f: dict[str, Any]) -> str:
     note = ""
     if f.get(PI_SOURCE_APPROVAL_FIELD) and f.get("note"):
         note = f' <span class="src-note">{escape(str(f["note"]))}</span>'
+    if f.get("self_reported") is True:
+        from pwatch.social import TEST_TEXT
+
+        test = str(f.get("verification_test"))
+        note += (
+            f' <span class="src-note self-reported" data-self-reported="{escape(test)}">Self-reported by the person on their own account; '
+            f"account verification test ({escape(test)}): {escape(TEST_TEXT.get(test, 'unknown test'))}</span>"
+        )
     return '<span class="src">Source: ' + "; ".join(parts) + "</span>" + note
 
 
@@ -192,6 +200,31 @@ def profile_body(p: dict[str, Any]) -> str:
     if unknown:
         out += ["<h2>Not yet known</h2>", '<ul class="claims">']
         out += [claim(f"unknown[{i}]", str(u), {"label": "Unknown", "value": None}) for i, u in enumerate(unknown)]
+        out.append("</ul>")
+    accounts = p.get("social_accounts") or []
+    if accounts:
+        from pwatch.social import TEST_TEXT
+
+        out += [
+            f'<h2>Self-listed accounts (verified 1:1)</h2>',
+            f'<p class="note">Accounts the person lists themselves, accepted only when linked from an official source, '
+            'platform-verified with matching name, role and municipality, ward or party, or linking to an official page that lists the person. '
+            'Facts taken from them are labelled Reported and marked self-reported.</p>',
+            f'<ul class="note" data-social-accounts="{len(accounts)}">',
+        ]
+        for a in accounts:
+            test = str(a.get("verification_test"))
+            url = _safe_url(a.get("account_url"))
+            name = escape(str(a.get("display_name")))
+            link = f'<a href="{escape(url)}" rel="noopener noreferrer">{name}</a>' if url else name
+            ev = ""
+            ev_url = _safe_url(a.get("evidence_url"))
+            if ev_url:
+                ev = f'; evidence: <a href="{escape(ev_url)}" rel="noopener noreferrer">{escape(urlparse(ev_url).netloc.removeprefix("www."))}</a>'
+            out.append(
+                f'<li data-verification-test="{escape(test)}">{escape(str(a.get("platform")))}: {link} — verification test ({escape(test)}): '
+                f"{escape(TEST_TEXT.get(test, 'unknown test'))}{ev}; retrieved {escape(str(a.get('retrieved_at')))}</li>"
+            )
         out.append("</ul>")
     im = p.get("identity_match") or {}
     if im:

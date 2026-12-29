@@ -223,6 +223,11 @@ def _src(f: dict[str, Any]) -> str:
         out += f"; also [source]({a.get('source_url')}), {a.get('source_date')}"
     if f.get(PI_SOURCE_APPROVAL_FIELD) and f.get("note"):
         out += f" — {f['note']}"
+    if f.get("self_reported") is True:
+        from pwatch.social import TEST_TEXT
+
+        test = f.get("verification_test")
+        out += f" — self-reported; account verification test ({test}): {TEST_TEXT.get(test, 'unknown test')}"
     return out
 
 
@@ -294,6 +299,18 @@ def render_markdown(profile: dict[str, Any]) -> str:
     if unknown:
         lines += ["", "## Not yet known (placeholders)", ""]
         lines += [f"- {u}: {UNKNOWN_PLACEHOLDER}" for u in unknown]
+    accounts = profile.get("social_accounts") or []
+    if accounts:
+        from pwatch.social import TEST_TEXT
+
+        lines += ["", "## Self-listed accounts (verified 1:1)", ""]
+        for a in accounts:
+            test = a.get("verification_test")
+            ev = f"; evidence: [source]({a['evidence_url']})" if a.get("evidence_url") else ""
+            lines.append(
+                f"- {a.get('platform')}: [{a.get('display_name')}]({a.get('account_url')}) — verification test ({test}): "
+                f"{TEST_TEXT.get(test, 'unknown test')}{ev} (retrieved {a.get('retrieved_at')})"
+            )
     im = profile.get("identity_match") or {}
     if im:
         lines += ["", "## Identity match (how sources were linked)", ""]

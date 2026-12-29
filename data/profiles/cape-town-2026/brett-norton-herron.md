@@ -14,13 +14,15 @@ DRAFT PROFILE — not published. Public role only. Every item carries an evidenc
 
 ## Summary
 
-- **Positions:** Unknown — not yet sourced (placeholder) · `Unknown`
-- **Career:** Unknown — not yet sourced (placeholder) · `Unknown`
-- **Education:** Unknown — not yet sourced (placeholder) · `Unknown`
+- **Positions:** Member of parliament representing GOOD (as described on his personal website) · `Reported` — [source](https://www.brettherron.co.za/about/), 2026-12-29 (retrieved 2026-12-29T04:11:35+00:00) — self-reported; account verification test (c): the account links to an official page that lists the person
+- **Career:** Lawyer by profession, admitted as an attorney in 1994; served in executive city office in Cape Town for almost a decade, including as Mayco Member for Community Services from 2010 and Mayoral Committee Member for Transport from 2011 (as described on his personal website) · `Reported` — [source](https://www.brettherron.co.za/about/), 2026-12-29 (retrieved 2026-12-29T04:11:35+00:00) — self-reported; account verification test (c): the account links to an official page that lists the person
+- **Education:** BA and postgraduate LLB from the University of Natal (now University of KwaZulu-Natal); MSc in Cities from the London School of Economics and Political Science, 2018 to 2020 (as described on his personal website) · `Reported` — [source](https://www.brettherron.co.za/about/), 2026-12-29 (retrieved 2026-12-29T04:11:35+00:00) — self-reported; account verification test (c): the account links to an official page that lists the person
 
 ## CV (public role)
 
-- Unknown — not yet sourced (placeholder)
+- **Position (2010):** Appointed Mayco Member for Community Services, City of Cape Town · `Reported` — [source](https://www.brettherron.co.za/about/), 2026-12-29 (retrieved 2026-12-29T04:11:35+00:00) — self-reported; account verification test (c): the account links to an official page that lists the person
+- **Position (2011):** Appointed Mayoral Committee Member for Transport, City of Cape Town · `Reported` — [source](https://www.brettherron.co.za/about/), 2026-12-29 (retrieved 2026-12-29T04:11:35+00:00) — self-reported; account verification test (c): the account links to an official page that lists the person
+- **Career (1994):** Admitted as an attorney · `Reported` — [source](https://www.brettherron.co.za/about/), 2026-12-29 (retrieved 2026-12-29T04:11:35+00:00) — self-reported; account verification test (c): the account links to an official page that lists the person
 
 ## Court matters
 
@@ -32,7 +34,16 @@ DRAFT PROFILE — not published. Public role only. Every item carries an evidenc
 
 ## Not yet known (placeholders)
 
-- career: Unknown — not yet sourced (placeholder)
-- education: Unknown — not yet sourced (placeholder)
 - Council office or portfolio for the 2026–2031 term (not yet linked from an official City of Cape Town directory — not guessed): Unknown — not yet sourced (placeholder)
 - Official council contact channel (not yet linked from the City's published councillor directory): Unknown — not yet sourced (placeholder)
+
+## Self-listed accounts (verified 1:1)
+
+- personal_website: [Brett Herron](https://www.brettherron.co.za/about/) — verification test (c): the account links to an official page that lists the person; evidence: [source](https://forgood.org.za/) (retrieved 2026-12-29T04:11:35+00:00)
+
+## Identity match (how sources were linked)
+
+- Name: 'Brett Herron' on the personal website matches the gazetted BRETT NORTON HERRON (no other HERRON in the Cape Town roster).
+- Party: the website presents him as GOOD Secretary-General; the gazette lists him for GOOD.
+- Municipality: the website describes his service on the Cape Town council; the profile council is City of Cape Town.
+- Note: Self-listed personal website accepted under CHG-PW-053 by test c.

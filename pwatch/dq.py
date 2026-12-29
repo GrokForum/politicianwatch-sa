@@ -26,6 +26,7 @@ from pathlib import Path
 from typing import Any
 
 from pwatch.geo import check_geo_fields, check_geo_ref_lock, geo_for_council, load_geo_ref_lock
+from pwatch.social import check_skip_logs, check_social_profile
 from pwatch.profiles import check_against_roster, check_identity, non_gazette_sources
 from pwatch.ror import check_right_of_reply
 from pwatch.schema import iter_adverse_items, iter_facts, retrieved_at_is_future, validate_profile_shape
@@ -215,6 +216,7 @@ def check_profile(
         failures.extend(check_identity(profile, loc))
         failures.extend(check_source_tiers(profile, loc))
         failures.extend(check_pi_source_allowance(profile, loc))
+        failures.extend(check_social_profile(profile, loc))
         failures.extend(check_withheld_facts(profile, loc))
         council_val = (profile.get("council") or {}).get("value") if isinstance(profile.get("council"), dict) else None
         expected_geo = geo_for_council(council_val)

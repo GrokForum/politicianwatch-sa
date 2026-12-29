@@ -47,11 +47,14 @@
   "ward_id": null,
   "pr_list_rank": 1,
   "positions": {
-    "value": null,
-    "label": "Unknown",
-    "source_url": null,
-    "source_date": null,
-    "retrieved_at": null
+    "value": "Mayor of Cape Town and Democratic Alliance leader (as described on his X profile)",
+    "label": "Reported",
+    "source_url": "https://x.com/geordinhl",
+    "source_date": "2026-12-29",
+    "retrieved_at": "2026-12-29",
+    "self_reported": true,
+    "verification_test": "b",
+    "note": "Self-reported on an account the person lists themselves. The source date is the retrieval date because the account page shows no publication date."
   },
   "career": {
     "value": null,
@@ -61,19 +64,96 @@
     "retrieved_at": null
   },
   "education": {
-    "value": null,
-    "label": "Unknown",
-    "source_url": null,
-    "source_date": null,
-    "retrieved_at": null
+    "value": "University of London; lists a master's degree in finance specialising in economic policy (as listed on his LinkedIn profile)",
+    "label": "Reported",
+    "source_url": "https://za.linkedin.com/in/geordin-hill-lewis-98a42a231",
+    "source_date": "2026-12-29",
+    "retrieved_at": "2026-12-29T04:11:30+00:00",
+    "self_reported": true,
+    "verification_test": "c",
+    "note": "Self-reported on an account the person lists themselves. The source date is the retrieval date because the account page shows no publication date."
   },
-  "cv": [],
+  "cv": [
+    {
+      "value": "Mayor of Cape Town (profile headline)",
+      "label": "Reported",
+      "source_url": "https://za.linkedin.com/in/geordin-hill-lewis-98a42a231",
+      "source_date": "2026-12-29",
+      "retrieved_at": "2026-12-29T04:11:30+00:00",
+      "self_reported": true,
+      "verification_test": "c",
+      "note": "Self-reported on an account the person lists themselves. The source date is the retrieval date because the account page shows no publication date.",
+      "field": "position",
+      "period": null
+    }
+  ],
   "court_matters": [],
   "scandals": [],
   "unknown_fields": [
     "career",
-    "education",
     "Council office or portfolio for the 2026–2031 term (not yet linked from an official City of Cape Town directory — not guessed)",
     "Official council contact channel (not yet linked from the City's published councillor directory)"
-  ]
+  ],
+  "social_accounts": [
+    {
+      "platform": "x",
+      "account_url": "https://x.com/geordinhl",
+      "display_name": "Geordin Hill-Lewis",
+      "verification_test": "b",
+      "platform_verified": true,
+      "matched_details": [
+        {
+          "kind": "name",
+          "detail": "X display name 'Geordin Hill-Lewis' matches the gazetted GEORDIN GWYN HILL-LEWIS."
+        },
+        {
+          "kind": "role",
+          "detail": "X bio says 'Mayor of Cape Town'; the City of Cape Town mayoral committee page lists Geordin Hill-Lewis as Mayor."
+        },
+        {
+          "kind": "party",
+          "detail": "X bio says 'Democratic Alliance Leader'; the gazette lists him for the Democratic Alliance."
+        },
+        {
+          "kind": "municipality",
+          "detail": "X bio names Cape Town; the profile council is City of Cape Town."
+        }
+      ],
+      "evidence_url": null,
+      "evidence_note": "Public X profile page shows the platform verification flag and the bio 'Democratic Alliance Leader | Mayor of Cape Town'.",
+      "retrieved_at": "2026-12-29"
+    },
+    {
+      "platform": "linkedin",
+      "account_url": "https://za.linkedin.com/in/geordin-hill-lewis-98a42a231",
+      "display_name": "Geordin Hill-Lewis",
+      "verification_test": "c",
+      "platform_verified": false,
+      "matched_details": [
+        {
+          "kind": "name",
+          "detail": "LinkedIn name 'Geordin Hill-Lewis' matches the gazetted GEORDIN GWYN HILL-LEWIS."
+        },
+        {
+          "kind": "role",
+          "detail": "LinkedIn headline says 'Mayor of Cape Town'."
+        },
+        {
+          "kind": "party",
+          "detail": "LinkedIn lists Democratic Alliance; the gazette lists him for the Democratic Alliance."
+        }
+      ],
+      "evidence_url": "https://www.da.org.za/",
+      "evidence_note": "The LinkedIn profile lists https://www.da.org.za/ among its websites; that Democratic Alliance homepage names Geordin Hill-Lewis as Federal Leader. A second LinkedIn profile with the same name has 1 connection and no official link, and was not used.",
+      "retrieved_at": "2026-12-29T04:11:30+00:00"
+    }
+  ],
+  "identity_match": {
+    "matched_details": [
+      "Name: 'Geordin Hill-Lewis' on the X and LinkedIn profiles matches the gazetted GEORDIN GWYN HILL-LEWIS (no other HILL-LEWIS in the Cape Town roster).",
+      "Role and party: both profiles say Mayor of Cape Town, and LinkedIn lists the Democratic Alliance; the gazette lists him for the Democratic Alliance, and the City of Cape Town mayoral committee page lists him as Mayor.",
+      "Municipality: both profiles place him in Cape Town; the profile council is City of Cape Town."
+    ],
+    "note": "Self-listed accounts accepted under CHG-PW-053: X by test b, LinkedIn by test c."
+  }
 }
