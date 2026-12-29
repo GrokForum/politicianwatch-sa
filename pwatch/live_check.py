@@ -170,7 +170,7 @@ def run_checks(
 
         r = get(MISSING_PATH)
         if r is not None:
-            ok = r.status_code == 404 and not check_page("404", r.text)
+            ok = r.status_code == 404 and not check_page("404.html", r.text)
             checks.append(_check("unknown path returns the DRAFT 404 page", ok, f"HTTP {r.status_code}"))
     finally:
         if own:

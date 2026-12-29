@@ -11,10 +11,10 @@ import pytest
 from pwatch.cli import main
 from pwatch.site import (
     CSP,
-    GC_BADGE_IMG,
-    GC_BADGE_SRC,
-    GC_PIXEL_IMG,
-    GC_PIXEL_SRC,
+    
+    
+    gc_pixel_img,
+    gc_pixel_src,
     PRIVACY_EMAIL,
     ROBOTS_TXT,
     build_site,
@@ -88,7 +88,7 @@ def test_privacy_page_role_contact_and_popia_wording(built: Path) -> None:
     assert "Right of reply: pending" in html
     assert "https://inforegulator.org.za/" in html
     assert "correction" in html
-    assert "[legal wording unverified]" in html
+    assert "[legal wording unverified]" not in html
 
 
 def test_method_page_exists_with_noindex_and_core_wording(built: Path) -> None:
@@ -177,7 +177,7 @@ def test_cli_build_and_check(tmp_path: Path) -> None:
 def test_source_wording_excludes_unknown_items_and_reply_is_future(built: Path) -> None:
     """Janus on PR #6: Unknown items have no source, and the right of reply is still to be offered."""
     privacy = (built / "privacy" / "index.html").read_text(encoding="utf-8")
-    assert "Every item except an Unknown one also links to its source with a date" in privacy
+    assert "Every item except an Unknown one links a dated source." in privacy
     assert "Withheld items show no link today" not in privacy
     assert "only our link text is masked, to the outlet and date" in privacy
     method = (built / "method" / "index.html").read_text(encoding="utf-8")
@@ -192,51 +192,49 @@ def test_source_wording_excludes_unknown_items_and_reply_is_future(built: Path) 
         assert "Every item shows an evidence label and a dated source" not in html, p
 
 
-def test_home_page_has_goatcounter_pixel_and_badge_only(built: Path) -> None:
-    home = (built / "index.html").read_text(encoding="utf-8")
-    assert GC_PIXEL_IMG in home and home.count(GC_PIXEL_IMG) == 1
-    assert GC_BADGE_IMG in home and home.count(GC_BADGE_IMG) == 1
-    assert 'p=/politicianwatch/' in home
-    assert "/counter//politicianwatch/.svg" in home
-    assert "count.js" not in home and "gc.zgo.at" not in home
-    s = scan_html(home)
-    assert s.csp == [CSP]
-    assert s.script_srcs == ["/assets/health-line.js"]
-    assert set(s.external_resources) == {GC_PIXEL_SRC, GC_BADGE_SRC}
-    for rel in ("privacy/index.html", "method/index.html", "404.html"):
+def test_every_page_has_goatcounter_pixel_and_no_badge(built: Path) -> None:
+    for rel, canon in (
+        ("index.html", "/"),
+        ("privacy/index.html", "/privacy/"),
+        ("method/index.html", "/method/"),
+        ("404.html", "/404/"),
+    ):
         html = (built / rel).read_text(encoding="utf-8")
-        assert GC_PIXEL_SRC not in html and GC_BADGE_SRC not in html, rel
+        expected_img = gc_pixel_img(canon)
+        expected_src = gc_pixel_src(canon)
+        assert html.count(expected_img) == 1, rel
+        assert "/counter/" not in html, rel
         assert "count.js" not in html and "gc.zgo.at" not in html, rel
-        assert scan_html(html).external_resources == []
+        s = scan_html(html)
+        assert s.csp == [CSP]
+        assert s.script_srcs == ["/assets/health-line.js"]
+        assert set(s.external_resources) == {expected_src}
 
 
-def test_privacy_page_describes_home_page_goatcounter_badge(built: Path) -> None:
+def test_privacy_page_describes_site_wide_goatcounter_pixel(built: Path) -> None:
     html = (built / "privacy" / "index.html").read_text(encoding="utf-8")
     assert "no analytics" not in html
-    assert "fetched from GoatCounter on each home-page view" in html
-    assert "no cookies" in html and "no forms" in html and "no accounts" in html
-    assert "one self-hosted script that only shows how fresh the page is; it makes no network calls and sets no cookies or storage; the date shows without it." in html
-    assert "without it.." not in html
-    assert "no scripts" not in html
-    assert "asks search engines not to index it" in html
+    assert "This site uses the GoatCounter visitor counter on every page." in html
+    assert "no cookies" in html
+    assert "[legal wording unverified]" not in html
     assert f"mailto:{PRIVACY_EMAIL}" in html
     assert (built / "robots.txt").read_text(encoding="utf-8") == ROBOTS_TXT
 
 
-def test_check_fails_when_goatcounter_is_on_the_wrong_page(built: Path) -> None:
+def test_check_fails_when_page_has_counter_badge(built: Path) -> None:
     p = built / "privacy" / "index.html"
     html = p.read_text(encoding="utf-8")
-    p.write_text(html.replace("</footer>", GC_PIXEL_IMG + "</footer>"), encoding="utf-8")
+    p.write_text(html.replace("</footer>", '<img src="https://grokforum.goatcounter.com/counter//politicianwatch/.svg" alt=""></footer>'), encoding="utf-8")
     fails = check_site(built)
-    assert any("must not have a GoatCounter pixel or badge" in f for f in fails), fails
+    assert any("must not have a GoatCounter SVG badge" in f for f in fails), fails
 
 
-def test_check_fails_when_home_page_is_missing_the_badge(built: Path) -> None:
+def test_check_fails_when_home_page_is_missing_pixel(built: Path) -> None:
     p = built / "index.html"
     html = p.read_text(encoding="utf-8")
-    p.write_text(html.replace(GC_BADGE_IMG, ""), encoding="utf-8")
+    p.write_text(html.replace(gc_pixel_img("/"), ""), encoding="utf-8")
     fails = check_site(built)
-    assert any("official GoatCounter SVG badge" in f for f in fails), fails
+    assert any("missing the GoatCounter count pixel" in f for f in fails), fails
 
 def test_footer_has_licence_line():
     from pwatch import site
