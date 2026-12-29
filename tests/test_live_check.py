@@ -60,11 +60,12 @@ def test_good_live_site_is_all_green(site) -> None:
     assert checks and all(c["ok"] for c in checks), [c for c in checks if not c["ok"]]
     pages = next(c for c in checks if "live pages pass" in c["name"])
     assert "live pages pass" in pages["name"]
-    # home + privacy + method + coalitions + every active profile page
+    # home + privacy + method + coalitions + updates index + one page per weekly update + every active profile page
     from pwatch.profiles import load_profile_dir
     from pwatch.settings import PROFILES_DIR
+    from pwatch.updates import load_updates
 
-    n = 4 + len(load_profile_dir(PROFILES_DIR))
+    n = 5 + len(load_updates()[0]) + len(load_profile_dir(PROFILES_DIR))
     assert pages["name"].startswith(f"{n} live pages"), pages["name"]
 
 

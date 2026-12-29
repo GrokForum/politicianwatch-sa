@@ -45,6 +45,7 @@ WATCH_BACKLINK = (
 PRIVACY_EMAIL = "privacy@grokforum.site"
 METHOD_PATH = "/method/"
 COALITIONS_PATH = "/coalitions/"
+UPDATES_PATH = "/updates/"
 EOE_NOTICE = (
     f'<p><abbr title="Errors and omissions excepted">E&amp;OE</abbr>. '
     f"Findings are subject to the source data. "
@@ -117,6 +118,7 @@ def page(title: str, body: str, *, canonical_path: str, build_id: str | None = N
             "</main>",
             f'<footer><p>{SITE_NAME} (draft) · <a href="/">Home</a> · '
             f'<a href="{COALITIONS_PATH}">Coalitions</a> · '
+            f'<a href="{UPDATES_PATH}">Weekly updates</a> · '
             f'<a href="{METHOD_PATH}">Method</a> · '
             f'<a href="/privacy/">Privacy and corrections</a>{stamp}</p>'
             f"{EOE_NOTICE}"
@@ -295,7 +297,8 @@ def placeholder_index_body() -> str:
     return f"""<h1>{SITE_NAME}</h1>
 <p>Neutral, sourced public profiles of South Africa's elected representatives, starting with the City of Johannesburg councillors elected on 4 November 2026.</p>
 <p><strong>Coming soon.</strong> Draft profiles are being reviewed before they appear here.</p>
-<p><a href="/coalitions/">Coalitions and mayoral teams</a> (draft): who holds the council offices in the eight metros.</p>"""
+<p><a href="/coalitions/">Coalitions and mayoral teams</a> (draft): who holds the council offices in the eight metros.</p>
+<p><a href="/updates/">Weekly updates</a> (draft): weekly checks of council, coalition and office-bearer news.</p>"""
 
 
 def index_body(profiles: list[tuple[Path, dict[str, Any]]] | None) -> str:
@@ -356,6 +359,7 @@ def render_llms_txt() -> str:
         "## Key pages\n\n"
         f"- Home: {SITE_URL}/\n"
         f"- Coalitions and mayoral teams: {SITE_URL}{COALITIONS_PATH}\n"
+        f"- Weekly updates: {SITE_URL}{UPDATES_PATH}\n"
         f"- Methodology: {SITE_URL}{METHOD_PATH}\n"
         f"- Privacy and corrections: {SITE_URL}/privacy/\n"
         f"- Sitemap: {SITE_URL}/sitemap.xml\n\n"
@@ -378,15 +382,26 @@ def build_site(
     commit: str | None = None,
     now: datetime | None = None,
     coalitions: dict[str, Any] | None = None,
+    updates: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Write the static site into `out` (created; existing generated files overwritten).
 
     `coalitions` is the CoalitionWatch document (CHG-PW-025). When omitted it is read from data/coalitions/.
+    `updates` is the list of weekly updates, newest first (CHG-PW-052). When omitted it is read from
+    data/updates/; invalid weekly updates data stops the build (fail closed).
     """
     from pwatch.coalitions import load_coalitions, summary as coalition_summary
     from pwatch.site_coalitions import COALITIONS_REL, coalitions_body
 
     coalitions = coalitions if coalitions is not None else load_coalitions()
+    from pwatch.site_updates import updates_pages
+    from pwatch.updates import UpdatesError, check_updates, load_updates, summary as updates_summary, weeks_newest_first
+
+    if updates is None:
+        update_fails = check_updates()
+        if update_fails:
+            raise UpdatesError("weekly updates data is not valid: " + "; ".join(update_fails))
+        updates = weeks_newest_first(load_updates()[0])
     now = (now or datetime.now(timezone.utc)).astimezone(SAST)
     build_id = "B" + now.astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     refreshed, cadence, grace_hours = H.load_refresh()
@@ -398,6 +413,7 @@ def build_site(
         COALITIONS_REL: ("Coalitions and mayoral teams", coalitions_body(coalitions)),
         "404.html": ("Page not found", not_found_body()),
     }
+    pages.update(updates_pages(updates))
     pages.update(extra_pages(profiles))
     for rel, (title, body) in pages.items():
         target = out / rel
@@ -442,6 +458,7 @@ def build_site(
         "commit": commit,
         "profiles": len(profiles or []),
         "coalitions": coalition_summary(coalitions),
+        "updates": updates_summary(updates),
         "pages": sorted(pages),
         "files": {str(p.relative_to(out)): _sha256(p) for p in files},
     }
@@ -587,7 +604,7 @@ def check_sitemap(out: Path) -> list[str]:
         if rel == "404.html" or rel.startswith("changes/") or rel.startswith("data/"):
             fails.append(f"sitemap.xml: forbidden entry {loc}")
         locs.append(loc)
-    for req in (f"{SITE_URL}/", f"{SITE_URL}{METHOD_PATH}", f"{SITE_URL}/privacy/", f"{SITE_URL}{COALITIONS_PATH}"):
+    for req in (f"{SITE_URL}/", f"{SITE_URL}{METHOD_PATH}", f"{SITE_URL}/privacy/", f"{SITE_URL}{COALITIONS_PATH}", f"{SITE_URL}{UPDATES_PATH}"):
         if req not in locs:
             fails.append(f"sitemap.xml: missing required page {req}")
     return fails
@@ -647,6 +664,7 @@ def check_site(
     profiles: list[tuple[Path, dict[str, Any]]] | None = None,
     held: list[tuple[Path, dict[str, Any]]] | None = None,
     coalitions: dict[str, Any] | None = None,
+    updates: list[dict[str, Any]] | None = None,
 ) -> list[str]:
     """Fail-closed checks on a built site directory.
 
@@ -662,8 +680,23 @@ def check_site(
     from pwatch.coalitions import LABELS as COALITION_LABELS
     from pwatch.site_coalitions import COALITIONS_REL, check_coalition_claims, check_coalition_coverage
     from pwatch.site_profiles import check_claims, check_coverage
+    from pwatch.site_updates import check_update_claims, check_updates_coverage
+    from pwatch.updates import check_updates, load_updates, weeks_newest_first
 
     fails: list[str] = []
+    if updates is None:
+        update_fails = check_updates()
+        fails += [f"updates data: {f}" for f in update_fails]
+        docs, _ = load_updates()
+        # Invalid weeks are reported above; only valid weeks are used for the coverage check.
+        from pwatch.updates import check_week
+
+        if update_fails:
+            docs = [
+                (p, d) for p, d in docs
+                if not check_week(d, f"data/updates/{p.name}", filename=p.name)
+            ]
+        updates = weeks_newest_first(docs)
     robots = out / "robots.txt"
     if not robots.is_file() or robots.read_text(encoding="utf-8") != ROBOTS_TXT:
         fails.append("robots.txt is missing or is not exactly 'User-agent: * / Disallow: /'")
@@ -708,10 +741,12 @@ def check_site(
         fails += check_page(str(p.relative_to(out)), html)
         fails += check_claims(str(p.relative_to(out)), html)
         fails += check_coalition_claims(str(p.relative_to(out)), html)
+        fails += check_update_claims(str(p.relative_to(out)), html)
     if coalitions is not None:
         fails += check_coalition_coverage(out, coalitions)
     elif not (out / COALITIONS_REL).is_file():
         fails.append(f"{COALITIONS_REL} is missing")
+    fails += check_updates_coverage(out, updates)
     if profiles is not None:
         fails += check_coverage(out, profiles, held or [])
     from pwatch.withheld import check_tree_for_withheld_urls, check_withheld_register_for_profiles

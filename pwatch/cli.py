@@ -68,6 +68,11 @@ def cmd_dq(args: argparse.Namespace) -> int:
         score_doc = load_scorecard(Path(args.scorecard) if args.scorecard else None)
         score_fails = check_scorecard(score_doc, coalitions=coal_doc, as_of=as_of)
         coal_fails = coal_fails + score_fails
+        from pwatch.updates import check_updates, load_updates, summary as updates_summary, weeks_newest_first
+
+        updates_fails = check_updates()
+        updates_sum = updates_summary(weeks_newest_first(load_updates()[0]))
+        coal_fails = coal_fails + updates_fails
         result = {
             "status": "pass" if result["status"] == "pass" and cv_result["status"] == "pass" and not coal_fails else "fail",
             "profiles": result["profiles"],
@@ -76,6 +81,8 @@ def cmd_dq(args: argparse.Namespace) -> int:
             "coalition_metros": coal["metros"],
             "coalition_claims": coal["claims"],
             "scorecard_metros": scorecard_summary(score_doc)["metros"],
+            "updates_weeks": updates_sum["weeks"],
+            "updates_items": updates_sum["items"],
             "failures": result["failures"] + cv_result["failures"] + coal_fails,
             "failure_count": result["failure_count"] + cv_result["failure_count"] + len(coal_fails),
             "warnings": result.get("warnings", []) + cv_result.get("warnings", []) + coalition_warnings(coal_doc) + scorecard_warnings(score_doc, coal_doc),
@@ -126,7 +133,13 @@ def cmd_site_build(args: argparse.Namespace) -> int:
     from pwatch.coalitions import load_coalitions
 
     coalitions = load_coalitions(Path(args.coalitions) if args.coalitions else None)
-    manifest = build_site(out, profiles=profiles, commit=args.commit, coalitions=coalitions)
+    from pwatch.updates import UpdatesError
+
+    try:
+        manifest = build_site(out, profiles=profiles, commit=args.commit, coalitions=coalitions)
+    except UpdatesError as exc:
+        print(json.dumps({"status": "fail", "failures": [str(exc)]}, indent=2))
+        return 2
     from pwatch.withheld import check_tree_for_withheld_urls, check_withheld_register_for_profiles
 
     leak_fails = check_withheld_register_for_profiles(profiles)

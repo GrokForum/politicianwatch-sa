@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "id": "coalitions",
+  "kind": "coalitions",
+  "title": "Weekly coalition check: 14 December 2026",
+  "week_start": "2026-12-07",
+  "week_end": "2026-12-14",
+  "checked_on": "2026-12-14",
+  "summary": "The EFF reversed its withdrawal of Dineo Matsi as Ekurhuleni MMC for Roads and Transport, and Mangaung's executive mayor named 9 of 10 MMCs. Buffalo City's re-elected mayor faced calls to step down, and minority parties in Rustenburg were reported to plan a motion of no confidence for February. No coalition change was found in Johannesburg, eThekwini, Cape Town or Nelson Mandela Bay.",
+  "items": [
+    {
+      "id": "ekurhuleni-eff-reversal",
+      "section": "Metros",
+      "date": "2026-12-07",
+      "area": "Ekurhuleni",
+      "headline": "The EFF reversed its withdrawal.",
+      "body": "EFF Gauteng chairperson Nkululeko Dunga told EWN that Dineo Matsi will stay on as MMC for Roads and Transport. EWN says Mayor Mziyanda Mketsu also confirmed the appointment. This resolves the previous week's open item on whether the EFF post would be refilled.",
+      "label": "Reported",
+      "label_note": "tier 2, quoting the EFF and the mayor",
+      "sources": [
+        {
+          "outlet": "EWN",
+          "date": "2026-12-07",
+          "url": "https://www.ewn.co.za/eff-reverses-decision-confirms-dineo-matsi-will-stay-on-as-ekurhuleni-mmc/"
+        },
+        {
+          "outlet": "IOL",
+          "date": "2026-12-08",
+          "url": "https://iol.co.za/news/politics/2026-12-08-eff-breaks-silence-on-tshwane-and-ekurhuleni-coalition-fallout-after-mmc-withdrawals/"
+        }
+      ]
+    },
+    {
+      "id": "eff-boksburg-briefing",
+      "section": "Metros",
+      "date": "2026-12-08",
+      "area": "Tshwane / Ekurhuleni",
+      "headline": "EFF briefing on its Tshwane and Ekurhuleni decisions.",
+      "body": "IOL said the EFF would explain its Tshwane and Ekurhuleni decisions at a media briefing in Boksburg on Tuesday (8 Dec). IOL reports that both disputes were over the finance portfolio, which the ANC got in both metros. The EFF says Omphile Maotwe stays Tshwane deputy mayor. What the briefing said was not found.",
+      "label": "Reported",
+      "label_note": "tier 2",
+      "also_labelled": [
+        {
+          "aspect": "Briefing outcome",
+          "label": "Unknown"
+        }
+      ],
+      "sources": [
+        {
+          "outlet": "IOL",
+          "date": "2026-12-08",
+          "url": "https://iol.co.za/news/politics/2026-12-08-eff-breaks-silence-on-tshwane-and-ekurhuleni-coalition-fallout-after-mmc-withdrawals/"
+        }
+      ]
+    },
+    {
+      "id": "mangaung-mmcs-named",
+      "section": "Metros",
+      "date": "2026-12-10",
+      "area": "Mangaung",
+      "headline": "Executive Mayor names 9 of 10 MMCs.",
+      "body": "Executive Mayor Vumile Nikelo named 9 of 10 MMCs: Nthako Matiase (EFF, Finance; also deputy mayor), Alfred Qai (AIC, Community Services), Ntebaleng Pholoholo (ANC, Corporate Services), Eugene Mmule (ActionSA, Economic Development), Deliwe Mosebo (EFF, Agriculture and Rural Development), Nombulelo Sitoe (ANC, IDP and Performance), Pule Sefaki (ANC, Planning and Human Settlements), Shine Banyane (ANC, Technical Services) and Pani Twala (ATM, Waste and Fleet Management). Public Safety and Transport stays vacant until the Patriotic Alliance makes its nomination. The split is ANC 4, EFF 2, and ActionSA, AIC and ATM 1 each.",
+      "label": "Reported",
+      "label_note": "tier 2",
+      "sources": [
+        {
+          "outlet": "OFM",
+          "date": "2026-12-10",
+          "url": "https://www.ofm.co.za/article/centralsa/344315/mangaung-mayor-names-members-of-mayoral-committee"
+        }
+      ]
+    },
+    {
+      "id": "buffalo-city-faku-calls",
+      "section": "Metros",
+      "date": "2026-12-08",
+      "date_note": "reports of 8, 12 and 14 Dec",
+      "area": "Buffalo City",
+      "headline": "Calls for the re-elected mayor to step down.",
+      "body": "News24 headlines say re-elected Mayor Princess Faku (ANC) faces calls to step down (8 Dec) and has brushed them off (12 Dec). News24's 12 Dec summary says Themba Wele of the Thina Bantu Movement has vowed to fight until she is removed. No council motion was found. A News24 headline on 14 Dec says she is accused of bypassing council process in a director's appointment.",
+      "label": "Reported",
+      "label_note": "calls for removal: headline and summary only",
+      "also_labelled": [
+        {
+          "aspect": "Bypassing claim",
+          "label": "Alleged",
+          "note": "headline only, accuser not read"
+        }
+      ],
+      "sources": [
+        {
+          "outlet": "News24",
+          "date": "2026-12-08",
+          "url": "https://www.news24.com/southafrica/news/buffalo-city-mayor-faku-faces-calls-to-step-down-just-2-weeks-after-her-re-election-20261208/",
+          "note": "headline and summary only"
+        },
+        {
+          "outlet": "News24",
+          "date": "2026-12-12",
+          "url": "https://www.news24.com/southafrica/news/buffalo-city-mayor-princess-faku-brushes-off-calls-for-her-removal-20261212/",
+          "note": "headline and summary only"
+        },
+        {
+          "outlet": "News24",
+          "date": "2026-12-14",
+          "url": "https://www.news24.com/politics/buffalo-city-mayor-accused-of-bypassing-council-process-in-directors-appointment-20261214/",
+          "note": "headline only"
+        }
+      ]
+    },
+    {
+      "id": "gauteng-coalition-analysis",
+      "section": "Metros",
+      "date": "2026-12-11",
+      "area": "Johannesburg / Gauteng",
+      "headline": "Opinion analysis of the Gauteng metro coalitions.",
+      "body": "An M&G opinion piece says the Johannesburg coalition is 2 seats above the 136 needed for a majority, Ekurhuleni's four parties hold 128 of 224 seats (majority line 113), and Tshwane is now short of a majority after the EFF's exit. It also says no Johannesburg coalition agreement had been signed as of early December. This is analysis, not new events, and the seat figures are the author's.",
+      "label": "Reported",
+      "label_note": "opinion, tier 2",
+      "sources": [
+        {
+          "outlet": "M&G Thought Leader",
+          "date": "2026-12-11",
+          "url": "https://mg.co.za/thought-leader/2026-12-10-welcome-to-the-coalition-chaos-era/"
+        }
+      ]
+    },
+    {
+      "id": "rustenburg-mayco-announced",
+      "section": "Other notable councils",
+      "date": "2026-12-10",
+      "area": "Rustenburg (NW)",
+      "headline": "Mayoral Committee announced, according to the DA.",
+      "body": "The DA caucus leader (Luan Snyders) says the ANC–EFF–MK coalition named its Mayoral Committee at midnight, two weeks after the inauguration. He says the Speaker got 70 votes while the three parties hold 50, and that the smaller parties who backed the Speaker were left out of the executive.",
+      "label": "Reported",
+      "label_note": "Mayco announcement: via DA statement",
+      "also_labelled": [
+        {
+          "aspect": "Vote figures",
+          "label": "Alleged",
+          "note": "DA claim, not checked against council"
+        }
+      ],
+      "sources": [
+        {
+          "outlet": "DA North West",
+          "date": "2026-12-10",
+          "url": "https://nw.da.org.za/2026/12/anc-eff-mk-coalition-of-chaos-rustenburgs-mayoral-committee-announced-at-midnight-after-two-weeks-of-negotiations"
+        }
+      ]
+    },
+    {
+      "id": "rustenburg-motion-planned",
+      "section": "Other notable councils",
+      "date": "2026-12-12",
+      "area": "Rustenburg (NW)",
+      "headline": "Minority parties reported to plan a motion of no confidence.",
+      "body": "News24 reports that minority parties left out of the coalition plan to table a motion of no confidence against Mayor Thabang Rampou (ANC) in February. No motion has been filed. The parties and their vote totals are not named in what was read.",
+      "label": "Reported",
+      "label_note": "headline and summary only",
+      "also_labelled": [
+        {
+          "aspect": "Motion",
+          "label": "Unknown"
+        }
+      ],
+      "sources": [
+        {
+          "outlet": "News24",
+          "date": "2026-12-12",
+          "url": "https://www.news24.com/politics/rustenburg-coalition-cracks-as-snubbed-parties-plot-to-oust-anc-mayor-20261212/",
+          "note": "headline and summary only"
+        }
+      ]
+    }
+  ],
+  "checked_nothing_new": [
+    {
+      "area": "Johannesburg",
+      "text": "No coalition change found. Council approved councillor pay increases of up to 4% (IOL, 11 Dec). This is not a coalition move and is noted only for context. No formal approval of the Water and Sanitation portfolio was found.",
+      "sources": [
+        {
+          "outlet": "IOL",
+          "date": "2026-12-11",
+          "url": "https://iol.co.za/news/politics/2026-12-11-joburg-councillors-approve-pay-increases-of-up-to-4-despite-r14bn-debt-crisis/"
+        }
+      ]
+    },
+    {
+      "area": "Tshwane",
+      "text": "No appointments found for the 3 unassigned MMC posts. No council vote testing the coalition's majority was found."
+    },
+    {
+      "area": "Ekurhuleni",
+      "text": "No deputy-mayor appointment was found. The result of the 7 Dec MK meeting was not found."
+    },
+    {
+      "area": "eThekwini, Cape Town, Nelson Mandela Bay",
+      "text": "No coalition change found this week."
+    },
+    {
+      "area": "Mangaung chief whip",
+      "text": "Still no vote found."
+    },
+    {
+      "area": "DA and the GNU",
+      "text": "No DA decision found."
+    },
+    {
+      "area": "Court rulings and defections",
+      "text": "On council coalitions: none new found."
+    }
+  ],
+  "open_questions": [
+    {
+      "area": "Ekurhuleni",
+      "text": "The deputy mayor post, the second vacant MMC post, and MK's position after 7 Dec."
+    },
+    {
+      "area": "Tshwane",
+      "text": "The 3 unassigned MMC posts, and what the EFF said at its 8 Dec Boksburg briefing."
+    },
+    {
+      "area": "Mangaung",
+      "text": "The PA nominee for Public Safety and Transport, and the chief whip vote."
+    },
+    {
+      "area": "Buffalo City and Rustenburg",
+      "text": "The full News24 articles (paywall or blocked fetch) need a manual read before any detail is used."
+    },
+    {
+      "area": "Carry-over from the previous week",
+      "text": "Emfuleni speaker and partners; the SAFLII case ZAEC 25/26 (manual lookup only); eThekwini Exco against a City source."
+    }
+  ]
+}

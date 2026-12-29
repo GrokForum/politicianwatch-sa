@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "id": "coalitions",
+  "kind": "coalitions",
+  "title": "Weekly coalition check: 21 December 2026",
+  "week_start": "2026-12-14",
+  "week_end": "2026-12-21",
+  "checked_on": "2026-12-21",
+  "summary": "No mayor, deputy mayor, speaker, whip or MMC elections or removals, no new or collapsed coalition agreements, no motions of no confidence, and no councillor defections were found across the eight metros this week. The coalition accord for the Gauteng metros was still unsigned. Outside the metros, the Ulundi mayor resigned, Emfuleni council deferred a vehicle-purchase item amid a dispute over who tabled it, and the Constitutional Court gave written reasons in the ANC v IEC candidate case.",
+  "items": [
+    {
+      "id": "gauteng-accord-unsigned",
+      "section": "Metros",
+      "date": "2026-12-18",
+      "area": "Gauteng metros (Johannesburg, Tshwane, Ekurhuleni)",
+      "headline": "Coalition accord still unsigned.",
+      "body": "News24 reports that councils are constituted and mayoral committees appointed, yet Gauteng's metro coalition governments remain stalled by portfolio disputes, with the accord meant to bind the parties still unsigned. News24 also reports that Rise Mzansi's Makashule Gana says the accord is about 95% done and agreed in principle.",
+      "label": "Reported",
+      "label_note": "headline and syndicated summary only; full News24 article not read",
+      "sources": [
+        {
+          "outlet": "News24",
+          "date": "2026-12-18",
+          "url": "https://www.news24.com/politics/gauteng-coalitions-accord-still-unsigned-as-portfolio-fights-stall-metros-20261218/",
+          "note": "headline and summary only"
+        }
+      ]
+    },
+    {
+      "id": "coalition-analysis-and-poll",
+      "section": "Metros",
+      "date": "2026-12-18",
+      "date_note": "reports of 18 and 20 Dec",
+      "area": "Gauteng / National (context only)",
+      "headline": "Analysis and polling, not council moves.",
+      "body": "Daily Maverick reports on the Mistra Coalitions Barometer 2026 (executive director Joel Netshitenzhe), which warns that coalitions formed to keep out the largest party face nearly four times the risk of collapse and minority governments about three times the risk, noting about 139 hung municipalities after the 2026 elections (up from 70 at the start of the 2021 term). Separately, a News24/SABI poll headline on 20 Dec says Gauteng voters back their new coalitions but doubt they will last.",
+      "label": "Reported",
+      "label_note": "Mistra report: research analysis, tier 2",
+      "also_labelled": [
+        {
+          "aspect": "Poll",
+          "label": "Reported",
+          "note": "headline only"
+        }
+      ],
+      "sources": [
+        {
+          "outlet": "Daily Maverick",
+          "date": "2026-12-18",
+          "url": "https://www.dailymaverick.co.za/article/2026-12-17-coalitions-built-to-keep-rivals-out-risk-collapse-mistra-warns/"
+        },
+        {
+          "outlet": "News24",
+          "date": "2026-12-20",
+          "url": "https://www.news24.com/politics/gauteng-voters-back-their-new-coalitions-but-doubt-theyll-last-news24sabi-poll-20261220/",
+          "note": "headline only"
+        }
+      ]
+    },
+    {
+      "id": "ulundi-mayor-resigns",
+      "section": "Other notable councils",
+      "date": "2026-12-18",
+      "date_note": "reported 18 and 20 Dec",
+      "area": "Ulundi (KZN)",
+      "headline": "Mayor resigned.",
+      "body": "Ulundi Local Municipality Mayor Slondiwe Buthelezi (IFP) resigned with immediate effect in a letter dated 18 December 2026 addressed to municipal manager Sandile Martin Khomo and copied to the municipal Speaker. The letter gave no reasons. IOL reports that IFP national spokesperson Mkhuleko Hlengwa had earlier in December indicated her appointment was temporary while the party finalised leadership arrangements, and that Isolezwe previously reported KZN MPL Nhlanhla Msimango was expected to take over as mayor. No council date to elect a successor was found.",
+      "label": "Reported",
+      "label_note": "resignation: tier 2, two IOL reports quoting the letter",
+      "also_labelled": [
+        {
+          "aspect": "Expected successor",
+          "label": "Alleged",
+          "note": "attributed to earlier Isolezwe report, no council vote"
+        },
+        {
+          "aspect": "Successor election date",
+          "label": "Unknown"
+        }
+      ],
+      "sources": [
+        {
+          "outlet": "IOL Daily News",
+          "date": "2026-12-18",
+          "url": "https://iol.co.za/dailynews/news/2026-12-18-ulundi-mayor-slondiwe-buthelezi-resigns-with-immediate-effect/"
+        },
+        {
+          "outlet": "IOL IOS",
+          "date": "2026-12-20",
+          "url": "https://iol.co.za/ios/news/2026-12-20-ulundi-mayor-slondiwe-buthelezi-resigns-amid-ifp-leadership-changes/"
+        }
+      ]
+    },
+    {
+      "id": "emfuleni-vehicle-item",
+      "section": "Other notable councils",
+      "date": "2026-12-17",
+      "date_note": "17 to 19 Dec",
+      "area": "Emfuleni (GP)",
+      "headline": "Internal dispute over vehicle-purchase agenda item (no coalition break).",
+      "body": "Council deferred Item A5505 (a proposed ~R4.06m–R4.2m vehicle purchase for top office-bearers) at its 17 Dec special sitting. Sunday World reports that the item sought approval to buy three vehicles: for DA Executive Mayor Kingsol Chabalala, Deputy Mayor Robert Thema of ACSA, and DA Speaker Prudence Hlanyane. It reports that Chabalala distanced himself from the item, blaming municipal manager April Ntuli and saying Mayco rejected it on 15 Dec. Sunday World also reports that Hlanyane signed the 23-page council agenda on 10 Dec. Sedibeng Ster reports the opposition Emfuleni Joint Coalition Caucus (ANC, EFF, ActionSA, MKP, SACP, ATM and TDR) welcomed the deferral and said Section 80 committees had not yet been established. No motion of no confidence or coalition collapse was found.",
+      "label": "Reported",
+      "label_note": "deferral and office-bearers: tier 2",
+      "also_labelled": [
+        {
+          "aspect": "Responsibility for tabling Item A5505",
+          "label": "Disputed"
+        }
+      ],
+      "sources": [
+        {
+          "outlet": "Sunday World",
+          "date": "2026-12-19",
+          "url": "https://sundayworld.co.za/politics/das-emfuleni-mayor-and-speaker-in-r4-million-vehicles-purchase-dispute/"
+        },
+        {
+          "outlet": "Sedibeng Ster",
+          "date": "2026-12-19",
+          "url": "https://www.citizen.co.za/sedibeng-ster/news/news-news/2026/12/19/who-is-fooling-who-did-the-emfuleni-joint-coalition-push-back-on-proposed-r4-2-million-vehicle-purchase/"
+        },
+        {
+          "outlet": "News24",
+          "date": "2026-12-18",
+          "url": "https://www.news24.com/southafrica/news/no-luxury-cars-while-taps-run-dry-emfuleni-mayor-blocks-r4m-plus-vehicle-purchase-plan-20261218/",
+          "note": "full article not read; needs a manual read before further detail is used"
+        }
+      ]
+    },
+    {
+      "id": "concourt-anc-v-iec-reasons",
+      "section": "Court rulings",
+      "date": "2026-12-18",
+      "area": "Constitutional Court (ANC v IEC)",
+      "headline": "Written reasons handed down.",
+      "body": "The Constitutional Court delivered its written reasons (majority judgment by Justice Rammaka Steven Mathopo) for its October 2026 order upholding the ANC's appeal against the IEC's disqualification of 181 ANC candidates across six municipalities. The court held that clicking \"submit as final\" on the IEC's Online Candidate Nomination System (OCNS) is an administrative manual step with no force of law under the Local Government: Municipal Electoral Act and its regulations. No council seat counts change (the candidates already contested the 4 Nov 2026 election under the October order).",
+      "label": "Reported",
+      "label_note": "tier 2; full judgment not read directly",
+      "sources": [
+        {
+          "outlet": "Daily Maverick",
+          "date": "2026-12-18",
+          "url": "https://www.dailymaverick.co.za/article/2026-12-18-concourt-explains-why-iec-could-not-disqualify-181-anc-candidates-over-an-online-button/"
+        },
+        {
+          "outlet": "BusinessDay",
+          "date": "2026-12-18",
+          "url": "https://www.businessday.co.za/news/law/2026-12-18-iecs-submit-as-final-rule-not-law-concourt-on-why-anc-won-case/"
+        }
+      ]
+    }
+  ],
+  "checked_nothing_new": [
+    {
+      "area": "Johannesburg, Tshwane, Ekurhuleni, Cape Town, eThekwini, Nelson Mandela Bay, Buffalo City, Mangaung",
+      "text": "No new mayor, deputy mayor, speaker, whip or MMC elections or removals, no new or collapsed coalition deals, no motions of no confidence, and no councillor defections found this week (aside from the unsigned Gauteng accord update above)."
+    },
+    {
+      "area": "Rustenburg",
+      "text": "No motion of no confidence filed yet (still reported the previous week as planned for February)."
+    },
+    {
+      "area": "Defections",
+      "text": "None new found this week."
+    }
+  ],
+  "open_questions": [
+    {
+      "area": "Ulundi",
+      "text": "Council sitting date to elect a successor to Slondiwe Buthelezi."
+    },
+    {
+      "area": "Ekurhuleni",
+      "text": "Deputy mayor post, second vacant MMC post, and MK's position after 7 Dec."
+    },
+    {
+      "area": "Tshwane",
+      "text": "Unassigned MMC posts and what the EFF said at its 8 Dec Boksburg briefing."
+    },
+    {
+      "area": "Mangaung",
+      "text": "PA nominee for Public Safety and Transport, and the chief whip vote."
+    },
+    {
+      "area": "News24 articles",
+      "text": "News24 articles read only by headline or summary (Gauteng accord 18 Dec, Gauteng poll 20 Dec, Emfuleni 18 Dec; plus the previous week's Buffalo City and Rustenburg pieces) need a manual read before further detail is used."
+    },
+    {
+      "area": "Carry-over",
+      "text": "SAFLII case ZAEC 25/26 (manual lookup only); eThekwini Exco against a City source."
+    }
+  ]
+}

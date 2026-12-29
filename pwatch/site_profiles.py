@@ -258,6 +258,7 @@ def index_body(profiles: list[tuple[Path, dict[str, Any]]], site_name: str) -> s
             "they are published. Each profile item shows an evidence label (Confirmed, Reported, Alleged, Disputed or "
             "Unknown or Withheld (POPIA)); every item except an Unknown one links to its source with a date.</p>",
             '<p><a href="/coalitions/">Coalitions and mayoral teams</a> (draft): who holds the council offices in the eight metros.</p>',
+            '<p><a href="/updates/">Weekly updates</a> (draft): weekly checks of council, coalition and office-bearer news, with every item labelled and sourced.</p>',
             '<table><thead><tr><th scope="col">Name as gazetted</th><th scope="col">Council</th><th scope="col">Party</th>'
             '<th scope="col">Seat</th><th scope="col">Seat source</th></tr></thead><tbody>',
             *rows,

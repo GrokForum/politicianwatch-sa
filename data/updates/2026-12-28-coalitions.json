@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "id": "coalitions",
+  "kind": "coalitions",
+  "title": "Weekly coalition check: 28 December 2026",
+  "week_start": "2026-12-21",
+  "week_end": "2026-12-28",
+  "checked_on": "2026-12-28",
+  "summary": "No mayor, deputy mayor, speaker, whip or MMC elections or removals, no new or collapsed coalition agreements, no motions of no confidence and no councillor defections were found across the eight metros this week. The Gauteng coalition accord was still unsigned, with ActionSA reported to say disputes over posts are the obstacle. Outside the metros, the MK Party asked for a special council meeting in Mandeni to remove the mayor, speaker and chief whip.",
+  "items": [
+    {
+      "id": "gauteng-accord-posts",
+      "section": "Metros",
+      "date": "2026-12-27",
+      "area": "Gauteng metros (Johannesburg, Tshwane, Ekurhuleni)",
+      "headline": "Accord still unsigned; ActionSA says posts, not policy, are the obstacle.",
+      "body": "News24 (Norman Masungwini) reports that ActionSA has admitted that disputes over municipal posts, not policy, have left the Gauteng coalition accord unsigned. In November, Sunday Times reported that ANC secretary-general Fikile Mbalula demanded that the ANC take the speaker's chair and the finance portfolio wherever the ANC governs alongside ActionSA. Update to the 18 Dec \"accord unsigned\" item.",
+      "label": "Reported",
+      "label_note": "headline and syndicated summary only; full News24 article not read",
+      "also_labelled": [
+        {
+          "aspect": "Mbalula's demand",
+          "label": "Reported",
+          "note": "as reported by Sunday Times in November 2026"
+        }
+      ],
+      "sources": [
+        {
+          "outlet": "News24",
+          "date": "2026-12-27",
+          "url": "https://www.news24.com/politics/accord-still-unsigned-as-actionsa-admits-row-over-posts-is-stalling-gauteng-coalitions-20261227/",
+          "note": "headline and summary only"
+        },
+        {
+          "outlet": "Sunday Times",
+          "date": "2026-11-20",
+          "url": "https://www.sundaytimes.timeslive.co.za/politics/2026-11-20-anc-wants-purse-strings-speakers-as-price-for-backing-actionsa-mayors/",
+          "note": "earlier report on Mbalula's demand"
+        }
+      ]
+    },
+    {
+      "id": "mandeni-mk-removal-request",
+      "section": "Other notable councils",
+      "date": "2026-12-18",
+      "date_note": "reported 22 Dec",
+      "area": "Mandeni (KZN)",
+      "headline": "MK Party seeks removal of mayor, speaker and chief whip.",
+      "body": "The Witness reports that in a letter dated 18 Dec (submitted by MK councillor Jerome Zibani, seconded by Xolani Msane) the MK Party asked for an urgent special council meeting under s29(1) of the Municipal Structures Act to table motions to remove Mayor Andile Biyela (IFP), Speaker Zamile Mdletshe (ANC) and Chief Whip Khiphinkuzi Dube (IFP). The MK Party, largest party with 17 of 35 seats, also challenges the legitimacy of the 25 Nov inaugural sitting. The Witness describes the governing coalition as ANC, IFP, DA and EFF (ANC 8, IFP 8, DA 1 seats per the report). No meeting date or vote outcome was found.",
+      "label": "Reported",
+      "label_note": "request and motions: tier 2",
+      "also_labelled": [
+        {
+          "aspect": "MK's procedural claims about the inaugural sitting",
+          "label": "Alleged"
+        },
+        {
+          "aspect": "Outcome",
+          "label": "Unknown"
+        }
+      ],
+      "sources": [
+        {
+          "outlet": "The Witness",
+          "date": "2026-12-22",
+          "url": "https://witness.co.za/news/2026/12/22/mk-party-moves-to-unseat-coalition-government-in-kzns-mandeni/"
+        }
+      ]
+    },
+    {
+      "id": "ulundi-successor-follow-up",
+      "section": "Other notable councils",
+      "date": "2026-12-28",
+      "date_note": "follow-up checked on 28 Dec",
+      "area": "Ulundi (KZN)",
+      "headline": "Follow-up: no successor elected yet.",
+      "body": "No council sitting to elect a successor to resigned Mayor Slondiwe Buthelezi was found this week.",
+      "label": "Unknown",
+      "sources": [
+        {
+          "outlet": "IOL Daily News",
+          "date": "2026-12-18",
+          "url": "https://iol.co.za/dailynews/news/2026-12-18-ulundi-mayor-slondiwe-buthelezi-resigns-with-immediate-effect/",
+          "note": "resignation reported 18 Dec; no newer report of a successor election found"
+        },
+        {
+          "outlet": "IOL IOS",
+          "date": "2026-12-20",
+          "url": "https://iol.co.za/ios/news/2026-12-20-ulundi-mayor-slondiwe-buthelezi-resigns-amid-ifp-leadership-changes/",
+          "note": "resignation reported 20 Dec; no newer report of a successor election found"
+        }
+      ]
+    }
+  ],
+  "checked_nothing_new": [
+    {
+      "area": "Eight metros",
+      "text": "No mayor, deputy mayor, speaker, whip or MMC elections or removals, no new or collapsed coalition agreements, no motions of no confidence and no councillor defections were found across the eight metros this week."
+    },
+    {
+      "area": "Court rulings",
+      "text": "No new court rulings on council elections, coalitions or office-bearers were found this week."
+    }
+  ],
+  "open_questions": [
+    {
+      "area": "Mandeni",
+      "text": "Date of the special council meeting and outcome of the motions; whether the EFF is formally part of the governing coalition (the report's seat figures for ANC, IFP and DA total 17, not 18)."
+    },
+    {
+      "area": "Gauteng accord",
+      "text": "Read the full News24 27 Dec article when accessible; watch for a signing date."
+    },
+    {
+      "area": "Ulundi",
+      "text": "Successor election date."
+    }
+  ]
+}
