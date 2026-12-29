@@ -22,7 +22,7 @@ Add a public "Weekly updates" window to the draft site: an index at `/updates/` 
 - `pwatch/site.py`: builds the updates pages; footer link on every page; `/updates/` in `llms.txt` and required in `sitemap.xml`; `updates` summary in `manifest.json`; site check validates the updates data, claims and coverage; the build stops on invalid updates data.
 - `pwatch/site_profiles.py`: home page link to `/updates/`.
 - `pwatch/cli.py`: `pwatch dq` validates the weekly updates and reports `updates_weeks` and `updates_items`; `pwatch site build` exits 2 with the failures when the updates data is invalid.
-- `tests/test_updates.py`: new tests for the format, validation (good and bad cases), rendering and site checks.
+- `tests/test_updates.py`, `tests/test_updates_gates.py`: tests for the format, validation (good and bad cases), rendering and site checks.
 - `tests/test_live_check.py`, `tests/test_site_coalitions.py`: expected live page count and footer navigation order updated for the new pages and footer link.
 - `docs/weekly-updates-pattern.md`: reusable-pattern note.
 - `itil/changes/CHG-PW-052.md` and `itil/registers/change-log.md`: this record and register row.
@@ -36,6 +36,18 @@ Add a public "Weekly updates" window to the draft site: an index at `/updates/` 
 - "Checked, nothing new found" and gaps / open questions are carried over as lists.
 - Internal-only notes are left out: status banners, method lines about fetches, and references to working files.
 - The 28 December Ulundi follow-up had no source of its own (it referred to the 21 December check). It links the two IOL reports of the resignation from that check, with a note that no newer report of a successor election was found.
+
+## Review round 1 fixes
+
+- Removed BloemNews Express from the 14 December Mangaung item: the source registry allows `novanews.co.za` only under `/peexpress/`. OFM supports the item; its label note is now "tier 2".
+- `pwatch/updates.py` now checks every source URL, including sources on open questions and "checked, nothing new" entries, against `data/sources.json`. Disallowed, out-of-scope and unregistered sources fail, as does an unreadable registry. No outlet was added to the registry.
+- Removed both Beloud summary links (14 and 21 December checks) because they return HTTP 404. The paired News24 links remain, and the 21 December Gauteng accord item now states only what the News24 page itself shows.
+- Unregistered outlets: Afropages (14 December) and News24 on Pulse (28 December) were dropped; News24 supports the remaining Buffalo City wording, and a Sunday Times report of 20 November 2026 now supports the Mbalula demand in the 28 December Gauteng item. Grocott's Mail, Inside Politics and Journal News had no registered replacement for their items, so three items were removed: Sarah Baartman District (14 December), the Inside Politics analysis (28 December) and Fezile Dabi District (28 December). The Fezile Dabi open question and the mention in the 28 December summary were removed with it.
+- Remaining content: 3 weeks, 15 items (7, 5 and 3). 23 distinct source URLs were checked on 29 December 2026: 19 returned HTTP 200 and 4 IOL links returned HTTP 403. News24 returned HTTP 200 but shows a paywall after the headline and summary; those items remain marked accordingly.
+- Emfuleni wording now states that the agenda item proposed vehicles for the mayor, the deputy mayor and the Speaker.
+- The Daily Maverick Mistra article is now dated 18 December 2026: its publication timestamp, 2026-12-17T22:09:48Z, is 18 December 00:09 SAST. The article page and URL show 17 December. This matches the SAST convention already used for the M&G article of 11 December.
+- Added `tests/test_updates_gates.py`: registry checks and tests that fail if the data-quality hook, item-body escaping, or either site-check hook is removed.
+- Also made validation reject malformed URLs, duplicate JSON keys, unexpected directory entries and non-text secondary-label notes, and made the site check return normal failures for malformed weekly data.
 
 ## What stays untouched
 
@@ -54,8 +66,8 @@ Add a public "Weekly updates" window to the draft site: an index at `/updates/` 
 
 ## Verification
 
-- `uv run pytest -q`: 399 passed, 7 skipped.
-- `uv run pwatch dq`: pass, 0 failures, 3 updates weeks, 18 updates items, 2 known scorecard warnings.
+- `uv run pytest -q`: 426 passed, 7 skipped (after review round 1; 399 passed before it).
+- `uv run pwatch dq`: pass, 0 failures, 3 updates weeks, 15 updates items, 2 known scorecard warnings.
 - `uv run pwatch render --check`: exit 0.
 - `uv run pwatch site build` and `uv run pwatch site check`: pass, 951 HTML pages, including `/updates/` and the three week pages.
 - review kit clean (exit 0).

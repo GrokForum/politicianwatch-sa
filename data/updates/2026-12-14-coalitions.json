@@ -61,17 +61,12 @@
       "headline": "Executive Mayor names 9 of 10 MMCs.",
       "body": "Executive Mayor Vumile Nikelo named 9 of 10 MMCs: Nthako Matiase (EFF, Finance; also deputy mayor), Alfred Qai (AIC, Community Services), Ntebaleng Pholoholo (ANC, Corporate Services), Eugene Mmule (ActionSA, Economic Development), Deliwe Mosebo (EFF, Agriculture and Rural Development), Nombulelo Sitoe (ANC, IDP and Performance), Pule Sefaki (ANC, Planning and Human Settlements), Shine Banyane (ANC, Technical Services) and Pani Twala (ATM, Waste and Fleet Management). Public Safety and Transport stays vacant until the Patriotic Alliance makes its nomination. The split is ANC 4, EFF 2, and ActionSA, AIC and ATM 1 each.",
       "label": "Reported",
-      "label_note": "tier 2, two outlets agree",
+      "label_note": "tier 2",
       "sources": [
         {
           "outlet": "OFM",
           "date": "2026-12-10",
           "url": "https://www.ofm.co.za/article/centralsa/344315/mangaung-mayor-names-members-of-mayoral-committee"
-        },
-        {
-          "outlet": "BloemNews Express",
-          "date": "2026-12-10",
-          "url": "https://novanews.co.za/bloemnewsexpress/mangaung-mayoral-committee-announces-bar-one-portfolio/"
         }
       ]
     },
@@ -82,7 +77,7 @@
       "date_note": "reports of 8, 12 and 14 Dec",
       "area": "Buffalo City",
       "headline": "Calls for the re-elected mayor to step down.",
-      "body": "News24 headlines say re-elected Mayor Princess Faku (ANC) faces calls to step down (8 Dec) and has brushed them off (12 Dec). A syndicated summary says the calls come from Themba Wele of the Thina Bantu movement. No council motion was found. A News24 headline on 14 Dec says she is accused of bypassing council process in a director's appointment.",
+      "body": "News24 headlines say re-elected Mayor Princess Faku (ANC) faces calls to step down (8 Dec) and has brushed them off (12 Dec). News24's 12 Dec summary says Themba Wele of the Thina Bantu Movement has vowed to fight until she is removed. No council motion was found. A News24 headline on 14 Dec says she is accused of bypassing council process in a director's appointment.",
       "label": "Reported",
       "label_note": "calls for removal: headline and summary only",
       "also_labelled": [
@@ -104,11 +99,6 @@
           "date": "2026-12-12",
           "url": "https://www.news24.com/southafrica/news/buffalo-city-mayor-princess-faku-brushes-off-calls-for-her-removal-20261212/",
           "note": "headline and summary only"
-        },
-        {
-          "outlet": "Afropages summary",
-          "date": "2026-12-12",
-          "url": "https://www.afropages.fr/index.php?option=com_content&view=article&id=1863536"
         },
         {
           "outlet": "News24",
@@ -180,29 +170,6 @@
           "date": "2026-12-12",
           "url": "https://www.news24.com/politics/rustenburg-coalition-cracks-as-snubbed-parties-plot-to-oust-anc-mayor-20261212/",
           "note": "headline and summary only"
-        },
-        {
-          "outlet": "Beloud summary",
-          "date": "2026-12-12",
-          "url": "https://www.beloud.com/news/152026001/North-West/Rustenburg/Rustenburg-coalition-cracks-as-snubbed-parties-plot-to-oust-ANC-mayor"
-        }
-      ]
-    },
-    {
-      "id": "sarah-baartman-leadership",
-      "section": "Other notable councils",
-      "date": "2026-12-02",
-      "date_note": "reported 12 Dec",
-      "area": "Sarah Baartman District (EC)",
-      "headline": "Executive mayor and Speaker elected.",
-      "body": "Mthuthuzeli Matyumza (ANC; former Makana Speaker) was elected executive mayor with 17 of 30 votes. Simphiwe Rune (ANC) was elected Speaker, also with 17. Grocott's says 17 equals the ANC (15), PA (1) and EFF (1) seats combined. The PA and EFF each got one Mayco portfolio and the DA (13 seats) got none. The district's statement does not say whether there is a formal coalition agreement.",
-      "label": "Reported",
-      "label_note": "tier 2, local",
-      "sources": [
-        {
-          "outlet": "Grocott's Mail",
-          "date": "2026-12-12",
-          "url": "https://grocotts.ru.ac.za/2026/12/12/eff-pa-hand-ex-makana-leaders-key-roles-in-sarah-baartman-council-secure-portfolios/"
         }
       ]
     }

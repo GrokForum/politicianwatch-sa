@@ -685,8 +685,18 @@ def check_site(
 
     fails: list[str] = []
     if updates is None:
-        fails += [f"updates data: {f}" for f in check_updates()]
-        updates = weeks_newest_first(load_updates()[0])
+        update_fails = check_updates()
+        fails += [f"updates data: {f}" for f in update_fails]
+        docs, _ = load_updates()
+        # Invalid weeks are reported above; only valid weeks are used for the coverage check.
+        from pwatch.updates import check_week
+
+        if update_fails:
+            docs = [
+                (p, d) for p, d in docs
+                if not check_week(d, f"data/updates/{p.name}", filename=p.name)
+            ]
+        updates = weeks_newest_first(docs)
     robots = out / "robots.txt"
     if not robots.is_file() or robots.read_text(encoding="utf-8") != ROBOTS_TXT:
         fails.append("robots.txt is missing or is not exactly 'User-agent: * / Disallow: /'")

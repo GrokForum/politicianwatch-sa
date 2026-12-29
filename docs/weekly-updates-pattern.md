@@ -43,12 +43,15 @@ pages were fetched, and references to working files.
 `pwatch dq` runs `pwatch.updates.check_updates`, and `pwatch site build` refuses to build when it fails.
 It fails on:
 
-- a missing `data/updates/` directory, no files, a non-JSON file, or unreadable JSON;
+- a missing `data/updates/` directory, no files, a non-JSON file, a subdirectory or symlink, unreadable JSON, or duplicate JSON keys;
 - a file name that is not `<YYYY-MM-DD>-<slug>.json`, or whose date or slug does not match `week_end` and `id`;
 - a missing required field, an unknown field, or a wrong `schema_version`;
 - a missing label, or a label outside the five allowed words (main label and `also_labelled`);
 - a missing or malformed date (`week_start`, `week_end`, `checked_on`, item `date`, source `date`);
 - an item with no sources, a source without an outlet, date or URL, or a URL that is not http(s);
+- a source URL (on an item, an open question or a "checked, nothing new" entry) whose domain is not in the
+  source registry (`data/sources.json`), is `not_allowed` or `link_only`, or is outside that entry's path or
+  channel limits; also when the registry itself cannot be read;
 - duplicate item ids in a week, or two files that would render the same page;
 - private-detail patterns (e-mail addresses, phone numbers, 13-digit numbers, private or family wording,
   forbidden field names) and internal-only wording or machine paths.
@@ -63,6 +66,9 @@ It fails on:
 
 The `wu-` class prefix keeps weekly-update items apart from other claim types on the site that use
 different label sets.
+
+Source publication dates are recorded as the calendar date in SAST, using the source's publication timestamp
+where one is available.
 
 ## 3. Rendering
 
@@ -95,7 +101,7 @@ are kept even if the URL names someone; only our link text is the outlet and dat
 
 ## 6. Adopting the pattern on another watch site
 
-Copy `pwatch/updates.py` (format and validation), `pwatch/site_updates.py` (rendering and page checks) and
+Copy `pwatch/updates.py` (format and validation; adapt its connection to `pwatch/sources.py` to your own source registry), `pwatch/site_updates.py` (rendering and page checks) and
 `schemas/weekly-updates.schema.json`. Then connect them as PoliticianWatch does: load and validate in the
 site build, add the pages to the page map, add the data check to the data-quality gate, add the page checks
 to the site check, and link the index from the home page, footer, `llms.txt` and sitemap. Change the site

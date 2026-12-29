@@ -14,7 +14,7 @@
       "date": "2026-12-18",
       "area": "Gauteng metros (Johannesburg, Tshwane, Ekurhuleni)",
       "headline": "Coalition accord still unsigned.",
-      "body": "News24 (via a syndicated summary) reports that the coalition agreement intended to bind parties in Gauteng's metros remains unsigned amid disputes over portfolio allocations, despite councils being constituted and mayoral committees appointed. Rise Mzansi's Makashule Gana is quoted as saying the accord is about 95% complete and agreed in principle, with negotiations continuing over outstanding disagreements.",
+      "body": "News24 reports that councils are constituted and mayoral committees appointed, yet Gauteng's metro coalition governments remain stalled by portfolio disputes, with the accord meant to bind the parties still unsigned. News24 also reports that Rise Mzansi's Makashule Gana says the accord is about 95% done and agreed in principle.",
       "label": "Reported",
       "label_note": "headline and syndicated summary only; full News24 article not read",
       "sources": [
@@ -23,19 +23,14 @@
           "date": "2026-12-18",
           "url": "https://www.news24.com/politics/gauteng-coalitions-accord-still-unsigned-as-portfolio-fights-stall-metros-20261218/",
           "note": "headline and summary only"
-        },
-        {
-          "outlet": "Beloud summary",
-          "date": "2026-12-18",
-          "url": "https://www.beloud.com/news/153028217"
         }
       ]
     },
     {
       "id": "coalition-analysis-and-poll",
       "section": "Metros",
-      "date": "2026-12-17",
-      "date_note": "reports of 17 and 20 Dec",
+      "date": "2026-12-18",
+      "date_note": "reports of 18 and 20 Dec",
       "area": "Gauteng / National (context only)",
       "headline": "Analysis and polling, not council moves.",
       "body": "Daily Maverick reports on the Mistra Coalitions Barometer 2026 (executive director Joel Netshitenzhe), which warns that coalitions formed to keep out the largest party face nearly four times the risk of collapse and minority governments about three times the risk, noting about 139 hung municipalities after the 2026 elections (up from 70 at the start of the 2021 term). Separately, a News24/SABI poll headline on 20 Dec says Gauteng voters back their new coalitions but doubt they will last.",
@@ -51,7 +46,7 @@
       "sources": [
         {
           "outlet": "Daily Maverick",
-          "date": "2026-12-17",
+          "date": "2026-12-18",
           "url": "https://www.dailymaverick.co.za/article/2026-12-17-coalitions-built-to-keep-rivals-out-risk-collapse-mistra-warns/"
         },
         {
@@ -103,7 +98,7 @@
       "date_note": "17 to 19 Dec",
       "area": "Emfuleni (GP)",
       "headline": "Internal dispute over vehicle-purchase agenda item (no coalition break).",
-      "body": "Council deferred Item A5505 (a proposed ~R4.06m–R4.2m vehicle purchase for top office-bearers) at its 17 Dec special sitting. Sunday World reports DA Executive Mayor Kingsol Chabalala distanced himself from the item, blaming municipal manager April Ntuli and saying Mayco rejected it on 15 Dec, while the 23-page council agenda was signed on 10 Dec by DA Speaker Prudence Hlanyane (identifying the Speaker and naming Deputy Mayor Robert Thema of ACSA). Sedibeng Ster reports the opposition Emfuleni Joint Coalition Caucus (ANC, EFF, ActionSA, MKP, SACP, ATM and TDR) welcomed the deferral and said Section 80 committees had not yet been established. No motion of no confidence or coalition collapse was found.",
+      "body": "Council deferred Item A5505 (a proposed ~R4.06m–R4.2m vehicle purchase for top office-bearers) at its 17 Dec special sitting. Sunday World reports that the item sought approval to buy three vehicles: for DA Executive Mayor Kingsol Chabalala, Deputy Mayor Robert Thema of ACSA, and DA Speaker Prudence Hlanyane. It reports that Chabalala distanced himself from the item, blaming municipal manager April Ntuli and saying Mayco rejected it on 15 Dec. Sunday World also reports that Hlanyane signed the 23-page council agenda on 10 Dec. Sedibeng Ster reports the opposition Emfuleni Joint Coalition Caucus (ANC, EFF, ActionSA, MKP, SACP, ATM and TDR) welcomed the deferral and said Section 80 committees had not yet been established. No motion of no confidence or coalition collapse was found.",
       "label": "Reported",
       "label_note": "deferral and office-bearers: tier 2",
       "also_labelled": [

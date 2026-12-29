@@ -17,8 +17,8 @@ from pwatch.site_updates import check_update_claims, check_updates_coverage, wee
 from pwatch.updates import UPDATES_DIR, UpdatesError, check_updates, check_week, load_updates, summary, weeks_newest_first
 
 BRIEFS_URLS = {
-    "2026-12-14-coalitions.json": 14,
-    "2026-12-21-coalitions.json": 11,
+    "2026-12-14-coalitions.json": 10,
+    "2026-12-21-coalitions.json": 10,
     "2026-12-28-coalitions.json": 5,
 }
 
@@ -50,18 +50,18 @@ def built(tmp_path_factory: pytest.TempPathFactory) -> Path:
 # ---------- format and committed data ----------
 
 
-def test_committed_updates_are_valid_three_weeks_18_items() -> None:
+def test_committed_updates_are_valid_three_weeks_15_items() -> None:
     assert check_updates() == []
     weeks = _weeks()
     assert [w["week_end"] for w in weeks] == ["2026-12-28", "2026-12-21", "2026-12-14"]
     s = summary(weeks)
-    assert s["weeks"] == 3 and s["items"] == 18
-    assert s["labels"] == {"Confirmed": 0, "Reported": 19, "Alleged": 4, "Disputed": 1, "Unknown": 5}
+    assert s["weeks"] == 3 and s["items"] == 15
+    assert s["labels"] == {"Confirmed": 0, "Reported": 16, "Alleged": 4, "Disputed": 1, "Unknown": 5}
     for name, n in BRIEFS_URLS.items():
         doc = json.loads((UPDATES_DIR / name).read_text(encoding="utf-8"))
         urls = {src["url"] for it in doc["items"] for src in it["sources"]}
         urls |= {src["url"] for k in ("open_questions", "checked_nothing_new") for e in doc.get(k, []) for src in e.get("sources", [])}
-        assert len(urls) >= n
+        assert len(urls) == n
 
 
 def test_news24_items_keep_headline_or_summary_limits() -> None:
@@ -116,7 +116,7 @@ def test_good_document_passes() -> None:
         (lambda d: d["items"][0].__setitem__("date", "27 Dec 2026"), "missing or invalid item date"),
         (lambda d: d["items"][0].__setitem__("date", "2026-02-30"), "missing or invalid item date"),
         (lambda d: d.pop("week_end"), "week_end"),
-        (lambda d: d["items"][2]["also_labelled"][0].__setitem__("label", "Maybe"), "is not one of"),
+        (lambda d: d["items"][1]["also_labelled"][0].__setitem__("label", "Maybe"), "is not one of"),
         (lambda d: d["items"][0].__setitem__("author", "x"), "unknown field"),
         (lambda d: d["items"][1].__setitem__("id", d["items"][0]["id"]), "duplicate item id"),
         (lambda d: d.__setitem__("week_start", "2026-12-29"), "week_start is after week_end"),
@@ -202,7 +202,7 @@ def test_updates_in_sitemap_llms_manifest(built: Path) -> None:
         assert f"<loc>{SITE_URL}{path}</loc>" in sm
     assert f"- Weekly updates: {SITE_URL}/updates/" in (built / "llms.txt").read_text(encoding="utf-8")
     m = json.loads((built / "manifest.json").read_text(encoding="utf-8"))
-    assert m["updates"]["weeks"] == 3 and m["updates"]["items"] == 18
+    assert m["updates"]["weeks"] == 3 and m["updates"]["items"] == 15
     assert m["indexable"] is False
 
 

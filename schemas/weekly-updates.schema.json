@@ -100,7 +100,7 @@
         "url": {
           "type": "string",
           "pattern": "^https?://[^\\s]+$",
-          "description": "Kept exactly as published, even if the URL names a person."
+          "description": "Kept exactly as published, even if the URL names a person. Must be an allowed source in data/sources.json (tier 1, 2, 3 or party), within any path or channel limit."
         },
         "note": {
           "type": "string",

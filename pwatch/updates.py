@@ -76,8 +76,38 @@ def _is_date(value: Any) -> bool:
 def _safe_url(url: Any) -> bool:
     if not isinstance(url, str) or any(c.isspace() for c in url):
         return False
-    u = urlparse(url)
-    return u.scheme in ("http", "https") and bool(u.netloc)
+    try:
+        u = urlparse(url)
+        host = u.hostname
+        _ = u.port
+    except ValueError:
+        return False
+    if any(ord(c) < 32 or ord(c) == 127 for c in url) or "\\" in url:
+        return False
+    if u.username is not None or u.password is not None:
+        return False
+    return u.scheme in ("http", "https") and bool(u.netloc) and bool(host)
+
+
+def _registry_error(url: str) -> str | None:
+    """Weekly updates may cite only registered tier 1, 2, 3 or party sources within their limits."""
+    from pwatch import sources
+
+    try:
+        entries = sources.load_entries()
+        if not entries:
+            return "source registry is empty"
+        scope = sources.source_scope_error(url)
+        if scope:
+            return scope
+        tier = sources.tier_of(url)
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
+        return f"cannot check source registry ({exc.__class__.__name__})"
+    if tier in sources.FAIL_TIERS:
+        return f"source {url} is on a {tier} domain and cannot be cited"
+    if tier not in ("1", "2", "3", "party"):
+        return f"source {url} is not on an allowed domain in the source registry (data/sources.json)"
+    return None
 
 
 def _text(value: Any) -> bool:
@@ -128,7 +158,7 @@ def _privacy(doc: Any, loc: str, fails: list[str]) -> None:
 def _label(value: Any, loc: str, fails: list[str]) -> None:
     if value is None or (isinstance(value, str) and not value.strip()):
         fails.append(f"{loc}: missing label")
-    elif value not in UPDATE_LABELS:
+    elif not isinstance(value, str) or value not in UPDATE_LABELS:
         fails.append(f"{loc}: label {value!r} is not one of {', '.join(UPDATE_LABELS)}")
 
 
@@ -154,6 +184,10 @@ def _sources(value: Any, loc: str, fails: list[str], *, required: bool) -> None:
             fails.append(f"{sloc}: missing source URL")
         elif not _safe_url(s.get("url")):
             fails.append(f"{sloc}: source URL must be http(s)")
+        else:
+            err = _registry_error(s["url"])
+            if err:
+                fails.append(f"{sloc}: {err}")
         if "note" in s and not _text(s.get("note")):
             fails.append(f"{sloc}: source note must be non-empty text")
 
@@ -229,6 +263,8 @@ def check_week(doc: Any, loc: str, *, filename: str | None = None) -> list[str]:
                 if not _text(a.get("aspect")):
                     fails.append(f"{aloc}: missing aspect")
                 _label(a.get("label"), aloc, fails)
+                if "note" in a and not _text(a.get("note")):
+                    fails.append(f"{aloc}: note must be non-empty text")
         _sources(item.get("sources"), iloc, fails, required=True)
 
     for key in ("open_questions", "checked_nothing_new"):
@@ -251,6 +287,15 @@ def check_week(doc: Any, loc: str, *, filename: str | None = None) -> list[str]:
     return fails
 
 
+def _no_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for k, v in pairs:
+        if k in out:
+            raise ValueError(f"duplicate JSON key {k!r}")
+        out[k] = v
+    return out
+
+
 def load_updates(directory: Path | None = None) -> tuple[list[tuple[Path, Any]], list[str]]:
     """Read every weekly update file. Returns (files sorted by name, load failures)."""
     d = directory or UPDATES_DIR
@@ -258,16 +303,22 @@ def load_updates(directory: Path | None = None) -> tuple[list[tuple[Path, Any]],
         return [], [f"updates directory is missing: data/updates"]
     docs: list[tuple[Path, Any]] = []
     fails: list[str] = []
-    paths = sorted(p for p in d.iterdir() if p.is_file())
+    try:
+        paths = sorted(d.iterdir())
+    except OSError as exc:
+        return [], [f"cannot read data/updates ({exc.__class__.__name__})"]
     if not paths:
         fails.append("data/updates has no weekly update files")
     for p in paths:
+        if p.is_symlink() or not p.is_file():
+            fails.append(f"data/updates/{p.name}: unexpected entry (want a regular *.json file)")
+            continue
         if p.suffix != ".json":
             fails.append(f"data/updates/{p.name}: unexpected file (want *.json)")
             continue
         try:
-            docs.append((p, json.loads(p.read_text(encoding="utf-8"))))
-        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+            docs.append((p, json.loads(p.read_text(encoding="utf-8"), object_pairs_hook=_no_duplicate_keys)))
+        except (OSError, UnicodeDecodeError, ValueError) as exc:
             fails.append(f"data/updates/{p.name}: cannot read JSON ({exc.__class__.__name__})")
     return docs, fails
 
@@ -295,20 +346,25 @@ def label_counts(weeks: list[dict[str, Any]]) -> dict[str, int]:
     """Count main item labels plus also_labelled labels."""
     counts = {label: 0 for label in UPDATE_LABELS}
     for w in weeks:
-        for item in w.get("items") or []:
+        items = w.get("items")
+        for item in items if isinstance(items, list) else []:
             if isinstance(item, dict):
-                if item.get("label") in counts:
-                    counts[item["label"]] += 1
-                for a in item.get("also_labelled") or []:
-                    if isinstance(a, dict) and a.get("label") in counts:
-                        counts[a["label"]] += 1
+                label = item.get("label")
+                if isinstance(label, str) and label in counts:
+                    counts[label] += 1
+                also = item.get("also_labelled")
+                for a in also if isinstance(also, list) else []:
+                    if isinstance(a, dict):
+                        extra = a.get("label")
+                        if isinstance(extra, str) and extra in counts:
+                            counts[extra] += 1
     return counts
 
 
 def summary(weeks: list[dict[str, Any]]) -> dict[str, Any]:
     return {
         "weeks": len(weeks),
-        "items": sum(len(w.get("items") or []) for w in weeks),
+        "items": sum(len(w["items"]) for w in weeks if isinstance(w.get("items"), list)),
         "latest_week_end": max((str(w.get("week_end")) for w in weeks), default=None),
         "labels": label_counts(weeks),
     }
