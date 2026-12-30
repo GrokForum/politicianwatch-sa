@@ -80,7 +80,11 @@ def test_build_checkout_does_not_persist_but_publish_checkout_does() -> None:
     site = [s for s in publish if (s.get("with") or {}).get("repository") == "GrokForum/politicianwatch-site"]
     assert len(site) == 1
     w = site[0]["with"]
-    assert "persist-credentials" not in w and "secrets.PW_SITE_DEPLOY_KEY" in w["ssh-key"]
+    assert w["persist-credentials"] is False and "secrets.PW_SITE_DEPLOY_KEY" in w["ssh-key"]
+    step = [s for s in jobs["publish"]["steps"] if "publish-site.sh" in (s.get("run") or "")][0]
+    assert step["env"]["PW_SITE_DEPLOY_KEY"] == "${{ secrets.PW_SITE_DEPLOY_KEY }}"
+    script = (ROOT / "scripts" / "publish-site.sh").read_text(encoding="utf-8")
+    assert "StrictHostKeyChecking=yes" in script and "trap cleanup EXIT" in script
     own = [s for s in publish if s is not site[0]]
     assert own[0]["with"]["persist-credentials"] is False
     assert "publish-site.sh" in "\n".join(s.get("run") or "" for s in jobs["publish"]["steps"])

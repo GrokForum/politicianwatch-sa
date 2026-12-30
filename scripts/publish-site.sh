@@ -35,6 +35,19 @@ fail() { echo "::error::$*; site main not updated" >&2; exit 1; }
 [[ "$POLL_SECONDS" =~ ^[0-9]+$ ]] || fail "PW_CHECK_POLL_SECONDS is not numeric"
 command -v gh >/dev/null 2>&1 || fail "gh is not available to read the check result"
 
+# When the deploy key is supplied, use it for this run only, with GitHub's pinned host key.
+key_dir=""
+cleanup() { if [ -n "$key_dir" ]; then rm -rf "$key_dir"; fi; }
+trap cleanup EXIT
+if [ -n "${PW_SITE_DEPLOY_KEY:-}" ]; then
+  key_dir="$(mktemp -d)"
+  chmod 700 "$key_dir"
+  printf '%s\n' "$PW_SITE_DEPLOY_KEY" > "$key_dir/key"
+  chmod 600 "$key_dir/key"
+  printf '%s\n' "github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl" > "$key_dir/known_hosts"
+  export GIT_SSH_COMMAND="ssh -i $key_dir/key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$key_dir/known_hosts"
+fi
+
 url="$(git config --get remote.origin.url)"
 case "$url" in
   "git@github.com:${SITE_REPO}.git" | "ssh://git@github.com/${SITE_REPO}.git" | "https://github.com/${SITE_REPO}.git" | "https://github.com/${SITE_REPO}") ;;

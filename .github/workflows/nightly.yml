@@ -101,13 +101,14 @@ jobs:
         with:
           name: site
           path: _site
-      # The deploy key MUST stay persisted: the push below authenticates with it. This job
-      # uploads no artifacts, so zizmor's artipacked risk does not apply (CHG-PW-009).
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 # zizmor: ignore[artipacked]
+      # The deploy key is used only for this checkout and is not persisted. The publishing
+      # step loads it from the environment for its pushes and removes it afterwards.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: GrokForum/politicianwatch-site
           ref: main
           ssh-key: ${{ secrets.PW_SITE_DEPLOY_KEY }}
+          persist-credentials: false
           path: site-repo
       # the publishing script comes from this repository at the commit being run.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -119,6 +120,7 @@ jobs:
         env:
           BUILD_ID: ${{ needs.build.outputs.build_id }}
           GH_TOKEN: ${{ github.token }}
+          PW_SITE_DEPLOY_KEY: ${{ secrets.PW_SITE_DEPLOY_KEY }}
         run: |
           set -eu
           # rsync excludes are case-sensitive, so refuse any built path named
@@ -139,7 +141,6 @@ jobs:
           # pull-request check to pass on that commit and for the pull request opened from
           # that branch, then merges by fast-forwarding main to the checked commit.
           bash ../publisher/scripts/publish-site.sh
-          # The script runs git push for the publishing branch and then for main, with the persisted deploy key.
 
   live-check:
     needs: [build, publish]
