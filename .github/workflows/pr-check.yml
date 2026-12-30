@@ -1,4 +1,4 @@
-# CHG-PW-055: build and test pull requests from a fresh checkout.
+# build and test pull requests from a fresh checkout.
 # This workflow only reads repository contents and never deploys.
 name: Pull request check
 
@@ -52,7 +52,7 @@ jobs:
               for part in parts:
                   if part.endswith(".env") or part.startswith(".env.") or ".env." in part:
                       return True
-                  # CHG-PW-059: ENV.production and .envrc are local environment files too.
+                  # ENV.production and .envrc are local environment files too.
                   if part.startswith("env.") or part == ".envrc" or part.startswith(".envrc."):
                       return True
                   if part in {"drafts-local", "secrets"}:

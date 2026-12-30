@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# CHG-PW-059: publish a checked site commit to GrokForum/politicianwatch-site.
+# publish a checked site commit to GrokForum/politicianwatch-site.
 #
 # Run from the root of the checked-out site repository, after the publishing commit has
 # been made on top of the site's main. The script:

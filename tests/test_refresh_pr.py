@@ -1,4 +1,4 @@
-"""CHG-PW-059: the weekly refresh lands on main only through a pull request whose check passed."""
+"""the weekly refresh lands on main only through a pull request whose check passed."""
 
 from __future__ import annotations
 

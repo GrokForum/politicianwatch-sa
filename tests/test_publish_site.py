@@ -1,4 +1,4 @@
-"""CHG-PW-059: the publishing script stages the site commit, waits for the site
+"""the publishing script stages the site commit, waits for the site
 repository's pull-request check, and fast-forwards the site's main only to that checked commit."""
 
 from __future__ import annotations
@@ -258,7 +258,8 @@ def test_workflow_publishes_only_through_the_checked_script() -> None:
         for step in job["steps"]:
             run = step.get("run") or ""
             assert "HEAD:main" not in run, name
-            assert "git push" not in run, name
+            commands = [ln for ln in run.splitlines() if not ln.strip().startswith("#")]
+            assert not any("git push" in ln for ln in commands), name
     text = SCRIPT.read_text(encoding="utf-8")
     assert "--force" not in text and "--force-with-lease" not in text
     assert not re.search(r"git push[^\n]*\s-f\b", text)

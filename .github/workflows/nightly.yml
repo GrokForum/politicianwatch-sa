@@ -1,5 +1,5 @@
-# CHG-PW-008: scheduled build, gated publish and live check for politicianwatch.grokforum.site.
-# CHG-PW-030: weekly, Monday 09:00 UTC (11:00 SAST).
+# scheduled build, gated publish and live check for politicianwatch.grokforum.site.
+# weekly, Monday 09:00 UTC (11:00 SAST).
 #
 # PUBLISH GATE (owner's GO required): the publish job runs only when ALL of these hold:
 #   1. the run is on main (this file only takes effect once merged with the owner's GO);
@@ -46,7 +46,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          persist-credentials: false   # CHG-PW-009: the build never pushes
+          persist-credentials: false   # the build never pushes
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.13"
@@ -90,7 +90,7 @@ jobs:
     environment: site-publish
     permissions:
       contents: read
-      actions: read   # CHG-PW-059: read the site repository's check runs (public API)
+      actions: read   # read the site repository's check runs (public API)
     steps:
       - name: Require the deploy key (fail closed)
         env:
@@ -109,7 +109,7 @@ jobs:
           ref: main
           ssh-key: ${{ secrets.PW_SITE_DEPLOY_KEY }}
           path: site-repo
-      # CHG-PW-059: the publishing script comes from this repository at the commit being run.
+      # the publishing script comes from this repository at the commit being run.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
@@ -121,7 +121,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          # CHG-PW-059: rsync excludes are case-sensitive, so refuse any built path named
+          # rsync excludes are case-sensitive, so refuse any built path named
           # .github in any letter case before copying.
           github_paths="$(find _site -iname '.github' -print)"
           if [ -n "$github_paths" ]; then
@@ -139,6 +139,7 @@ jobs:
           # pull-request check to pass on that commit and for the pull request opened from
           # that branch, then merges by fast-forwarding main to the checked commit.
           bash ../publisher/scripts/publish-site.sh
+          # The script runs git push for the publishing branch and then for main, with the persisted deploy key.
 
   live-check:
     needs: [build, publish]
@@ -199,7 +200,7 @@ jobs:
 
   record:
     # The only job that can write: it appends tonight's record to the nightly-log branch.
-    # CHG-PW-009: only runs on main (scheduled runs are on main; a manual run from another
+    # only runs on main (scheduled runs are on main; a manual run from another
     # branch is not recorded).
     needs: live-check
     if: ${{ always() && github.ref == 'refs/heads/main' }}

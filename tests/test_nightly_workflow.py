@@ -1,4 +1,4 @@
-"""CHG-PW-008: the nightly workflow's publish gate and evidence steps, and the log recorder."""
+"""the nightly workflow's publish gate and evidence steps, and the log recorder."""
 
 from __future__ import annotations
 
@@ -40,7 +40,7 @@ def test_publish_is_gated_on_flag_main_and_green_build() -> None:
     assert " || " not in cond
     steps = jobs["publish"]["steps"]
     assert "PW_SITE_DEPLOY_KEY is not set" in steps[0]["run"] and "exit 1" in steps[0]["run"]
-    # CHG-PW-059: publishing goes through scripts/publish-site.sh, which never pushes main directly
+    # publishing goes through scripts/publish-site.sh, which never pushes main directly
     # before the site repository's pull-request check has passed.
     script_jobs = [n for n, j in jobs.items() if any("scripts/publish-site.sh" in (s.get("run") or "") for s in j["steps"])]
     assert script_jobs == ["publish"]
@@ -53,7 +53,7 @@ def test_default_permissions_read_only_and_only_record_job_writes() -> None:
     scoped = {n for n, j in doc["jobs"].items() if j.get("permissions")}
     assert scoped == {"record", "publish"}
     assert doc["jobs"]["record"]["permissions"] == {"contents": "write"}
-    # CHG-PW-059: the publish job reads the site repository's check runs and writes nothing here.
+    # the publish job reads the site repository's check runs and writes nothing here.
     assert doc["jobs"]["publish"]["permissions"] == {"contents": "read", "actions": "read"}
     assert "permissions" not in doc["jobs"]["live-check"]
 
@@ -65,7 +65,7 @@ def test_checkouts_outside_publish_do_not_persist_credentials() -> None:
 
 
 def test_build_checkout_does_not_persist_but_publish_checkout_does() -> None:
-    # CHG-PW-009: the build job never pushes, so its checkout drops the token. The publish
+    # the build job never pushes, so its checkout drops the token. The publish
     # job's checkout of the site repo MUST keep the persisted deploy key: its later
     # `git push origin HEAD:main` authenticates with it. Removing it would break publishing.
     jobs = wf()["jobs"]
@@ -135,7 +135,7 @@ def test_record_job_is_the_only_nightly_log_writer() -> None:
 
 
 def test_record_job_skips_runs_not_on_main() -> None:
-    # CHG-PW-009: a workflow_dispatch run from another branch must not write to nightly-log.
+    # a workflow_dispatch run from another branch must not write to nightly-log.
     cond = wf()["jobs"]["record"]["if"]
     assert "github.ref == 'refs/heads/main'" in cond and "always()" in cond
     assert "||" not in cond
@@ -184,12 +184,12 @@ def test_record_script_appends_to_nightly_log_branch(tmp_path: Path) -> None:
     assert set(filter(None, who)) == {"PoliticianWatch publisher <319833888+GrokForum@users.noreply.github.com>|PoliticianWatch publisher <319833888+GrokForum@users.noreply.github.com>"}
 
 
-# CHG-PW-022: nightly publish must keep licence files already on politicianwatch-site.
+# nightly publish must keep licence files already on politicianwatch-site.
 # The 30 Nov 2026 nightly deleted LICENSE, LICENSE-DATA and COMMERCIAL.md because rsync
 # only excluded .git, CNAME and README.md. --delete does not remove excluded names
 # unless --delete-excluded is also set, so that flag must stay absent.
 PRESERVED_SITE_ROOT = ("CNAME", "README.md", "LICENSE", "LICENSE-DATA", "COMMERCIAL.md")
-# CHG-PW-038: tests/ on politicianwatch-site holds tests/test_health_line_limits.py, which the
+# tests/ on politicianwatch-site holds tests/test_health_line_limits.py, which the
 # 8 Dec 2026 publish deleted because the build has no tests/ and --delete was not excluding it.
 PRESERVED_RSYNC_EXCLUDES = (".git",) + PRESERVED_SITE_ROOT + ("changes/", "tests/", ".github/")
 
@@ -226,7 +226,7 @@ def test_publish_rsync_excludes_licence_files_cname_readme_and_git() -> None:
     assert "-a" in argv
     assert "--delete" in argv
     assert "--delete-excluded" not in argv
-    # CHG-PW-038: without --checksum, rsync's size-and-mtime quick check skips files whose
+    # without --checksum, rsync's size-and-mtime quick check skips files whose
     # content changed but whose size did not, when the mtimes also match.
     assert "--checksum" in argv
     assert rsync_exclude_patterns(argv) == list(PRESERVED_RSYNC_EXCLUDES)
@@ -300,7 +300,7 @@ def test_publish_rsync_keeps_preserved_files_and_deletes_stale(tmp_path: Path) -
 
 
 def test_publish_rsync_updates_same_size_same_mtime_pages_and_keeps_site_tests(tmp_path: Path) -> None:
-    """CHG-PW-038: the 8 Dec 2026 publish left 135 of 269 profile pages on the 5 Dec stamp.
+    """the 8 Dec 2026 publish left 135 of 269 profile pages on the 5 Dec stamp.
 
     Those pages had the same size as the new build (the stamp and build id changed but the
     byte length did not). With matching mtimes, rsync's quick check skipped them. The same

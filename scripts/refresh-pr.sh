@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# CHG-PW-059: land a weekly data refresh on main through a pull request.
+# land a weekly data refresh on main through a pull request.
 #
 # Usage: scripts/refresh-pr.sh [branch]
 #
