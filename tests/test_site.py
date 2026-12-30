@@ -88,7 +88,11 @@ def test_privacy_page_role_contact_and_popia_wording(built: Path) -> None:
     assert "Right of reply: pending" in html
     assert "https://inforegulator.org.za/" in html
     assert "correction" in html
-    assert "[legal wording unverified]" in html
+    assert (
+        "The lawful basis is the processing of information about public office-bearers' public role "
+        "that is already in public records or published by the media, for this accountability purpose.</p>"
+    ) in html
+    assert "[legal wording unverified]" not in html
 
 
 def test_method_page_exists_with_noindex_and_core_wording(built: Path) -> None:

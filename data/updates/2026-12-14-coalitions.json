@@ -84,7 +84,7 @@
         {
           "aspect": "Bypassing claim",
           "label": "Alleged",
-          "note": "headline only, accuser not read"
+          "note": "based on headline only; accuser not identified"
         }
       ],
       "sources": [
@@ -226,11 +226,11 @@
     },
     {
       "area": "Buffalo City and Rustenburg",
-      "text": "The full News24 articles (paywall or blocked fetch) need a manual read before any detail is used."
+      "text": "The full News24 articles were not accessible; these items rely on the headlines or summaries."
     },
     {
       "area": "Carry-over from the previous week",
-      "text": "Emfuleni speaker and partners; the SAFLII case ZAEC 25/26 (manual lookup only); eThekwini Exco against a City source."
+      "text": "Emfuleni speaker and partners; the SAFLII case ZAEC 25/26 (outcome not established); eThekwini Exco against a City source."
     }
   ]
 }

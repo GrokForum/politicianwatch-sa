@@ -102,7 +102,7 @@
       "Party and council: DA councillor in the City of Johannesburg in all three.",
       "Ward: SA Jewish Report (2021-11-04) names 'Daniel Schay' as the DA's newly elected ward 72 councillor; the gazette lists him for ward 72. (Ward boundaries were redrawn for 2026; the number matches but the area may differ.)"
     ],
-    "note": "Three details match. The SA Jewish Report article also describes his professional qualification; it is not added in this fix (scope: first year in council only) and career stays Unknown pending review."
+    "note": "Three details match. The SA Jewish Report article also describes his professional qualification; this information is not listed here, and the career information remains Unknown."
   },
   "court_matters": [],
   "scandals": [],
@@ -110,6 +110,6 @@
     "career",
     "education",
     "Council office or portfolio for the 2026–2031 term (executive mayor and mayoral committee not yet elected; first sitting expected around 19 November 2026 — not guessed)",
-    "Official council contact channel (owner to confirm from the City's published councillor directory)"
+    "Official council contact channel (not yet checked against the City's published councillor directory)"
   ]
 }

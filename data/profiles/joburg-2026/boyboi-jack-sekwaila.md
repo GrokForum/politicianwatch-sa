@@ -40,7 +40,7 @@ DRAFT PROFILE — not published. Public role only. Every item carries an evidenc
 - education: Unknown — not yet sourced (placeholder)
 - Whether he remains MMC until the new council's first sitting (not checked after 7 January 2026): Unknown — not yet sourced (placeholder)
 - Council office or portfolio for the 2026–2031 term (executive mayor and mayoral committee not yet elected; first sitting expected around 19 November 2026 — not guessed): Unknown — not yet sourced (placeholder)
-- Official council contact channel (owner to confirm from the City's published councillor directory): Unknown — not yet sourced (placeholder)
+- Official council contact channel (not yet checked against the City's published councillor directory): Unknown — not yet sourced (placeholder)
 
 ## Identity match (how sources were linked)
 

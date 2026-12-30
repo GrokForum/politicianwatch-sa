@@ -1847,7 +1847,7 @@
         "summary": "On 6 December 2026 the executive mayor named a partly filled mayoral committee: four ANC members (Finance and ICT; Water, Sanitation and ERWAT; Energy; Community Services) and three ActionSA members (Corporate and Shared Services; Public Safety; City Planning, Economic Development and EDA). The EFF's Dineo Matsi was named for Roads and Transport, and her party withdrew her \"in principle\" within hours. On 7 December two outlets reported that the EFF had reversed that decision and that she remains in the post. EWN (8 December) reports two portfolios still unoccupied, and Germiston City News says the acceptance leaves two vacant positions in the executive. The deputy mayor post is under discussion with the provincial cooperative governance department.",
         "announced_on": "2026-12-06",
         "label": "Disputed",
-        "dispute_note": "Sowetan, EWN and TimesLIVE count eight members named, including the EFF's Dineo Matsi for Roads and Transport, and two posts vacant (Human Settlements and Solid Waste). eNCA and The Citizen list seven named and three vacant, with Roads and Transport among the vacant posts. The seven ANC and ActionSA parties and posts agree across Sowetan and eNCA; the name forms differ. Sowetan writes Khula Xaba, Clarise de Lange and Mojalefa Boya; eNCA writes Nokuthula Xaba, Clarice De Lange and Mjalefa Boya. The Sowetan forms are used in the name fields, and both forms are recorded in the member notes. The announcement-day count is what is disputed here. After the EFF reversed its withdrawal, EWN (8 December) and Germiston City News (7 December) both report two posts still unoccupied.",
+        "dispute_note": "Sowetan, EWN and TimesLIVE count eight members named, including the EFF's Dineo Matsi for Roads and Transport, and two posts vacant (Human Settlements and Solid Waste). eNCA and The Citizen list seven named and three vacant, with Roads and Transport among the vacant posts. The seven ANC and ActionSA parties and posts agree across Sowetan and eNCA; the name forms differ. Sowetan writes Khula Xaba, Clarise de Lange and Mojalefa Boya; eNCA writes Nokuthula Xaba, Clarice De Lange and Mjalefa Boya. The Sowetan forms are used here, and both forms are shown. The announcement-day count is what is disputed here. After the EFF reversed its withdrawal, EWN (8 December) and Germiston City News (7 December) both report two posts still unoccupied.",
         "sources": [
           {
             "publisher": "Sowetan",
@@ -1934,7 +1934,7 @@
               "label": "Not established",
               "sources": []
             },
-            "note": "Name forms: Sowetan writes Khula Xaba (and the portfolio as water and sanitation); eNCA writes Nokuthula Xaba (Water, Sanitation and ERWAT). The Sowetan form is used in the name field."
+            "note": "Name forms: Sowetan writes Khula Xaba (and the portfolio as water and sanitation); eNCA writes Nokuthula Xaba (Water, Sanitation and ERWAT). The Sowetan form is used here."
           },
           {
             "role": "mmc",
@@ -2017,7 +2017,7 @@
               "label": "Not established",
               "sources": []
             },
-            "note": "Name forms: Sowetan writes Clarise de Lange; eNCA writes Clarice De Lange. The Sowetan form is used in the name field."
+            "note": "Name forms: Sowetan writes Clarise de Lange; eNCA writes Clarice De Lange. The Sowetan form is used here."
           },
           {
             "role": "mmc",
@@ -2072,7 +2072,7 @@
               "label": "Not established",
               "sources": []
             },
-            "note": "Name forms: Sowetan writes Mojalefa Boya (and the portfolio as city planning); eNCA writes Mjalefa Boya (City Planning, Economic Development and EDA). The Sowetan form is used in the name field."
+            "note": "Name forms: Sowetan writes Mojalefa Boya (and the portfolio as city planning); eNCA writes Mjalefa Boya (City Planning, Economic Development and EDA). The Sowetan form is used here."
           },
           {
             "role": "mmc",
@@ -2103,7 +2103,7 @@
             "note": "Named on 6 December and withdrawn by her party \"in principle\" within hours (see the 6 December events). On 7 December EWN and Germiston City News reported that the EFF had reversed that decision and that she remains in the post; EWN reports the executive mayor confirmed; Germiston City News reports the city spokesperson confirmed. EWN also reports that an EFF Gauteng chairperson confirmed it. Germiston City News puts the EFF's acceptance on the evening of 6 December."
           }
         ],
-        "note": "The seven ANC and ActionSA members' parties are stated in Sowetan and eNCA. Ms Matsi was not entered as a member in the 7 December sweep, because her party had withdrawn her and outlets disagreed on whether she was named. She is now entered: EWN and Germiston City News (7 December) report that the EFF reversed its withdrawal and that she remains in the post."
+        "note": "The seven ANC and ActionSA members' parties are stated in Sowetan and eNCA. Ms Matsi's party had previously withdrawn her, and outlets disagreed on whether she was named. EWN and Germiston City News (7 December) report that the EFF reversed its withdrawal and that she remains in the post."
       },
       "events": [
         {
@@ -2176,7 +2176,7 @@
           "type": "mayoral_team",
           "summary": "The executive mayor, Mziyanda Mketsu (ANC), announced a partly filled mayoral committee: four ANC and three ActionSA members, with two or three posts vacant depending on the outlet.",
           "label": "Disputed",
-          "dispute_note": "Sowetan, EWN and TimesLIVE count eight members named, including the EFF's Dineo Matsi for Roads and Transport, and two posts vacant (Human Settlements and Solid Waste). eNCA and The Citizen list seven named and three vacant, with Roads and Transport among the vacant posts. The seven ANC and ActionSA parties and posts agree across Sowetan and eNCA; the name forms differ. Sowetan writes Khula Xaba, Clarise de Lange and Mojalefa Boya; eNCA writes Nokuthula Xaba, Clarice De Lange and Mjalefa Boya. The Sowetan forms are used in the name fields, and both forms are recorded in the member notes.",
+          "dispute_note": "Sowetan, EWN and TimesLIVE count eight members named, including the EFF's Dineo Matsi for Roads and Transport, and two posts vacant (Human Settlements and Solid Waste). eNCA and The Citizen list seven named and three vacant, with Roads and Transport among the vacant posts. The seven ANC and ActionSA parties and posts agree across Sowetan and eNCA; the name forms differ. Sowetan writes Khula Xaba, Clarise de Lange and Mojalefa Boya; eNCA writes Nokuthula Xaba, Clarice De Lange and Mjalefa Boya. The Sowetan forms are used here, and both forms are shown.",
           "adverse": false,
           "right_of_reply": null,
           "sources": [
@@ -2494,7 +2494,7 @@
       ],
       "mayoral_team": {
         "status": "announced",
-        "summary": "On 27 November 2026 the executive mayor announced an eleven-member mayoral committee: Xanthea Limberg (deputy mayor, Energy), Angus McKenzie (Water and Sanitation), Carl Pophaim (Human Settlements), Francine Higham (Community Services and Health), Grant Twigg (Urban Waste), James Vos (Economic Growth), JP Smith (Safety and Security), Kabelo Kgobisa (Corporate Services), Mikhail Manuel (Spatial Planning and Environment), Roberto Quintas (Urban Mobility) and Theresa Uys (Finance). The mayor holds Future Planning and Resilience. Kgobisa, McKenzie and Manuel are new; seven kept their portfolios. Parties are not stated on the City pages, so members are not entered as structured records.",
+        "summary": "On 27 November 2026 the executive mayor announced an eleven-member mayoral committee: Xanthea Limberg (deputy mayor, Energy), Angus McKenzie (Water and Sanitation), Carl Pophaim (Human Settlements), Francine Higham (Community Services and Health), Grant Twigg (Urban Waste), James Vos (Economic Growth), JP Smith (Safety and Security), Kabelo Kgobisa (Corporate Services), Mikhail Manuel (Spatial Planning and Environment), Roberto Quintas (Urban Mobility) and Theresa Uys (Finance). The mayor holds Future Planning and Resilience. Kgobisa, McKenzie and Manuel are new; seven kept their portfolios. Parties are not stated on the City pages.",
         "announced_on": "2026-11-27",
         "label": "Proven",
         "sources": [
@@ -2529,7 +2529,7 @@
             "retrieved_at": "2026-12-06T12:31:52+02:00"
           }
         ],
-        "note": "The City's mayoral committee page, its 27 November announcement and its membership list of 1 December 2026 name the members and portfolios but do not state their parties, so they are listed in the summary rather than as structured members (a named member needs a sourced party). Councillor-hub profile pages that state a party also carry contact details and are not cited. Name forms vary: the 1 December list writes Kabelo Kgobisa-Ngcaba, Jean-Pierre Smith, Roberto Quintas and Urban Waste Management; the committee page writes Kabelo Kgobisa, JP Smith, Roberto Quintas and Urban Waste; the 27 November announcement writes Rob Quintas and Angus Mckenzie; IOL writes Gabriel Twigg and Roberto Quintas. The 1 December list records the chief whip as vacant; the announcement and the committee page list Eddie Andrews.",
+        "note": "The City's mayoral committee page, its 27 November announcement and its membership list of 1 December 2026 name the members and portfolios but do not state their parties, so they are listed in the summary. Councillor-hub profile pages that state a party also carry contact details and are not cited. Name forms vary: the 1 December list writes Kabelo Kgobisa-Ngcaba, Jean-Pierre Smith, Roberto Quintas and Urban Waste Management; the committee page writes Kabelo Kgobisa, JP Smith, Roberto Quintas and Urban Waste; the 27 November announcement writes Rob Quintas and Angus Mckenzie; IOL writes Gabriel Twigg and Roberto Quintas. The 1 December list records the chief whip as vacant; the announcement and the committee page list Eddie Andrews.",
         "members": []
       },
       "events": [
@@ -2885,7 +2885,7 @@
             "reply_text": null,
             "recorded_by": null
           },
-          "note": "These are ActionSA's statements. The Sunday Times said the MK Party had not responded at the time of publication and IOL said the MK Party's response was being sought; no reply was found. A further report that ActionSA was promised the deputy mayor post is carried only by an outlet that is not on the allowed-source list, so it is not recorded.",
+          "note": "These are ActionSA's statements. The Sunday Times said the MK Party had not responded at the time of publication and IOL said the MK Party's response was being sought; no reply was found.",
           "sources": [
             {
               "publisher": "Sunday Times",
@@ -3119,7 +3119,7 @@
         "summary": "The executive mayor completed his mayoral committee on 1 December 2026, having named five coalition-partner members at the 27 November sitting. He said he would oversee Budget and Treasury himself. The ten members are: Andries van der Westhuizen (Infrastructure and Engineering), Georgina Faldtman (Electricity and Energy), Jason Grobbelaar (Safety and Security), Ondela Kepe (Human Settlements) and Werner Senekal (Corporate Services), announced on 1 December; and Xoliswa Bobani (Constituency Services, UDM), Bill Harrington (Roads, Transport and Stormwater, FF Plus), Bassie Kamana (Economic Development, Tourism and Agriculture, PAC), Sipho Chris Fayindlala (Public Health, UDM) and Nonkqubela Jonas (Sport, Recreation, Arts and Culture, ActionSA), announced on 27 November. Algoa FM reported that the DA holds six portfolios and the five coalition partners the rest; parties for the five members announced on 1 December were not stated by name, so those five are recorded in this summary only.",
         "announced_on": "2026-12-01",
         "label": "Established",
-        "note": "Structured members are only those whose party was stated (Daily Maverick, 27 November). Algoa FM (1 December) and PE Express (2 December) confirm all ten names and portfolios; The Herald reported the completion. Daily Maverick wrote Harrington's portfolio as Roads and Stormwater; the later reports include Transport. The mayor is not entered as a committee member.",
+        "note": "Only members whose party was stated are listed individually (Daily Maverick, 27 November). Algoa FM (1 December) and PE Express (2 December) confirm all ten names and portfolios; The Herald reported the completion. Daily Maverick wrote Harrington's portfolio as Roads and Stormwater; the later reports include Transport.",
         "sources": [
           {
             "publisher": "Algoa FM",
@@ -3532,7 +3532,7 @@
         "summary": "The Daily Dispatch reported that the mayoral committee announced on 24 November 2026 includes deputy mayor Yomelela Tyali (ANC, finance and economic development), the EFF's Mkhululi Ndlevu (roads and infrastructure), Mziyanda Hlekiso (electricity and energy) and Noluthando Matyobeni (environmental management), the PAC's Lubabalo Popo (spatial planning and development), the PA's Graham Lottering (sports, recreation, arts and culture), and ANC members Clara Yekiso-Morolong (solid waste), Kwanele Majeke (public safety and emergency services), Nontyilelo Whittington (corporate services), Mayihlome Mcako (human settlements) and Ntombekhaya Ntshebe (water and sanitation).",
         "announced_on": "2026-11-24",
         "label": "Alleged",
-        "note": "One allowed outlet; a second was not found. The municipality's own media release of 24 November was seen only in a search extract and is not cited. Members are given as text.",
+        "note": "One allowed outlet; a second was not found. The municipality's own media release of 24 November was seen only in a search extract and is not cited.",
         "sources": [
           {
             "publisher": "Daily Dispatch",
@@ -3716,7 +3716,7 @@
           "party": null,
           "elected_on": null,
           "label": "Not established",
-          "note": "Reported as deferred at the first sitting; no election was found in the sources used. Re-checked on 7 December 2026: still no election found in the allowed sources. A social-media post names a person; it is not an allowed source, so nothing is recorded.",
+          "note": "Reported as deferred at the first sitting; no election was found in the sources used. Re-checked on 7 December 2026: still no election found in the allowed sources.",
           "sources": []
         }
       ],
@@ -3802,7 +3802,7 @@
       "adverse": false,
       "right_of_reply": null,
       "dispute_note": "The Common Sense (unnamed sources, 24 November) says the NEC gave regional structures latitude to choose their own arrangements. The ANC's own 8 November circular, reported by Sunday World, says final arrangements need the secretary-general's written authorisation, and Mbalula's 27 November briefing, reported by The Citizen, describes agreements negotiated by the national team. The Witness reported on 24 November that the ANC's national spokesperson said on 23 November that the NEC would make the final decision. No ANC statement announcing a devolved decision was found.",
-      "note": "No official announcement of a decision letting municipalities or branches choose their own partners was found. Date given is the NEC meeting; the account of its outcome appeared on 24 November, and Mbalula's public briefing was on 27 November. One further outlet (Explain, 26 November) reports the same devolution; it is not on the allowed-source list, so it is not cited.",
+      "note": "No official announcement of a decision letting municipalities or branches choose their own partners was found. Date given is the NEC meeting; the account of its outcome appeared on 24 November, and Mbalula's public briefing was on 27 November.",
       "sources": [
         {
           "publisher": "The Common Sense",

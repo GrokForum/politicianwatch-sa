@@ -39,11 +39,11 @@ DRAFT PROFILE — not published. Public role only. Every item carries an evidenc
 - career: Unknown — not yet sourced (placeholder)
 - education: Unknown — not yet sourced (placeholder)
 - Council office or portfolio for the 2026–2031 term (executive mayor and mayoral committee not yet elected; first sitting expected around 19 November 2026 — not guessed): Unknown — not yet sourced (placeholder)
-- Official council contact channel (owner to confirm from the City's published councillor directory): Unknown — not yet sourced (placeholder)
+- Official council contact channel (not yet checked against the City's published councillor directory): Unknown — not yet sourced (placeholder)
 
 ## Identity match (how sources were linked)
 
 - Name: 'Cllr. Ennie Makhafola' (City 2023-02-03; 2026-04-20) matches the gazette's first given name and surname.
 - Party: EFF in the gazette, IOL (2024-08-14) and Sowetan (2023-02-03, 'EFF councillor Ennie Makhafola').
 - Council role: City of Johannesburg councillor and MMC in all four.
-- Note: Career and education are left Unknown: the only sources found (a party statement on Politicsweb and a personal professional-network profile) are not on the allowed list.
+- Note: Career and education are left Unknown: the only sources found (a party statement on Politicsweb and a personal professional-network profile) are not official records or established news media.

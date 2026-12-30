@@ -122,7 +122,7 @@
           "outlet": "News24",
           "date": "2026-12-18",
           "url": "https://www.news24.com/southafrica/news/no-luxury-cars-while-taps-run-dry-emfuleni-mayor-blocks-r4m-plus-vehicle-purchase-plan-20261218/",
-          "note": "full article not read; needs a manual read before further detail is used"
+          "note": "limited to the available headline or summary"
         }
       ]
     },
@@ -182,11 +182,11 @@
     },
     {
       "area": "News24 articles",
-      "text": "News24 articles read only by headline or summary (Gauteng accord 18 Dec, Gauteng poll 20 Dec, Emfuleni 18 Dec; plus the previous week's Buffalo City and Rustenburg pieces) need a manual read before further detail is used."
+      "text": "Only headlines or summaries were available for the News24 articles on the Gauteng accord (18 Dec), the Gauteng poll (20 Dec), Emfuleni (18 Dec), and the previous week's Buffalo City and Rustenburg reports."
     },
     {
       "area": "Carry-over",
-      "text": "SAFLII case ZAEC 25/26 (manual lookup only); eThekwini Exco against a City source."
+      "text": "SAFLII case ZAEC 25/26 (outcome not established); eThekwini Exco against a City source."
     }
   ]
 }
