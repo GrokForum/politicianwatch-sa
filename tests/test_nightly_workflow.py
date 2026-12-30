@@ -1,4 +1,4 @@
-"""the nightly workflow's publish gate and evidence steps, and the log recorder."""
+"""CHG-PW-008: the nightly workflow's publish gate and evidence steps, and the log recorder."""
 
 from __future__ import annotations
 
@@ -65,9 +65,9 @@ def test_checkouts_outside_publish_do_not_persist_credentials() -> None:
 
 
 def test_build_checkout_does_not_persist_but_publish_checkout_does() -> None:
-    # the build job never pushes, so its checkout drops the token. The publish
-    # job's checkout of the site repo MUST keep the persisted deploy key: its later
-    # `git push origin HEAD:main` authenticates with it. Removing it would break publishing.
+    # CHG-PW-009: the build job never pushes, so its checkout drops the token. The publish
+    # job's checkouts persist no credential: the publishing step loads the deploy key from
+    # the environment for its pushes and removes it afterwards.
     jobs = wf()["jobs"]
 
     def checkouts(name: str) -> list[dict]:
@@ -139,7 +139,7 @@ def test_record_job_is_the_only_nightly_log_writer() -> None:
 
 
 def test_record_job_skips_runs_not_on_main() -> None:
-    # a workflow_dispatch run from another branch must not write to nightly-log.
+    # CHG-PW-009: a workflow_dispatch run from another branch must not write to nightly-log.
     cond = wf()["jobs"]["record"]["if"]
     assert "github.ref == 'refs/heads/main'" in cond and "always()" in cond
     assert "||" not in cond
@@ -188,12 +188,12 @@ def test_record_script_appends_to_nightly_log_branch(tmp_path: Path) -> None:
     assert set(filter(None, who)) == {"PoliticianWatch publisher <319833888+GrokForum@users.noreply.github.com>|PoliticianWatch publisher <319833888+GrokForum@users.noreply.github.com>"}
 
 
-# nightly publish must keep licence files already on politicianwatch-site.
+# CHG-PW-022: nightly publish must keep licence files already on politicianwatch-site.
 # The 30 Nov 2026 nightly deleted LICENSE, LICENSE-DATA and COMMERCIAL.md because rsync
 # only excluded .git, CNAME and README.md. --delete does not remove excluded names
 # unless --delete-excluded is also set, so that flag must stay absent.
 PRESERVED_SITE_ROOT = ("CNAME", "README.md", "LICENSE", "LICENSE-DATA", "COMMERCIAL.md")
-# tests/ on politicianwatch-site holds tests/test_health_line_limits.py, which the
+# CHG-PW-038: tests/ on politicianwatch-site holds tests/test_health_line_limits.py, which the
 # 8 Dec 2026 publish deleted because the build has no tests/ and --delete was not excluding it.
 PRESERVED_RSYNC_EXCLUDES = (".git",) + PRESERVED_SITE_ROOT + ("changes/", "tests/", ".github/")
 
@@ -230,7 +230,7 @@ def test_publish_rsync_excludes_licence_files_cname_readme_and_git() -> None:
     assert "-a" in argv
     assert "--delete" in argv
     assert "--delete-excluded" not in argv
-    # without --checksum, rsync's size-and-mtime quick check skips files whose
+    # CHG-PW-038: without --checksum, rsync's size-and-mtime quick check skips files whose
     # content changed but whose size did not, when the mtimes also match.
     assert "--checksum" in argv
     assert rsync_exclude_patterns(argv) == list(PRESERVED_RSYNC_EXCLUDES)
@@ -304,7 +304,7 @@ def test_publish_rsync_keeps_preserved_files_and_deletes_stale(tmp_path: Path) -
 
 
 def test_publish_rsync_updates_same_size_same_mtime_pages_and_keeps_site_tests(tmp_path: Path) -> None:
-    """the 8 Dec 2026 publish left 135 of 269 profile pages on the 5 Dec stamp.
+    """CHG-PW-038: the 8 Dec 2026 publish left 135 of 269 profile pages on the 5 Dec stamp.
 
     Those pages had the same size as the new build (the stamp and build id changed but the
     byte length did not). With matching mtimes, rsync's quick check skipped them. The same
