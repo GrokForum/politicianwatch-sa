@@ -36,10 +36,10 @@ DRAFT PROFILE — not published. Public role only. Every item carries an evidenc
 - career: Unknown — not yet sourced (placeholder)
 - education: Unknown — not yet sourced (placeholder)
 - Council office or portfolio for the 2026–2031 term (executive mayor and mayoral committee not yet elected; first sitting expected around 19 November 2026 — not guessed): Unknown — not yet sourced (placeholder)
-- Official council contact channel (owner to confirm from the City's published councillor directory): Unknown — not yet sourced (placeholder)
+- Official council contact channel (not yet checked against the City's published councillor directory): Unknown — not yet sourced (placeholder)
 
 ## Identity match (how sources were linked)
 
 - Name: 'Devon Steenkamp' (DA 2024-07-23) matches the gazette's full name DEVON STEENKAMP exactly.
 - Party and council: DA, Johannesburg region caucus (DA 2024-07-23); the gazette lists DEVON STEENKAMP for the DA in the City of Johannesburg.
-- Note: Second-detail check (internal reviewer's blind source check, 17 Nov 2026): the gazette has two councillors surnamed STEENKAMP, DEVON STEENKAMP (DA, ward 98) and RAYMONT ISMAEL STEENKAMP (PA, ward 29). The DA statement gives the given name Devon and the party (DA); both match DEVON STEENKAMP and neither matches the other. The statement gives no ward. 'Region C' is a DA caucus region and is not used as a match: no allowed source maps ward 98 to it. Only a party statement was found (Reported); ward 98 comes from the gazette only.
+- Note: Identity check: the gazette has two councillors surnamed STEENKAMP, DEVON STEENKAMP (DA, ward 98) and RAYMONT ISMAEL STEENKAMP (PA, ward 29). The DA statement gives the given name Devon and the party (DA); both match DEVON STEENKAMP and neither matches the other. The statement gives no ward. 'Region C' is a DA caucus region and is not used as a match: no allowed source maps ward 98 to it. Only a party statement was found (Reported); ward 98 comes from the gazette only.

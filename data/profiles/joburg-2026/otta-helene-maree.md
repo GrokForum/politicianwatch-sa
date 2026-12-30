@@ -45,7 +45,7 @@ DRAFT PROFILE — not published. Public role only. Every item carries an evidenc
 - career: Unknown — not yet sourced (placeholder)
 - education: Unknown — not yet sourced (placeholder)
 - Council office or portfolio for the 2026–2031 term (executive mayor and mayoral committee not yet elected; first sitting expected around 19 November 2026 — not guessed): Unknown — not yet sourced (placeholder)
-- Official council contact channel (owner to confirm from the City's published councillor directory): Unknown — not yet sourced (placeholder)
+- Official council contact channel (not yet checked against the City's published councillor directory): Unknown — not yet sourced (placeholder)
 
 ## Identity match (how sources were linked)
 
@@ -53,4 +53,4 @@ DRAFT PROFILE — not published. Public role only. Every item carries an evidenc
 - List position: gazette DA PR rank 1, City of Johannesburg; News24 (2026-11-08) reports the DA PR list as 'topped by Helen Zille'.
 - Council: City of Johannesburg in both the gazette and the reporting.
 - Given names: gazette OTTA HELENE matches Britannica's 'Otta Helene' as Helen Zille's given names (Britannica, updated 2026-11-13). The surname MAREE in the gazetted name is not confirmed by an allowed source and is recorded as Unknown.
-- Note: The gazetted name is kept exactly as printed (OTTA HELENE MAREE). The link to Helen Zille rests on party + DA PR rank 1 + council, plus the given names Otta Helene (Britannica). Whether 'Maree' forms part of her full name is Unknown: no allowed source confirms it, and it is not recorded as a fact. No family details are recorded. Adverse court item: the SCA judgment ([2022] ZASCA 16) is a primary court record naming the Premier of the Western Cape (Helen Zille) as appellant, but its link to the gazetted OTTA HELENE MAREE rests on these Reported identity details, so the identity link for that item is Reported and the item is never labelled Confirmed (no Confirmed claim that the gazette person is the court party). The item is labelled Disputed, like every Public Protector finding a court set aside (CHG-PW-007).
+- Note: The gazetted name is kept exactly as printed (OTTA HELENE MAREE). The link to Helen Zille rests on party + DA PR rank 1 + council, plus the given names Otta Helene (Britannica). Whether 'Maree' forms part of her full name is Unknown: no allowed source confirms it, and it is not recorded as a fact. No family details are recorded. Adverse court item: the SCA judgment ([2022] ZASCA 16) is a primary court record naming the Premier of the Western Cape (Helen Zille) as appellant, but its link to the gazetted OTTA HELENE MAREE rests on these Reported identity details, so the identity link for that item is Reported and the item is never labelled Confirmed (no Confirmed claim that the gazette person is the court party). The item is labelled Disputed, like every Public Protector finding a court set aside.

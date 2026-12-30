@@ -36,11 +36,11 @@ DRAFT PROFILE — not published. Public role only. Every item carries an evidenc
 - career: Unknown — not yet sourced (placeholder)
 - education: Unknown — not yet sourced (placeholder)
 - Council office or portfolio for the 2026–2031 term (executive mayor and mayoral committee not yet elected; first sitting expected around 19 November 2026 — not guessed): Unknown — not yet sourced (placeholder)
-- Official council contact channel (owner to confirm from the City's published councillor directory): Unknown — not yet sourced (placeholder)
+- Official council contact channel (not yet checked against the City's published councillor directory): Unknown — not yet sourced (placeholder)
 
 ## Identity match (how sources were linked)
 
 - Surname: 'Jakes Karolia' (SABC 2026-10-08) matches the gazette surname KAROLIA (no other KAROLIA in the roster); 'Jakes' is reported as a known-as name and is not used as a match for YAKOOB.
 - Party: Al Jama-ah in the gazette and SABC.
 - Ward: SABC describes him as Al Jama-ah's Ward 9 councillor; the gazette lists him for ward 9. (Ward boundaries were redrawn for 2026.)
-- Note: The party's own candidate profile (undated, so it cannot meet the source_date rule) was read but not cited; it also mentions a religious role, which is special personal information and is not recorded.
+- Note: The party's own candidate profile (undated) was read but not cited; it also mentions a religious role, which is special personal information and is not recorded.
