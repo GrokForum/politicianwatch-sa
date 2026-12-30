@@ -62,11 +62,20 @@ CSP = (
     "default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https://grokforum.goatcounter.com; "
     "base-uri 'none'; form-action 'none'"
 )
-GC_PIXEL_SRC = "https://grokforum.goatcounter.com/count?p=/politicianwatch/"
-GC_BADGE_SRC = "https://grokforum.goatcounter.com/counter//politicianwatch/.svg?no_branding=1"
-GC_PIXEL_IMG = f'<img src="{GC_PIXEL_SRC}" alt="">'
-GC_BADGE_IMG = f'<img src="{GC_BADGE_SRC}" alt="Views for this page">'
-GC_HOME_MARKUP = f"<p>{GC_PIXEL_IMG}{GC_BADGE_IMG}</p>"
+GC_PREFIX = "/politicianwatch"
+SHARED_PRIVACY_PATH = Path(__file__).resolve().parent.parent / "shared" / "watch-privacy-shared-section.html"
+SHARED_PRIVACY_SHA256 = "53ed3da8555d18ea0f6153fb1f8546fcf74399561517f2995045c2c502a0896b"
+
+
+def gc_pixel_src(canonical_path: str) -> str:
+    p = "/404/" if canonical_path == "/404.html" else canonical_path
+    if not p.startswith("/"):
+        p = "/" + p
+    return f"https://grokforum.goatcounter.com/count?p={GC_PREFIX}{p}"
+
+
+def gc_pixel_img(canonical_path: str) -> str:
+    return f'<img src="{gc_pixel_src(canonical_path)}" alt="" width="1" height="1">'
 CSP_META = f'<meta http-equiv="Content-Security-Policy" content="{CSP}">'
 DRAFT_MARK = "DRAFT."
 DRAFT_BANNER = (
@@ -125,7 +134,7 @@ def page(title: str, body: str, *, canonical_path: str, build_id: str | None = N
             f"{WATCH_BACKLINK}"
             f"<p>{LICENCE_LINE}</p>"
             f"{EOE_NOTICE}"
-            f"{GC_HOME_MARKUP if canonical_path == '/' else ''}</footer>",
+            f"{gc_pixel_img(canonical_path)}</footer>",
             "</body>",
             "</html>",
             "",
@@ -134,90 +143,52 @@ def page(title: str, body: str, *, canonical_path: str, build_id: str | None = N
 
 
 def privacy_body() -> str:
-    mail = f'<a href="mailto:{PRIVACY_EMAIL}">{PRIVACY_EMAIL}</a>'
+    shared = SHARED_PRIVACY_PATH.read_text(encoding="utf-8")
+    per_site = """<section id="about-this-site">
+<h2>About this site</h2>
+
+<h3>What this site is</h3>
+<p>PoliticianWatch SA is a draft register of South Africa's elected representatives. It aims to be neutral and sourced. It is not linked to any political party, the Electoral Commission or any council. The purpose is public accountability: to help people see who represents them and what the public record says about their public role. Our methodology is published on the <a href="/method/">Method</a> page.</p>
+
+<h3>Sources</h3>
+<ul>
+<li>Primary sources are the Electoral Commission (IEC) and the Government Gazette. The 2026 metropolitan councillor rosters are taken from Government Gazette 55741 (13 November 2026).</li>
+<li>City of Johannesburg official statements and newsroom pages, for council information.</li>
+<li>Court judgments from official court records.</li>
+<li>Established news media, which can support a Reported fact.</li>
+</ul>
+
+<h3>What this site publishes and holds</h3>
+<p>Information about a representative's public role only: the name and seat as published in the Government Gazette, party, council, public offices held, career and education as publicly reported, and court matters or reported allegations that concern their public life. The site currently covers councillors elected on 4 November 2026 in the City of Johannesburg, the City of Cape Town, the City of Tshwane, the City of Ekurhuleni and eThekwini Municipality. The Coalitions page lists the public offices that councillors hold in the eight metropolitan municipalities and the parties that govern together.</p>
+<p>Every item shows an evidence label. Every item except an Unknown one links a dated source. A Withheld (POPIA) item is held back because its only source carries personal details, and the fact value is not shown; the source link is kept and only our link text is masked, to the outlet and date.</p>
+
+<h3>Names and masking on this site</h3>
+<ul>
+<li>The site never publishes home addresses, identity numbers, personal phone numbers or personal e-mail addresses, family members who are not public figures, or health information. It does not profile private individuals.</li>
+<li>Court matters and allegations come only from court records or established news reporting, and carry their label. A news report or a court record is linked to a representative only when at least two details match.</li>
+</ul>
+
+<h3>Scores, ratings and replies</h3>
+<p>This site does not publish scores or ratings. Each representative concerned will be offered a right of reply. Until a reply is recorded, the item shows "Right of reply: pending".</p>
+
+<h3>Visitor counter on this site</h3>
+<p>This site uses the GoatCounter visitor counter on every page. No view count is shown on the pages.</p>
+
+<h3>Freshness script</h3>
+<p>The site uses one self-hosted script that only shows how fresh the page is; it makes no network calls and sets no cookies or storage; the date shows without it.</p>
+
+<h3>How long information stays</h3>
+<p>Each build replaces the published pages. Earlier versions stay in the site's public repository history. E-mail sent to <a href="mailto:privacy@grokforum.site">privacy@grokforum.site</a> is kept in that mailbox while the request is handled.</p>
+
+<h3>Corrections on this site</h3>
+<p>To ask us to correct or remove an item, or to send a reply to an item, e-mail <a href="mailto:privacy@grokforum.site">privacy@grokforum.site</a>. Please give the page link and the item you mean. Do not send identity numbers, phone numbers or home addresses.</p>
+</section>
+"""
     return f"""<h1>Privacy and corrections</h1>
 <p><a href="/">Back to {SITE_NAME}</a></p>
 
-<section id="what">
-<h2>1. What this site is</h2>
-<p>{SITE_NAME} is a draft register of South Africa's elected representatives. It starts with the councillors of the City of Johannesburg elected on 4 November 2026. It aims to be neutral and sourced. It is not linked to any political party, the Electoral Commission or any council.</p>
-</section>
-
-<section id="data">
-<h2>2. What it shows</h2>
-<p>It shows information about a representative's <strong>public role only</strong>: the name and seat as published in the Government Gazette, party, council, public offices held, career and education as publicly reported, and court matters or reported allegations that concern their public life.</p>
-<p>It uses official public records (such as the Government Gazette, the Electoral Commission, the City of Johannesburg and court judgments) and established news media. Every item shows one of these evidence labels. Every item except an Unknown one also links to its source with a date. Unknown means we have found no allowed source yet, so we state no fact about it. A Withheld (POPIA) item is held back because its only source carries personal details, and the fact value is not shown:</p>
-<ul>
-<li><strong>Confirmed</strong>: shown in an official or primary record.</li>
-<li><strong>Reported</strong>: reported by established news media or stated by a party.</li>
-<li><strong>Alleged</strong>: an allegation or charge that no court has decided. An allegation is not a finding.</li>
-<li><strong>Disputed</strong>: sources conflict, or a finding was challenged or set aside.</li>
-<li><strong>Unknown</strong> means we have found no allowed source yet, so we state no fact about it.</li>
-<li><strong>Withheld (POPIA)</strong>: a source exists but carries personal details, so the fact value is not shown. Under rule 8, the source link is kept and only our link text is masked, to the outlet and date.</li>
-</ul>
-<p>The Coalitions page lists the public offices that councillors hold in the eight metropolitan municipalities and the parties that govern together. It uses its own five labels (Proven, Established, Alleged, Disputed and Not established), described on the <a href="/method/#coalitions">method</a> page. It carries the same limits: public role only, with a dated source on every item except a Not established one.</p>
-</section>
-
-<section id="never">
-<h2>3. What it never shows</h2>
-<p>The site never publishes home addresses, identity numbers, personal phone numbers or personal e-mail addresses, family members who are not public figures, or health information. It does not profile private individuals.</p>
-</section>
-
-<section id="reply">
-<h2>4. Allegations and right of reply</h2>
-<p>Court matters and allegations come only from court records or established news reporting, and carry their label. A news report or a court record is linked to a representative only when at least two details match. Each representative concerned will be offered a right of reply. Until a reply is recorded, the item shows "Right of reply: pending".</p>
-</section>
-
-<section id="purpose">
-<h2>5. Purpose and basis</h2>
-<p>The purpose is public accountability: to help people see who represents them and what the public record says about their public role.</p>
-<p>The lawful basis is the processing of information about public office-bearers' public role that is already in public records or published by the media, for this accountability purpose <strong>[legal wording unverified]</strong>.</p>
-</section>
-
-<section id="not">
-<h2>6. What the site does not do</h2>
-<p>The site uses no cookies. It has no forms and no accounts. It uses one self-hosted script that only shows how fresh the page is; it makes no network calls and sets no cookies or storage; the date shows without it. The home page uses a cookie-free, JavaScript-free GoatCounter image pixel and GoatCounter's official "Views for this page" SVG badge. The visible badge is fetched from GoatCounter on each home-page view. GoatCounter stores aggregates only (browser, operating system, country-level location, language, and path counts). It does not store IP addresses in its database. IP address and User-Agent are held in memory for eight hours to count unique visits. Individual pageviews are turned off. The public-counter setting is used to display the badge. GoatCounter is hosted in Finland and Germany, and the operator is in Ireland. While it is a draft, it asks search engines not to index it.</p>
-</section>
-
-<section id="corrections">
-<h2>7. Corrections, replies and removal</h2>
-<p>To ask for a correction or a removal, or to send a reply to an item, e-mail {mail}.</p>
-<p>Please give the page link and the item you mean. Do not send identity numbers, phone numbers or home addresses.</p>
-</section>
-
-<section id="retention">
-<h2>8. How long information stays</h2>
-<p>Each build replaces the pages. Earlier versions stay in the site's public version history.</p>
-</section>
-
-<section id="responsible">
-<h2>9. Who is responsible</h2>
-<p>The responsible party is {RESPONSIBLE_PARTY}. Contact: {mail}.</p>
-</section>
-
-<section id="rights">
-<h2>10. Your rights</h2>
-<p>You can ask whether we hold information about you, and ask for a copy of it, by e-mail to {mail}.</p>
-<p>You can ask for a correction of your information, or object to its processing, by e-mail to {mail}.</p>
-<p>You can also complain to the <a href="{INFO_REGULATOR_URL}">Information Regulator (South Africa)</a>.</p>
-</section>
-
-<section id="privacy-rules">
-<h2>Privacy rules</h2>
-<ol>
-<li>Politicians, officials and very public figures are named in their public role, with sources, even when they're accused or caught up in a scandal over public funds. The same rule applies on every site.</li>
-<li>People convicted by a court may be named.</li>
-<li>Private people who are accused, arrested or out on bail get initials or a description, like "a man, 34". Junior police officers count as private people here.</li>
-<li>Children are never named and their school is never given, whether they're a victim, a witness or accused, living or dead. We only link the article.</li>
-<li>Dead adults may be named the way the source names them.</li>
-<li>Places stay at town or police-station level, with no suburb, village, street, farm name or mall.</li>
-<li>Private people are never doxxed. That means no home address, phone, email, ID number, account details or family members.</li>
-<li>Source links are always kept and never dropped. If a link's address or headline breaks these rules, only our link text changes, to the outlet and date.</li>
-<li>Claims stay marked Alleged until they're proven or a court rules, and every fact has a source.</li>
-<li>Anything naming a private person gets a privacy review before it's published. Corrections and removal requests go to privacy@grokforum.site.</li>
-</ol>
-</section>"""
-
+{shared}
+{per_site}"""
 
 def method_body() -> str:
     mail = f'<a href="mailto:{PRIVACY_EMAIL}">{PRIVACY_EMAIL}</a>'
@@ -551,17 +522,22 @@ def check_page(rel: str, html: str) -> list[str]:
         fails.append(f"{rel}: missing the health-line script tag")
     if "count.js" in html or "gc.zgo.at" in html:
         fails.append(f"{rel}: has a GoatCounter script")
-    is_home = rel.strip() in {"index.html", "/", ""}
-    if is_home:
-        if html.count(GC_PIXEL_IMG) != 1:
-            fails.append(f"{rel}: missing the GoatCounter count pixel")
-        if html.count(GC_BADGE_IMG) != 1:
-            fails.append(f"{rel}: missing the official GoatCounter SVG badge")
-        allowed_external = {GC_PIXEL_SRC, GC_BADGE_SRC}
+    rel_clean = rel.strip().lstrip("/")
+    if rel_clean in {"index.html", ""}:
+        canon = "/"
+    elif rel_clean == "404.html":
+        canon = "/404/"
+    elif rel_clean.endswith("/index.html"):
+        canon = "/" + rel_clean[: -len("index.html")]
     else:
-        if GC_PIXEL_SRC in html or GC_BADGE_SRC in html or "/count?p=" in html or "/counter/" in html:
-            fails.append(f"{rel}: must not have a GoatCounter pixel or badge")
-        allowed_external = set()
+        canon = "/" + rel_clean
+    expected_pixel_src = gc_pixel_src(canon)
+    expected_pixel_img = gc_pixel_img(canon)
+    if html.count(expected_pixel_img) != 1:
+        fails.append(f"{rel}: missing the GoatCounter count pixel for {canon}")
+    if "/counter/" in html:
+        fails.append(f"{rel}: must not have a GoatCounter SVG badge")
+    allowed_external = {expected_pixel_src}
     if not s.draft_banner:
         fails.append(f"{rel}: missing the visible DRAFT banner")
     if not s.privacy_link:
@@ -720,8 +696,15 @@ def check_site(
             fails.append(f"privacy page does not give the role contact {PRIVACY_EMAIL}")
         if "no analytics" in privacy_html:
             fails.append("privacy page still claims no analytics")
-        if "fetched from GoatCounter on each home-page view" not in privacy_html:
-            fails.append("privacy page does not say the visible badge is fetched from GoatCounter on each home-page view")
+        shared = SHARED_PRIVACY_PATH.read_text(encoding="utf-8")
+        if hashlib.sha256(shared.encode("utf-8")).hexdigest() != SHARED_PRIVACY_SHA256:
+            fails.append("shared privacy section sha256 mismatch")
+        if privacy_html.count(shared) != 1:
+            fails.append("privacy page does not contain the exact shared privacy section")
+        if '<section id="about-this-site">' not in privacy_html:
+            fails.append("privacy page missing About this site section")
+        if "This site uses the GoatCounter visitor counter on every page." not in privacy_html:
+            fails.append("privacy page does not describe the site-wide GoatCounter visitor counter")
     method = out / "method" / "index.html"
     if not method.is_file():
         fails.append("method/index.html is missing")

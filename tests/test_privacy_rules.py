@@ -29,9 +29,9 @@ def test_privacy_notice_lists_the_ten_privacy_rules_verbatim(tmp_path: Path) -> 
     build_site(out, commit="0" * 40, now=datetime(2026, 12, 15, 17, 0, tzinfo=timezone.utc))
     assert check_site(out) == []
     page = (out / "privacy" / "index.html").read_text(encoding="utf-8")
-    section = re.search(r'<section id="privacy-rules">(.*?)</section>', page, re.S)
+    section = re.search(r'<section id="shared-privacy">(.*?)</section>', page, re.S)
     assert section, "privacy page has no Privacy rules section"
-    assert "<h2>Privacy rules</h2>" in section.group(1)
+    assert "<h3>Privacy rules for watch sites</h3>" in section.group(1)
     listed = re.search(r"<ol>(.*?)</ol>", section.group(1), re.S)
     assert listed, "Privacy rules are not a numbered list"
     items = [html.unescape(m) for m in re.findall(r"<li>(.*?)</li>", listed.group(1), re.S)]
