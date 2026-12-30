@@ -181,7 +181,7 @@ def test_record_script_appends_to_nightly_log_branch(tmp_path: Path) -> None:
 PRESERVED_SITE_ROOT = ("CNAME", "README.md", "LICENSE", "LICENSE-DATA", "COMMERCIAL.md")
 # CHG-PW-038: tests/ on politicianwatch-site holds tests/test_health_line_limits.py, which the
 # 8 Dec 2026 publish deleted because the build has no tests/ and --delete was not excluding it.
-PRESERVED_RSYNC_EXCLUDES = (".git",) + PRESERVED_SITE_ROOT + ("changes/", "tests/")
+PRESERVED_RSYNC_EXCLUDES = (".git",) + PRESERVED_SITE_ROOT + ("changes/", "tests/", ".github/")
 
 
 def publish_rsync_argv() -> list[str]:

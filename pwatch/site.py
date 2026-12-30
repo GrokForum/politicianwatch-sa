@@ -77,6 +77,7 @@ DRAFT_BANNER = (
 # Jekyll (GitHub Pages "legacy" build) would otherwise turn README.md into a page without the
 # noindex meta. HTML files without front matter are copied unchanged.
 JEKYLL_CONFIG = "# Exclude repository documentation and tests from the website.\nexclude:\n  - README.md\n  - changes/\n  - tests/\n"
+JEKYLL_CONFIG += "  - .github/\n"
 SAST = timezone(timedelta(hours=2))
 
 # Rough personal-information patterns for the fail-closed scan of built pages.

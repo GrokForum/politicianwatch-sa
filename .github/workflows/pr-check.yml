@@ -1,0 +1,133 @@
+# CHG-PW-055: build and test pull requests from a fresh checkout.
+# This workflow only reads repository contents and never deploys.
+name: Pull request check
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: pr-check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  CI: "true"
+  PW_SITE_URL: https://politicianwatch.grokforum.site
+  UV_VERSION: "0.13.8"
+
+jobs:
+  build-and-test:
+    name: pr-check / build-and-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          clean: true
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.13"
+      - name: Check that local-only files are absent
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os
+          import subprocess
+          import sys
+
+          def prohibited(path, site=False):
+              parts = path.replace(os.sep, "/").lower().split("/")
+              for part in parts:
+                  if part.endswith(".env") or part.startswith(".env.") or ".env." in part:
+                      return True
+                  if part in {"drafts-local", "secrets"}:
+                      return True
+                  if ".local." in part or part.endswith(".local"):
+                      return True
+                  normal = part.replace("_", "-").replace(" ", "-")
+                  if "private-evidence" in normal:
+                      return True
+                  if part.endswith((".pem", ".key")):
+                      return True
+              if not site and parts[:2] == ["data", "raw"]:
+                  if len(parts) >= 3 and parts[2] == "profile-sources":
+                      return True
+                  if parts[-1] == "tls-errors.jsonl":
+                      return True
+                  if len(parts) >= 4 and parts[-1].endswith((".pdf", ".xlsx", ".xls", ".zip", ".csv")):
+                      return True
+              if site and parts[0] == "private":
+                  return True
+              return False
+
+          def fail(exc):
+              raise exc
+
+          paths = set()
+          for current, dirs, files in os.walk(".", onerror=fail, followlinks=False):
+              if current == ".":
+                  dirs[:] = [d for d in dirs if d != ".git"]
+                  files = [f for f in files if f != ".git"]
+              for name in dirs + files:
+                  rel = os.path.relpath(os.path.join(current, name), ".")
+                  paths.add(rel.replace(os.sep, "/"))
+
+          tracked = subprocess.run(["git", "ls-files", "-z"], check=True, capture_output=True).stdout
+          paths.update(p.decode("utf-8", "surrogateescape") for p in tracked.split(b"\0") if p)
+
+          found = sorted(p for p in paths if prohibited(p))
+          if found:
+              print("Unexpected local-only files in the checkout:")
+              for p in found:
+                  print(repr(p))
+              sys.exit(1)
+          print("No local-only files found.")
+          PY
+      - run: pip install "uv==${UV_VERSION}" && uv sync --frozen
+      - name: Tests
+        run: uv run pytest -q
+      - name: DQ gate (exit 2 = not releasable)
+        run: |
+          mkdir -p evidence
+          uv run pwatch dq > evidence/dq.json
+      - name: Renders current
+        run: uv run pwatch render --check
+      # The health line reads data/refresh.json. Do not set PW_DATA_REFRESHED to
+      # the build clock here: that would treat a chrome-only nightly as a data refresh.
+      # Set PW_DATA_REFRESHED only when a data refresh actually succeeds.
+      - name: Build site
+        id: site
+        run: |
+          uv run pwatch site build --out _site --commit "$GITHUB_SHA" > evidence/site-build.json
+          echo "build_id=$(python -c 'import json;print(json.load(open("_site/manifest.json"))["build_id"])')" >> "$GITHUB_OUTPUT"
+      - name: Site check (noindex, DRAFT, privacy, every claim labelled with a dated source link)
+        run: uv run pwatch site check _site | tee evidence/site-check.json
+      - name: Check that repository records are not in the built site
+        run: |
+          set -euo pipefail
+          for path in _site/itil _site/changes _site/.github _site/STATUS.md _site/private _site/drafts; do
+            if [ -e "$path" ] || [ -L "$path" ]; then
+              echo "Unexpected repository path in built site: $path"
+              exit 1
+            fi
+          done
+          uv run python - <<'PY'
+          import yaml
+          with open("_site/_config.yml", encoding="utf-8") as f:
+              exclude = yaml.safe_load(f).get("exclude", [])
+          for path in ("changes/", ".github/"):
+              if path not in exclude:
+                  raise SystemExit(f"_config.yml must exclude {path}")
+          PY
