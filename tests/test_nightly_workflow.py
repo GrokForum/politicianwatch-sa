@@ -40,15 +40,21 @@ def test_publish_is_gated_on_flag_main_and_green_build() -> None:
     assert " || " not in cond
     steps = jobs["publish"]["steps"]
     assert "PW_SITE_DEPLOY_KEY is not set" in steps[0]["run"] and "exit 1" in steps[0]["run"]
-    push_jobs = [n for n, j in jobs.items() if any("push origin HEAD:main" in (s.get("run") or "") for s in j["steps"])]
-    assert push_jobs == ["publish"]
+    # publishing goes through scripts/publish-site.sh, which never pushes main directly
+    # before the site repository's pull-request check has passed.
+    script_jobs = [n for n, j in jobs.items() if any("scripts/publish-site.sh" in (s.get("run") or "") for s in j["steps"])]
+    assert script_jobs == ["publish"]
+    assert not any("HEAD:main" in (s.get("run") or "") for j in jobs.values() for s in j["steps"])
 
 
 def test_default_permissions_read_only_and_only_record_job_writes() -> None:
     doc = wf()
     assert doc["permissions"] == {"contents": "read"}
-    writers = {n for n, j in doc["jobs"].items() if j.get("permissions")}
-    assert writers == {"record"} and doc["jobs"]["record"]["permissions"] == {"contents": "write"}
+    scoped = {n for n, j in doc["jobs"].items() if j.get("permissions")}
+    assert scoped == {"record", "publish"}
+    assert doc["jobs"]["record"]["permissions"] == {"contents": "write"}
+    # the publish job reads the site repository's check runs and writes nothing here.
+    assert doc["jobs"]["publish"]["permissions"] == {"contents": "read", "actions": "read"}
     assert "permissions" not in doc["jobs"]["live-check"]
 
 
@@ -60,8 +66,8 @@ def test_checkouts_outside_publish_do_not_persist_credentials() -> None:
 
 def test_build_checkout_does_not_persist_but_publish_checkout_does() -> None:
     # CHG-PW-009: the build job never pushes, so its checkout drops the token. The publish
-    # job's checkout of the site repo MUST keep the persisted deploy key: its later
-    # `git push origin HEAD:main` authenticates with it. Removing it would break publishing.
+    # job's checkouts persist no credential: the publishing step loads the deploy key from
+    # the environment for its pushes and removes it afterwards.
     jobs = wf()["jobs"]
 
     def checkouts(name: str) -> list[dict]:
@@ -70,10 +76,18 @@ def test_build_checkout_does_not_persist_but_publish_checkout_does() -> None:
     build = checkouts("build")
     assert build and all((s.get("with") or {}).get("persist-credentials") is False for s in build)
     publish = checkouts("publish")
-    assert len(publish) == 1
-    w = publish[0]["with"]
-    assert "persist-credentials" not in w and "secrets.PW_SITE_DEPLOY_KEY" in w["ssh-key"]
-    assert "git push origin HEAD:main" in "\n".join(s.get("run") or "" for s in jobs["publish"]["steps"])
+    assert len(publish) == 2
+    site = [s for s in publish if (s.get("with") or {}).get("repository") == "GrokForum/politicianwatch-site"]
+    assert len(site) == 1
+    w = site[0]["with"]
+    assert w["persist-credentials"] is False and "secrets.PW_SITE_DEPLOY_KEY" in w["ssh-key"]
+    step = [s for s in jobs["publish"]["steps"] if "publish-site.sh" in (s.get("run") or "")][0]
+    assert step["env"]["PW_SITE_DEPLOY_KEY"] == "${{ secrets.PW_SITE_DEPLOY_KEY }}"
+    script = (ROOT / "scripts" / "publish-site.sh").read_text(encoding="utf-8")
+    assert "StrictHostKeyChecking=yes" in script and "trap cleanup EXIT" in script
+    own = [s for s in publish if s is not site[0]]
+    assert own[0]["with"]["persist-credentials"] is False
+    assert "publish-site.sh" in "\n".join(s.get("run") or "" for s in jobs["publish"]["steps"])
 
 
 def _publish_step_uses_upload(step: dict) -> bool:
@@ -222,7 +236,7 @@ def test_publish_rsync_excludes_licence_files_cname_readme_and_git() -> None:
     assert rsync_exclude_patterns(argv) == list(PRESERVED_RSYNC_EXCLUDES)
     assert argv[-2:] == ["_site/", "site-repo/"]
     script = "\n".join(s.get("run") or "" for s in wf()["jobs"]["publish"]["steps"])
-    assert "CNAME, README, licence files, and changes/ kept" in "\n".join(
+    assert "CNAME, README, licence files, changes/ and .github/ kept" in "\n".join(
         s.get("name") or "" for s in wf()["jobs"]["publish"]["steps"]
     )
     assert "--exclude LICENSE-DATA" in script
@@ -330,3 +344,34 @@ def test_nightly_site_build_does_not_set_data_refresh_to_build_time() -> None:
     assert "PW_DATA_REFRESHED" not in script
     assert "datetime.now" not in script
 
+
+
+def github_guard_script() -> str:
+    """The case-insensitive .github guard lines from the publish step."""
+    script = "\n".join(s.get("run") or "" for s in wf()["jobs"]["publish"]["steps"])
+    start = script.index("github_paths=\"$(find _site -iname '.github'")
+    end = script.index("fi\n", start) + 3
+    return "set -eu\n" + script[start:end] + "echo copied\n"
+
+
+def test_github_guard_runs_before_rsync() -> None:
+    script = "\n".join(s.get("run") or "" for s in wf()["jobs"]["publish"]["steps"])
+    assert script.index("find _site -iname '.github'") < script.index("rsync -a")
+
+
+@pytest.mark.parametrize("name", [".github", ".GitHub", ".GITHUB", ".gItHuB"])
+def test_github_guard_refuses_any_letter_case(tmp_path: Path, name: str) -> None:
+    (tmp_path / "_site" / name).mkdir(parents=True)
+    (tmp_path / "_site" / name / "evil.yml").write_text("x\n")
+    r = subprocess.run(["bash", "-c", github_guard_script()], cwd=tmp_path, capture_output=True, text=True)
+    assert r.returncode != 0
+    assert "nothing published" in r.stdout
+    assert "copied" not in r.stdout
+
+
+def test_github_guard_allows_a_build_without_github(tmp_path: Path) -> None:
+    (tmp_path / "_site" / "profiles").mkdir(parents=True)
+    (tmp_path / "_site" / "github.html").write_text("x\n")
+    r = subprocess.run(["bash", "-c", github_guard_script()], cwd=tmp_path, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    assert "copied" in r.stdout
